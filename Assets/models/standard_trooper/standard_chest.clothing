@@ -1,0 +1,11 @@
+{
+  "Title": "Standard Clone Trooper Chestplate",
+  "Category": "Shirt",
+  "Model": "models/standard_trooper/standard_chest.vmdl",
+  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
+  "SlotsOver": 0,
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/standard_trooper/standard_chest.vmdl"
+}

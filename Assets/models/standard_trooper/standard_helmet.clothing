@@ -1,0 +1,11 @@
+{
+  "Title": "Standard Clone Trooper Helmet",
+  "Category": "HatCostume",
+  "Model": "models/standard_trooper/standard_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/standard_trooper/standard_helmet.vmdl"
+}

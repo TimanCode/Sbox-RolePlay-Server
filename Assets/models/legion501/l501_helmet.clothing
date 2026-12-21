@@ -1,0 +1,11 @@
+{
+  "Title": "501st Trooper Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legion501/l501_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legion501/l501_helmet.vmdl"
+}
