@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Officer Tactical Pauldron",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": "Chest",
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl"
+}

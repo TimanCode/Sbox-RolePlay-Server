@@ -1,0 +1,38 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 0.3937 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "armor_dark.vmat" to = "models/clone_attachments/officer_pauldron/armor_dark.vmat" },
+          { from = "leather_pouch.vmat" to = "models/clone_attachments/officer_pauldron/leather_pouch.vmat" },
+          { from = "metal_gunmetal.vmat" to = "models/clone_attachments/officer_pauldron/metal_gunmetal.vmat" },
+          { from = "accent_blue.vmat" to = "models/clone_attachments/officer_pauldron/accent_blue.vmat" },
+          { from = "armor_white.vmat" to = "models/clone_attachments/officer_pauldron/armor_white.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/clone_attachments/officer_pauldron/officer_pauldron.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+    ]
+  }
+}

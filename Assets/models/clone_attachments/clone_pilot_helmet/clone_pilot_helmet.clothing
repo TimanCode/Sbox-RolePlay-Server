@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Phase II Pilot Helmet & Life-Support Rig",
+  "Category": "HatCap",
+  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.vmdl",
+  "SlotsUnder": "HeadTop,HeadBottom",
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.vmdl"
+}

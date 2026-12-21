@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Republic Recon Signal Scanner",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/quest_props/recon_scanner/recon_scanner.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/quest_props/recon_scanner/recon_scanner.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

@@ -1,0 +1,22 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+ rootNode = {
+  _class = "RootNode"
+  children = [
+   {
+    _class = "ModelModifierList"
+    children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 0.3937 } ]
+   },
+   {
+    _class = "MaterialGroupList"
+    children = [ { _class = "DefaultMaterialGroup" remaps = [
+ { from = "helmet.vmat" to = "models/legions/legion212/helmet.vmat" },
+    ] use_global_default = false } ]
+   },
+   {
+    _class = "RenderMeshList"
+    children = [ { _class = "RenderMeshFile" filename = "models/legion501/l501_helmet.fbx" import_scale = 1.0 } ]
+   },
+  ]
+ }
+}

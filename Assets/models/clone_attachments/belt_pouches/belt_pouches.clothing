@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Tactical Waist Pouches & Thermal Detonator",
+  "Category": "Trousers",
+  "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+  "SlotsUnder": "Waist",
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches.vmdl"
+}

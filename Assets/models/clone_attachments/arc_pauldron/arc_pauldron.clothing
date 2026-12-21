@@ -1,0 +1,11 @@
+{
+  "Title": "Clone ARC Trooper Dual-Wing Pauldron",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl"
+}

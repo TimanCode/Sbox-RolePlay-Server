@@ -1,0 +1,11 @@
+{
+  "Title": "212th Attack Battalion Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/legion212/legion212_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/legion212/legion212_helmet.vmdl"
+}

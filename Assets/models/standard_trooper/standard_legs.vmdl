@@ -11,11 +11,31 @@
     _class = "MaterialGroupList"
     children = [ { _class = "DefaultMaterialGroup" remaps = [
  { from = "legs.vmat" to = "models/standard_trooper/legs.vmat" },
+ { from = "waist_seal.vmat" to = "models/clone_attachments/materials/waist_seal.vmat" },
     ] use_global_default = false } ]
    },
    {
     _class = "RenderMeshList"
-    children = [ { _class = "RenderMeshFile" filename = "models/legion501/l501_legs.fbx" import_scale = 1.0 } ]
+    children = [
+     { _class = "RenderMeshFile" name = "legs_body" filename = "models/legion501/l501_legs_nobelt.fbx" import_scale = 1.0 },
+     { _class = "RenderMeshFile" name = "legs_belt" filename = "models/legion501/l501_legs_belt.fbx" import_scale = 1.0 },
+     { _class = "RenderMeshFile" name = "waist_seal" filename = "models/clone_attachments/waist_seal.fbx" import_scale = 1.0 },
+    ]
+   },
+   {
+    _class = "BodyGroupList"
+    children = [
+     {
+      _class = "BodyGroup"
+      name = "Belt"
+      note = "0 = Standard clone belt, 1 = None (hide when equipping BeltPouches)"
+      children = [
+       { _class = "BodyGroupChoice" name = "Standard" meshes = [ "legs_belt" ] },
+       { _class = "BodyGroupChoice" name = "None" meshes = [ ] },
+      ]
+      hidden_in_tools = false
+     },
+    ]
    },
   ]
  }

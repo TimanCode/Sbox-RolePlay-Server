@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Heavy Black Blast Visor Hood",
+  "Category": "GlassesSun",
+  "Model": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl",
+  "SlotsUnder": "Glasses",
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl"
+}

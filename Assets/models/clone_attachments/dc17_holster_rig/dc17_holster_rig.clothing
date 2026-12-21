@@ -1,0 +1,11 @@
+{
+  "Title": "Clone ARC Dual DC-17 Holster Harness",
+  "Category": "Trousers",
+  "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl"
+}

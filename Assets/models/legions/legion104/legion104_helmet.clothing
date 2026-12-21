@@ -1,0 +1,11 @@
+{
+  "Title": "104th Wolfpack Battalion Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/legion104/legion104_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/legion104/legion104_helmet.vmdl"
+}

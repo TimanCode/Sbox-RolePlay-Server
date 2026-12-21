@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/clone_attachments/textures/waist_seal_color.png"
+	TextureRoughness "models/clone_attachments/textures/waist_seal_rough.png"
+	g_flMetalness 0.05
+}

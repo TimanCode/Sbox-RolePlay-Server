@@ -1,0 +1,11 @@
+{
+  "Title": "Republic Shadow Trooper Leg Armor",
+  "Category": "Trousers",
+  "Model": "models/legions/shadow_trooper/shadow_trooper_legs.vmdl",
+  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
+  "SlotsOver": 0,
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/shadow_trooper/shadow_trooper_legs.vmdl"
+}

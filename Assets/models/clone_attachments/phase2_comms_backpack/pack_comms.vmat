@@ -1,0 +1,17 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_RENDER_BACKFACES "1"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/clone_attachments/phase2_comms_backpack/textures/pack_comms_color.png"
+	TextureNormal "models/clone_attachments/phase2_comms_backpack/textures/pack_comms_normal.png"
+	TextureRoughness "models/clone_attachments/phase2_comms_backpack/textures/pack_comms_rough.png"
+	TextureMetalness "models/clone_attachments/phase2_comms_backpack/textures/pack_comms_metal.png"
+	TextureAmbientOcclusion "models/clone_attachments/phase2_comms_backpack/textures/pack_comms_ao.png"
+	F_SELF_ILLUM "1"
+	TextureSelfIllumMask "models/clone_attachments/phase2_comms_backpack/textures/pack_comms_emissive.png"
+	g_flSelfIllumScale "2.0"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}
