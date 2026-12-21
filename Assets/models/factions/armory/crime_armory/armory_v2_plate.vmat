@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/factions/armory/crime_armory/armory_v2_color.png"
+	TextureNormal "models/factions/armory/crime_armory/armory_v2_normal.png"
+	TextureRoughness "models/factions/armory/crime_armory/armory_v2_rough.png"
+	TextureMetalness "models/factions/armory/crime_armory/armory_v2_metal.png"
+	TextureAmbientOcclusion "models/factions/armory/crime_armory/armory_v2_ao.png"
+	g_flAmbientOcclusionDirectDiffuse "0.37"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

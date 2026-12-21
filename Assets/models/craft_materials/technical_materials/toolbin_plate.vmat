@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/craft_materials/technical_materials/toolbin_color.png"
+	TextureNormal "models/craft_materials/technical_materials/toolbin_normal.png"
+	TextureRoughness "models/craft_materials/technical_materials/toolbin_rough.png"
+	TextureMetalness "models/craft_materials/technical_materials/toolbin_metal.png"
+	TextureAmbientOcclusion "models/craft_materials/technical_materials/toolbin_ao.png"
+	g_flAmbientOcclusionDirectDiffuse "0.37"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

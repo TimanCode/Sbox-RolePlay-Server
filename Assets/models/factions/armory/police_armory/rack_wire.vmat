@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	g_flAlphaTestReference "0.37"
+	g_flAntiAliasedEdgeStrength "1"
+	TextureColor "models/factions/armory/police_armory/rack_wire_color.png"
+	TextureNormal "models/factions/armory/police_armory/rack_wire_normal.png"
+	TextureTranslucency "models/factions/armory/police_armory/rack_wire_mask.png"
+	g_flMetalness "0.62"
+	g_flRoughnessScaleFactor "0.51"
+}

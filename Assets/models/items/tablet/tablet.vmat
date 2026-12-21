@@ -1,0 +1,7 @@
+Layer0
+{
+	shader "standard.vfx"
+	TextureColor "models/items/tablet/tablet_color.png"
+	TextureRoughness "models/items/tablet/tablet_rough.png"
+	g_flModelTintAmount "1"
+}

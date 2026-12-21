@@ -1,0 +1,7 @@
+Layer0
+{
+	shader "standard.vfx"
+	TextureColor "models/factions/box/light_armor_box_aligned_color.png"
+	TextureRoughness "models/factions/box/light_armor_box_aligned_rough.png"
+	g_flModelTintAmount "1"
+}
