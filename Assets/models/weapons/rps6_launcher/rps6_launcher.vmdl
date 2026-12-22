@@ -1,0 +1,81 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "armor_dark.vmat" to = "models/weapons/rps6_launcher/armor_dark.vmat" },
+          { from = "metal_gunmetal.vmat" to = "models/weapons/rps6_launcher/metal_gunmetal.vmat" },
+          { from = "emissive_cyan.vmat" to = "models/weapons/rps6_launcher/emissive_cyan.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "AttachmentList"
+        children = [
+          {
+            _class = "Attachment"
+            name = "muzzle"
+            parent_bone = ""
+            relative_origin = [ 20.472, 0.000, 2.362 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "grip_R"
+            parent_bone = ""
+            relative_origin = [ 0.000, 0.000, -1.968 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "grip_L"
+            parent_bone = ""
+            relative_origin = [ 6.299, 0.000, 0.787 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/weapons/rps6_launcher/rps6_launcher.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsShapeBox"
+            surface_prop = "metal"
+            collision_tags = "solid"
+            origin = [ -2.362, -0.670, 1.201 ]
+            dimensions = [ 45.669, 6.116, 11.063 ]
+          },
+        ]
+      },
+    ]
+    model_archetype = "static_prop_model"
+  }
+}

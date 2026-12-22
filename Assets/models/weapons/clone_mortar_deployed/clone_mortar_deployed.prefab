@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Republic Clone Mortar (Deployed Ground)",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/clone_mortar_deployed/clone_mortar_deployed.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/clone_mortar_deployed/clone_mortar_deployed.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

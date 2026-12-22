@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Clone ARC WESTAR-M5 Blaster Rifle",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/westar_m5/westar_m5.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/westar_m5/westar_m5.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}
