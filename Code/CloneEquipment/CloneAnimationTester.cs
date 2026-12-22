@@ -80,6 +80,14 @@ public sealed class CloneAnimationTester : Component, Component.ExecuteInEditor
 			return;
 
 		_body.UseAnimGraph = true;
+		// Hide the underlying naked citizen_human skin mesh (same as ClothingContainer HideBody)
+		// while keeping the skeleton & AnimGraph active for all BoneMerge armor children.
+		_body.SetBodyGroup( "head", 1 );
+		_body.SetBodyGroup( "chest", 1 );
+		_body.SetBodyGroup( "legs", 1 );
+		_body.SetBodyGroup( "hands", 1 );
+		_body.SetBodyGroup( "feet", 1 );
+		_body.BodyGroups = 0;
 
 		foreach ( var child in GameObject.Children )
 		{
