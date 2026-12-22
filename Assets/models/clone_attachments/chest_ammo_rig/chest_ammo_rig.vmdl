@@ -30,7 +30,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.obj"
+            filename = "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.fbx"
             import_scale = 1.0
           },
         ]

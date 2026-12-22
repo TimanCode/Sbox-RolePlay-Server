@@ -28,7 +28,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/officer_pauldron/officer_pauldron.obj"
+            filename = "models/clone_attachments/officer_pauldron/officer_pauldron.fbx"
             import_scale = 1.0
           },
         ]

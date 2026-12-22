@@ -28,7 +28,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/arc_kama/arc_kama.obj"
+            filename = "models/clone_attachments/arc_kama/arc_kama.fbx"
             import_scale = 1.0
           },
         ]

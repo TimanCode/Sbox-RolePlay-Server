@@ -27,7 +27,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.obj"
+            filename = "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.fbx"
             import_scale = 1.0
           },
         ]

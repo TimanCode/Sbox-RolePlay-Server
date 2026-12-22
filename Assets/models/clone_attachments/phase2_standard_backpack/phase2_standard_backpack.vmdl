@@ -24,7 +24,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.obj"
+            filename = "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.fbx"
             import_scale = 1.0
           },
         ]

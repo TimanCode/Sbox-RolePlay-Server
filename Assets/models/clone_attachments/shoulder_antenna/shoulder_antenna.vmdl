@@ -25,7 +25,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/shoulder_antenna/shoulder_antenna.obj"
+            filename = "models/clone_attachments/shoulder_antenna/shoulder_antenna.fbx"
             import_scale = 1.0
           },
         ]

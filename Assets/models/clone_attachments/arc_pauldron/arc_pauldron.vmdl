@@ -26,7 +26,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/arc_pauldron/arc_pauldron.obj"
+            filename = "models/clone_attachments/arc_pauldron/arc_pauldron.fbx"
             import_scale = 1.0
           },
         ]

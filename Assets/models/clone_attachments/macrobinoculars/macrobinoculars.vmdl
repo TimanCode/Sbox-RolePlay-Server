@@ -29,7 +29,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/macrobinoculars/macrobinoculars.obj"
+            filename = "models/clone_attachments/macrobinoculars/macrobinoculars.fbx"
             import_scale = 1.0
           },
         ]
