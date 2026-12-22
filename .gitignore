@@ -2,6 +2,7 @@
 .vs/*
 .vscode/*
 *.csproj
+!tests/CharacterStats/CharacterStats.csproj
 obj
 bin
 Properties/*
@@ -21,3 +22,7 @@ code/Properties/*
 
 # Exported / standalone games
 Exports/
+
+# Graft local index
+/graft/
+logs/

@@ -1,0 +1,69 @@
+@using System
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	@if ( Pawn.IsValid() && Stats.IsValid() && Stats.Status is { } info && HasValues )
+	{
+		@if ( Pawn.Unconscious )
+		{
+			<div class="shade"></div>
+		}
+		<div class="meters">
+			<div class="row primary">
+				<div class="pair"><label>Здоровье</label><label class="value">@Read(StatId.Health)</label></div>
+				<div class="pair"><label>Броня</label><label class="value">@Read(StatId.Armor)</label></div>
+			</div>
+			<div class="row">
+				<label>Выносливость</label>
+				<label class="value">@($"{Read(StatId.Stamina)} / {Math.Round(info.Capacity)}")</label>
+			</div>
+			<div class="track"><div class="energy" style="width: @(Energy)%;"></div></div>
+			<div class="row">
+				<div class="pair"><label>Сытость</label><label class="value">@Read(StatId.Hunger)</label></div>
+				<div class="pair"><label>Вода</label><label class="value">@Read(StatId.Thirst)</label></div>
+				<div class="pair"><label>Усталость</label><label class="value">@Read(StatId.Fatigue)</label></div>
+			</div>
+			@if ( Read(StatId.Oxygen) < 100 || Read(StatId.BloodLoss) > 0 || Read(StatId.Pain) > 0 || info.Bleeding > 0 )
+			{
+				<div class="row medical">
+					<label>@($"Кислород {Read(StatId.Oxygen)}")</label>
+					<label>@($"Потеря крови {Read(StatId.BloodLoss)}")</label>
+					<label>@($"Боль {Read(StatId.Pain)}")</label>
+				</div>
+				@if ( info.Bleeding > 0 ) { <label class="red">@($"Кровотечение  {info.Bleeding:0.#} / с")</label> }
+			}
+		</div>
+		@if ( Pawn.Life != Life.Alive )
+		{
+			<div class="state">
+				@if ( Pawn.Life == Life.Dead )
+				{
+					<label class="title">Вы погибли</label>
+					@if ( info.SpawnFailed ) { <label>Не удалось появиться. Попробуйте ещё раз.</label> }
+					@if ( info.Wait > 0 ) { <label>@($"Возрождение через {info.Wait} с")</label> }
+					else if ( info.Death != Guid.Empty ) { <button onclick="@Request">Возродиться</button> }
+				}
+				else
+				{
+					<label class="title">@(Pawn.Unconscious ? "Без сознания" : "Вы ранены")</label>
+					<label>@(info.Stable ? "Состояние стабильно" : $"Жизнеспособность  {info.Vitality}")</label>
+					@if ( info.Help ) { <label>Запрос помощи отправлен</label> }
+					else if ( !Pawn.Unconscious ) { <button onclick="@Request">Позвать медика</button> }
+				}
+			</div>
+		}
+	}
+</root>
+@code {
+	internal CharacterMovement Pawn { get; set; }
+	internal CharacterStats Stats { get; set; }
+	void Request() => Stats.RequestLifeAction();
+	static readonly StatId[] fields = Enum.GetValues<StatId>();
+	bool HasValues => Array.TrueForAll( fields, id => Stats.TryGetOwnerValue( id, out _ ) );
+	int Read( StatId id ) => Stats.TryGetOwnerValue( id, out var v ) ? (int)Math.Round( v ) : -1;
+	int Energy => (int)Math.Clamp( Read( StatId.Stamina ) * 100 / Stats.Status.Capacity, 0, 100 );
+	protected override int BuildHash() => HashCode.Combine( Stats?.Status, Pawn?.Life, Pawn?.Unconscious, (int)(Time.Now * 5) );
+}

@@ -1,0 +1,33 @@
+LifeHud {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	font-family: Inter;
+	color: #f5f8fc;
+	font-size: 16px;
+	align-items: center;
+	justify-content: center;
+	.shade { position: absolute; inset: 0; background-color: #050910ef; }
+	.meters, .state {
+		flex-direction: column;
+		padding: 16px;
+		background-color: #101923ed;
+		border-left: 4px solid #498eef;
+		gap: 8px;
+		border-radius: 4px;
+	}
+	.meters { position: absolute; bottom: 32px; left: 32px; width: 376px; }
+	.row { align-items: center; justify-content: space-between; color: #bfcfde; }
+	.pair { align-items: center; gap: 8px; }
+	.value { color: #f5f8fc; font-weight: 600; }
+	.primary { font-size: 18px; }
+	.primary .value { font-size: 24px; }
+	.track { height: 4px; background-color: #384b61; }
+	.energy { background-color: #79b5ff; }
+	.medical { border-top: 1px solid #354354; padding-top: 8px; }
+	.red { color: #ff998f; }
+	.state { font-size: 18px; align-items: center; padding: 24px; gap: 12px; }
+	.title { font-size: 24px; font-weight: 600; }
+	button { pointer-events: all; cursor: pointer; background-color: #245aa7; padding: 12px 24px; border-radius: 4px; }
+	button:hover { background-color: #306dc2; }
+}

@@ -1,0 +1,54 @@
+StatsDebug {
+	position: absolute;
+	inset: 0;
+	align-items: center;
+	justify-content: flex-end;
+	padding-right: 32px;
+	font-family: Inter;
+	color: #f5f8fc;
+	font-size: 16px;
+	font-weight: 500;
+	pointer-events: all;
+
+	.card {
+		width: 480px;
+		max-height: 94%;
+		overflow-y: scroll;
+		flex-direction: column;
+		padding: 20px;
+		border-radius: 4px;
+		border-left: 4px solid #498eef;
+		background-color: #101923fa;
+		gap: 8px;
+	}
+	.card > * { flex-shrink: 0; }
+	.line { align-items: center; gap: 8px; }
+	.space { flex-grow: 1; }
+	.tag, .timer { color: #90bfff; }
+	.title { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+	.section { font-size: 18px; font-weight: 600; margin-top: 12px; }
+	.stat { flex-direction: column; gap: 4px; padding: 4px 0; }
+	.number { font-weight: 600; }
+	.track { height: 4px; background-color: #384b61; }
+	.fill { background-color: #aabed4; }
+	.Health, .Stamina { background-color: #79b5ff; }
+	.muted { font-size: 14px; color: #bfcfde; }
+	.list { flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid #354354; }
+	button {
+		padding: 0 8px;
+		height: 32px;
+		min-width: 44px;
+		align-items: center;
+		justify-content: center;
+		border-radius: 4px;
+		font-size: 16px;
+		background-color: #253547;
+		cursor: pointer;
+		&:hover { background-color: #385676; color: white; }
+		&:active { background-color: #245aa7; }
+	}
+	.damage, .heal, .action { flex-grow: 1; flex-basis: 0; height: 36px; }
+	.damage, .danger { color: #ffaaa1; }
+	.heal { color: #90bfff; }
+	.subtle { background-color: #1d2b3b; color: #d3e2f2; }
+}

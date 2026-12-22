@@ -1,0 +1,164 @@
+@using System
+@using Sandbox
+@using Sandbox.UI
+@using Roleplay
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	@if ( snapshot != null )
+	{
+		<div class="card">
+			<div class="line">
+				<div class="tag">Лаборатория клона</div>
+				<div class="muted">@($"Версия {snapshot.Revision}")</div>
+				<div class="space"></div>
+				<button class="subtle" onclick="@Close">Закрыть  K / Л</button>
+			</div>
+			<div class="title">Характеристики</div>
+			@foreach ( var row in actions )
+			{
+				<div class="line">
+					@foreach ( var item in row )
+					{
+						<button class="action @(item.action == LabAction.Fatal ? "danger" : "")" onclick="@(() => Test(item.action))">@item.title</button>
+					}
+				</div>
+			}
+			<div class="muted">@message</div>
+			@foreach ( var (id, v) in values )
+			{
+				<div class="stat">
+					<div class="line">
+						<label>@NameOf(id)</label>
+						<div class="space"></div>
+						<div class="number">@($"{v.Value:0.#} / {v.Maximum:0.#}")</div>
+					</div>
+					<div class="track"><div class="fill @id.ToString()" style="width: @(Percent(v))%;"></div></div>
+					<div class="line">
+						<div class="muted">@($"Без эффектов  {v.Current:0.#}")</div>
+						<div class="space"></div>
+						@foreach ( int n in id is StatId.Armor or StatId.Pain ? Array.Empty<int>() : steps )
+						{
+							<button onclick="@(() => Adjust(id,n))">@n.ToString("+0;-0")</button>
+						}
+					</div>
+				</div>
+			}
+			<div class="line">
+				<button class="damage" onclick="@(() => Adjust(StatId.Health,-25))">Урон  −25</button>
+				<button class="heal" onclick="@(() => Adjust(StatId.Health,25))">Лечение  +25</button>
+			</div>
+			<div class="section">Эффекты и модификаторы</div>
+			<div class="line">
+				<button class="action" onclick="@(() => AddEffect(0))">Броня −10  ·  5 с  ·  ×2</button>
+				<button class="action" onclick="@(() => AddEffect(1))">Броня −7  ·  0,2 с</button>
+			</div>
+			<div class="list">
+				@if ( snapshot.Effects.Length + snapshot.Sources.Length == 0 )
+				{
+					<div class="muted">Нет активных модификаторов</div>
+				}
+				@foreach ( var e in snapshot.Effects )
+				{
+					<div class="line">
+						<label>@Describe(e)</label>
+						<div class="space"></div>
+						<div class="timer">@Remaining(e)</div>
+						<button onclick="@(() => Remove(e))">Снять</button>
+					</div>
+				}
+				@foreach ( var m in snapshot.Sources )
+				{
+					<div class="line">
+						<label>@NameOf(m.Mod.Stat) · @m.Mod.Target @m.Mod.Op @m.Mod.Amount</label>
+						<div class="space"></div>
+						<button onclick="@(() => RemoveMod(m))">Снять</button>
+					</div>
+				}
+			</div>
+			<div class="line">
+				<div class="muted">@message</div>
+				<div class="space"></div>
+				<button class="subtle" onclick="@ResetStats">Сбросить шкалы</button>
+			</div>
+		</div>
+	}
+</root>
+
+@code {
+	readonly (LabAction action, string title)[][] actions = [
+		[(LabAction.Hit,"Ранить ногу"), (LabAction.Fatal,"Смертельный удар")],
+		[(LabAction.Bandage,"Перевязка"), (LabAction.Transfusion,"Переливание"), (LabAction.Treat,"Вылечить")],
+		[(LabAction.Stabilize,"Стабилизация"), (LabAction.Revive,"Реанимация")],
+		[(LabAction.Food,"Паёк"), (LabAction.Drink,"Вода"), (LabAction.Analgesic,"Обезболить")],
+		[(LabAction.Vacuum,"Вакуум вкл/выкл"), (LabAction.Seal,"Защита вкл/выкл")],
+		[(LabAction.Helmet,"Шлем вкл/выкл"), (LabAction.Repair,"Ремонт")]];
+	void Test( LabAction action )
+	{
+		if ( !Ready ) return;
+		var sim = Stats.Simulation;
+		var wound = Array.Find( sim.Body.Wounds, w => action != LabAction.Bandage || w.Bleed > 0 );
+		bool fatal = action == LabAction.Fatal;
+		message = sim.Confirm( Guid.NewGuid(), action, fatal ? Zone.Head : Zone.Leg, fatal ? 220 : 40, wound?.Id ?? default )
+			? $"Вакуум {(sim.Vacuum ? "вкл" : "выкл")}   Защита {(sim.Sealed ? "вкл" : "выкл")}   Ран {sim.Body.Wounds.Length}" : "Условия не выполнены";
+	}
+
+	internal CharacterStats Stats { get; set; }
+	internal Action Close { get; set; }
+	readonly int[] steps = [-10,-1,1,10];
+	Checkpoint snapshot;
+	IReadOnlyDictionary<StatId, StatView> values;
+	double captured;
+	string message = "Локальный тест";
+
+	static int Percent( StatView v ) => (int)Math.Round( 100 * v.Value / v.Maximum );
+	static string NameOf( StatId id ) => id switch
+	{
+		StatId.Health => "Здоровье", StatId.Armor => "Броня", StatId.Stamina => "Выносливость",
+		StatId.Hunger => "Сытость", StatId.Thirst => "Вода", StatId.Fatigue => "Усталость",
+		StatId.Pain => "Боль", StatId.BloodLoss => "Потеря крови", StatId.Oxygen => "Кислород",
+		_ => id.ToString()
+	};
+	static string Describe( ActiveEffect e ) => e.Id switch
+	{
+		"lab.stack" => $"Броня −10  ×{e.Count} / 2", "lab.short" => "Броня −7", _ => $"{e.Id} ×{e.Count}"
+	};
+	string Remaining( ActiveEffect e ) => e.End.HasValue ? $"{Math.Max( 0, captured + e.End.Value - RealTime.NowDouble ):0.0} с" : "∞";
+
+	bool Ready => Game.IsEditor && !Networking.IsActive && Stats.IsValid() && Stats.Reader != null;
+	protected override int BuildHash() => HashCode.Combine( snapshot?.Revision, message, snapshot?.Effects.Length > 0 ? (int)(RealTime.NowDouble * 10) : 0 );
+	protected override void OnUpdate()
+	{
+		if ( Ready && snapshot?.Revision != Stats.DebugRevision )
+		{
+			snapshot = Stats.Save();
+			captured = RealTime.NowDouble;
+			values = Stats.Reader.Snapshot();
+		}
+		base.OnUpdate();
+	}
+
+	void Run( params Command[] batch )
+	{
+		if ( !Ready ) return;
+		var result = Stats.LabCommand( batch );
+		message = result.Status == Outcome.Ok ? "Изменения применены" : result.Status.ToString();
+	}
+	void Adjust( StatId id, int n ) => Run( new Command( ActionKind.Adjust, id, n ) );
+	void AddEffect( int index ) => Run( new Command( ActionKind.Apply, Source: snapshot.Character, Id: index == 0 ? "lab.stack" : "lab.short" ) );
+	void Remove( ActiveEffect e ) => Run( new Command( ActionKind.RemoveEffect, Token: e.Instance ) );
+	void RemoveMod( SourceMod m ) => Run( new Command( ActionKind.RemoveModifier, Source: m.Source, Id: m.Mod.Id ) );
+	void ResetStats()
+	{
+		var batch = new List<Command>();
+		foreach ( var e in snapshot.Effects ) batch.Add( new( ActionKind.RemoveEffect, Token: e.Instance ) );
+		foreach ( var m in snapshot.Sources ) batch.Add( new( ActionKind.RemoveModifier, Source: m.Source, Id: m.Mod.Id ) );
+		foreach ( var id in values.Keys )
+		{
+			batch.Add( new( ActionKind.SetBase, id, 100 ) );
+			batch.Add( new( ActionKind.Restore, id ) );
+		}
+		Run( batch.ToArray() );
+	}
+}
