@@ -10,7 +10,7 @@
    {
     _class = "MaterialGroupList"
     children = [ { _class = "DefaultMaterialGroup" remaps = [
- { from = "helmet.vmat" to = "models/legions/legion104/helmet.vmat" },
+ { from = "helmet.vmat" to = "models/legions/legion104/legion104_helmet.vmat" },
     ] use_global_default = false } ]
    },
    {

@@ -1,0 +1,11 @@
+{
+  "Title": "Republic Clone Medical Corps Chestplate",
+  "Category": "Shirt",
+  "Model": "models/legions/medical_corps/medical_corps_chest.vmdl",
+  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
+  "SlotsOver": 0,
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/medical_corps/medical_corps_chest.vmdl"
+}

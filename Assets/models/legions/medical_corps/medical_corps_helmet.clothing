@@ -1,0 +1,11 @@
+{
+  "Title": "Republic Clone Medical Corps Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/medical_corps/medical_corps_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/medical_corps/medical_corps_helmet.vmdl"
+}

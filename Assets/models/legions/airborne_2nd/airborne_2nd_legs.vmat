@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/legions/airborne_2nd/textures/airborne_2nd_legs.png"
+	TextureNormal "models/legion501/lowerbodynormal.png"
+	g_flRoughness 0.36
+}

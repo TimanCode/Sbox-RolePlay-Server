@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/clone_attachments/clone_medic_backpack/textures/mesh_armor_dark_baseColor.png"
+	TextureNormal "models/clone_attachments/clone_medic_backpack/textures/mesh_armor_dark_normal.png"
+	TextureRoughness "models/clone_attachments/clone_medic_backpack/textures/mesh_armor_dark_roughness.png"
+	TextureMetalness "models/clone_attachments/clone_medic_backpack/textures/mesh_armor_dark_metallic.png"
+	TextureAmbientOcclusion "models/clone_attachments/clone_medic_backpack/textures/mesh_armor_dark_ambientOcclusion.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

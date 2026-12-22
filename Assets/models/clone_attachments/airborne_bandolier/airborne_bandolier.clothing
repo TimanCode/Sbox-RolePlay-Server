@@ -1,0 +1,11 @@
+{
+  "Title": "Clone 2nd Airborne Shoulder Ammo Bandolier",
+  "Category": "Chest",
+  "Model": "models/clone_attachments/airborne_bandolier/airborne_bandolier.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/airborne_bandolier/airborne_bandolier.vmdl"
+}

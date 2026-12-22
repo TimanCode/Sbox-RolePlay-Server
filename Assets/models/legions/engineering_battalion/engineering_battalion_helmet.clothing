@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Engineering Battalion Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/engineering_battalion/engineering_battalion_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/engineering_battalion/engineering_battalion_helmet.vmdl"
+}
