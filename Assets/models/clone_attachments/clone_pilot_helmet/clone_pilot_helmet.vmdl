@@ -13,10 +13,12 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
-          { from = "metal_gunmetal.vmat" to = "models/clone_attachments/clone_pilot_helmet/metal_gunmetal.vmat" },
-          { from = "armor_dark.vmat" to = "models/clone_attachments/clone_pilot_helmet/armor_dark.vmat" },
+          { from = "pilot_helmet.vmat" to = "models/clone_attachments/clone_pilot_helmet/pilot_helmet.vmat" },
           { from = "armor_white.vmat" to = "models/clone_attachments/clone_pilot_helmet/armor_white.vmat" },
-          { from = "visor_gloss.vmat" to = "models/clone_attachments/clone_pilot_helmet/visor_gloss.vmat" },
+          { from = "armor_dark.vmat" to = "models/clone_attachments/clone_pilot_helmet/armor_dark.vmat" },
+          { from = "metal_gunmetal.vmat" to = "models/clone_attachments/clone_pilot_helmet/metal_gunmetal.vmat" },
+          { from = "pilot_hose.vmat" to = "models/clone_attachments/clone_pilot_helmet/pilot_hose.vmat" },
+          { from = "pilot_collar.vmat" to = "models/clone_attachments/clone_pilot_helmet/pilot_collar.vmat" },
             ]
             use_global_default = false
           },

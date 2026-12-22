@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "standard.vfx"
+	g_vColorTint "[0.300 0.330 0.375 1.000]"
+	g_flRoughnessScaleFactor "0.42"
+	g_flMetalness "0.48"
+	g_flModelTintAmount "1"
+}
