@@ -1,0 +1,10 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/clone_attachments/arf_helmet/textures/arf_helmet_color.png"
+	TextureNormal "models/clone_attachments/arf_helmet/textures/arf_helmet_normal.png"
+	TextureAmbientOcclusion "models/clone_attachments/arf_helmet/textures/arf_helmet_ao.png"
+	g_flRoughness 0.40
+	g_flMetalness 0.06
+}

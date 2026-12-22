@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Commander Sun Visor",
+  "Category": "GlassesSun",
+  "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+  "SlotsUnder": "Glasses",
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor.vmdl"
+}

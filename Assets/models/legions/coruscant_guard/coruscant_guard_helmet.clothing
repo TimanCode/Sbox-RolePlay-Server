@@ -1,0 +1,11 @@
+{
+  "Title": "Coruscant Guard Shock Trooper Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/coruscant_guard/coruscant_guard_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/coruscant_guard/coruscant_guard_helmet.vmdl"
+}

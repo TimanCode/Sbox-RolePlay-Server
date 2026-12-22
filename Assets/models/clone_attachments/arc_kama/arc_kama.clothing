@@ -1,0 +1,11 @@
+{
+  "Title": "Clone ARC Commander Kama",
+  "Category": "Trousers",
+  "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama.vmdl"
+}

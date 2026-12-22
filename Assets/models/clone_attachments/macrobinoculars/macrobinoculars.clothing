@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Phase II Macrobinoculars",
+  "Category": "GlassesEye",
+  "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+  "SlotsUnder": "Glasses",
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl"
+}

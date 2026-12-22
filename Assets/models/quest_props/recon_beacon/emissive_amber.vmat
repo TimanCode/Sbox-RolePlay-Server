@@ -1,0 +1,16 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/quest_props/recon_beacon/textures/mesh_emissive_amber_baseColor.png"
+	TextureNormal "models/quest_props/recon_beacon/textures/mesh_emissive_amber_normal.png"
+	TextureRoughness "models/quest_props/recon_beacon/textures/mesh_emissive_amber_roughness.png"
+	TextureMetalness "models/quest_props/recon_beacon/textures/mesh_emissive_amber_metallic.png"
+	TextureAmbientOcclusion "models/quest_props/recon_beacon/textures/mesh_emissive_amber_ambientOcclusion.png"
+	F_SELF_ILLUM "1"
+	g_vSelfIllumTint "[1.000 0.580 0.120 0.000]"
+	g_flSelfIllumScale "2.5"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

@@ -1,0 +1,11 @@
+{
+  "Title": "Republic Shadow Trooper Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/shadow_trooper/shadow_trooper_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/shadow_trooper/shadow_trooper_helmet.vmdl"
+}

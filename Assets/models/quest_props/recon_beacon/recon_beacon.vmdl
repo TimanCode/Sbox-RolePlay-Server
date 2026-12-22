@@ -1,0 +1,52 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "metal_gunmetal.vmat" to = "models/quest_props/recon_beacon/metal_gunmetal.vmat" },
+          { from = "armor_dark.vmat" to = "models/quest_props/recon_beacon/armor_dark.vmat" },
+          { from = "armor_white.vmat" to = "models/quest_props/recon_beacon/armor_white.vmat" },
+          { from = "accent_blue.vmat" to = "models/quest_props/recon_beacon/accent_blue.vmat" },
+          { from = "emissive_amber.vmat" to = "models/quest_props/recon_beacon/emissive_amber.vmat" },
+          { from = "emissive_cyan.vmat" to = "models/quest_props/recon_beacon/emissive_cyan.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/quest_props/recon_beacon/recon_beacon.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsShapeBox"
+            surface_prop = "metal"
+            collision_tags = "solid"
+            origin = [ 0.0, 0.0, 23.0 ]
+            dimensions = [ 26.0, 26.0, 46.0 ]
+          },
+        ]
+      },
+    ]
+  model_archetype = "static_prop_model"
+  }
+}

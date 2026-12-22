@@ -1,0 +1,2059 @@
+{
+  "__guid": "7f227602-6da3-4c48-adf8-3c715495de54",
+  "GameObjects": [
+    {
+      "__guid": "feb5a710-d539-49d4-8376-40f79c527298",
+      "Flags": 0,
+      "Name": "Sun",
+      "Rotation": "-0.12,0.42,0.22,0.87",
+      "Tags": "light_directional,light",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.DirectionalLight",
+          "__guid": "0cf23b0e-8a7a-4c8a-aa00-459ece0893e7",
+          "FogMode": "Disabled",
+          "FogStrength": 0,
+          "LightColor": "1,0.98,0.95,1",
+          "Shadows": true,
+          "SkyColor": "0.35,0.40,0.46,1"
+        }
+      ]
+    },
+    {
+      "__guid": "3261aff9-ba13-42f1-9ea2-9ed901293d5f",
+      "Flags": 0,
+      "Name": "2D Skybox",
+      "Tags": "skybox",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkyBox2D",
+          "__guid": "e3d3f703-2b69-45b5-8878-9aa00eec1b44",
+          "SkyMaterial": "materials/skybox/skybox_day_01.vmat",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.EnvmapProbe",
+          "__guid": "e0638fca-2d56-4a75-9134-6b94e9e49157",
+          "Texture": "textures/cubemaps/default2.vtex",
+          "Bounds": {
+            "Mins": "-1024,-1024,-512",
+            "Maxs": "1024,1024,512"
+          },
+          "DelayBetweenUpdates": 0.1,
+          "Feathering": 0.02,
+          "FrameInterval": 5,
+          "MaxDistance": 1024,
+          "Projection": "Sphere",
+          "RenderDynamically": false,
+          "TintColor": "1,1,1,1",
+          "UpdateStrategy": "OnEnabled",
+          "ZFar": 4096,
+          "ZNear": 16
+        }
+      ]
+    },
+    {
+      "__guid": "3126848c-58ca-4623-ad23-b6d65876e804",
+      "Flags": 0,
+      "Name": "Hangar Floor",
+      "Position": "0,0,0",
+      "Scale": "16,16,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "c98dd412-8184-42f6-b765-6bd69cdca36d",
+          "BodyGroups": 18446744073709551615,
+          "MaterialOverride": "materials/default.vmat",
+          "Model": "models/dev/plane.vmdl",
+          "RenderType": "On",
+          "Tint": "0.22,0.24,0.27,1"
+        },
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "83bd1e25-ccff-4e4c-9876-8623d3fc0828",
+          "Center": "0,0,-5",
+          "IsTrigger": false,
+          "Scale": "100,100,10",
+          "Static": true
+        }
+      ]
+    },
+    {
+      "__guid": "cba15c11-0f33-44ec-805f-0e07d4dd90a0",
+      "Flags": 0,
+      "Name": "Camera",
+      "Position": "0,-260,85",
+      "Rotation": "-0.06,0.08,0.70,0.70",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.CameraComponent",
+          "__guid": "195a8d1e-536d-44d7-88ae-04f00eac0442",
+          "BackgroundColor": "0.14,0.16,0.19,1",
+          "ClearFlags": "All",
+          "FieldOfView": 60,
+          "IsMainCamera": true,
+          "Orthographic": false,
+          "Priority": 1,
+          "TargetEye": "None",
+          "Viewport": "0,0,1,1",
+          "ZFar": 10000,
+          "ZNear": 2
+        },
+        {
+          "__type": "Sandbox.Tonemapping",
+          "__guid": "34923f9c-e3d5-4cfd-b7f0-3a589654e261",
+          "__version": 1,
+          "ExposureBias": 1.6,
+          "ExposureCompensation": 0,
+          "ExposureMethod": "RGB",
+          "MaximumExposure": 2,
+          "MinimumExposure": 1,
+          "Mode": "Legacy",
+          "Rate": 1
+        }
+      ]
+    },
+    {
+      "__guid": "88d67abe-1822-45b3-8acd-18ec42b6ddd3",
+      "Flags": 0,
+      "Name": "01_501st_Phase2_Comms_Backpack_UserGLB",
+      "Position": "-180,0,0",
+      "Rotation": "0,0,1,0",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "fe627015-b4c5-4008-80bf-ce750ea2a97f",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "02938aba-dc09-4943-b01e-5904adeeb339",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "7a4cbb1b-039a-42c1-aca2-826a1ba6481f",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "3083b397-1578-4146-ace9-11a558e5d182",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "f3d137e4-9c28-4092-aa0b-32c5dac8349a",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d1fef618-ff63-430a-861e-46319d501783",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "80dfe14b-3c85-4ab8-852e-376f9b201c9d",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "64ddd2a0-0ea2-4d09-a144-d9a05c28a406",
+          "Flags": 0,
+          "Name": "Phase2CommsBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "1d5f92a5-2de1-4246-96cd-0c462229e2b6",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "cff1dab6-643a-4879-ba43-1d904b1aa145",
+          "Flags": 0,
+          "Name": "Rangefinder",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "91743b0f-eb2a-4cb8-b2ae-a05641fefc6b",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "30ce44ea-9122-4bc7-886d-e22b40467663",
+      "Flags": 0,
+      "Name": "02_501st_Phase2_HeavyPouch_Backpack_UserGLB",
+      "Position": "-110,0,0",
+      "Rotation": "0,0,1,0",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "240a515f-c92a-4b60-9bd9-7985af60334a",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "eb0b82eb-e447-4f31-a5e9-34bc6e545b3e",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "f80b7c44-1f54-4bbb-aca2-db0664ee7940",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "21f13fef-4734-4888-a46b-b25ca8715490",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "c17db6d9-f6c1-4e96-94c1-92e59c7bdf3c",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "648213be-8cd4-4d57-add1-ff2ce6087d16",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "055159f3-8371-47e1-870a-b0cf73045c1d",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "b5ca545a-c6bd-4115-922f-3ee748701a47",
+          "Flags": 0,
+          "Name": "Phase2HeavyPouchBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "94b78155-04df-4921-94b5-c3559ce7a902",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d71cebd6-f028-44d3-a99e-bf7fc532a3c0",
+          "Flags": 0,
+          "Name": "Macrobinoculars",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "3acaea07-2b1a-45aa-b21e-2a69bb7a1a5d",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "edf1afdc-8a71-4043-888e-941e97bc89dd",
+          "Flags": 0,
+          "Name": "ChestAmmoRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "8f856c8d-0bb5-43d0-937d-522d7c72f4e3",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "17033bd5-90f2-4dd8-98c3-dcb240135023",
+      "Flags": 0,
+      "Name": "03_501st_Phase2_Standard_Backpack_UserGLB",
+      "Position": "-40,0,0",
+      "Rotation": "0,0,1,0",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "5d655a23-0be6-4dd4-b528-afbe01131bd2",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "c2b67938-d50c-4d2b-8046-ee86eb8d0770",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "c4a2e406-db22-4c2d-b8ff-5e6a6fd83941",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "a5abf150-1eb2-43b9-9b95-709804d775ac",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "ed488f73-d59b-4419-9dde-8360aee4f605",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "5812b293-5cb5-40ac-ac2c-cea11ebd1c73",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "39c941d1-732e-41ce-8d63-788529b6a68a",
+              "BodyGroups": 18446744073709551614,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "561ea8d8-aa0a-4106-90ab-ce49a1161a72",
+          "Flags": 0,
+          "Name": "Phase2StandardBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "a8959e54-f000-4713-a5db-a9bd94ffdc8e",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "f21cc3bc-056a-4d67-a66b-70c6fb20f8aa",
+          "Flags": 0,
+          "Name": "CommanderVisor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "c30fed6a-0bff-4080-9f15-ab2c52811df3",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "506bb7fb-be50-4439-811c-c4ea6c66d164",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "875f4414-c311-426d-afc0-dc46ea1d38a5",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "d14d9d91-2c02-4c9f-8bc8-f682fa217851",
+      "Flags": 0,
+      "Name": "04_501st_Astra_Commander_FullKit",
+      "Position": "40,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "c5ce9e14-3486-41bc-a415-c2d66d831d8e",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "8c94a034-1205-4436-a93a-b90505355425",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "cfba231b-f6fd-483e-8538-690bcda7badb",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "8dd05a99-0dc2-46ba-b1ae-2071e081f96c",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "391ab8b8-a1dc-4eb3-8c79-16293021d95d",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "6dde468a-ee94-4094-b6d9-5ce8ab0eeed9",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "0d5a712a-b5c1-4c64-b080-a3659f898b83",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "37501559-a5af-4e52-a9c0-c873c9db6b9b",
+          "Flags": 0,
+          "Name": "OfficerPauldron",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "5ed88f53-ef92-438f-9a93-17dacaa44519",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "1fc4319f-b3b0-449d-8849-9eb523956927",
+          "Flags": 0,
+          "Name": "CommanderVisor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "a093c986-9441-4a33-8e76-bd91cb0e0dbe",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "642eb9d0-0278-4ca7-8d6e-9e050dcc60ad",
+          "Flags": 0,
+          "Name": "ArcKama",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "ea8204b5-6326-4280-8173-fc1502beeec4",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "a72b9c5c-49d8-4d8a-9331-2505a531fe81",
+          "Flags": 0,
+          "Name": "TacticalBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "33402383-1573-4ca3-b319-e2ad145dfdf4",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "cc6d89e5-12ad-4c98-ac8d-069c16a903ec",
+      "Flags": 0,
+      "Name": "05_501st_Astra_Jetpack_Macro_Belt",
+      "Position": "110,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "e81a25dd-a8f1-4366-8202-fd689bb5d531",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "05289874-d060-47da-b5d3-d2a90fb7bb9a",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "47eec2bc-d40c-406e-8c7a-f325edb45f74",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "6dd45ae3-1145-400c-8945-b4d929f10594",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "5b5b7797-feb8-40fe-909b-8199db4262f3",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "9787f1a6-0d6e-4f09-8bf4-f755e03bc825",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "3e8c6cc9-9910-4420-a151-676dc331bb75",
+              "BodyGroups": 18446744073709551614,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "596f6fb6-19d7-4a00-939b-365331b4a5a4",
+          "Flags": 0,
+          "Name": "JT12Jetpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "43ada3f5-cdd5-4296-afd6-95858ef0ecc0",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/jt12_jetpack/jt12_jetpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "17f5d8e8-a5ac-449e-8449-1ccdb5007f29",
+          "Flags": 0,
+          "Name": "Macrobinoculars",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "e279b0a7-b30f-4b4c-b58e-53e46e2ba7b4",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d4815888-1ea0-439a-9a70-9d1d1f4064ed",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "8bcde845-7d1b-4429-9131-8daa13d2b520",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "e019f6ce-fb6d-444c-a41c-50bb1526cf33",
+          "Flags": 0,
+          "Name": "DC17HolsterRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "efede48b-e699-49cd-9616-970a585e86e8",
+              "BodyGroups": 1,
+              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "92adf567-43f8-4ab5-917f-631e1e090c56",
+      "Flags": 0,
+      "Name": "06_501st_Astra_Heavy_ChestRig_Rangefinder",
+      "Position": "180,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "f6a4da86-b855-459d-b6c4-4457c75e8c45",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "8b4c56ae-5c5e-4935-8be8-237856d86177",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "8e2a193f-6e50-40b8-b0fe-c8d95cbd35dc",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "9ddcfdbe-5e31-4d00-8094-89d4e161dec6",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "139b3451-aad8-43e9-9aad-b413091b4636",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "ac1befc9-2198-48ec-ab07-7d5f594f4880",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "14ff5035-9329-44a4-9948-abea4e04c718",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d5a150f3-a4d4-42c7-9d77-7aba58c167a4",
+          "Flags": 0,
+          "Name": "ChestAmmoRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "5567f58c-9bad-4004-84f6-8f3f40725480",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "7bfe5ab8-b964-478d-943e-6462d1cd317b",
+          "Flags": 0,
+          "Name": "Rangefinder",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "1db88b7c-dabe-4e91-b5ac-b408987767c3",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "6cf8ec15-4ead-43de-a1fa-1048e085f06f",
+          "Flags": 0,
+          "Name": "TacticalBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "f9baca31-7ed3-4dca-8b78-33b6f6d6a5a1",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "fa5f6671-9762-4bfa-a344-b3eecca9c895",
+          "Flags": 0,
+          "Name": "DC17HolsterRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "850d95cc-abac-4f92-bd69-aaddbd6306ec",
+              "BodyGroups": 1,
+              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "e6b164e4-9d43-44e1-8dc0-c59da20ffd79",
+      "Flags": 0,
+      "Name": "07_501st_ARC_Trooper_FullKit",
+      "Position": "250,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "f46e4b7b-b721-4ae3-9348-f34477db7cc7",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "7d252db7-10fa-4add-92b5-9e6926b18824",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "b28c2f6a-2649-4dca-9195-42f5f5035bbb",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "13c88c42-6a0e-4ce4-8a14-8fe2c739c652",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "f56f5d88-cb05-4673-9e8e-177564bfc083",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "30819d63-19fa-4fc2-bfa6-13fdbc7278c8",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "19c6823f-59dd-4b02-b250-e67658ad2e56",
+              "BodyGroups": 18446744073709551614,
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "8357f379-1a5d-43df-98be-5f896a47adf2",
+          "Flags": 0,
+          "Name": "ArcPauldron",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "ab799bfb-5906-4f3d-9df2-915ca3c6b2e4",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d0584105-ea47-4b90-bcff-b4605ac883a8",
+          "Flags": 0,
+          "Name": "Rangefinder",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "c1ec6d63-a35d-4e78-863f-7f9fcaa48b5e",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "e6e97dba-9433-4a78-ab20-941014305aed",
+          "Flags": 0,
+          "Name": "ArcKama",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "2b8e8a56-c24c-4fd1-a73e-4ec08c23d631",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "40c7ace7-bad0-4204-815f-d5f6bf30e155",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "92ab9117-4739-4761-b5ec-8b369e950515",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "2f46a487-e1eb-4605-8fc2-c9ec378b0f5b",
+          "Flags": 0,
+          "Name": "DC17HolsterRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "d62ea335-964e-40b8-b95b-1ce71a696e2a",
+              "BodyGroups": 2,
+              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "e99e903e-ae5e-4da7-b02a-8ecc0e1e1785",
+          "Flags": 0,
+          "Name": "TacticalBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "0fe84ab3-d75c-4eab-b819-b56e90c5233d",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "ae301d63-ef3e-4015-a69b-6614bb319bdb",
+      "Flags": 0,
+      "Name": "08_ARF_Trooper_Standard",
+      "Position": "320,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "06bc0819-c4ee-4baa-967a-496a5b0b85e5",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "3c023441-e742-4126-a8fc-f73a8a7533c3",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "6503dc7f-c4db-429a-af90-c9b24df72427",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/arf_helmet/arf_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "e0d9b068-fbda-45e3-a9f1-dfa3513e6428",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "087e9bc0-241a-470c-bb2b-d7a64728a4e1",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "fd68bf3b-462e-4a94-9e92-be994650eef8",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "fbc88926-5994-4eb6-8599-4a76126fbcf2",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "6bb56862-12eb-4588-b43d-847853e16f44",
+          "Flags": 0,
+          "Name": "TacticalBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "08f4bbe2-34b7-400b-b83c-42f068df0f2f",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "e0fd94e9-363f-4480-9a28-4625eb894b02",
+      "Flags": 0,
+      "Name": "09_ARF_Trooper_ArmoredCheeks",
+      "Position": "390,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "9e8d6271-f0a4-4963-9d1e-b622e643694c",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "efe794cf-5d47-46ba-a1ca-ece20f88dc42",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "5755dda5-d6b7-49db-bdfd-4b177fbf7759",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "c2657c24-8d39-4742-9823-47e3cd95e985",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "575af9af-7089-4cf3-bc96-155e7040f1b5",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/coruscant_guard/coruscant_guard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "f47af4a9-c949-4eff-addc-2ab528fb6f1f",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "b027c81f-bf96-4f5b-b23a-2b0d0e95479c",
+              "BodyGroups": 18446744073709551614,
+              "Model": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "95d444c6-708c-48f2-b392-aa003e73b48a",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "501126ce-1fda-4ce7-8a3d-8d308d6bded1",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "84ef1ac0-7d76-40ef-b98a-cf89d3f5656c",
+      "Flags": 0,
+      "Name": "10_Clone_Pilot_Phase2_White",
+      "Position": "460,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "a9104033-5010-4ebd-ad38-739aeb5d71ac",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "0e1b7135-98e3-4f3e-acb6-9ec67d98ddb7",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "2cd25ff9-8784-4d46-83a8-4c8b86d9b965",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "c01b07e4-e2d5-4b36-b749-f1909a7db957",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "1461018a-b6fe-4b40-ae43-d91b4bf1d70e",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "0dd6d4a1-0297-4dea-87ec-531bdc0d1c34",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "5c6feec3-1fab-443d-a580-50250a8bceb2",
+              "BodyGroups": 18446744073709551614,
+              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "ddc97abb-656a-4384-9c5d-5eac5e705436",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "982139af-cf81-48c1-bdbe-0db74aac71df",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "95391c12-d52d-46a8-a240-66b37c1c7386",
+      "Flags": 0,
+      "Name": "10_Standard_Trooper",
+      "Position": "-210,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "0fa2ef97-d59d-425b-ba66-be4494fd109f",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "496d1ee7-c083-4064-b7e2-5be3013412a6",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "1577a60a-2f44-4548-a8f7-cc85a4e47b51",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/standard_trooper/standard_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "56aea57e-34a2-49dc-9c65-8832724bdb6f",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "13778fd5-144d-465d-ad3d-3815607579c1",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "90e1c742-4a53-4b8e-98f2-5e1228d1ea45",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "cde6de4f-73bb-4eb5-bc49-c1080337bd91",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "d084f544-6033-499d-aac4-30532a052a0d",
+      "Flags": 0,
+      "Name": "11_Legion_212th",
+      "Position": "-140,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "317f9cf1-7da9-48eb-879e-638dee6805df",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "04d36034-b3a0-4665-a74b-69726d3bee9c",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "c80771ca-e314-485a-8b7f-fdbac6bcb11f",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion212/legion212_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "eccc5e9d-837d-458d-b8cc-409065d2af88",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "bd77c5be-e610-45de-813d-20c3b2ea8213",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion212/legion212_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "247612d1-0a79-4388-8520-cee5abf4b755",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "048f7069-3e41-4954-b69b-1f1474c44a8f",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion212/legion212_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "7aa6644a-f768-401e-94d4-69d28d62e86b",
+          "Flags": 0,
+          "Name": "CloneBlastVisor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "77e03ab3-4ebf-41ba-aa38-d8b0bfdaf922",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "216303f9-fd10-4ee6-baaa-09b54e40ffc9",
+          "Flags": 0,
+          "Name": "ShoulderAntenna",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "8fb2c57e-39b2-453b-9d4e-288c43be6bd5",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/shoulder_antenna/shoulder_antenna.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "a5dc9f28-ce2a-4ff1-9af9-f9be577b604c",
+      "Flags": 0,
+      "Name": "12_Coruscant_Guard",
+      "Position": "-70,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "c85f12b8-16cb-4ea2-b7aa-b94a119f8b04",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "ffede6ec-2768-4261-870e-a5f50747ed3e",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "751841df-323b-43b7-93c2-74ccac569f3e",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/coruscant_guard/coruscant_guard_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "6676b0b7-6a53-4758-b0d0-ce24f4e3bb28",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "3f1874e6-15d5-47ad-9d67-e9257f8b672c",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/coruscant_guard/coruscant_guard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "823ef9a8-a21a-47de-9b27-8e9eae8442a6",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "874a4546-ad5f-4fa7-afdd-49ab07115a57",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "9e44066e-5c2f-41d2-a7fb-bf4c8909593f",
+          "Flags": 0,
+          "Name": "CloneBlastVisor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "3d3fff39-f101-429c-9f50-cd1aba1ace47",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "c3310727-9d5d-43bb-b5c0-494fd11cefe7",
+      "Flags": 0,
+      "Name": "13_Legion_327th",
+      "Position": "0,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "15269c5d-3567-4ada-acb4-99cd4f7d3f03",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "ec195e54-542d-40ca-a05e-09435cea23ab",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "39a987d6-0a37-47d8-b1bd-e52213980c04",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion327/legion327_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "47c7e332-f96e-4178-a378-87a5f2128181",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "45520526-5c05-48fb-8c30-7a58af1ac6ca",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion327/legion327_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d5f9afe0-eb87-4457-9795-d140a9d8e694",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "4b2ed23b-4ced-4d75-a73d-9ac835aa0b0e",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion327/legion327_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "edd02a83-4382-4a89-9d8a-39cc423d6d30",
+      "Flags": 0,
+      "Name": "14_Legion_41st",
+      "Position": "70,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "47c7bb29-dab6-4742-bd6e-42d5d42c73ee",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "74033db0-9bde-4321-9135-948284294baf",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "1cf1db2c-3d3b-483d-8680-e002404407d6",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion41/legion41_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "eb64988a-faf7-4e79-baa5-1c13fd96ac96",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "a84d3f92-0c81-48bc-9b32-12b4a56820ee",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion41/legion41_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "d3cad3a2-489a-4105-9c61-944ad5b840e6",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "a77eb838-633f-4df2-b01f-487667a26801",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion41/legion41_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "270aa1ed-5288-47c2-8fe7-f25c87377289",
+      "Flags": 0,
+      "Name": "15_Legion_104th_Wolfpack",
+      "Position": "140,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "58769a2d-834e-44d3-9256-b24bd91c64b9",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "020ac82d-05ca-4ab2-9956-5cdfd0aa2f51",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "de182d10-4271-4e3b-a561-5a749f688915",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion104/legion104_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "19f48bcf-7c97-4293-a76b-e3bec4e553f4",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "61602849-d918-4d90-9833-fc84f9474784",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion104/legion104_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "cbc1f1f2-cc4d-42d5-ba78-d818e6f86e0b",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "6883a7c7-9496-45d6-bb1c-3d735dba80d7",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/legion104/legion104_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "d1c9479a-dc3c-48b6-9023-231bd2e2cac5",
+      "Flags": 0,
+      "Name": "16_Shadow_Trooper",
+      "Position": "210,120,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "95cb6c31-7aff-4293-94b0-db1127f7a0fd",
+          "AutoHideStandardBeltWithPouches": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "92d89369-cac9-4ffb-b3fc-6d7c328d5f18",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "cc8f3a86-cb92-47f5-9c24-d3caff2c0bfe",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/shadow_trooper/shadow_trooper_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "24b77845-4acd-4d0d-9ad2-0c2f58fc08b7",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "576882d4-3204-4c68-be8f-073a19c57372",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/shadow_trooper/shadow_trooper_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        },
+        {
+          "__guid": "7397b9e4-f724-44b6-87f8-cc9137013a79",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "__guid": "8bdd035a-2f66-4b8b-b567-e82748f697de",
+              "BodyGroups": 18446744073709551615,
+              "Model": "models/legions/shadow_trooper/shadow_trooper_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "e9e44e38-e059-4866-a4a5-974475aacad8",
+      "Flags": 0,
+      "Name": "20_QuestProp_Recon_Beacon",
+      "Position": "-40,-95,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "02583f15-f44d-43fc-85f0-5a777b40a691",
+          "BodyGroups": 18446744073709551615,
+          "Model": "models/quest_props/recon_beacon/recon_beacon.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      ]
+    },
+    {
+      "__guid": "c79a69ed-53e8-40ad-8370-7f6e161942da",
+      "Flags": 0,
+      "Name": "21_QuestProp_Recon_Scanner",
+      "Position": "40,-95,38",
+      "Rotation": "0,0,0,1",
+      "Scale": "2.0,2.0,2.0",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "3ca44bce-e224-43bb-9a3f-8bb734588754",
+          "BodyGroups": 18446744073709551615,
+          "Model": "models/quest_props/recon_scanner/recon_scanner.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      ]
+    }
+  ],
+  "SceneProperties": {
+    "FixedUpdateFrequency": 50,
+    "MaxFixedUpdates": 5,
+    "NetworkFrequency": 60,
+    "NetworkInterpolation": true,
+    "ThreadedAnimation": true,
+    "TimeScale": 1,
+    "UseFixedUpdate": true,
+    "NavMesh": {
+      "Enabled": false
+    }
+  },
+  "Title": "Clone Equipment Showcase",
+  "Description": "Showcase of Timan's 501st clones with adapted Phase II backpacks, Astra attachments, 6 new legions, and Virtual HQ recon props.",
+  "ResourceVersion": 1,
+  "__references": [],
+  "__version": 1
+}

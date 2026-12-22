@@ -1,0 +1,11 @@
+{
+  "Title": "327th Star Corps Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/legion327/legion327_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/legion327/legion327_helmet.vmdl"
+}

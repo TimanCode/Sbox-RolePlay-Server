@@ -1,0 +1,11 @@
+{
+  "Title": "Clone ARF Helmet Cheek Armor Flaps",
+  "Category": "HeadSpecial",
+  "Model": "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.vmdl"
+}

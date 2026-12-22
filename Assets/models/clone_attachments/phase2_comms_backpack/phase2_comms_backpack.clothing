@@ -1,0 +1,11 @@
+{
+  "Title": "Phase II Clone Comms Radio Backpack",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl"
+}

@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Commander Shoulder Comms Antenna",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/shoulder_antenna/shoulder_antenna.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/shoulder_antenna/shoulder_antenna.vmdl"
+}

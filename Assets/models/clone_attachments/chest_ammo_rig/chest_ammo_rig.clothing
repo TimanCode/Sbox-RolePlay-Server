@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Heavy Chest Ammo Rig",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl"
+}

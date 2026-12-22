@@ -1,0 +1,11 @@
+{
+  "Title": "Republic JT-12 Clone Jetpack",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/jt12_jetpack/jt12_jetpack.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/jt12_jetpack/jt12_jetpack.vmdl"
+}

@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Republic Signal Recon Beacon",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/quest_props/recon_beacon/recon_beacon.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/quest_props/recon_beacon/recon_beacon.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

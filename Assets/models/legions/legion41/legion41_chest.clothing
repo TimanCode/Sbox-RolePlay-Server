@@ -1,0 +1,11 @@
+{
+  "Title": "41st Elite Corps Chestplate",
+  "Category": "Shirt",
+  "Model": "models/legions/legion41/legion41_chest.vmdl",
+  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
+  "SlotsOver": 0,
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/legion41/legion41_chest.vmdl"
+}
