@@ -13,9 +13,8 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
-          { from = "armor_dark.vmat" to = "models/weapons/dc15a_carbine/armor_dark.vmat" },
           { from = "metal_gunmetal.vmat" to = "models/weapons/dc15a_carbine/metal_gunmetal.vmat" },
-          { from = "emissive_cyan.vmat" to = "models/weapons/dc15a_carbine/emissive_cyan.vmat" },
+          { from = "armor_dark.vmat" to = "models/weapons/dc15a_carbine/armor_dark.vmat" },
             ]
             use_global_default = false
           },
@@ -70,8 +69,8 @@
             _class = "PhysicsShapeBox"
             surface_prop = "metal"
             collision_tags = "solid"
-            origin = [ 5.905, 0.000, -0.197 ]
-            dimensions = [ 24.409, 2.693, 8.268 ]
+            origin = [ 5.512, 0.000, -0.666 ]
+            dimensions = [ 25.197, 2.701, 8.968 ]
           },
         ]
       },

@@ -1,0 +1,72 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "armor_dark.vmat" to = "models/weapons/attachments/barrel_cooling_shroud/armor_dark.vmat" },
+          { from = "metal_gunmetal.vmat" to = "models/weapons/attachments/barrel_cooling_shroud/metal_gunmetal.vmat" },
+          { from = "metal_copper.vmat" to = "models/weapons/attachments/barrel_cooling_shroud/metal_copper.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "AttachmentList"
+        children = [
+          {
+            _class = "Attachment"
+            name = "mount_origin"
+            parent_bone = ""
+            relative_origin = [ 0.000, 0.000, 0.000 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "muzzle"
+            parent_bone = ""
+            relative_origin = [ 0.000, -4.646, 0.000 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/weapons/attachments/barrel_cooling_shroud/barrel_cooling_shroud.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsShapeBox"
+            surface_prop = "metal"
+            collision_tags = "solid"
+            origin = [ 0.000, -2.087, 0.000 ]
+            dimensions = [ 1.732, 5.118, 1.732 ]
+          },
+        ]
+      },
+    ]
+    model_archetype = "static_prop_model"
+  }
+}

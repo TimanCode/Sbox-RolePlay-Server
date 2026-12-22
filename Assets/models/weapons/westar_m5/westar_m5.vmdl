@@ -13,8 +13,8 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
-          { from = "metal_gunmetal.vmat" to = "models/weapons/westar_m5/metal_gunmetal.vmat" },
           { from = "armor_dark.vmat" to = "models/weapons/westar_m5/armor_dark.vmat" },
+          { from = "metal_gunmetal.vmat" to = "models/weapons/westar_m5/metal_gunmetal.vmat" },
           { from = "emissive_cyan.vmat" to = "models/weapons/westar_m5/emissive_cyan.vmat" },
             ]
             use_global_default = false
@@ -70,8 +70,8 @@
             _class = "PhysicsShapeBox"
             surface_prop = "metal"
             collision_tags = "solid"
-            origin = [ 5.905, 0.000, 0.790 ]
-            dimensions = [ 30.709, 3.386, 10.241 ]
+            origin = [ 5.079, 0.000, -0.480 ]
+            dimensions = [ 29.055, 3.386, 7.701 ]
           },
         ]
       },

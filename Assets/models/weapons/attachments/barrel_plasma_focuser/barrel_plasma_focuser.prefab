@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Magnetic Plasma Focusing Accelerator",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/barrel_plasma_focuser/barrel_plasma_focuser.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/barrel_plasma_focuser/barrel_plasma_focuser.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

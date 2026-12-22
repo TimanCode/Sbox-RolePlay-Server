@@ -5,7 +5,7 @@ Layer0
 	TextureColor "models/weapons/clone_mortar_deployed/textures/mesh_metal_copper_baseColor.png"
 	TextureNormal "models/weapons/clone_mortar_deployed/textures/mesh_metal_copper_normal.png"
 	TextureRoughness "models/weapons/clone_mortar_deployed/textures/mesh_metal_copper_roughness.png"
-	TextureMetalness "models/weapons/clone_mortar_deployed/textures/mesh_metal_copper_ambientOcclusion.png"
+	TextureMetalness "models/weapons/clone_mortar_deployed/textures/mesh_metal_copper_metallic.png"
 	TextureAmbientOcclusion "models/weapons/clone_mortar_deployed/textures/mesh_metal_copper_ambientOcclusion.png"
 	g_flAmbientOcclusionDirectDiffuse "0.35"
 	g_flAmbientOcclusionDirectSpecular "0.55"

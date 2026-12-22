@@ -54,6 +54,13 @@ public sealed class Z6RotaryBarrelSpinner : Component, Component.ExecuteInEditor
 	/// </summary>
 	public float SpinNormalized => MaxSpinSpeed > 1f ? Math.Clamp( _currentSpeed / MaxSpinSpeed, 0f, 1f ) : 0f;
 
+	/// <summary>
+	/// Local spin axis of the barrel cluster in s&amp;box model space.
+	/// Wavefront .obj (+X forward) maps to s&amp;box -Y (Vector3.Right = 0, -1, 0).
+	/// </summary>
+	[Property]
+	public Vector3 LocalSpinAxis { get; set; } = Vector3.Right;
+
 	private float _currentSpeed;
 	private float _rollAngle;
 
@@ -93,7 +100,8 @@ public sealed class Z6RotaryBarrelSpinner : Component, Component.ExecuteInEditor
 		if ( _currentSpeed > 0.01f )
 		{
 			_rollAngle = (_rollAngle + _currentSpeed * dt) % 360f;
-			BarrelRotor.LocalRotation = Rotation.From( new Angles( 0f, 0f, _rollAngle ) );
+			var axis = LocalSpinAxis.LengthSquared > 1e-4f ? LocalSpinAxis.Normal : Vector3.Right;
+			BarrelRotor.LocalRotation = Rotation.FromAxis( axis, _rollAngle );
 		}
 	}
 

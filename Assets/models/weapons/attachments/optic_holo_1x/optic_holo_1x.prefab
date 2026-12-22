@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "1x Clone Tactical Holo-Sight",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/optic_holo_1x/optic_holo_1x.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/optic_holo_1x/optic_holo_1x.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

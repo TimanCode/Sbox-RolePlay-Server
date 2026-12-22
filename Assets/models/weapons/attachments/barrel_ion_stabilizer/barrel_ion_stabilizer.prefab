@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Ion / Signature Containment Cylinder",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/barrel_ion_stabilizer/barrel_ion_stabilizer.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/barrel_ion_stabilizer/barrel_ion_stabilizer.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Twin-Core Rotary Drum Energy Cell",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/mag_drum_cell/mag_drum_cell.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/mag_drum_cell/mag_drum_cell.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

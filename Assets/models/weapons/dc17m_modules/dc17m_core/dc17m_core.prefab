@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "DC-17m IWS Base Core",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

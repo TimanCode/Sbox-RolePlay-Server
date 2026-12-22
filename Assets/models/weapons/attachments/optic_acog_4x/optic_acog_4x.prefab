@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "4x BlasTech Tactical Scope",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/optic_acog_4x/optic_acog_4x.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/optic_acog_4x/optic_acog_4x.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

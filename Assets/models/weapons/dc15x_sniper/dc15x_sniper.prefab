@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Clone DC-15X Sniper Rifle",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/dc15x_sniper/dc15x_sniper.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/dc15x_sniper/dc15x_sniper.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

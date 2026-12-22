@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "DC-15S Folding Underbarrel Stock Grip",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/grip_dc15s_folded_stock/grip_dc15s_folded_stock.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/grip_dc15s_folded_stock/grip_dc15s_folded_stock.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}
