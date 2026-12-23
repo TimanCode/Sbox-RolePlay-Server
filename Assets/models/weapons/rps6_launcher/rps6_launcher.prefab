@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Clone RPS-6 Rocket Launcher",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/rps6_launcher/rps6_launcher.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/rps6_launcher/rps6_launcher.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

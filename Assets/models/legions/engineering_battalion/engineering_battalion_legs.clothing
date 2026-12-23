@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Engineering Battalion Leg Armor",
+  "Category": "Trousers",
+  "Model": "models/legions/engineering_battalion/engineering_battalion_legs.vmdl",
+  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
+  "SlotsOver": 0,
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/engineering_battalion/engineering_battalion_legs.vmdl"
+}

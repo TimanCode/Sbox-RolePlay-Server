@@ -1,0 +1,72 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "armor_dark.vmat" to = "models/weapons/attachments/ub_grenade_launcher/armor_dark.vmat" },
+          { from = "metal_gunmetal.vmat" to = "models/weapons/attachments/ub_grenade_launcher/metal_gunmetal.vmat" },
+          { from = "emissive_cyan.vmat" to = "models/weapons/attachments/ub_grenade_launcher/emissive_cyan.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "AttachmentList"
+        children = [
+          {
+            _class = "Attachment"
+            name = "mount_origin"
+            parent_bone = ""
+            relative_origin = [ 0.000, 0.000, 0.000 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "muzzle_ub"
+            parent_bone = ""
+            relative_origin = [ 0.000, -5.512, -1.203 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/weapons/attachments/ub_grenade_launcher/ub_grenade_launcher.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsShapeBox"
+            surface_prop = "metal"
+            collision_tags = "solid"
+            origin = [ 0.000, -0.787, -1.203 ]
+            dimensions = [ 1.964, 9.449, 2.681 ]
+          },
+        ]
+      },
+    ]
+    model_archetype = "static_prop_model"
+  }
+}

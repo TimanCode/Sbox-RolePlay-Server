@@ -1,0 +1,11 @@
+{
+  "Title": "Republic Clone Mortar Pack (Folded)",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/clone_mortar_folded/clone_mortar_folded.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/clone_mortar_folded/clone_mortar_folded.vmdl"
+}

@@ -32,13 +32,13 @@
           {
             _class = "RenderMeshFile"
             name = "rig_standard"
-            filename = "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.obj"
+            filename = "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.fbx"
             import_scale = 1.0
           },
           {
             _class = "RenderMeshFile"
             name = "rig_overkama"
-            filename = "models/clone_attachments/dc17_holster_rig/dc17_holster_rig_overkama.obj"
+            filename = "models/clone_attachments/dc17_holster_rig/dc17_holster_rig_overkama.fbx"
             import_scale = 1.0
           },
         ]
@@ -64,8 +64,8 @@
           {
             _class = "Attachment"
             name = "holster_dc17_L"
-            parent_bone = ""
-            relative_origin = [ -0.6149, 9.3430, 32.0096 ]
+            parent_bone = "pelvis"
+            relative_origin = [ -4.6045, -0.8117, 9.3430 ]
             relative_angles = [ 16.0, 0.0, -8.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -73,8 +73,8 @@
           {
             _class = "Attachment"
             name = "holster_dc17_R"
-            parent_bone = ""
-            relative_origin = [ -0.6149, -9.3430, 32.0096 ]
+            parent_bone = "pelvis"
+            relative_origin = [ -4.6045, -0.8117, -9.3430 ]
             relative_angles = [ 16.0, 0.0, 8.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -82,8 +82,8 @@
           {
             _class = "Attachment"
             name = "holster_dc17_kama_L"
-            parent_bone = ""
-            relative_origin = [ -0.6146, 10.0460, 32.0106 ]
+            parent_bone = "pelvis"
+            relative_origin = [ -4.6035, -0.8115, 10.0460 ]
             relative_angles = [ 16.0, 0.0, -8.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -91,8 +91,8 @@
           {
             _class = "Attachment"
             name = "holster_dc17_kama_R"
-            parent_bone = ""
-            relative_origin = [ -0.6146, -10.0460, 32.0106 ]
+            parent_bone = "pelvis"
+            relative_origin = [ -4.6035, -0.8115, -10.0460 ]
             relative_angles = [ 16.0, 0.0, 8.0 ]
             weight = 1.0
             ignore_rotation = false

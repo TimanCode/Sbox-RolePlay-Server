@@ -10,7 +10,7 @@
    {
     _class = "MaterialGroupList"
     children = [ { _class = "DefaultMaterialGroup" remaps = [
- { from = "legs.vmat" to = "models/legions/legion327/legs.vmat" },
+ { from = "legs.vmat" to = "models/legions/legion327/legion327_legs.vmat" },
  { from = "waist_seal.vmat" to = "models/clone_attachments/materials/waist_seal.vmat" },
     ] use_global_default = false } ]
    },

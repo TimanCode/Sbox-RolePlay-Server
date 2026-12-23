@@ -1,0 +1,72 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "metal_gunmetal.vmat" to = "models/weapons/dc17a_blaster/metal_gunmetal.vmat" },
+          { from = "armor_dark.vmat" to = "models/weapons/dc17a_blaster/armor_dark.vmat" },
+          { from = "emissive_cyan.vmat" to = "models/weapons/dc17a_blaster/emissive_cyan.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "AttachmentList"
+        children = [
+          {
+            _class = "Attachment"
+            name = "muzzle"
+            parent_bone = ""
+            relative_origin = [ 8.858, 0.000, 1.173 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "grip_R"
+            parent_bone = ""
+            relative_origin = [ -1.181, 0.000, -1.772 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/weapons/dc17a_blaster/dc17a_blaster.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsShapeBox"
+            surface_prop = "metal"
+            collision_tags = "solid"
+            origin = [ 2.756, 0.000, -0.551 ]
+            dimensions = [ 12.205, 1.354, 6.772 ]
+          },
+        ]
+      },
+    ]
+    model_archetype = "static_prop_model"
+  }
+}

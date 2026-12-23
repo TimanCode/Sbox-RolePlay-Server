@@ -29,7 +29,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/belt_pouches/belt_pouches.obj"
+            filename = "models/clone_attachments/belt_pouches/belt_pouches.fbx"
             import_scale = 1.0
           },
         ]

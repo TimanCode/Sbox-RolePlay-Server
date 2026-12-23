@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Cryo-Cooling Plasma Radiator Shroud",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/barrel_cooling_shroud/barrel_cooling_shroud.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/barrel_cooling_shroud/barrel_cooling_shroud.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

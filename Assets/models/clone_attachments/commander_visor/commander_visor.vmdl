@@ -26,7 +26,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/commander_visor/commander_visor.obj"
+            filename = "models/clone_attachments/commander_visor/commander_visor.fbx"
             import_scale = 1.0
           },
         ]

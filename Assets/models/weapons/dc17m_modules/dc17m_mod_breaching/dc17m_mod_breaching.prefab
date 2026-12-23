@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "DC-17m Merr-Sonn Breaching Rail",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

@@ -24,7 +24,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.obj"
+            filename = "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.fbx"
             import_scale = 1.0
           },
         ]

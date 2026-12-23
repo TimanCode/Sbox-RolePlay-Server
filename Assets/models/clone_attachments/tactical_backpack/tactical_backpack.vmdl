@@ -30,7 +30,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/tactical_backpack/tactical_backpack.obj"
+            filename = "models/clone_attachments/tactical_backpack/tactical_backpack.fbx"
             import_scale = 1.0
           },
         ]

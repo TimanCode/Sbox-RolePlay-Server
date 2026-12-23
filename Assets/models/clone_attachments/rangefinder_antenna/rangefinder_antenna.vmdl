@@ -28,7 +28,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.obj"
+            filename = "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.fbx"
             import_scale = 1.0
           },
         ]

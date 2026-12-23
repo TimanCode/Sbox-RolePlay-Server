@@ -28,7 +28,7 @@
         children = [
           {
             _class = "RenderMeshFile"
-            filename = "models/clone_attachments/jt12_jetpack/jt12_jetpack.obj"
+            filename = "models/clone_attachments/jt12_jetpack/jt12_jetpack.fbx"
             import_scale = 1.0
           },
         ]

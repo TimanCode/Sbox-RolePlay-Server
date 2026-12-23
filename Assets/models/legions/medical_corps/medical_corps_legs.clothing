@@ -1,0 +1,11 @@
+{
+  "Title": "Republic Clone Medical Corps Leg Armor",
+  "Category": "Trousers",
+  "Model": "models/legions/medical_corps/medical_corps_legs.vmdl",
+  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
+  "SlotsOver": 0,
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/medical_corps/medical_corps_legs.vmdl"
+}

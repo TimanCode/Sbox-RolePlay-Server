@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/legions/legion327/textures/legion327_helmet.png"
+	TextureNormal "models/legion501/helmetn.png"
+	g_flRoughness 0.36
+}

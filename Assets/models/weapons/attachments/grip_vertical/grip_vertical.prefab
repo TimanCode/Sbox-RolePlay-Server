@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Tactical Vertical Foregrip",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/grip_vertical/grip_vertical.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/grip_vertical/grip_vertical.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

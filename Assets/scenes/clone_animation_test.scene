@@ -1,0 +1,1233 @@
+{
+  "__guid": "65a7846b-93ad-4a45-8499-27b2f9e927dd",
+  "GameObjects": [
+    {
+      "__guid": "bd685303-693b-4e64-851b-5b2c4620aaa2",
+      "Flags": 0,
+      "Name": "Sun",
+      "Rotation": "-0.12,0.42,0.22,0.87",
+      "Tags": "light_directional,light",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.DirectionalLight",
+          "__guid": "d466ead4-0db4-4d25-95bf-bbb255a6f328",
+          "FogMode": "Disabled",
+          "FogStrength": 0,
+          "LightColor": "1,0.98,0.95,1",
+          "Shadows": true,
+          "SkyColor": "0.35,0.40,0.46,1"
+        }
+      ]
+    },
+    {
+      "__guid": "70b5f257-9b88-4b4d-86b6-d67b6ae349cd",
+      "Flags": 0,
+      "Name": "2D Skybox",
+      "Tags": "skybox",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkyBox2D",
+          "__guid": "561fef51-48da-44c6-a439-8a4966669cc6",
+          "SkyMaterial": "materials/skybox/skybox_day_01.vmat",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.EnvmapProbe",
+          "__guid": "da0e8668-0ec1-414e-af38-f1ad0937583f",
+          "Texture": "textures/cubemaps/default2.vtex",
+          "Bounds": {
+            "Mins": "-1024,-1024,-512",
+            "Maxs": "1024,1024,512"
+          },
+          "DelayBetweenUpdates": 0.1,
+          "Feathering": 0.02,
+          "FrameInterval": 5,
+          "MaxDistance": 1024,
+          "Projection": "Sphere",
+          "RenderDynamically": false,
+          "TintColor": "1,1,1,1",
+          "UpdateStrategy": "OnEnabled",
+          "ZFar": 4096,
+          "ZNear": 16
+        }
+      ]
+    },
+    {
+      "__guid": "936a16e4-c979-48a1-ad0b-e781beb8b8ff",
+      "Flags": 0,
+      "Name": "Floor",
+      "Position": "0,0,0",
+      "Scale": "12,12,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "49509dd2-9ad1-4a9f-9504-ac35b4565b55",
+          "BodyGroups": 18446744073709551615,
+          "MaterialOverride": "materials/default.vmat",
+          "Model": "models/dev/plane.vmdl",
+          "RenderType": "On",
+          "Tint": "0.22,0.24,0.27,1"
+        }
+      ]
+    },
+    {
+      "__guid": "79d83f6d-da2b-449c-9423-46569083943f",
+      "Flags": 0,
+      "Name": "Camera",
+      "Position": "0,-190,68",
+      "Rotation": "-0.04,0.06,0.70,0.70",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.CameraComponent",
+          "__guid": "48768a82-e340-41e3-bbc8-c6fc53d16e1a",
+          "BackgroundColor": "0.14,0.16,0.19,1",
+          "ClearFlags": "All",
+          "FieldOfView": 55,
+          "IsMainCamera": true,
+          "Orthographic": false,
+          "Priority": 1,
+          "TargetEye": "None",
+          "Viewport": "0,0,1,1",
+          "ZFar": 10000,
+          "ZNear": 2
+        }
+      ]
+    },
+    {
+      "__guid": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+      "Flags": 0,
+      "Name": "01_AnimTest_ARC_FullKit",
+      "Position": "-140,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkinnedModelRenderer",
+          "__guid": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "BodyGroups": 0,
+          "Model": "models/citizen_human/human.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1",
+          "UseAnimGraph": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "b660c94c-aa81-4772-b80e-9f167ef65cb8",
+          "AutoHideStandardBeltWithPouches": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneAnimationTester",
+          "__guid": "23f79514-e5a0-4f8a-b511-6b3e0620ab5c",
+          "AnimateInEditor": true,
+          "CycleIntervalSeconds": 3.5,
+          "Preset": 0
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "3c25336e-07c1-4182-9673-f4aa1933a026",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "505e7f69-c670-401a-8766-3662b976abdf",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legion501/l501_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "cce60c56-5da6-4801-9110-2dea76cf2c82",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "3c513f82-ce1d-4306-8f09-bc4de3721d1d",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legion501/l501_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "b6573e03-1f86-4b8f-8d6e-e7f064d88309",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "e94a9a7d-6b0f-4378-aa4b-134de6705533",
+              "BodyGroups": 18446744073709551614,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legion501/l501_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "c144d937-ac03-436b-8b58-7b2a0c2fcd63",
+          "Flags": 0,
+          "Name": "ArcPauldron",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "3a21c578-5451-408b-a154-b58d0a65aa39",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "f70ef329-ea61-413f-9996-2ab8dd5e5ecc",
+          "Flags": 0,
+          "Name": "Rangefinder",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "81638637-b8ef-4fca-af6d-87c3e8c117ce",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "7e3b4cbb-6d61-4841-a8ef-92ddc89d6939",
+          "Flags": 0,
+          "Name": "ArcKama",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "7fa42c9d-7994-47f2-b631-1e55255033be",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "aeb6900c-86fd-4594-8764-8138429df64c",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "f91c5e4c-798b-4e75-822f-b9bd418dceaf",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "d38dac7c-e113-42f5-b5e5-b7638aeb2a7c",
+          "Flags": 0,
+          "Name": "DC17HolsterRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "2a9b1155-b905-4e6f-9b95-05f62254f2ab",
+              "BodyGroups": 2,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "49f59f51-ab71-4db8-aac2-f98a63f64fd8",
+          "Flags": 0,
+          "Name": "TacticalBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "5e3b18e6-07af-426d-aa47-437ead2b49e2",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
+                "go": "82fd4ac5-666f-4b8d-bfd9-9bdc9ce96cba",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+      "Flags": 0,
+      "Name": "02_AnimTest_Heavy_Officer_212th",
+      "Position": "-70,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkinnedModelRenderer",
+          "__guid": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "BodyGroups": 0,
+          "Model": "models/citizen_human/human.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1",
+          "UseAnimGraph": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "45efc46e-ae17-4cb3-8442-023e8ddf3477",
+          "AutoHideStandardBeltWithPouches": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneAnimationTester",
+          "__guid": "65456271-53a3-40b7-934c-966f1ff9faa7",
+          "AnimateInEditor": true,
+          "CycleIntervalSeconds": 3.5,
+          "Preset": 0
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "dbfb14ca-2065-4c3d-80c0-4524033f2b68",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "5bbb2b00-3cdb-4854-ab30-0faf87f4b636",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/legion212/legion212_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "e8d7b371-57bf-4590-b87e-7e4222acd68f",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "4a2cb2d2-6a6a-4132-b88d-17b6b043bf1b",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/legion212/legion212_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "dff43aa9-5472-4df6-8015-adb94f8b9bf5",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "35bcf2de-e7b4-4fbf-90f5-7942ca12b9aa",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/legion212/legion212_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "bad21472-c165-4d08-a2a1-7d5ce89a20fe",
+          "Flags": 0,
+          "Name": "OfficerPauldron",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "230e7b6c-9759-434d-9d29-20cb0c5f8116",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "50d49ec0-1398-48f9-8c1f-9993b7beb86f",
+          "Flags": 0,
+          "Name": "CloneBlastVisor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "5de90172-e127-439b-8099-4b38341324d7",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "1e05f469-825a-4798-876e-7875b171011a",
+          "Flags": 0,
+          "Name": "ShoulderAntenna",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "46bda0a6-0ff1-4985-99bf-a02e52d5b760",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/shoulder_antenna/shoulder_antenna.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "0f76828a-023c-420f-a55a-5e08ef9d85e0",
+          "Flags": 0,
+          "Name": "JT12Jetpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "22411664-c7e0-40e0-a187-63e4ff81592b",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/jt12_jetpack/jt12_jetpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "097c3f1d-ff80-4884-9274-900b631b8982",
+          "Flags": 0,
+          "Name": "DC17HolsterRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "89eeba02-8f71-4d2b-926d-d99a571e41e4",
+              "BodyGroups": 1,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "5e9383a4-1132-453f-8fa0-82921483b9e8",
+                "go": "b4535a0f-f43c-4985-8e8c-3c474096e94c",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+      "Flags": 0,
+      "Name": "03_AnimTest_ARF_Recon",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkinnedModelRenderer",
+          "__guid": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "BodyGroups": 0,
+          "Model": "models/citizen_human/human.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1",
+          "UseAnimGraph": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "c9e66272-0514-4fcd-8ab3-d9f7874b4272",
+          "AutoHideStandardBeltWithPouches": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneAnimationTester",
+          "__guid": "16a97602-614e-436f-8ce4-1e0aaad31d7c",
+          "AnimateInEditor": true,
+          "CycleIntervalSeconds": 3.5,
+          "Preset": 0
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "8020de42-9d3d-455d-8164-5372239a3e72",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "2705c7a9-d2cc-40af-b2d5-76b6ae6d993e",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+                "go": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "2859afb0-f165-49b5-8f18-4874d08b2e93",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "398641ac-529a-427e-b779-f887187e216f",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+                "go": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/coruscant_guard/coruscant_guard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "c17f9cb8-175e-4f99-91f0-fb445241e605",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "28459d8d-57cf-4f78-bf37-4a2712bcb8ce",
+              "BodyGroups": 18446744073709551614,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+                "go": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "78a59a35-96e2-4f6f-9bc4-9d709458e305",
+          "Flags": 0,
+          "Name": "Macrobinoculars",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "09a04297-4c3e-4ead-bd02-47abee9d9be4",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+                "go": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "f073263e-6f62-4767-acd1-9efa75129f70",
+          "Flags": 0,
+          "Name": "Phase2CommsBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "d0cf5077-f861-4915-a926-f450b8938afa",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+                "go": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "81d8e39d-2b79-43d8-920b-dc3c2d6ceb03",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "ef7c0919-121a-4b44-8c3b-e4337b936b8f",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
+                "go": "11620b72-6e6b-40b9-9185-6f2b305acd21",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "74716038-2447-40d5-bdda-dc79d88178b1",
+      "Flags": 0,
+      "Name": "04_AnimTest_Clone_Pilot",
+      "Position": "70,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkinnedModelRenderer",
+          "__guid": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
+          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "BodyGroups": 0,
+          "Model": "models/citizen_human/human.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1",
+          "UseAnimGraph": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "8df5b439-cf77-4719-a6ee-dcb9c55295b9",
+          "AutoHideStandardBeltWithPouches": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneAnimationTester",
+          "__guid": "6328afd7-18bc-45a3-ae2d-e0e02510bc9f",
+          "AnimateInEditor": true,
+          "CycleIntervalSeconds": 3.5,
+          "Preset": 0
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "8cbda15d-d549-4876-82c6-297482e7de50",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "c7d8d716-e84e-4770-8a18-9e6162de8e29",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
+                "go": "74716038-2447-40d5-bdda-dc79d88178b1",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "464cf411-65f6-4756-8471-ea9b3406f21d",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "5e00868d-7abe-4a58-bb77-0d68e5a24201",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
+                "go": "74716038-2447-40d5-bdda-dc79d88178b1",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "87203b8a-1cf5-4a5d-917f-bb592116b59b",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "ecc6be1b-e9cb-4b9f-86f8-941fe88e1d22",
+              "BodyGroups": 18446744073709551614,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
+                "go": "74716038-2447-40d5-bdda-dc79d88178b1",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "6a20fd0d-031b-40d2-a8ca-beb7fefda2eb",
+          "Flags": 0,
+          "Name": "Phase2HeavyPouchBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "a1e1624a-b6c5-4690-a774-c99ba85b5233",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
+                "go": "74716038-2447-40d5-bdda-dc79d88178b1",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "6d25471c-be3f-42fc-962a-45e1fe35119c",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "a8d6d146-21d6-47f1-a0e3-a2c9b02af310",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
+                "go": "74716038-2447-40d5-bdda-dc79d88178b1",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__guid": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+      "Flags": 0,
+      "Name": "05_AnimTest_Commander_Wolfpack",
+      "Position": "140,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Components": [
+        {
+          "__type": "Sandbox.SkinnedModelRenderer",
+          "__guid": "253201cb-24dd-4742-9abc-f6a1a637231c",
+          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "BodyGroups": 0,
+          "Model": "models/citizen_human/human.vmdl",
+          "RenderType": "On",
+          "Tint": "1,1,1,1",
+          "UseAnimGraph": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneEquipmentFitSync",
+          "__guid": "06b5e95d-f0b9-4c85-ad0e-bbc0ceb0beb6",
+          "AutoHideStandardBeltWithPouches": true
+        },
+        {
+          "__type": "CloneWars.Equipment.CloneAnimationTester",
+          "__guid": "292a9ba8-a99e-4e92-8288-89a7dbfb06e1",
+          "AnimateInEditor": true,
+          "CycleIntervalSeconds": 3.5,
+          "Preset": 0
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "92aeee23-0c96-4d4e-8b72-cc341c4f3c33",
+          "Flags": 0,
+          "Name": "Helmet",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "a3f1514d-fe63-4f13-8194-52da095ad1ca",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/legion104/legion104_helmet.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "65562b07-def7-4288-aa81-b9adc0e14714",
+          "Flags": 0,
+          "Name": "Chest",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "43c4548c-56c6-4f65-8c4e-cdf44143de49",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/legion104/legion104_chest.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "4e3b24a4-4bf3-45fa-ae59-09025c0a9e8d",
+          "Flags": 0,
+          "Name": "Legs",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "9fac18db-a3d1-4ce0-8fc2-1379b4d4a291",
+              "BodyGroups": 18446744073709551614,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/legions/legion104/legion104_legs.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "e779f6c7-1f81-461a-80c5-26d8561f3269",
+          "Flags": 0,
+          "Name": "CommanderVisor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "9042796f-7bd2-41bd-a16e-5f64a3fc98cf",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "b5d9201a-3fe3-4dc8-8e69-3596d15ba2a3",
+          "Flags": 0,
+          "Name": "ChestAmmoRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "725c02d3-127e-4e64-8726-3eca24be21e8",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "98d36605-a06b-4003-91c7-ace6487ada8c",
+          "Flags": 0,
+          "Name": "Phase2StandardBackpack",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "1fe02c44-ef80-4973-abc4-daf7e2d0d6c6",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "c69d5f8a-ebc4-434e-9320-b6a049833ee3",
+          "Flags": 0,
+          "Name": "BeltPouches",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "6ab761ed-cf9a-4508-948c-be114406ea1b",
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        },
+        {
+          "__guid": "99d52663-06f4-48cf-b151-85fd6aa11577",
+          "Flags": 0,
+          "Name": "DC17HolsterRig",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "2ac0b3a3-2b8f-45be-83ec-2b519abc7cd9",
+              "BodyGroups": 1,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "253201cb-24dd-4742-9abc-f6a1a637231c",
+                "go": "6f0bcfd4-e92e-4de1-bb4f-b65dd372a70b",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "RenderType": "On",
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "SceneProperties": {
+    "FixedUpdateFrequency": 50,
+    "MaxFixedUpdates": 5,
+    "NetworkFrequency": 30,
+    "NetworkInterpolation": true,
+    "PhysicsSubSteps": 1,
+    "ThreadedAnimation": true,
+    "TimeScale": 1,
+    "UseFixedUpdate": true,
+    "Metadata": {
+      "Title": "Clone Equipment Live AnimGraph Test"
+    },
+    "NavMesh": {
+      "Enabled": false
+    }
+  },
+  "ResourceVersion": 3,
+  "Title": "Clone Equipment Live AnimGraph Test",
+  "Description": "5 fully-loaded animated Clone Troopers testing every rigged attachment across all human.vanmgrph animations.",
+  "__references": [],
+  "__version": 3
+}

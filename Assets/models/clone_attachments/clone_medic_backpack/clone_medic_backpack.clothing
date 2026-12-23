@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Medical Corps Bacta Backpack",
+  "Category": "Backpack",
+  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl"
+}

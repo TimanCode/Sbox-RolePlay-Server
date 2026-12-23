@@ -1,8 +1,0 @@
-Layer0
-{
-	shader "shaders/complex.shader"
-	F_RENDER_BACKFACES 1
-	TextureColor "models/legions/legion327/legs_color.png"
-	TextureNormal "models/legion501/lowerbodynormal.png"
-	g_flRoughness 0.37
-}

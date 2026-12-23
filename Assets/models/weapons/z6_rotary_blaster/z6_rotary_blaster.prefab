@@ -1,0 +1,56 @@
+{
+  "__guid": "8481d220-dfdf-467f-97e2-79d488ad4265",
+  "RootObject": {
+    "__guid": "573e9d8f-4d31-49ec-955e-15e04fcc27eb",
+    "Flags": 0,
+    "Name": "Clone Z-6 Rotary Blaster Cannon",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "__guid": "7f6f0f58-c6ed-4de2-849f-a836adb7582d",
+        "Model": "models/weapons/z6_rotary_blaster/z6_rotary_body.vmdl",
+        "RenderType": "On",
+        "Tint": "1,1,1,1"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "__guid": "3a34daf5-5736-4fc9-b171-fb80e66034f1",
+        "Model": "models/weapons/z6_rotary_blaster/z6_rotary_blaster.vmdl"
+      },
+      {
+        "__type": "CloneWars.Equipment.Z6RotaryBarrelSpinner",
+        "__guid": "5b069bce-0d73-4ec4-922f-1dc5a181d5d6",
+        "IsSpinning": true,
+        "SpinInEditor": true,
+        "MaxSpinSpeed": 540,
+        "SpinUpTime": 0.65,
+        "SpinDownTime": 1.15
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "07636693-a488-477f-b991-09eada791d7f",
+        "Flags": 0,
+        "Name": "BarrelRotor",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Enabled": true,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "5746b725-c9b5-41a0-ac6f-0a206a005a4f",
+            "Model": "models/weapons/z6_rotary_blaster/z6_rotary_barrels.vmdl",
+            "RenderType": "On",
+            "Tint": "1,1,1,1"
+          }
+        ]
+      }
+    ]
+  },
+  "__version": 1
+}

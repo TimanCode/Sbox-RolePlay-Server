@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Clone DC-15A Blaster Rifle",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/dc15a_blaster/dc15a_blaster.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/dc15a_blaster/dc15a_blaster.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

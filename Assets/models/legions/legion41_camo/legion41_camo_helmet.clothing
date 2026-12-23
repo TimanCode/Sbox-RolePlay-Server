@@ -1,0 +1,11 @@
+{
+  "Title": "41st Elite Corps (Kashyyyk Camo) Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/legion41_camo/legion41_camo_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/legion41_camo/legion41_camo_helmet.vmdl"
+}

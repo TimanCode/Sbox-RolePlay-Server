@@ -1,0 +1,18 @@
+{
+  "__guid": "00000000-0000-0000-0000-000000000000",
+  "RootObject": {
+    "Name": "Standard Tibanna Energy Cell",
+    "Enabled": true,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "Model": "models/weapons/attachments/mag_standard_cell/mag_standard_cell.vmdl"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "Model": "models/weapons/attachments/mag_standard_cell/mag_standard_cell.vmdl"
+      }
+    ]
+  },
+  "__version": 1
+}

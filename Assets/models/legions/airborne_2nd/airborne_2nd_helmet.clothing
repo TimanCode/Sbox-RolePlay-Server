@@ -1,0 +1,11 @@
+{
+  "Title": "2nd Airborne Company (212th Parjai) Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/airborne_2nd/airborne_2nd_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/airborne_2nd/airborne_2nd_helmet.vmdl"
+}

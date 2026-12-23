@@ -1,8 +1,0 @@
-Layer0
-{
-	shader "shaders/complex.shader"
-	F_RENDER_BACKFACES 1
-	TextureColor "models/legions/coruscant_guard/chest_color.png"
-	TextureNormal "models/legion501/upperbodyn.png"
-	g_flRoughness 0.35
-}
