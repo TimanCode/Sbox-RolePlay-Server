@@ -198,6 +198,11 @@
               },
             ]
           },
+          { _class = "BodyGroup" name = "Fixed hull"
+            children = [
+              { _class = "BodyGroupChoice" meshes = ["body", "head", "view_ports"] }
+            ]
+          }
         ]
       },
     ]

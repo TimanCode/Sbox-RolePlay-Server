@@ -60,7 +60,12 @@
               children = [
                 { _class = "BodyGroupChoice" meshes = ["cargonet"] },
                 { _class = "BodyGroupChoice" meshes = [] }
-              ] }
+              ] },
+              { _class = "BodyGroup" name = "Fixed hull"
+                children = [
+                  { _class = "BodyGroupChoice" meshes = ["base", "guns2", "inside", "inside2", "interior_light", "seal", "slits", "wings"] }
+                ]
+              }
             ] },
             { _class = "AnimationList"
             children = [

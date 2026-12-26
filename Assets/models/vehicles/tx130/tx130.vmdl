@@ -68,7 +68,12 @@
             children = [
               { _class = "BodyGroupChoice" meshes = [] },
               { _class = "BodyGroupChoice" meshes = ["tx130_model_light"] }
-            ] }
+            ] },
+            { _class = "BodyGroup" name = "Fixed hull"
+              children = [
+                { _class = "BodyGroupChoice" meshes = ["tx130_interior", "tx130_interior_2", "tx130_model_body", "tx130_model_flaps", "tx130_model_hatch", "tx130_model_rocketpods", "tx130_model_sideguns", "tx130_model_wings"] }
+              ]
+            }
           ] },
           { _class = "AnimationList"
           children = [
