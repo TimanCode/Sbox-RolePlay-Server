@@ -1,18 +1,14 @@
 {
-  "Title": "Coruscant Guard ARC Pauldron",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Chest",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone ARC Pauldron - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:guard,item:arc_pauldron_guard",
   "Model": "models/clone_attachments/arc_pauldron/arc_pauldron_guard.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arc_pauldron/arc_pauldron_guard.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

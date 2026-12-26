@@ -1,11 +1,14 @@
 {
-  "Title": "Engineering Battalion Commander Pauldron",
+  "Title": "Clone Commander Pauldron - Engineer",
+  "Subtitle": "Engineer",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:engineer,item:commander_pauldron_engineer",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_engineer.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_engineer.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_engineer.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

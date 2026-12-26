@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Pauldron - Medic",
+  "Subtitle": "Medic",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:medic,item:officer_pauldron_medic",
+  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_medic.vmdl",
+  "HumanAltModel": "models/clone_attachments/officer_pauldron/officer_pauldron_medic.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -1,11 +1,14 @@
 {
-  "Title": "327th Star Corps Macrobinoculars \u2014 Bly Style (Up)",
-  "Category": "GlassesEye",
+  "Title": "Clone Macrobinoculars Bly - Up 327th",
+  "Subtitle": "Up 327th",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:327th,item:macrobinoculars_bly_up_327th",
   "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_327th.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_327th.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

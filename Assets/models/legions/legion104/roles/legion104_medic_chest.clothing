@@ -1,11 +1,14 @@
 {
-  "Title": "104th Wolfpack MEDIC Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 104th Medic",
+  "Subtitle": "104th Medic",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:104th,item:legion104_medic_chest",
   "Model": "models/legions/legion104/roles/legion104_medic_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion104/roles/legion104_medic_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion104/roles/legion104_medic_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

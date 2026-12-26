@@ -1,18 +1,14 @@
 {
-  "Title": "501st Legion Sniper Macrobinoculars",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesEye",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Macrobinoculars - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:501st,item:macrobinoculars_501st",
   "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_501st.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_501st.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARF Trooper Armored Cheek Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone ARF Helmet - Armored",
+  "Subtitle": "Armored",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,item:arf_helmet_armored",
   "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_armored.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_armored.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

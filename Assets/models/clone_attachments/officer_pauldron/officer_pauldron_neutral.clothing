@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Pauldron - Neutral",
+  "Subtitle": "Neutral",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,item:officer_pauldron_neutral",
+  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_neutral.vmdl",
+  "HumanAltModel": "models/clone_attachments/officer_pauldron/officer_pauldron_neutral.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

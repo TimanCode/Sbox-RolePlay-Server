@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Cadet \u2014 Green Squad #4",
-  "Category": "Tops",
+  "Title": "Clone Cadet Uniform - Green Squad 4",
+  "Subtitle": "Green Squad 4",
+  "Type": "Clothing",
+  "Category": "Uniform",
+  "Tags": "clone,slot:uniform,item:clone_cadet_green_4",
   "Model": "models/legions/clone_cadet/clone_cadet_green_4.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
-  "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_green_4.vmdl"
+  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_green_4.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest, Groin",
+  "HideBody": "Head, Chest, Hands, Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

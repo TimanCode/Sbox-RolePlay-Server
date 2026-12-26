@@ -101,17 +101,18 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 			if ( !r.IsValid() || r.Model is null )
 				continue;
 
-			var path = r.Model.Name ?? string.Empty;
-
-			if ( path.Contains( "dc17_holster_rig", StringComparison.OrdinalIgnoreCase ) )
-			{
-				r.SetBodyGroup( KamaFitBodyGroup, hasKama ? 1 : 0 );
-			}
-			else if ( AutoHideStandardBeltWithPouches && path.Contains( "_legs", StringComparison.OrdinalIgnoreCase ) )
-			{
-				r.SetBodyGroup( BeltBodyGroup, hasBeltPouches ? 1 : 0 );
-			}
+			ApplyFit( r, hasKama, hasBeltPouches, AutoHideStandardBeltWithPouches );
 		}
+	}
+
+	// Explicit wardrobe changes don't require polling the hierarchy every frame.
+	public static void ApplyFit( ModelRenderer renderer, bool hasKama, bool hasBeltPouches, bool syncBelt = true )
+	{
+		var name = renderer.Model.ResourceName;
+		if ( name == "dc17_holster_rig" )
+			renderer.SetBodyGroup( KamaFitBodyGroup, hasKama ? 1 : 0 );
+		else if ( syncBelt && name.EndsWith( "_legs" ) && name != "clone_undersuit_legs" )
+			renderer.SetBodyGroup( BeltBodyGroup, hasBeltPouches ? 1 : 0 );
 	}
 
 	/// <summary>

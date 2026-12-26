@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Belt & Pouches (Shadow Trooper)",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:shadow,item:belt_pouches_shadow",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_shadow.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_shadow.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

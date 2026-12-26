@@ -1,11 +1,14 @@
 {
-  "Title": "104th Wolfpack HEAVY Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 104th Heavy",
+  "Subtitle": "104th Heavy",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:104th,item:legion104_heavy_helmet",
   "Model": "models/legions/legion104/roles/legion104_heavy_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion104/roles/legion104_heavy_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion104/roles/legion104_heavy_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

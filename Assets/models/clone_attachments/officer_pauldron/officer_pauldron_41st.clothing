@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Pauldron - 41st",
+  "Subtitle": "41st",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:41st,item:officer_pauldron_41st",
+  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_41st.vmdl",
+  "HumanAltModel": "models/clone_attachments/officer_pauldron/officer_pauldron_41st.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

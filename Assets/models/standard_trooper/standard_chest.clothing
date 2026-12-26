@@ -1,11 +1,14 @@
 {
-  "Title": "Standard Clone Trooper Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:standard,item:standard_chest",
   "Model": "models/standard_trooper/standard_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/standard_trooper/standard_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/standard_trooper/standard_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

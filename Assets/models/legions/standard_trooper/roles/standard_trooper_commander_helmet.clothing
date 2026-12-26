@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - Standard Commander",
+  "Subtitle": "Standard Commander",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:standard,item:standard_trooper_commander_helmet",
+  "Model": "models/legions/standard_trooper/roles/standard_trooper_commander_helmet.vmdl",
+  "HumanAltModel": "models/legions/standard_trooper/roles/standard_trooper_commander_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

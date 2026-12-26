@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Officer Rangefinder Antenna",
-  "Category": "HeadSpecial",
+  "Title": "Clone Rangefinder Antenna - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "HeadTech",
+  "Tags": "clone,slot:antenna,item:rangefinder_antenna",
   "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

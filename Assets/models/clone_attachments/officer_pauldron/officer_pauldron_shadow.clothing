@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Pauldron - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:shadow,item:officer_pauldron_shadow",
+  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_shadow.vmdl",
+  "HumanAltModel": "models/clone_attachments/officer_pauldron/officer_pauldron_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

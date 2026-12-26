@@ -1,11 +1,14 @@
 {
-  "Title": "501st Trooper Leg Armor",
+  "Title": "Clone Leg Armor - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
   "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:501st,item:l501_legs",
   "Model": "models/legion501/l501_legs.vmdl",
-  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legion501/l501_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legion501/l501_legs.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

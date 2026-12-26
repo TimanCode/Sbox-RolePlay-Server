@@ -1,11 +1,14 @@
 {
-  "Title": "Shadow Troopers COMMANDER Leg Armor",
+  "Title": "Clone Leg Armor - Shadow Commander",
+  "Subtitle": "Shadow Commander",
+  "Type": "Clothing",
   "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:shadow,item:shadow_trooper_commander_legs",
   "Model": "models/legions/shadow_trooper/roles/shadow_trooper_commander_legs.vmdl",
-  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_commander_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_commander_legs.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

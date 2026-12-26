@@ -1,18 +1,14 @@
 {
-  "Title": "Shadow Troopers Sniper Macrobinoculars",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesEye",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Macrobinoculars - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:shadow,item:macrobinoculars_shadow",
   "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_shadow.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

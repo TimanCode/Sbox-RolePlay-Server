@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Waist Pouches & Thermal Detonator",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,item:belt_pouches",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
-  "SlotsUnder": "Waist",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -14,7 +14,7 @@
             _class = "DefaultMaterialGroup"
             remaps = [
               { from = "metal_gunmetal.vmat" to = "models/clone_attachments/belt_pouches/metal_gunmetal.vmat" },
-              { from = "accent_blue.vmat" to = "models/clone_attachments/belt_pouches/accent_neutral.vmat" },
+              { from = "accent_blue.vmat" to = "models/clone_attachments/belt_pouches/accent_white.vmat" },
               { from = "armor_white.vmat" to = "models/clone_attachments/belt_pouches/armor_white.vmat" },
               { from = "armor_dark.vmat" to = "models/clone_attachments/belt_pouches/armor_dark.vmat" },
               { from = "emissive_amber.vmat" to = "models/clone_attachments/belt_pouches/emissive_amber.vmat" },

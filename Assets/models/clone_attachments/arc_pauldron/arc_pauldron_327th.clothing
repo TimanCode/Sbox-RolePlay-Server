@@ -1,18 +1,14 @@
 {
-  "Title": "327th Star Corps ARC Pauldron",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Chest",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone ARC Pauldron - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:327th,item:arc_pauldron_327th",
   "Model": "models/clone_attachments/arc_pauldron/arc_pauldron_327th.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arc_pauldron/arc_pauldron_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

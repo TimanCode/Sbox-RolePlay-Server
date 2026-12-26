@@ -1,11 +1,14 @@
 {
-  "Title": "104th Wolfpack Battalion Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 104th",
+  "Subtitle": "104th",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:104th,item:legion104_helmet",
   "Model": "models/legions/legion104/legion104_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion104/legion104_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion104/legion104_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

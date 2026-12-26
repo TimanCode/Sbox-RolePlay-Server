@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Belt & Pouches (41st Kashyyyk Camo)",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - 41st Camo",
+  "Subtitle": "41st Camo",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:41st_camo,item:belt_pouches_41st_camo",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_41st_camo.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_41st_camo.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_41st_camo.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

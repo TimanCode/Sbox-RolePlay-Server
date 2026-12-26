@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Medical Corps Bacta Backpack",
-  "Category": "Backpack",
+  "Title": "Clone Medic Backpack - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,item:clone_medic_backpack",
   "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

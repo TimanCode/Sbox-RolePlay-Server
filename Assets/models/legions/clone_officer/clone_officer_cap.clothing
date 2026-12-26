@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Officer - Cap",
-  "Category": "Hat",
+  "Title": "Clone Officer Cap - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "HatUniform",
+  "Tags": "clone,slot:cap,item:clone_officer_cap",
   "Model": "models/legions/clone_officer/clone_officer_cap.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/clone_officer/clone_officer_cap.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/clone_officer/clone_officer_cap.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

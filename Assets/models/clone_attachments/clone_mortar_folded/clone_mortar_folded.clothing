@@ -1,11 +1,14 @@
 {
-  "Title": "Republic Clone Mortar Pack (Folded)",
-  "Category": "Tops",
+  "Title": "Clone Mortar Folded - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,item:clone_mortar_folded",
   "Model": "models/clone_attachments/clone_mortar_folded/clone_mortar_folded.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/clone_mortar_folded/clone_mortar_folded.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/clone_mortar_folded/clone_mortar_folded.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

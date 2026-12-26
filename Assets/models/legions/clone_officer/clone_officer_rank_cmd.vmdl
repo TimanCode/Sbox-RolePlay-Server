@@ -83,6 +83,14 @@
        { _class = "BodyGroupChoice" name = "Off" meshes = [ ] },
       ]
      },
+     {
+      _class = "BodyGroup"
+      name = "Head"
+      children = [
+       { _class = "BodyGroupChoice" name = "On" meshes = [ "officer_head" ] },
+       { _class = "BodyGroupChoice" name = "Off" meshes = [ ] },
+      ]
+     },
     ]
    },
   ]

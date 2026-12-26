@@ -1,11 +1,14 @@
 {
-  "Title": "41st Elite Corps SNIPER Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 41st Sniper",
+  "Subtitle": "41st Sniper",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:41st,item:legion41_sniper_helmet",
   "Model": "models/legions/legion41/roles/legion41_sniper_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion41/roles/legion41_sniper_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion41/roles/legion41_sniper_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

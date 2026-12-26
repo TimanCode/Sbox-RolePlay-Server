@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/clone_attachments/rank_plaque/textures/pip_blue_baseColor.png"
+	TextureRoughness "models/clone_attachments/rank_plaque/textures/pip_blue_roughness.png"
+	TextureMetalness "models/clone_attachments/rank_plaque/textures/pip_blue_metallic.png"
+	g_flModelTintAmount "1"
+}

@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARC Kama (212th / 2nd Airborne)",
-  "Category": "Trousers",
+  "Title": "Clone ARC Kama - 212th",
+  "Subtitle": "212th",
+  "Type": "Clothing",
+  "Category": "Skirt",
+  "Tags": "clone,slot:kama,legion:212th,item:arc_kama_212th",
   "Model": "models/clone_attachments/arc_kama/arc_kama_212th.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama_212th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama_212th.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

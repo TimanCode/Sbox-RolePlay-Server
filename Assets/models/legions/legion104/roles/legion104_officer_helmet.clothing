@@ -1,11 +1,14 @@
 {
-  "Title": "104th Wolfpack OFFICER Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 104th Officer",
+  "Subtitle": "104th Officer",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:104th,item:legion104_officer_helmet",
   "Model": "models/legions/legion104/roles/legion104_officer_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion104/roles/legion104_officer_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion104/roles/legion104_officer_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

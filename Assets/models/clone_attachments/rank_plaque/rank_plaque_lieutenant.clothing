@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Rank Plaque - Lieutenant",
+  "Subtitle": "Lieutenant",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:rank_plaque,item:rank_plaque_lieutenant",
+  "Model": "models/clone_attachments/rank_plaque/rank_plaque_lieutenant.vmdl",
+  "HumanAltModel": "models/clone_attachments/rank_plaque/rank_plaque_lieutenant.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

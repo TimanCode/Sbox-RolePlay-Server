@@ -1,11 +1,14 @@
 {
-  "Title": "2nd Airborne Company (212th Parjai) Leg Armor",
+  "Title": "Clone Leg Armor - 2nd Airborne",
+  "Subtitle": "2nd Airborne",
+  "Type": "Clothing",
   "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:2nd_airborne,item:airborne_2nd_legs",
   "Model": "models/legions/airborne_2nd/airborne_2nd_legs.vmdl",
-  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/airborne_2nd/airborne_2nd_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/airborne_2nd/airborne_2nd_legs.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

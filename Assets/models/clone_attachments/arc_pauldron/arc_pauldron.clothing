@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARC Trooper Dual-Wing Pauldron",
+  "Title": "Clone ARC Pauldron - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,item:arc_pauldron",
   "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

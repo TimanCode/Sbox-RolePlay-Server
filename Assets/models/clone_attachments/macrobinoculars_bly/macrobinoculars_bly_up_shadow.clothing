@@ -1,11 +1,14 @@
 {
-  "Title": "Shadow Troopers Macrobinoculars \u2014 Bly Style (Up)",
-  "Category": "GlassesEye",
+  "Title": "Clone Macrobinoculars Bly - Up Shadow",
+  "Subtitle": "Up Shadow",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:shadow,item:macrobinoculars_bly_up_shadow",
   "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_shadow.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_shadow.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

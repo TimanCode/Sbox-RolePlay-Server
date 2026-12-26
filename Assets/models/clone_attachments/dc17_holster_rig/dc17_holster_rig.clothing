@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARC Dual DC-17 Holster Harness",
-  "Category": "Trousers",
+  "Title": "Clone DC-17 Holster Rig - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:holster,item:dc17_holster_rig",
   "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

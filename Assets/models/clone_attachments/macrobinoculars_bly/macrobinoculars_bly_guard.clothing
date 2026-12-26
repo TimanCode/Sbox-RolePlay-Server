@@ -1,11 +1,14 @@
 {
-  "Title": "Coruscant Guard Macrobinoculars \u2014 Bly Style (Down)",
-  "Category": "GlassesEye",
+  "Title": "Clone Macrobinoculars Bly - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:guard,item:macrobinoculars_bly_guard",
   "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_guard.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_guard.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_guard.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

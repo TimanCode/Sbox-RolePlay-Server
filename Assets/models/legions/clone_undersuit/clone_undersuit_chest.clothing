@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Undersuit - Compression Shirt",
+  "Subtitle": "Compression Shirt",
+  "Type": "Clothing",
+  "Category": "Shirt",
+  "Tags": "clone,slot:base_chest,item:clone_undersuit_chest",
+  "Model": "models/legions/clone_undersuit/clone_undersuit_chest.vmdl",
+  "HumanAltModel": "models/legions/clone_undersuit/clone_undersuit_chest.vmdl",
+  "SlotsUnder": "Chest",
+  "SlotsOver": "None",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

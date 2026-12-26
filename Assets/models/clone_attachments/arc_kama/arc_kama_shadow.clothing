@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARC Kama (Shadow Trooper)",
-  "Category": "Trousers",
+  "Title": "Clone ARC Kama - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Skirt",
+  "Tags": "clone,slot:kama,legion:shadow,item:arc_kama_shadow",
   "Model": "models/clone_attachments/arc_kama/arc_kama_shadow.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama_shadow.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

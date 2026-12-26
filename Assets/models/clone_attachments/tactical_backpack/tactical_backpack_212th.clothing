@@ -1,18 +1,14 @@
 {
-  "Title": "212th Attack Battalion Tactical Backpack",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Backpack",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Tactical Backpack - 212th",
+  "Subtitle": "212th",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:212th,item:tactical_backpack_212th",
   "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_212th.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/tactical_backpack/tactical_backpack_212th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

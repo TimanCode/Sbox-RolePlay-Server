@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Commander Sun Visor",
-  "Category": "GlassesSun",
+  "Title": "Clone Commander Visor - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,item:commander_visor",
   "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

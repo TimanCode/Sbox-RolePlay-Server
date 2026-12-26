@@ -1,18 +1,14 @@
 {
-  "Title": "327th Star Corps Commander Visor",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesSun",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Commander Visor - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,legion:327th,item:commander_visor_327th",
   "Model": "models/clone_attachments/commander_visor/commander_visor_327th.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

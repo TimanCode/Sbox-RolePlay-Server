@@ -6,11 +6,12 @@ namespace Roleplay;
 
 public sealed class CharacterPresentation : Component
 {
-	[Sync( SyncFlags.FromHost )] public string Outfit { get; private set; } = "";
+	CloneWardrobe wardrobe;
+	public string Outfit => wardrobe?.Outfit ?? "";
 	CharacterMovement pawn;
 	CharacterCamera camera;
-	SkinnedModelRenderer body, clothing;
-	SkinnedModelRenderer[] uniform;
+	SkinnedModelRenderer body;
+	CloneOutfit uniform, ragdollUniform;
 	CitizenAnimationHelper animator;
 	ModelPhysics ragdoll;
 	string applied;
@@ -25,29 +26,9 @@ public sealed class CharacterPresentation : Component
 
 	public void Wear( string model )
 	{
-		if ( CharacterLab.Authority ) Outfit = model ?? "";
-	}
-
-	static void DressHuman( SkinnedModelRenderer skin )
-	{
-		skin.Model = Model.Load( "models/citizen_human/human.vmdl" );
-		var armor = new[] { "helmet", "chest", "legs" }
-			.Select( part => Model.Load( $"models/legion501/l501_{part}.vmdl" ) ).ToArray();
-		if ( armor.Any( model => model is null || model.IsError ) ) return;
-
-		// Keep Human as the animation and physics skeleton under the full suit.
-		skin.RenderType = ModelRenderer.ShadowRenderType.Off;
-		skin.Tint = Color.Transparent;
-		foreach ( var model in armor )
-		{
-			var piece = new GameObject( skin.GameObject, true, model.Name );
-			piece.NetworkMode = NetworkMode.Never;
-			piece.LocalPosition = Vector3.Zero;
-			piece.LocalRotation = Rotation.Identity;
-			var renderer = piece.Components.Create<SkinnedModelRenderer>();
-			renderer.Model = model;
-			renderer.BoneMergeTarget = skin;
-		}
+		var equipment = GetComponent<CloneWardrobe>();
+		if ( string.IsNullOrEmpty( model ) ) equipment?.ClearAll();
+		else equipment?.Equip( model );
 	}
 
 	protected override void OnStart()
@@ -63,15 +44,10 @@ public sealed class CharacterPresentation : Component
 		visual.LocalPosition = Vector3.Zero;
 		visual.LocalRotation = Rotation.Identity;
 		body = visual.Components.Create<SkinnedModelRenderer>();
-		DressHuman( body );
-		uniform = visual.GetComponentsInChildren<SkinnedModelRenderer>().ToArray();
+		wardrobe = GetComponent<CloneWardrobe>();
+		uniform = new CloneOutfit( body );
 		animator = visual.Components.Create<CitizenAnimationHelper>();
 		animator.Target = body;
-		var slot = new GameObject( visual, true, "Outfit" );
-		slot.NetworkMode = NetworkMode.Never;
-		slot.LocalPosition = Vector3.Zero;
-		clothing = slot.Components.Create<SkinnedModelRenderer>();
-		clothing.BoneMergeTarget = body;
 	}
 
 	protected override void OnUpdate()
@@ -80,8 +56,9 @@ public sealed class CharacterPresentation : Component
 		if ( applied != Outfit )
 		{
 			applied = Outfit;
-			var model = string.IsNullOrEmpty( Outfit ) ? null : Model.Load( Outfit );
-			clothing.Model = model is { IsError: false } ? model : null;
+			var items = wardrobe?.GetEquipped() ?? [];
+			uniform.Dress( items );
+			if ( ragdoll.IsValid() ) ragdollUniform.Dress( items );
 		}
 		if ( pawn.Mode == Locomotion.Ragdoll && !ragdoll.IsValid() )
 		{
@@ -89,16 +66,21 @@ public sealed class CharacterPresentation : Component
 			visual.NetworkMode = NetworkMode.Never;
 			visual.WorldTransform = WorldTransform;
 			var skin = visual.Components.Create<SkinnedModelRenderer>();
-			DressHuman( skin );
+			ragdollUniform = new CloneOutfit( skin );
+			ragdollUniform.Dress( wardrobe?.GetEquipped() ?? [] );
 			ragdoll = visual.Components.Create<ModelPhysics>();
 			ragdoll.Renderer = skin;
 			ragdoll.Model = body.Model;
 			ragdoll.CopyBonesFrom( body, true );
 		}
-		if ( pawn.Mode != Locomotion.Ragdoll && ragdoll.IsValid() ) ragdoll.GameObject.Destroy();
-		body.Enabled = pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody);
-		foreach ( var part in uniform ) part.Enabled = body.Enabled;
-		clothing.Enabled = body.Enabled && clothing.Model != null;
+		if ( pawn.Mode != Locomotion.Ragdoll && ragdoll.IsValid() )
+		{
+			ragdollUniform.SetVisible( false );
+			ragdoll.GameObject.Destroy();
+			ragdoll = null;
+			ragdollUniform = null;
+		}
+		uniform.SetVisible( pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody) );
 		AnimateMovement();
 		// Sequence playback and the locomotion graph share the renderer's clock.
 		if ( body.UseAnimGraph && body.PlaybackRate != 1 ) body.PlaybackRate = 1;

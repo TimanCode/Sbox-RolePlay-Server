@@ -1,18 +1,14 @@
 {
-  "Title": "501st Legion Commander Visor",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesSun",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Commander Visor - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,legion:501st,item:commander_visor_501st",
   "Model": "models/clone_attachments/commander_visor/commander_visor_501st.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor_501st.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

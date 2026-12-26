@@ -1,11 +1,14 @@
 {
-  "Title": "41st Elite Corps (Commander Gree) Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Commander Gree",
+  "Subtitle": "Commander Gree",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:41st,item:legion41_gree_chest",
   "Model": "models/legions/legion41_gree/legion41_gree_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion41_gree/legion41_gree_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion41_gree/legion41_gree_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

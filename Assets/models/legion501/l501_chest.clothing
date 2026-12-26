@@ -1,11 +1,14 @@
 {
-  "Title": "501st Trooper Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:501st,item:l501_chest",
   "Model": "models/legion501/l501_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legion501/l501_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legion501/l501_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

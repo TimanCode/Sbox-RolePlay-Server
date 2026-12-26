@@ -1,11 +1,14 @@
 {
-  "Title": "Coruscant Guard MEDIC Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Guard Medic",
+  "Subtitle": "Guard Medic",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:guard,item:coruscant_guard_medic_chest",
   "Model": "models/legions/coruscant_guard/roles/coruscant_guard_medic_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/coruscant_guard/roles/coruscant_guard_medic_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/coruscant_guard/roles/coruscant_guard_medic_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

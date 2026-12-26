@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Belt (Black Pouches)",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - Black",
+  "Subtitle": "Black",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,item:belt_pouches_black",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_black.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_black.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_black.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

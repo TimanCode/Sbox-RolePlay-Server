@@ -1,18 +1,14 @@
 {
-  "Title": "327th Star Corps Macrobinoculars (Raised / Up)",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesEye",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Macrobinoculars - Up 327th",
+  "Subtitle": "Up 327th",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:327th,item:macrobinoculars_up_327th",
   "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_up_327th.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_up_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

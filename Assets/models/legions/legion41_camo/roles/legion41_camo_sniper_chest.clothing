@@ -1,11 +1,14 @@
 {
-  "Title": "41st Kashyyyk Camo SNIPER Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 41st Camo Sniper",
+  "Subtitle": "41st Camo Sniper",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:41st_camo,item:legion41_camo_sniper_chest",
   "Model": "models/legions/legion41_camo/roles/legion41_camo_sniper_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion41_camo/roles/legion41_camo_sniper_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion41_camo/roles/legion41_camo_sniper_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,18 +1,14 @@
 {
-  "Title": "501st Legion Phase II Pilot Helmet & Rig",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "HatCostume",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Pilot Helmet - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:501st,item:clone_pilot_helmet_501st",
   "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_501st.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_501st.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

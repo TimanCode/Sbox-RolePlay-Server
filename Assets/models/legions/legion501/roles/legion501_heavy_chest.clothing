@@ -1,11 +1,14 @@
 {
-  "Title": "501st Legion HEAVY Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 501st Heavy",
+  "Subtitle": "501st Heavy",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:501st,item:legion501_heavy_chest",
   "Model": "models/legions/legion501/roles/legion501_heavy_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion501/roles/legion501_heavy_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion501/roles/legion501_heavy_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

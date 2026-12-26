@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Belt & Pouches (104th Wolfpack)",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - 104th",
+  "Subtitle": "104th",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:104th,item:belt_pouches_104th",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_104th.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_104th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_104th.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

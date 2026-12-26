@@ -1,18 +1,14 @@
 {
-  "Title": "212th Attack Battalion ARF Recon Helmet",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "HatCostume",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone ARF Helmet - 212th",
+  "Subtitle": "212th",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:212th,item:arf_helmet_212th",
   "Model": "models/clone_attachments/arf_helmet/arf_helmet_212th.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_212th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

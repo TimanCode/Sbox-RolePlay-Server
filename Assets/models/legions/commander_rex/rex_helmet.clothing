@@ -1,11 +1,14 @@
 {
-  "Title": "Captain Rex Hybrid Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - Commander Rex",
+  "Subtitle": "Commander Rex",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:501st,item:rex_helmet",
   "Model": "models/legions/commander_rex/rex_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/commander_rex/rex_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/commander_rex/rex_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,18 +1,14 @@
 {
-  "Title": "327th Star Corps Medic Bacta Backpack",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Backpack",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Medic Backpack - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:327th,item:clone_medic_backpack_327th",
   "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_327th.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

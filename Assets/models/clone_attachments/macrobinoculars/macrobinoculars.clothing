@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Phase II Macrobinoculars",
-  "Category": "GlassesEye",
+  "Title": "Clone Macrobinoculars - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,item:macrobinoculars",
   "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

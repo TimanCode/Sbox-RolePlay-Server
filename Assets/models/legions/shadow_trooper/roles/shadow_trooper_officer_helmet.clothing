@@ -1,11 +1,14 @@
 {
-  "Title": "Shadow Troopers OFFICER Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - Shadow Officer",
+  "Subtitle": "Shadow Officer",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:shadow,item:shadow_trooper_officer_helmet",
   "Model": "models/legions/shadow_trooper/roles/shadow_trooper_officer_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_officer_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_officer_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,18 +1,14 @@
 {
-  "Title": "Shadow Troopers Medic Bacta Backpack",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Backpack",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Medic Backpack - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:shadow,item:clone_medic_backpack_shadow",
   "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_shadow.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

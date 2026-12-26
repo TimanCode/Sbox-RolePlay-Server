@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Belt & Pouches (327th Star Corps)",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:327th,item:belt_pouches_327th",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_327th.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_327th.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARF Helmet Cheek Armor Flaps",
-  "Category": "HeadSpecial",
+  "Title": "Clone ARF Cheek Flaps - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Headwear",
+  "Tags": "clone,slot:cheek_flaps,item:arf_cheek_flaps",
   "Model": "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arf_cheek_flaps/arf_cheek_flaps.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

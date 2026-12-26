@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Undersuit - Compression Trousers",
+  "Subtitle": "Compression Trousers",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:base_legs,item:clone_undersuit_legs",
+  "Model": "models/legions/clone_undersuit/clone_undersuit_legs.vmdl",
+  "HumanAltModel": "models/legions/clone_undersuit/clone_undersuit_legs.vmdl",
+  "SlotsUnder": "Groin",
+  "SlotsOver": "None",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

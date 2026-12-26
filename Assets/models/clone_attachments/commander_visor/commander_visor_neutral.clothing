@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Commander Visor - Neutral",
+  "Subtitle": "Neutral",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,item:commander_visor_neutral",
+  "Model": "models/clone_attachments/commander_visor/commander_visor_neutral.vmdl",
+  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor_neutral.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

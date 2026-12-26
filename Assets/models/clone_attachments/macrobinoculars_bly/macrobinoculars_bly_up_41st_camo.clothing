@@ -1,11 +1,14 @@
 {
-  "Title": "41st Kashyyyk Camo Macrobinoculars \u2014 Bly Style (Up)",
-  "Category": "GlassesEye",
+  "Title": "Clone Macrobinoculars Bly - Up 41st Camo",
+  "Subtitle": "Up 41st Camo",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:41st_camo,item:macrobinoculars_bly_up_41st_camo",
   "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_41st_camo.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_41st_camo.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up_41st_camo.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

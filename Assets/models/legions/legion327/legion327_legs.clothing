@@ -1,11 +1,14 @@
 {
-  "Title": "327th Star Corps Leg Armor",
+  "Title": "Clone Leg Armor - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
   "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:327th,item:legion327_legs",
   "Model": "models/legions/legion327/legion327_legs.vmdl",
-  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion327/legion327_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion327/legion327_legs.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

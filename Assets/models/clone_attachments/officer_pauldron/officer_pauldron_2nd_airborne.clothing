@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Pauldron - 2nd Airborne",
+  "Subtitle": "2nd Airborne",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:2nd_airborne,item:officer_pauldron_2nd_airborne",
+  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_2nd_airborne.vmdl",
+  "HumanAltModel": "models/clone_attachments/officer_pauldron/officer_pauldron_2nd_airborne.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -16,7 +16,7 @@
               { from = "leather_pouch.vmat" to = "models/clone_attachments/chest_ammo_rig/leather_pouch_black.vmat" },
               { from = "armor_dark.vmat" to = "models/clone_attachments/chest_ammo_rig/armor_dark.vmat" },
               { from = "metal_gunmetal.vmat" to = "models/clone_attachments/chest_ammo_rig/metal_gunmetal.vmat" },
-              { from = "accent_blue.vmat" to = "models/clone_attachments/chest_ammo_rig/armor_white.vmat" },
+              { from = "accent_blue.vmat" to = "models/clone_attachments/chest_ammo_rig/accent_white.vmat" },
               { from = "armor_white.vmat" to = "models/clone_attachments/chest_ammo_rig/armor_white.vmat" },
               { from = "emissive_amber.vmat" to = "models/clone_attachments/chest_ammo_rig/emissive_amber.vmat" },
               { from = "emissive_cyan.vmat" to = "models/clone_attachments/chest_ammo_rig/emissive_cyan.vmat" },

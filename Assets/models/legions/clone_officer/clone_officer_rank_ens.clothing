@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Officer - Ensign",
-  "Category": "Shirt",
+  "Title": "Clone Officer Uniform - Ensign",
+  "Subtitle": "Ensign",
+  "Type": "Clothing",
+  "Category": "Uniform",
+  "Tags": "clone,slot:uniform,item:clone_officer_rank_ens",
   "Model": "models/legions/clone_officer/clone_officer_rank_ens.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand, Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot, HeadTop, HeadBottom",
-  "SlotsOver": 0,
-  "HideBody": "Chest, Hands, Legs, Feet, Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/clone_officer/clone_officer_rank_ens.vmdl"
+  "HumanAltModel": "models/legions/clone_officer/clone_officer_rank_ens.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest, Groin",
+  "HideBody": "Head, Chest, Hands, Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

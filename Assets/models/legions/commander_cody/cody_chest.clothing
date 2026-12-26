@@ -1,11 +1,14 @@
 {
-  "Title": "Commander Cody (212th Battalion) Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Commander Cody",
+  "Subtitle": "Commander Cody",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:212th,item:cody_chest",
   "Model": "models/legions/commander_cody/cody_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/commander_cody/cody_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/commander_cody/cody_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

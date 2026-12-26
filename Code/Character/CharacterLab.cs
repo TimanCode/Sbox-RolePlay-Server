@@ -106,6 +106,7 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 			session.Pawn = root.Components.Create<CharacterMovement>();
 			session.Pawn.Bind( peer, stats.Simulation, motor );
 			root.Components.Create<CharacterCamera>();
+			root.Components.Create<CloneWardrobe>();
 			root.Components.Create<CharacterPresentation>();
 			root.Enabled = true;
 			if ( Networking.IsActive && !root.NetworkSpawn( new NetworkSpawnOptions

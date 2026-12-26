@@ -1,11 +1,14 @@
 {
-  "Title": "104th Wolfpack Commander Pauldron",
+  "Title": "Clone Commander Pauldron - 104th",
+  "Subtitle": "104th",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:104th,item:commander_pauldron_104th",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_104th.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_104th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_104th.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

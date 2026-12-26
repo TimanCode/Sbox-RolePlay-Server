@@ -1,11 +1,14 @@
 {
-  "Title": "501st Legion COMMANDER Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 501st Commander",
+  "Subtitle": "501st Commander",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:501st,item:legion501_commander_chest",
   "Model": "models/legions/legion501/roles/legion501_commander_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion501/roles/legion501_commander_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion501/roles/legion501_commander_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

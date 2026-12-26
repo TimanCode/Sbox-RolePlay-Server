@@ -1,11 +1,14 @@
 {
-  "Title": "501st Legion MEDIC Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 501st Medic",
+  "Subtitle": "501st Medic",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:501st,item:legion501_medic_helmet",
   "Model": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion501/roles/legion501_medic_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

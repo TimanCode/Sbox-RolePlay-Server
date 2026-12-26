@@ -13,11 +13,7 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
-          { from = "armor_dark.vmat" to = "models/clone_attachments/officer_pauldron/armor_dark.vmat" },
-          { from = "leather_pouch.vmat" to = "models/clone_attachments/officer_pauldron/leather_pouch.vmat" },
-          { from = "metal_gunmetal.vmat" to = "models/clone_attachments/officer_pauldron/metal_gunmetal.vmat" },
-          { from = "accent_blue.vmat" to = "models/clone_attachments/officer_pauldron/accent_blue.vmat" },
-          { from = "armor_white.vmat" to = "models/clone_attachments/officer_pauldron/armor_white.vmat" },
+              { from = "officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" },
             ]
             use_global_default = false
           },

@@ -1,11 +1,14 @@
 {
-  "Title": "501st Legion Commander Pauldron",
+  "Title": "Clone Commander Pauldron - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:501st,item:commander_pauldron_501st",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_501st.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_501st.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_501st.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

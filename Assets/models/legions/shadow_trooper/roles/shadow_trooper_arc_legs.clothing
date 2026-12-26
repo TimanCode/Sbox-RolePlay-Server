@@ -1,11 +1,14 @@
 {
-  "Title": "Shadow Troopers ARC Leg Armor",
+  "Title": "Clone Leg Armor - Shadow ARC",
+  "Subtitle": "Shadow ARC",
+  "Type": "Clothing",
   "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:shadow,item:shadow_trooper_arc_legs",
   "Model": "models/legions/shadow_trooper/roles/shadow_trooper_arc_legs.vmdl",
-  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_arc_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_arc_legs.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

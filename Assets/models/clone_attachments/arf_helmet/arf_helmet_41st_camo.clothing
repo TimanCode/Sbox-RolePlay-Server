@@ -1,18 +1,14 @@
 {
-  "Title": "41st Kashyyyk Camo ARF Recon Helmet",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "HatCostume",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone ARF Helmet - 41st Camo",
+  "Subtitle": "41st Camo",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:41st_camo,item:arf_helmet_41st_camo",
   "Model": "models/clone_attachments/arf_helmet/arf_helmet_41st_camo.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_41st_camo.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

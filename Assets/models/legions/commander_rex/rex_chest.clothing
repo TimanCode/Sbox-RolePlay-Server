@@ -1,11 +1,14 @@
 {
-  "Title": "Captain Rex (501st Legion) Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Commander Rex",
+  "Subtitle": "Commander Rex",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:501st,item:rex_chest",
   "Model": "models/legions/commander_rex/rex_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/commander_rex/rex_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/commander_rex/rex_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

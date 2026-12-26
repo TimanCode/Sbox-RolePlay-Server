@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Cadet \u2014 Red Squad #2",
-  "Category": "Tops",
+  "Title": "Clone Cadet Uniform - Red Squad 2",
+  "Subtitle": "Red Squad 2",
+  "Type": "Clothing",
+  "Category": "Uniform",
+  "Tags": "clone,slot:uniform,item:clone_cadet_red_2",
   "Model": "models/legions/clone_cadet/clone_cadet_red_2.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
-  "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_red_2.vmdl"
+  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_red_2.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest, Groin",
+  "HideBody": "Head, Chest, Hands, Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

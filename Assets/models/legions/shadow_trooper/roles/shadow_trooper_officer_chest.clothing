@@ -1,11 +1,14 @@
 {
-  "Title": "Shadow Troopers OFFICER Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Shadow Officer",
+  "Subtitle": "Shadow Officer",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:shadow,item:shadow_trooper_officer_chest",
   "Model": "models/legions/shadow_trooper/roles/shadow_trooper_officer_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_officer_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_officer_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,11 +1,14 @@
 {
-  "Title": "327th Star Corps OFFICER Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 327th Officer",
+  "Subtitle": "327th Officer",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:327th,item:legion327_officer_chest",
   "Model": "models/legions/legion327/roles/legion327_officer_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion327/roles/legion327_officer_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion327/roles/legion327_officer_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

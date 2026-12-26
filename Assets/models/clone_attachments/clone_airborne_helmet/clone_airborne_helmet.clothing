@@ -1,11 +1,14 @@
 {
-  "Title": "Clone 2nd Airborne Paratrooper Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Airborne Helmet - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,item:clone_airborne_helmet",
   "Model": "models/clone_attachments/clone_airborne_helmet/clone_airborne_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/clone_airborne_helmet/clone_airborne_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/clone_airborne_helmet/clone_airborne_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

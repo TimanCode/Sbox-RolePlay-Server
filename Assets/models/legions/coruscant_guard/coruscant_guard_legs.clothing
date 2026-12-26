@@ -1,11 +1,14 @@
 {
-  "Title": "Coruscant Guard Shock Trooper Leg Armor",
+  "Title": "Clone Leg Armor - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
   "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:guard,item:coruscant_guard_legs",
   "Model": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
-  "SlotsUnder": "Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

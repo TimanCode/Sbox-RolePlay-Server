@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Tactical Belt & Pouches (Engineering Battalion)",
-  "Category": "Trousers",
+  "Title": "Clone Belt Pouches - Engineer",
+  "Subtitle": "Engineer",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:engineer,item:belt_pouches_engineer",
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_engineer.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_engineer.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_engineer.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

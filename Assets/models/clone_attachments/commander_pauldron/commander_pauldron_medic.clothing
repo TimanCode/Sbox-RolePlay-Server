@@ -1,11 +1,14 @@
 {
-  "Title": "Medical Corps Commander Pauldron",
+  "Title": "Clone Commander Pauldron - Medic",
+  "Subtitle": "Medic",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:medic,item:commander_pauldron_medic",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_medic.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_medic.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_medic.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

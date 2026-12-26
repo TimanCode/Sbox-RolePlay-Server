@@ -1,11 +1,14 @@
 {
-  "Title": "501st Legion COMMANDER Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 501st Commander",
+  "Subtitle": "501st Commander",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:501st,item:legion501_commander_helmet",
   "Model": "models/legions/legion501/roles/legion501_commander_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion501/roles/legion501_commander_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion501/roles/legion501_commander_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARF Trooper Recon Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone ARF Helmet - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,item:arf_helmet",
   "Model": "models/clone_attachments/arf_helmet/arf_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

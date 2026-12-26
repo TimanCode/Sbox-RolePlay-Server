@@ -1,11 +1,14 @@
 {
-  "Title": "Coruscant Guard Commander Pauldron",
+  "Title": "Clone Commander Pauldron - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:guard,item:commander_pauldron_guard",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_guard.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_guard.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_guard.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

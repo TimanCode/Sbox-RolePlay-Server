@@ -1,11 +1,14 @@
 {
-  "Title": "Republic Clone Medical Corps OFFICER Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Medic Officer",
+  "Subtitle": "Medic Officer",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:medic,item:medical_corps_officer_chest",
   "Model": "models/legions/medical_corps/roles/medical_corps_officer_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/medical_corps/roles/medical_corps_officer_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/medical_corps/roles/medical_corps_officer_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

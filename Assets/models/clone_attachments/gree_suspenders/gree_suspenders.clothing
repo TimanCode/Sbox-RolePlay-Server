@@ -1,11 +1,14 @@
 {
-  "Title": "Commander Gree Tactical Suspenders",
-  "Category": "Chest",
+  "Title": "Clone Gree Suspenders - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:suspenders,item:gree_suspenders",
   "Model": "models/clone_attachments/gree_suspenders/gree_suspenders.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/gree_suspenders/gree_suspenders.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/gree_suspenders/gree_suspenders.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

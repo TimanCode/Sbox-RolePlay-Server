@@ -1,11 +1,14 @@
 {
-  "Title": "Republic Clone Medical Corps OFFICER Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - Medic Officer",
+  "Subtitle": "Medic Officer",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:medic,item:medical_corps_officer_helmet",
   "Model": "models/legions/medical_corps/roles/medical_corps_officer_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/medical_corps/roles/medical_corps_officer_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/medical_corps/roles/medical_corps_officer_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

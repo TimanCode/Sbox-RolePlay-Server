@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Phase II Macrobinoculars \u2014 Bly Style (Up)",
-  "Category": "GlassesEye",
+  "Title": "Clone Macrobinoculars Bly - Up",
+  "Subtitle": "Up",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,item:macrobinoculars_bly_up",
   "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up.vmdl",
-  "SlotsUnder": "Glasses",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_up.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

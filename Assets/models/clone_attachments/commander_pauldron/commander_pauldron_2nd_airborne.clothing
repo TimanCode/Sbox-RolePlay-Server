@@ -1,11 +1,14 @@
 {
-  "Title": "2nd Airborne Company Commander Pauldron",
+  "Title": "Clone Commander Pauldron - 2nd Airborne",
+  "Subtitle": "2nd Airborne",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:2nd_airborne,item:commander_pauldron_2nd_airborne",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_2nd_airborne.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_2nd_airborne.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_2nd_airborne.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

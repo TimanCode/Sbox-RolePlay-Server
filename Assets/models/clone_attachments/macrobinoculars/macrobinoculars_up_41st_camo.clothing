@@ -1,18 +1,14 @@
 {
-  "Title": "41st Kashyyyk Camo Macrobinoculars (Raised / Up)",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesEye",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Macrobinoculars - Up 41st Camo",
+  "Subtitle": "Up 41st Camo",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:41st_camo,item:macrobinoculars_up_41st_camo",
   "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_up_41st_camo.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_up_41st_camo.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

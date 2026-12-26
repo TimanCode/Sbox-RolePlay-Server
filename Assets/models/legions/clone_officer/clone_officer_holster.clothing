@@ -1,11 +1,14 @@
 {
-  "Title": "Clone Officer - Holster",
-  "Category": "Shirt",
+  "Title": "Clone Officer Holster - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:holster,item:clone_officer_holster",
   "Model": "models/legions/clone_officer/clone_officer_holster.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/clone_officer/clone_officer_holster.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/clone_officer/clone_officer_holster.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

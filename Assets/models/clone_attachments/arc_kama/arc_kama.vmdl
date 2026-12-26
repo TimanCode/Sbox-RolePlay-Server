@@ -13,11 +13,7 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
-          { from = "metal_gunmetal.vmat" to = "models/clone_attachments/arc_kama/metal_gunmetal.vmat" },
-          { from = "armor_dark.vmat" to = "models/clone_attachments/arc_kama/armor_dark.vmat" },
-          { from = "accent_blue.vmat" to = "models/clone_attachments/arc_kama/accent_blue.vmat" },
-          { from = "armor_white.vmat" to = "models/clone_attachments/arc_kama/armor_white.vmat" },
-          { from = "leather_pouch.vmat" to = "models/clone_attachments/arc_kama/leather_pouch.vmat" },
+              { from = "arc_kama.vmat" to = "models/clone_attachments/arc_kama/arc_kama.vmat" },
             ]
             use_global_default = false
           },

@@ -1,11 +1,14 @@
 {
-  "Title": "2nd Airborne Company (212th Parjai) Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 2nd Airborne",
+  "Subtitle": "2nd Airborne",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:2nd_airborne,item:airborne_2nd_chest",
   "Model": "models/legions/airborne_2nd/airborne_2nd_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/airborne_2nd/airborne_2nd_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/airborne_2nd/airborne_2nd_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

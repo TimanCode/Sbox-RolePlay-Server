@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - Standard Sniper",
+  "Subtitle": "Standard Sniper",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:standard,item:standard_trooper_sniper_helmet",
+  "Model": "models/legions/standard_trooper/roles/standard_trooper_sniper_helmet.vmdl",
+  "HumanAltModel": "models/legions/standard_trooper/roles/standard_trooper_sniper_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

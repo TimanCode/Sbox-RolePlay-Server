@@ -1,18 +1,14 @@
 {
-  "Title": "Coruscant Guard Macrobinoculars (Raised / Up)",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "GlassesEye",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Macrobinoculars - Up Guard",
+  "Subtitle": "Up Guard",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:guard,item:macrobinoculars_up_guard",
   "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_up_guard.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_up_guard.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

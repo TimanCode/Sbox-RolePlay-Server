@@ -1,11 +1,14 @@
 {
-  "Title": "327th Star Corps MEDIC Helmet",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - 327th Medic",
+  "Subtitle": "327th Medic",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:327th,item:legion327_medic_helmet",
   "Model": "models/legions/legion327/roles/legion327_medic_helmet.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/legion327/roles/legion327_medic_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion327/roles/legion327_medic_helmet.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

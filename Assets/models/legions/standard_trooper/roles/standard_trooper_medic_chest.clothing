@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Standard Medic",
+  "Subtitle": "Standard Medic",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:standard,item:standard_trooper_medic_chest",
+  "Model": "models/legions/standard_trooper/roles/standard_trooper_medic_chest.vmdl",
+  "HumanAltModel": "models/legions/standard_trooper/roles/standard_trooper_medic_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -1,18 +1,14 @@
 {
-  "Title": "Shadow Troopers ARC Pauldron",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Chest",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone ARC Pauldron - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:shadow,item:arc_pauldron_shadow",
   "Model": "models/clone_attachments/arc_pauldron/arc_pauldron_shadow.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/arc_pauldron/arc_pauldron_shadow.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

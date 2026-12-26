@@ -1,11 +1,14 @@
 {
-  "Title": "Commander Bly (327th Star Corps) Helmet (Visor Down)",
-  "Category": "HatCostume",
+  "Title": "Clone Helmet - Commander Bly (Visor Down)",
+  "Subtitle": "Commander Bly (Visor Down)",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:327th,item:bly_helmet_visor_down",
   "Model": "models/legions/commander_bly/bly_helmet_visor_down.vmdl",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/legions/commander_bly/bly_helmet_visor_down.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/commander_bly/bly_helmet_visor_down.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

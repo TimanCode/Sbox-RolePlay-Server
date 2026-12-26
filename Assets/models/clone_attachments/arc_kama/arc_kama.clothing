@@ -1,11 +1,14 @@
 {
-  "Title": "Clone ARC Commander Kama",
-  "Category": "Trousers",
+  "Title": "Clone ARC Kama - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Skirt",
+  "Tags": "clone,slot:kama,item:arc_kama",
   "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": "Waist",
+  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

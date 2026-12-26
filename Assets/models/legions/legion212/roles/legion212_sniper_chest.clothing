@@ -1,11 +1,14 @@
 {
-  "Title": "212th Attack Battalion SNIPER Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - 212th Sniper",
+  "Subtitle": "212th Sniper",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:212th,item:legion212_sniper_chest",
   "Model": "models/legions/legion212/roles/legion212_sniper_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/legion212/roles/legion212_sniper_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/legion212/roles/legion212_sniper_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

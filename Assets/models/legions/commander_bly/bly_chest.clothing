@@ -1,11 +1,14 @@
 {
-  "Title": "Commander Bly (327th Star Corps) Chestplate",
-  "Category": "Shirt",
+  "Title": "Clone Chest Armor - Commander Bly",
+  "Subtitle": "Commander Bly",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:327th,item:bly_chest",
   "Model": "models/legions/commander_bly/bly_chest.vmdl",
-  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/commander_bly/bly_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/commander_bly/bly_chest.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,11 +1,14 @@
 {
-  "Title": "212th Attack Battalion Commander Pauldron",
+  "Title": "Clone Commander Pauldron - 212th",
+  "Subtitle": "212th",
+  "Type": "Clothing",
   "Category": "Tops",
+  "Tags": "clone,slot:pauldron,legion:212th,item:commander_pauldron_212th",
   "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_212th.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_212th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_212th.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

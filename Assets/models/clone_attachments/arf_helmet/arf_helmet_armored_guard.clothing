@@ -1,18 +1,14 @@
 {
-  "Title": "Coruscant Guard ARF Armored Helmet",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "HatCostume",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone ARF Helmet - Armored Guard",
+  "Subtitle": "Armored Guard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:guard,item:arf_helmet_armored_guard",
   "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored_guard.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": "HeadTop, HeadBottom",
-  "SlotsOver": "HeadTop, HeadBottom",
+  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_armored_guard.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
   "HideBody": "Head",
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

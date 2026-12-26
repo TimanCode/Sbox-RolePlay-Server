@@ -1,11 +1,14 @@
 {
-  "Title": "Marshal Commander Cody Utapau Jetpack",
-  "Category": "Tops",
+  "Title": "Clone Jetpack - Commander Cody",
+  "Subtitle": "Commander Cody",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:212th,item:cody_jetpack",
   "Model": "models/legions/commander_cody/cody_jetpack.vmdl",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/legions/commander_cody/cody_jetpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "DeformationMode": "Normal",
-  "AllowTintSelect": false,
-  "HumanAltModel": "models/legions/commander_cody/cody_jetpack.vmdl"
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }

@@ -1,18 +1,14 @@
 {
-  "Title": "41st Elite Corps Tactical Backpack",
-  "Subtitle": "Clone Wars Legion Equipment",
-  "Category": "Backpack",
-  "ConditionalModels": {},
-  "Parent": null,
+  "Title": "Clone Tactical Backpack - 41st",
+  "Subtitle": "41st",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:41st,item:tactical_backpack_41st",
   "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_41st.vmdl",
-  "HumanSkinModel": null,
-  "SkinMaterial": null,
-  "EyesMaterial": null,
-  "MaterialGroup": "",
-  "SlotsUnder": 0,
-  "SlotsOver": 0,
+  "HumanAltModel": "models/clone_attachments/tactical_backpack/tactical_backpack_41st.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
   "HideBody": 0,
-  "Icon": {},
-  "__references": [],
-  "__version": 0
+  "DeformationMode": "None",
+  "AllowTintSelect": false
 }
