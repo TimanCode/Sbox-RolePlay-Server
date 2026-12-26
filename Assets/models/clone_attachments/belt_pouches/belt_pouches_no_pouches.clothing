@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Tactical Belt (No Pouches)",
+  "Category": "Trousers",
+  "Model": "models/clone_attachments/belt_pouches/belt_pouches_no_pouches.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_no_pouches.vmdl"
+}

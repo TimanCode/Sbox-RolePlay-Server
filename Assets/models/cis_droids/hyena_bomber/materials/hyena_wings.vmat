@@ -10,4 +10,6 @@ Layer0
 	TextureMetalness "models/cis_droids/hyena_bomber/textures/t_hyenabomber_wings_01_nma_metallic.png"
 	TextureNormal "models/cis_droids/hyena_bomber/textures/t_hyenabomber_wings_01_nma_normal.png"
 	TextureRoughness "models/cis_droids/hyena_bomber/textures/hyena_wings_roughness.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
 }

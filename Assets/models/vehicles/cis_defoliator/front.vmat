@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	F_SELF_ILLUM "1"
-	g_flSelfIllumScale "4.5"
+	g_flSelfIllumScale "2.2"
 	g_vSelfIllumTint "[1 1 1 0]"
 	TextureColor "models/vehicles/cis_defoliator/textures/front_baseColor.png"
 	TextureNormal "models/vehicles/cis_defoliator/textures/front_normal.png"

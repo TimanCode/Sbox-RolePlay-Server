@@ -1,0 +1,11 @@
+{
+  "Title": "41st Kashyyyk Camo ARC Tactical Backpack",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/arc_backpack/arc_backpack_41st_camo.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/arc_backpack/arc_backpack_41st_camo.vmdl"
+}

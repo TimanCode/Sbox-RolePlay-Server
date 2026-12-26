@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Officer - Cap",
+  "Category": "Hat",
+  "Model": "models/legions/clone_officer/clone_officer_cap.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/clone_officer/clone_officer_cap.vmdl"
+}

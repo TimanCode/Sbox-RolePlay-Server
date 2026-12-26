@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Officer - Standard",
+  "Category": "Shirt",
+  "Model": "models/legions/clone_officer/clone_officer.vmdl",
+  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand, Groin, LeftThigh, RightThigh, LeftKnee, RightKnee, LeftShin, RightShin, LeftFoot, RightFoot, HeadTop, HeadBottom",
+  "SlotsOver": 0,
+  "HideBody": "Chest, Hands, Legs, Feet, Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/clone_officer/clone_officer.vmdl"
+}

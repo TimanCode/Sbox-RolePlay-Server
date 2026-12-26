@@ -1,0 +1,11 @@
+{
+  "Title": "Marshal Commander Cody Helmet",
+  "Category": "HatCostume",
+  "Model": "models/legions/commander_cody/cody_helmet.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/commander_cody/cody_helmet.vmdl"
+}

@@ -1,0 +1,11 @@
+{
+  "Title": "Commander Wolffe (104th Wolfpack) Chestplate",
+  "Category": "Shirt",
+  "Model": "models/legions/commander_wolffe/wolffe_chest.vmdl",
+  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
+  "SlotsOver": 0,
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/commander_wolffe/wolffe_chest.vmdl"
+}

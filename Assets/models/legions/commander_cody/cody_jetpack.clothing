@@ -1,0 +1,11 @@
+{
+  "Title": "Marshal Commander Cody Utapau Jetpack",
+  "Category": "Tops",
+  "Model": "models/legions/commander_cody/cody_jetpack.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/commander_cody/cody_jetpack.vmdl"
+}

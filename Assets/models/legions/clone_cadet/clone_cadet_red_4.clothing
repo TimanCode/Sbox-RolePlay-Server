@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Cadet \u2014 Red Squad #4",
+  "Category": "Tops",
+  "Model": "models/legions/clone_cadet/clone_cadet_red_4.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_red_4.vmdl"
+}

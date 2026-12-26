@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Chest Bandolier (No Pouches)",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig_no_pouches.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig_no_pouches.vmdl"
+}

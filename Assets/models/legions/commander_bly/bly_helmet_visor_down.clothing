@@ -1,0 +1,11 @@
+{
+  "Title": "Commander Bly (327th Star Corps) Helmet (Visor Down)",
+  "Category": "HatCostume",
+  "Model": "models/legions/commander_bly/bly_helmet_visor_down.vmdl",
+  "SlotsUnder": "HeadTop, HeadBottom",
+  "SlotsOver": "HeadTop, HeadBottom",
+  "HideBody": "Head",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/commander_bly/bly_helmet_visor_down.vmdl"
+}

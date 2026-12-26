@@ -13,9 +13,10 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
-          { from = "armor_dark.vmat" to = "models/weapons/westar_m5/armor_dark.vmat" },
           { from = "metal_gunmetal.vmat" to = "models/weapons/westar_m5/metal_gunmetal.vmat" },
-          { from = "emissive_cyan.vmat" to = "models/weapons/westar_m5/emissive_cyan.vmat" },
+          { from = "armor_dark.vmat" to = "models/weapons/westar_m5/armor_dark.vmat" },
+          { from = "metal_silver.vmat" to = "models/weapons/westar_m5/metal_silver.vmat" },
+          { from = "scope_lens.vmat" to = "models/weapons/westar_m5/scope_lens.vmat" },
             ]
             use_global_default = false
           },
@@ -28,7 +29,7 @@
             _class = "Attachment"
             name = "muzzle"
             parent_bone = ""
-            relative_origin = [ 21.260, 0.000, 1.968 ]
+            relative_origin = [ 0.47096774, 0.00000000, 0.03935484 ]
             relative_angles = [ 0.0, 0.0, 0.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -37,7 +38,7 @@
             _class = "Attachment"
             name = "grip_R"
             parent_bone = ""
-            relative_origin = [ 0.000, 0.000, -1.772 ]
+            relative_origin = [ -0.00129032, 0.00000000, -0.04838710 ]
             relative_angles = [ 0.0, 0.0, 0.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -46,7 +47,7 @@
             _class = "Attachment"
             name = "grip_L"
             parent_bone = ""
-            relative_origin = [ 9.449, 0.000, -0.591 ]
+            relative_origin = [ 0.33612903, 0.00000000, -0.02258065 ]
             relative_angles = [ 0.0, 0.0, 0.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -59,6 +60,7 @@
           {
             _class = "RenderMeshFile"
             filename = "models/weapons/westar_m5/westar_m5.obj"
+            import_rotation = [ 0.0, -90.0, 0.0 ]
             import_scale = 1.0
           },
         ]
@@ -70,8 +72,8 @@
             _class = "PhysicsShapeBox"
             surface_prop = "metal"
             collision_tags = "solid"
-            origin = [ 5.079, 0.000, -0.480 ]
-            dimensions = [ 29.055, 3.386, 7.701 ]
+            origin = [ 0.08951607, 0.00000000, 0.01403225 ]
+            dimensions = [ 0.76290327, 0.09419360, 0.26677410 ]
           },
         ]
       },

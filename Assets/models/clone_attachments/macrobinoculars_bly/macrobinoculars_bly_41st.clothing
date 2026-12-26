@@ -1,0 +1,11 @@
+{
+  "Title": "41st Elite Corps Macrobinoculars \u2014 Bly Style (Down)",
+  "Category": "GlassesEye",
+  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_41st.vmdl",
+  "SlotsUnder": "Glasses",
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_41st.vmdl"
+}

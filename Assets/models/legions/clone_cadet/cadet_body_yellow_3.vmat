@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/legions/clone_cadet/textures/cadet_body_yellow_3_baseColor.png"
+	TextureNormal "models/legions/clone_cadet/textures/cadet_body_normal.png"
+	TextureRoughness "models/legions/clone_cadet/textures/cadet_body_roughness.png"
+	TextureMetalness "models/legions/clone_cadet/textures/cadet_body_metallic.png"
+	g_flModelTintAmount "1"
+}

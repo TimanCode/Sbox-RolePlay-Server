@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/legions/clone_cadet/textures/cadet_face_baseColor.png"
+	g_flRoughness "0.58"
+	g_flMetalness "0.0"
+	g_flModelTintAmount "1"
+}

@@ -1,0 +1,11 @@
+{
+  "Title": "Coruscant Guard Commander Pauldron",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_guard.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_guard.vmdl"
+}

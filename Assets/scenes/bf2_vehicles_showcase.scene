@@ -3,571 +3,1553 @@
   "GameObjects": [
     {
       "__guid": "4998c3e4-5ce4-5081-9eb6-9ea0559f4cf5",
+      "__version": 2,
       "Flags": 0,
       "Name": "Sun",
-      "Rotation": "-0.14,0.40,0.22,0.88",
+      "Position": "0,0,0",
+      "Rotation": "-0.140000001,0.400000006,0.219999999,0.879999995",
+      "Scale": "1,1,1",
       "Tags": "light_directional,light",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.DirectionalLight",
           "__guid": "f8225d3b-8868-5d80-9b22-3f4a4ebacbd6",
+          "__enabled": true,
+          "Flags": 0,
+          "__version": 1,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 0.5,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "AnimationDuration": 2,
+          "AnimationEnabled": false,
+          "AnimationGradient": {
+            "blend": "Linear",
+            "color": [
+              {
+                "t": 0.5,
+                "c": "1,1,1,1"
+              }
+            ],
+            "alpha": []
+          },
+          "AnimationPattern": "Flicker",
+          "AnimationSpeed": 1,
+          "AnimationTimeOffset": 0,
+          "BakedIntoIrradiance": false,
+          "BakeLightIndex": -1,
+          "BakeLightIndexScale": 1,
+          "ContactShadows": true,
+          "Contribution": "Diffuse, Specular, Transmissive",
           "FogMode": "Disabled",
           "FogStrength": 0,
+          "IncludeStaticShadowCasters": false,
+          "Intensity": 1,
           "LightColor": "1,0.97,0.94,1",
+          "MixedShadows": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "ShadowBias": 0,
+          "ShadowCascadeCount": 4,
+          "ShadowCascadeSplitRatio": 0.91,
+          "ShadowHardness": 0,
           "Shadows": true,
-          "SkyColor": "0.34,0.39,0.46,1"
+          "SkyColor": "0.34,0.39,0.46,1",
+          "Temperature": 6500,
+          "Visualizer": {}
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "da873e40-0e6c-51c5-b279-2acb99b66cc3",
+      "__version": 2,
       "Flags": 0,
       "Name": "2D Skybox",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
       "Tags": "skybox",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.SkyBox2D",
           "__guid": "0625c2ca-c1da-5f37-a783-b690d8cbed92",
-          "SkyMaterial": "materials/skybox/skybox_day_01.vmat",
+          "__enabled": true,
+          "Flags": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "SkyIndirectLighting": true,
+          "SkyMaterial": {
+            "Id": "e05fd285-6edd-4c7b-9b31-8a41a0265c3e",
+            "Path": "materials/skybox/skybox_day_01.vmat"
+          },
           "Tint": "1,1,1,1"
         },
         {
           "__type": "Sandbox.EnvmapProbe",
           "__guid": "b18b2871-b7d6-50c2-a563-982d28a11b97",
-          "Texture": "textures/cubemaps/default2.vtex",
+          "__enabled": true,
+          "Flags": 0,
+          "__version": 2,
+          "BakedTexture": null,
           "Bounds": {
             "Mins": "-12000,-12000,-512",
             "Maxs": "12000,12000,4096"
           },
-          "DelayBetweenUpdates": 0.1
+          "ContactHardening": true,
+          "DelayBetweenUpdates": 0.1,
+          "Feathering": 8,
+          "FrameInterval": 5,
+          "MaxDistance": 512,
+          "Mode": "Baked",
+          "MultiBounce": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Priority": 0,
+          "Projection": "Box",
+          "RenderExcludeTags": "",
+          "Resolution": "Small",
+          "Texture": "textures/cubemaps/default2.vtex",
+          "TintColor": "1,1,1,1",
+          "UpdateStrategy": "OnEnabled",
+          "ZFar": 4096,
+          "ZNear": 16
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "57cdcb98-4b96-5dfc-86d0-4c6ac61e08d5",
+      "__version": 2,
       "Flags": 0,
       "Name": "HangarFloor",
-      "Position": "-0.0,2961.0,-6.25",
+      "Position": "-0,2961,-6.25",
       "Rotation": "0,0,0,1",
-      "Scale": "185.7,181.5,0.25",
+      "Scale": "185.699997,181.5,0.25",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "168522f7-ff14-5cad-9716-b111e57415e9",
-          "Model": "models/dev/box.vmdl",
-          "MaterialOverride": "materials/dev/reflectivity_30.vmat"
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": {
+            "Id": "e071a2f2-c874-4337-9eb0-32ce4a708682",
+            "Path": "materials/dev/reflectivity_30.vmat"
+          },
+          "Materials": null,
+          "Model": {
+            "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+            "Path": "models/dev/box.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
         },
         {
           "__type": "Sandbox.BoxCollider",
           "__guid": "ebef6c19-ba2f-5d50-977c-0a0cdbd071bd",
-          "Scale": "50,50,50"
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "50,50,50",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "6663115d-aa97-5d71-a891-b6b788b980a2",
+      "__version": 2,
       "Flags": 0,
       "Name": "Main Camera",
       "Position": "-1400,-1200,900",
-      "Rotation": "0.14,-0.16,0.45,0.87",
+      "Rotation": "0.140000001,-0.159999996,0.449999988,0.870000005",
+      "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.CameraComponent",
           "__guid": "2b2580e1-1c59-5438-a243-8d99dab1342e",
+          "__enabled": true,
+          "Flags": 0,
+          "BackgroundColor": "0.33333,0.46275,0.52157,1",
+          "ClearFlags": "All",
+          "DisableAntiAliasing": false,
+          "EnablePostProcessing": true,
           "FieldOfView": 65,
+          "FovAxis": "Horizontal",
+          "IsMainCamera": true,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Orthographic": false,
+          "OrthographicHeight": 1204,
+          "PostProcessAnchor": null,
+          "Priority": 1,
+          "RenderExcludeTags": "",
+          "RenderTags": "",
+          "RenderTexture": null,
+          "TargetEye": "None",
+          "Viewport": "0,0,1,1",
           "ZFar": 40000,
           "ZNear": 10
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "50306498-bf9d-5bab-aed6-c01942d606c3",
+      "__version": 2,
       "Flags": 0,
       "Name": "Scale_Reference_501st_Clone",
-      "Position": "-859.51,0.00,0.00",
+      "Position": "-859.51001,0,0",
       "Rotation": "0,0,0,1",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [],
       "Children": [
         {
           "__guid": "7a040704-ceeb-5011-9ded-690925f02f25",
+          "__version": 2,
           "Flags": 0,
           "Name": "Helmet",
           "Position": "0,0,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
+          "Tags": "",
           "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
           "Components": [
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "8dec6e8f-be88-5a53-86b2-22acbb1ff0ec",
+              "__enabled": true,
+              "Flags": 0,
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "CreateAttachments": false,
+              "LightmapOffset": null,
+              "LodOverride": null,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": {
+                "Id": "7d52a3c7-d502-4110-9e63-454127ff9951",
+                "Path": "models/legion501/l501_helmet.vmdl"
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
-          ]
+          ],
+          "Children": []
         },
         {
           "__guid": "56327426-5aac-5bd0-9ab6-b13ac92c1473",
+          "__version": 2,
           "Flags": 0,
           "Name": "Chest",
           "Position": "0,0,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
+          "Tags": "",
           "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
           "Components": [
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "b9db555d-9020-5ab8-99f3-778fbefeb4e2",
+              "__enabled": true,
+              "Flags": 0,
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "CreateAttachments": false,
+              "LightmapOffset": null,
+              "LodOverride": null,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": {
+                "Id": "a03a5c70-2e9c-4abf-b8e6-87ea082b3f5e",
+                "Path": "models/legion501/l501_chest.vmdl"
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
-          ]
+          ],
+          "Children": []
         },
         {
           "__guid": "2ac1d8c8-f2d2-505e-a004-fadb477016b5",
+          "__version": 2,
           "Flags": 0,
           "Name": "Legs",
           "Position": "0,0,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
+          "Tags": "",
           "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
           "Components": [
             {
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e408a524-0652-53fc-82cd-38c617b9a6ee",
+              "__enabled": true,
+              "Flags": 0,
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "CreateAttachments": false,
+              "LightmapOffset": null,
+              "LodOverride": null,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": {
+                "Id": "568408c4-3f9c-4976-af99-d57fbec312d6",
+                "Path": "models/legion501/l501_legs.vmdl"
+              },
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
-          ]
+          ],
+          "Children": []
         }
       ]
     },
     {
       "__guid": "c9768c43-1118-5eb7-afc8-affd74a89bdf",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_BARC_Speeder",
-      "Position": "-590.50,0.77,24.94",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-590.5,0.769999981,24.9400005",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "2f4ccb29-5332-5db1-a411-f14bc94e9d15",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/barc_speeder/barc_speeder.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "48f419c7-14e7-453f-abac-aa66760802dd",
+            "Path": "models/bf2_vehicles/republic/barc_speeder/barc_speeder.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "1928fb35-5ed4-57f1-ac00-a19c5a8f7b01",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_AT_RT",
-      "Position": "-315.50,12.36,0.00",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-315.5,12.3599997,0",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "6f40cd22-dd6f-5919-b74b-7991932b2ecc",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/at_rt/at_rt.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "c9190a81-d974-4c35-8351-94f13595983d",
+            "Path": "models/bf2_vehicles/republic/at_rt/at_rt.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "2a579470-8a69-50ef-8665-7e5668e6f813",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_TX130_Saber",
-      "Position": "59.40,2.22,-6.34",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "59.4000015,2.22000003,-6.34000015",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "4eba6aa8-447f-5c81-8536-05bb2cd820d3",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/tx130/tx130.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "9605061e-cdca-407f-ac05-3233a2ae491b",
+            "Path": "models/bf2_vehicles/republic/tx130/tx130.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "0a93f25f-c617-55a8-8eba-5a0725fda184",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_AT_TE",
-      "Position": "643.91,61.36,0.01",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "643.909973,61.3600006,0.00999999978",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "416f5e31-46af-55d6-b37d-cda0a7f4e289",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/at_te/at_te.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "00c78f0b-f532-4118-b5de-ed26a67e4321",
+            "Path": "models/bf2_vehicles/republic/at_te/at_te.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "c88057fa-7b25-5181-8557-fa6fd3e1b342",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_STAP_Tan",
-      "Position": "-915.24,1184.07,0.00",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-915.23999,1184.06995,0",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "4f3ef703-7c92-5b5c-a7a6-3051220560a9",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/stap/stap.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "3e612570-5b06-4d58-96ab-c8a1ed2dd808",
+            "Path": "models/bf2_vehicles/cis/stap/stap.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "cab9cefd-f8bb-520b-9da3-e84980d2513f",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_STAP_Separatist_Blue",
-      "Position": "-627.24,1184.07,0.00",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-627.23999,1184.06995,0",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "5ea1900e-9a5e-509f-9720-67b97a40c258",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/stap/stap.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": "separatist_blue",
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "3e612570-5b06-4d58-96ab-c8a1ed2dd808",
+            "Path": "models/bf2_vehicles/cis/stap/stap.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
-          "Tint": "1,1,1,1",
-          "MaterialGroup": "separatist_blue"
+          "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "af966738-c319-5621-9b6a-53a7e67098b3",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_AAT_Tan",
-      "Position": "-214.83,1197.55,-1.64",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-214.830002,1197.55005,-1.63999999",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "34d08950-fe13-5177-bd0d-61380da52b1e",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/aat/aat.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "39df8a36-0a83-4c32-a41c-283b0e37b41e",
+            "Path": "models/bf2_vehicles/cis/aat/aat.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "65add11a-fd22-56b7-af52-bd514c66c911",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_AAT_Separatist_Blue",
-      "Position": "321.99,1197.55,-1.64",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "321.98999,1197.55005,-1.63999999",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "151a2127-f89a-5c05-ac7d-2df1cfa89ac8",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/aat/aat.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": "separatist_blue",
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "39df8a36-0a83-4c32-a41c-283b0e37b41e",
+            "Path": "models/bf2_vehicles/cis/aat/aat.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
-          "Tint": "1,1,1,1",
-          "MaterialGroup": "separatist_blue"
+          "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "31f9c1ed-02e7-55de-b177-af2ea7cffaa3",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_NR_N99_Persuader",
-      "Position": "824.82,1183.92,0.18",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "824.820007,1183.92004,0.180000007",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "93af29a6-f2a5-5ad0-8490-601e9f72cefb",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/nr_n99_persuader/nr_n99_persuader.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "f9f658e9-bc7f-4a4c-a92c-30b3419eb4a2",
+            "Path": "models/bf2_vehicles/cis/nr_n99_persuader/nr_n99_persuader.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "81e6b773-88e9-5034-9356-6c473c8fbebc",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_Eta2_Jedi_Interceptor",
-      "Position": "-3353.98,2530.58,71.73",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-3353.97998,2530.58008,71.7300034",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "281e7587-7759-5e2e-84c3-6c08d4f65e80",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/eta2_jedi_interceptor/eta2_jedi_interceptor.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "71316693-17f8-416a-b322-a6205fa6d526",
+            "Path": "models/bf2_vehicles/republic/eta2_jedi_interceptor/eta2_jedi_interceptor.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "84320c56-fe9b-5b25-88db-d49f45f2c390",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_V_Wing",
-      "Position": "-2911.36,2556.14,137.10",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-2911.36011,2556.13989,137.100006",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "df0230c6-3e29-5e95-b5fc-c11bcfc1ede1",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/v_wing/v_wing.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "b5b19e82-aed8-4cc5-813e-2544ad88402c",
+            "Path": "models/bf2_vehicles/republic/v_wing/v_wing.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "7a69b995-0e9e-508b-87c6-0ee22a7bcb7a",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_Naboo_N1",
-      "Position": "-2440.93,2428.46,15.36",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-2440.92993,2428.45996,15.3599997",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "657bf3d2-3747-589c-9554-6bd73cb77702",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/n1_starfighter/n1_starfighter.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "30fccd3c-bad1-4d56-b3ad-c67aaa53c24c",
+            "Path": "models/bf2_vehicles/republic/n1_starfighter/n1_starfighter.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "6df7550a-333f-5989-91e2-d5cfe6a7bb4d",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_ARC_170",
-      "Position": "-1657.89,2513.07,73.17",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-1657.89001,2513.07007,73.1699982",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "27183bd0-577b-55af-a6e0-f644ee19157b",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/arc170/arc170.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "3905d506-cd3a-4c5d-a779-3dd774c293d0",
+            "Path": "models/bf2_vehicles/republic/arc170/arc170.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "709f7e58-c00c-5783-925c-efe1da17f49c",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_BTL_B_YWing",
-      "Position": "-750.89,2499.01,46.33",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-750.890015,2499.01001,239.876236",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "7cacdb41-3ea5-56ee-ad5a-f8f7e0daa254",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/btl_b_ywing/btl_b_ywing.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "03d959fd-6519-44c7-b00f-ae95ab61a836",
+            "Path": "models/bf2_vehicles/republic/btl_b_ywing/btl_b_ywing.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "94702691-429c-5c62-9d8d-6899a34ceb24",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_LAAT_i_Gunship",
-      "Position": "152.73,2513.64,0.27",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "152.729996,2513.63989,0.270000011",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "cf6b5c83-18ec-5298-a966-d6849e80bd73",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/laat_i/laat_i.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "87c8e988-10e1-453b-8b6a-c3c91d98a9fd",
+            "Path": "models/bf2_vehicles/republic/laat_i/laat_i.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "9265e0dd-ac58-503f-9277-68a79c6bd4ea",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_LAAT_c_Carrier",
-      "Position": "1300.10,2479.64,9.30",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "1300.09998,2479.63989,9.30000019",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "ff37bf2b-8b55-530c-a964-7a2dc8e1f1af",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/laat_c/laat_c.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "499d55c9-fd19-4719-8356-6b1d9a2b27ae",
+            "Path": "models/bf2_vehicles/republic/laat_c/laat_c.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "6acbc02c-ed34-5557-8467-3caf130c5ff7",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_HMP_Droid_Gunship",
-      "Position": "2256.92,2513.09,66.02",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "2256.91992,2513.09009,66.0199966",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "70a77e9e-c7ae-52cb-864e-012dd425fde5",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/hmp_gunship/hmp_gunship.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "a49f275f-77b0-468f-b06d-9210666f3ad7",
+            "Path": "models/bf2_vehicles/cis/hmp_gunship/hmp_gunship.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "dcd002e8-69d0-5d69-883e-2b2f3e1ca16b",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_Scimitar_Infiltrator",
-      "Position": "3086.10,2762.61,163.48",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "3086.1001,2762.61011,163.479996",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "f6863255-9c61-5617-b34d-f7ea370034e9",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/scimitar/scimitar.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "845c2ad4-ac3f-4214-972a-e468a9d4e542",
+            "Path": "models/bf2_vehicles/cis/scimitar/scimitar.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "3b3b3179-805a-50da-87ef-6f6110b1da72",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_MTT_TradeFed_Brown",
-      "Position": "-1392.59,4806.43,50.48",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-1392.58997,4806.43018,477.256134",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "76263539-5f86-5727-af5b-2bc10549a108",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/mtt/mtt.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "a6704f32-53de-4e3b-80fe-d59a1da29d03",
+            "Path": "models/bf2_vehicles/cis/mtt/mtt.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "42e349fe-1986-5a56-92f8-7a6ca144d215",
+      "__version": 2,
       "Flags": 0,
       "Name": "CIS_MTT_Separatist_Blue",
-      "Position": "-368.17,4806.43,50.48",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "-368.170013,4806.43018,50.4799995",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "b2001d6d-d691-554b-9a77-fbf1121da1a5",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/cis/mtt/mtt.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": "separatist_blue",
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "a6704f32-53de-4e3b-80fe-d59a1da29d03",
+            "Path": "models/bf2_vehicles/cis/mtt/mtt.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
-          "Tint": "1,1,1,1",
-          "MaterialGroup": "separatist_blue"
+          "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     },
     {
       "__guid": "af557e96-014d-56f5-9089-0338d052cbdb",
+      "__version": 2,
       "Flags": 0,
       "Name": "Republic_SPHA_T_Walker",
-      "Position": "1024.42,5035.97,0.05",
-      "Rotation": "0,0,-0.707107,0.707107",
+      "Position": "1024.42004,5035.97021,0.0500000007",
+      "Rotation": "0,0,-0.707107008,0.707107008",
       "Scale": "1,1,1",
+      "Tags": "",
       "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
       "Components": [
         {
           "__type": "Sandbox.ModelRenderer",
           "__guid": "068f46d3-a5d8-55f6-9930-bb2568fcea66",
+          "__enabled": true,
+          "Flags": 0,
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_vehicles/republic/spha_t/spha_t.vmdl",
+          "CreateAttachments": false,
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "ffd0a2e9-83b9-434c-b1c4-3dd2bcf988d1",
+            "Path": "models/bf2_vehicles/republic/spha_t/spha_t.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
-      ]
+      ],
+      "Children": []
     }
   ],
   "SceneProperties": {
-    "FixedUpdateFrequency": 50,
-    "MaxFixedUpdates": 5,
-    "NetworkFrequency": 30,
     "NetworkInterpolation": true,
+    "PhysicsMode": "Physics3D",
     "TimeScale": 1,
-    "Title": "BF2 Republic & CIS Vehicles Showcase",
-    "Description": "All 18 Battlefront II Republic & CIS vehicles with EBX-verified PBR materials and skeletal animations."
+    "WantsSystemScene": true,
+    "Metadata": {},
+    "NavMesh": {
+      "Enabled": false,
+      "IncludeStaticBodies": true,
+      "IncludeKeyframedBodies": true,
+      "EditorAutoUpdate": false,
+      "AgentHeight": 64,
+      "AgentRadius": 16,
+      "AgentStepSize": 18,
+      "AgentMaxSlope": 40,
+      "GenerateLinks": false,
+      "AgentMaxDrop": 192,
+      "AgentMaxJumpDistance": 250,
+      "AgentMaxJumpHeight": 80,
+      "ExcludedBodies": "nonav",
+      "IncludedBodies": "",
+      "DeferGeneration": false,
+      "CustomBounds": false
+    },
+    "GameObjectSystems": {
+      "Sandbox.Clutter.ClutterGridSystem": {
+        "Storage": {
+          "$blob": "91eee243-c65c-8086-a4bb-6778a76b101e",
+          "$refs": []
+        }
+      },
+      "Sandbox.SelectionSetsSystem": {
+        "Data": {
+          "SelectionSets": []
+        }
+      }
+    }
   },
-  "ResourceVersion": 2,
-  "Title": "BF2 Republic & CIS Vehicles Showcase",
-  "Description": "All 18 Battlefront II Republic & CIS vehicles with EBX-verified PBR materials and skeletal animations.",
+  "ResourceVersion": 3,
+  "Title": null,
+  "Description": null,
   "__references": [],
-  "__version": 2
+  "__version": 3
 }

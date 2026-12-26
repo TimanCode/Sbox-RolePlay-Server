@@ -1,0 +1,11 @@
+{
+  "Title": "Captain Rex (501st Legion) Chestplate",
+  "Category": "Shirt",
+  "Model": "models/legions/commander_rex/rex_chest.vmdl",
+  "SlotsUnder": "Chest, LeftArm, RightArm, LeftWrist, RightWrist, LeftHand, RightHand",
+  "SlotsOver": 0,
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/commander_rex/rex_chest.vmdl"
+}

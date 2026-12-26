@@ -1,0 +1,11 @@
+{
+  "Title": "Shadow Trooper ARC Tactical Backpack",
+  "Category": "Tops",
+  "Model": "models/clone_attachments/arc_backpack/arc_backpack_shadow.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/clone_attachments/arc_backpack/arc_backpack_shadow.vmdl"
+}

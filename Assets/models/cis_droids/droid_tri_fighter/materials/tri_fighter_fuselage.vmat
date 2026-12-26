@@ -10,4 +10,6 @@ Layer0
 	TextureMetalness "models/cis_droids/droid_tri_fighter/textures/t_droidtrifighter_01_nma_metallic.png"
 	TextureNormal "models/cis_droids/droid_tri_fighter/textures/t_droidtrifighter_01_nma_normal.png"
 	TextureRoughness "models/cis_droids/droid_tri_fighter/textures/tri_fighter_fuselage_roughness.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
 }

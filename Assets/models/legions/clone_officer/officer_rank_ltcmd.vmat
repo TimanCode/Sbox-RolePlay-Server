@@ -1,0 +1,11 @@
+Layer0
+{
+ shader "standard.vfx"
+ F_METALNESS_TEXTURE "1"
+ F_RENDER_BACKFACES "1"
+ TextureColor "models/legions/clone_officer/textures/officer_rank_ltcmd_baseColor.png"
+ TextureNormal "models/legions/clone_officer/textures/officer_torso_normal.png"
+ TextureRoughness "models/legions/clone_officer/textures/officer_torso_roughness.png"
+ TextureMetalness "models/legions/clone_officer/textures/officer_torso_metallic.png"
+ g_flModelTintAmount "1"
+}

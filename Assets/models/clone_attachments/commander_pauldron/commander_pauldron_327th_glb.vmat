@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clone_attachments/commander_pauldron/textures/commander_pauldron_327th_glb_baseColor.png"
+	TextureNormal "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_normal.png"
+	TextureRoughness "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_roughness.png"
+	TextureMetalness "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_metallic.png"
+	g_flModelTintAmount "1"
+}

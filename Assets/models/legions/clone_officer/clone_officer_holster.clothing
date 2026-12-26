@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Officer - Holster",
+  "Category": "Shirt",
+  "Model": "models/legions/clone_officer/clone_officer_holster.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/clone_officer/clone_officer_holster.vmdl"
+}

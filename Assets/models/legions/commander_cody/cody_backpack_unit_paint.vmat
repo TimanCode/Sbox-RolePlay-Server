@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/legions/commander_cody/textures/cody_backpack_unit_paint_baseColor.png"
+	TextureNormal "models/legions/commander_cody/textures/cody_backpack_unit_paint_normal.png"
+	TextureRoughness "models/legions/commander_cody/textures/cody_backpack_unit_paint_roughness.png"
+	TextureMetalness "models/legions/commander_cody/textures/cody_backpack_unit_paint_metallic.png"
+	TextureAmbientOcclusion "models/legions/commander_cody/textures/cody_backpack_unit_paint_ambientOcclusion.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

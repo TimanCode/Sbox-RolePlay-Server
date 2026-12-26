@@ -1,0 +1,11 @@
+{
+  "Title": "Clone Cadet \u2014 Yellow Squad #3",
+  "Category": "Tops",
+  "Model": "models/legions/clone_cadet/clone_cadet_yellow_3.vmdl",
+  "SlotsUnder": 0,
+  "SlotsOver": 0,
+  "HideBody": 0,
+  "DeformationMode": "Normal",
+  "AllowTintSelect": false,
+  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_yellow_3.vmdl"
+}

@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/legions/commander_wolffe/textures/wolffe_shoulder_antenna_baseColor.png"
+	TextureNormal "models/legions/commander_wolffe/textures/wolffe_shoulder_antenna_normal.png"
+	TextureRoughness "models/legions/commander_wolffe/textures/wolffe_shoulder_antenna_roughness.png"
+	TextureMetalness "models/legions/commander_wolffe/textures/wolffe_shoulder_antenna_metallic.png"
+	g_flModelTintAmount "1"
+}
