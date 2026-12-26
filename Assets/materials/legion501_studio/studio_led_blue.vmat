@@ -1,0 +1,10 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	TextureColor "[0.18 0.52 1.0 1.0]"
+	g_flMetalness "0.0"
+	F_SELF_ILLUM 1
+	g_flSelfIllumBrightness "4.5"
+	g_vSelfIllumTint "[0.22 0.58 1.0 1.0]"
+	TextureSelfIllumMask "materials/default/default_color.tga"
+}
