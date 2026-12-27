@@ -25,12 +25,14 @@ public sealed partial class CharacterLab
 		personnel = new( personnelConfig );
 		var definitions = personnel.Definitions( personnelConfig );
 		var policy = new PersonnelPolicy( this );
-		if ( Application.IsDedicatedServer ) StartUnits( definitions, personnel, policy, null );
+		stock = new( AtWarehouse, raw => Json.Deserialize<InventoryData>( raw ), data => Json.Serialize( data ), SampleStock );
+		if ( Application.IsDedicatedServer ) StartUnits( definitions, personnel, policy, stock );
 		else
 		{
 			unitPolicy = policy;
-			units = new( definitions, new PreviewStore(), personnel, new ServerAccess( this ) );
+			units = new( definitions, new PreviewStore(), personnel, new ServerAccess( this ), stock );
 		}
+		UpdateParcels();
 		units.Committed += e =>
 		{
 			if ( registry.Active( e.Subject ) is not { } entry ) return;
@@ -57,6 +59,7 @@ public sealed partial class CharacterLab
 			return right switch
 			{
 				"unit.transfer.request" or "unit.roster.view" => true,
+				"unit.warehouse.view" or "unit.warehouse.deposit" or "unit.warehouse.withdraw" => true,
 				"unit.promote" or "unit.demote" => lab.personnelConfig.RankManagers.Contains( rank ),
 				"unit.invite" or "unit.transfer.approve" or "unit.discharge.resolve" or "unit.kick" =>
 					position is Units.Position.Commander or Units.Position.Deputy,

@@ -36,7 +36,7 @@ internal sealed class Personnel : IPersonnel
 	}
 
 	public Definition[] Definitions( PersonnelConfig config ) => config.Units.OrderByDescending( u => u.Key == BaseUnit )
-		.Select( u => new Definition( u.Key, u.Value, 1, 2, grades.Skip( 1 ).Select( g => g.Id ).ToArray(), "personnel" ) ).ToArray();
+		.Select( u => new Definition( u.Key, u.Value, 1_000_000, 2, grades.Skip( 1 ).Select( g => g.Id ).ToArray(), "personnel" ) ).ToArray();
 
 	public int? Order( string rank )
 	{

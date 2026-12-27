@@ -12,6 +12,9 @@ public sealed class CharacterMovement : Component
 {
 	[Property] public float WalkSpeed { get; set; } = 60;
 	[Property] public float RunSpeed { get; set; } = 185;
+	internal bool Overloaded { get; set; }
+	[Sync( SyncFlags.FromHost )] public string InventoryOutfit { get; internal set; } = "";
+	internal Action Died { get; set; }
 	[Property] public float ClimbSpeed { get; set; } = 95;
 	[Property] public float Acceleration { get; set; } = 720;
 	[Property] public float Braking { get; set; } = 820;
@@ -101,6 +104,7 @@ public sealed class CharacterMovement : Component
 	{
 		if ( !CharacterLab.Authority ) return;
 		if ( simulation != null && life != (Life)simulation.Body.Stage ) return;
+		if ( life == Life.Dead && Life != Life.Dead ) Died?.Invoke();
 		Life = life;
 		Seat = seat;
 		ClearInput();
@@ -232,7 +236,7 @@ public sealed class CharacterMovement : Component
 
 		var dir = Rotation.FromYaw( Aim.yaw ) * axes;
 		Gait = dir.IsNearlyZero() ? Gait.Idle : Duck ? Gait.Crouch :
-			Combat != Combat.Aiming && (buttons & Run) != 0 && simulation.CanRun ? Gait.Run : Gait.Walk;
+			Combat != Combat.Aiming && (buttons & Run) != 0 && !Overloaded && simulation.CanRun ? Gait.Run : Gait.Walk;
 		Wish = dir * (Gait switch { Gait.Run => RunSpeed, Gait.Crouch => WalkSpeed * 0.65f, _ => WalkSpeed });
 		Wish *= b.Down ? 0.35f : simulation.Speed * (Gait == Gait.Run ? simulation.Effort : 1);
 		var targetVelocity = Wish;

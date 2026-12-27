@@ -21,6 +21,9 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		public double NextIntent;
 		public double NextMutation;
 		public double NextPersonnel, ConfirmUntil;
+		public double NextInventory;
+		public double NextNearby;
+		public Guid[] NearbyIds = [];
 		public Units.Command PendingPersonnel, Confirmed;
 		public Units.ServiceRecord PreviewRecord;
 		public float Deadline = Time.Now + 60;
@@ -217,6 +220,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 				session.Pawn.Callsign = card.Callsign;
 			}
 			BindService( session );
+			BindInventory( session );
 			session.Pawn.Bind( peer, stats.Simulation, motor );
 			root.Components.Create<CharacterCamera>();
 			root.Components.Create<CloneWardrobe>();
@@ -288,6 +292,8 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 	protected override void OnDestroy()
 	{
 		CloseTerminal();
+		foreach ( var parcel in parcels.Values )
+			if ( parcel.IsValid() ) parcel.Destroy();
 		if ( !Application.IsDedicatedServer ) return;
 		foreach ( var session in sessions.Values )
 			if ( session.Pawn.IsValid() ) Save( session );

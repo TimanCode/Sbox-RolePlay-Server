@@ -15,6 +15,7 @@ public sealed class CharacterPresentation : Component
 		&& body.Animation.IsTagActive( "pad_idle" );
 	ModelPhysics ragdoll;
 	string applied;
+	string appliedInventory;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
 	float impact, landing, landingTime, jumpTime;
 	string landingDirection = "standing";
@@ -127,13 +128,23 @@ public sealed class CharacterPresentation : Component
 		weapons = new CloneWeaponRig( body );
 	}
 
+	Clothing[] VisibleOutfit()
+	{
+		var items = wardrobe?.GetEquipped() ?? [];
+		if ( string.IsNullOrEmpty( pawn.InventoryOutfit ) ) return items;
+		var worn = pawn.InventoryOutfit.Split( '|' ).Select( CloneWardrobe.Resolve ).Where( c => c != null ).ToArray();
+		var slots = worn.Select( CloneWardrobe.Slot ).ToHashSet();
+		return [.. items.Where( item => !slots.Contains( CloneWardrobe.Slot( item ) ) ), .. worn];
+	}
+
 	protected override void OnUpdate()
 	{
 		if ( !body.IsValid() ) return;
-		if ( applied != Outfit )
+		if ( applied != Outfit || appliedInventory != pawn.InventoryOutfit )
 		{
 			applied = Outfit;
-			var items = wardrobe?.GetEquipped() ?? [];
+			appliedInventory = pawn.InventoryOutfit;
+			var items = VisibleOutfit();
 			uniform.Dress( items );
 			if ( ragdoll.IsValid() ) ragdollUniform.Dress( items );
 		}
@@ -144,7 +155,7 @@ public sealed class CharacterPresentation : Component
 			visual.WorldTransform = WorldTransform;
 			var skin = visual.Components.Create<SkinnedModelRenderer>();
 			ragdollUniform = new CloneOutfit( skin );
-			ragdollUniform.Dress( wardrobe?.GetEquipped() ?? [] );
+			ragdollUniform.Dress( VisibleOutfit() );
 			ragdoll = visual.Components.Create<ModelPhysics>();
 			ragdoll.Renderer = skin;
 			ragdoll.Model = body.Model;
