@@ -1,5 +1,3 @@
-using Sandbox.Citizen;
-
 using System;
 
 namespace Roleplay;
@@ -12,7 +10,9 @@ public sealed class CharacterPresentation : Component
 	CharacterCamera camera;
 	SkinnedModelRenderer body;
 	CloneOutfit uniform, ragdollUniform;
-	CitizenAnimationHelper animator;
+	DatapadGrip pad;
+	internal bool DatapadReady => body.IsValid() && body.UseAnimGraph && body.Animation.IsValid
+		&& body.Animation.IsTagActive( "pad_idle" );
 	ModelPhysics ragdoll;
 	string applied;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
@@ -46,8 +46,7 @@ public sealed class CharacterPresentation : Component
 		body = visual.Components.Create<SkinnedModelRenderer>();
 		wardrobe = GetComponent<CloneWardrobe>();
 		uniform = new CloneOutfit( body );
-		animator = visual.Components.Create<CitizenAnimationHelper>();
-		animator.Target = body;
+		HumanAnimation.Bind( body, "models/items/datapad/animations/human_datapad.ag" );
 	}
 
 	protected override void OnUpdate()
@@ -80,8 +79,19 @@ public sealed class CharacterPresentation : Component
 			ragdoll = null;
 			ragdollUniform = null;
 		}
-		uniform.SetVisible( pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody) );
+		uniform.SetVisible( !pawn.Invisible && pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody) );
 		AnimateMovement();
+		if ( pawn.DatapadOpen && !pad.IsValid() )
+		{
+			var tablet = GameObject.Clone( "models/items/datapad/datapad.prefab" );
+			tablet.NetworkMode = NetworkMode.Never;
+			tablet.SetParent( body.GameObject, false );
+			pad = tablet.GetComponent<DatapadGrip>();
+		}
+		if ( pad.IsValid() )
+		{
+			pad.GameObject.Enabled = pawn.CanReadDatapad && body.UseAnimGraph;
+		}
 		// Sequence playback and the locomotion graph share the renderer's clock.
 		if ( body.UseAnimGraph && body.PlaybackRate != 1 ) body.PlaybackRate = 1;
 		BlendFromLanding();
@@ -254,7 +264,6 @@ public sealed class CharacterPresentation : Component
 		lastYaw = yaw;
 		bool stationary = grounded && pawn.Gait == Gait.Idle && pawn.Velocity.WithZ( 0 ).Length < 5;
 		turnSpeed = stationary ? turnSpeed + (delta / dt - turnSpeed) * blend : 0;
-		animator.MoveRotationSpeed = Math.Clamp( turnSpeed * 0.4f, -120, 120 );
 
 		AnimateJump( dt, grounded );
 		if ( grounded && previousMode == Locomotion.Airborne )
@@ -264,12 +273,6 @@ public sealed class CharacterPresentation : Component
 		landing += (impact - landing) * (1 - MathF.Exp( -24 * dt ));
 		impact *= MathF.Exp( -10 * dt );
 		crouch += Math.Clamp( (pawn.Duck ? 1 : 0) - crouch, -4 * dt, 5 * dt );
-		animator.DuckLevel = Stance;
-		animator.IsGrounded = grounded;
-		animator.WithVelocity( pawn.Velocity );
-		// During a pivot the desired direction can reverse before the feet stop.
-		animator.WithWishVelocity( grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish );
-
 		// Relax the neck when the camera moves behind the character.
 		float relative = new Angles( 0, pawn.Aim.yaw - yaw, 0 ).Normal.yaw;
 		float follow = aiming ? 1 : Math.Clamp( (135 - Math.Abs( relative )) / 60, 0, 1 );
@@ -277,10 +280,17 @@ public sealed class CharacterPresentation : Component
 		lookYaw += (Math.Clamp( relative, -limit, limit ) * follow - lookYaw) * blend;
 		lookPitch += (Math.Clamp( pawn.Aim.pitch, -50, 50 ) * follow - lookPitch) * blend;
 		aimWeight += ((aiming ? 0.65f : 0) - aimWeight) * blend;
-		animator.AimAngle = new Angles( lookPitch, yaw + lookYaw, 0 );
-		animator.AimEyesWeight = 1;
-		animator.AimHeadWeight = 0.8f;
-		animator.AimBodyWeight = aimWeight;
+		if ( !body.UseAnimGraph || !body.Animation.IsValid ) return;
+
+		var parameters = body.Animation.Parameters;
+		parameters.Set( "move_rotationspeed", Math.Clamp( turnSpeed * 0.4f, -120, 120 ) );
+		parameters.Set( "duck", Stance );
+		parameters.Set( "b_grounded", grounded );
+		// During a pivot the desired direction can reverse before the feet stop.
+		var wish = grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish;
+		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
+		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
+		parameters.Set( "datapad_open", pawn.DatapadOpen && pawn.CanReadDatapad );
 	}
 
 	protected override void OnDestroy()

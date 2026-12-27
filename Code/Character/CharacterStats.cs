@@ -21,12 +21,12 @@ public sealed class CharacterStats : Component
 	bool bound, dirty, full;
 	double nextResync;
 
-	internal void Bind( Guid character, Connection peer, StatUpdateScheduler updates, LabSave saved )
+	internal void Bind( Guid character, Connection peer, StatUpdateScheduler updates, LabSave saved, bool restart )
 	{
 		if ( !CharacterLab.Authority ) return;
 		service = new( character, LabRules.ProfileForLab(), () => RealTime.NowDouble,
 			( request, write ) => CharacterLab.Authority && !request.Admin && request.Actor == "lab" );
-		if ( saved != null ) service.Load( saved.Stats, false, DateTime.UtcNow );
+		if ( saved != null ) service.Load( saved.Stats, restart, DateTime.UtcNow );
 		Simulation = new( service, new(), saved );
 		scheduler = updates;
 		scheduler.Register( service );

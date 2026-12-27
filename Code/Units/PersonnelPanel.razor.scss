@@ -1,0 +1,104 @@
+PersonnelPanel {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(3, 8, 13, 0.78);
+	align-items: center;
+	justify-content: center;
+	pointer-events: all;
+	color: #e6f4ff;
+	font-family: Roboto;
+	font-size: 18px;
+	.terminal {
+		position: relative;
+		width: 1584px;
+		height: 940px;
+		flex-shrink: 0;
+		background-color: #050e16;
+		border: 2px solid #526574;
+		border-radius: 20px;
+		box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+	}
+	.desk {
+		position: absolute;
+		left: 112px;
+		top: 14px;
+		width: 1454px;
+		height: 908px;
+		flex-direction: column;
+		padding: 24px;
+		background-color: #071421;
+		border: 1px solid #396178;
+	}
+	.brand, .caption { color: #85dcff; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
+	.caption { margin-top: 20px; }
+	.heading { font-size: 36px; font-weight: bold; margin-top: 14px; }
+	.sub { color: #b7cfdf; margin-top: 5px; }
+	.bar, .row { align-items: center; gap: 10px; flex-shrink: 0; }
+	.wrap { flex-wrap: wrap; }
+	.space { flex-grow: 1; }
+	.tabs { margin-top: 24px; border-bottom: 1px solid #3c6177; padding-bottom: 14px; }
+	.body { flex-direction: column; flex-grow: 1; overflow-y: scroll; margin: 20px 0; gap: 14px; }
+	.body > * { flex-shrink: 0; }
+	.row { background-color: #13293a; padding: 14px; }
+	.field { width: 23%; }
+	.number { color: #88d9ff; width: 14%; }
+	button { align-items: center; justify-content: center; background-color: #1b364c; padding: 11px 13px; cursor: pointer; font-weight: bold; flex-shrink: 0; }
+	button.active, button.primary { color: #081c2c; background-color: #80deff; }
+	button:hover, button:focus { background-color: #d7f6ff; color: #071a26; }
+	TextEntry { padding: 13px; background-color: #06121e; color: white; border: 1px solid #385569; }
+	.foot { padding-top: 16px; border-top: 1px solid #385569; min-height: 60px; color: #addfff; }
+	.foot label { max-width: 65%; }
+
+	.rail, .apps, .profile, .inbox { position: absolute; }
+	.rail {
+		left: 14px;
+		top: 14px;
+		width: 86px;
+		height: 908px;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		padding: 7px;
+		background-color: #091b26;
+	}
+	.nav { width: 72px; height: 74px; flex-direction: column; color: #a4dcef; font-size: 15px; }
+	icon { font-family: Material Icons; font-size: 42px; }
+	.clock { font-size: 24px; font-weight: bold; color: #a4dcef; }
+	.apps, .profile, .inbox { left: 112px; width: 1454px; }
+	.profile, .inbox {
+		flex-direction: column;
+		padding: 30px 38px;
+		border: 1px solid #315368;
+		background-color: #0a1a26;
+		overflow: hidden;
+	}
+	.profile {
+		top: 14px;
+		height: 230px;
+		justify-content: center;
+		border-left: 6px solid #76dcff;
+		font-size: 23px;
+		color: #aacadd;
+		gap: 5px;
+	}
+	.name { font-weight: bold; color: white; font-size: 40px; white-space: nowrap; }
+	.apps { top: 260px; height: 294px; gap: 18px; }
+	.tile {
+		flex-grow: 1;
+		width: 30%;
+		flex-direction: column;
+		background-color: #10293b;
+		border: 1px solid #375f76;
+		border-radius: 8px;
+	}
+	.tile icon { font-size: 78px; color: #81d8ff; margin-bottom: 24px; }
+	.tile:hover, .nav:hover, .inbox:hover { background-color: #16415b; color: white; border-color: #70d6ff; }
+	.title { font-size: 29px; }
+	.detail { font-weight: normal; font-size: 20px; color: #b1cfdf; margin-top: 9px; }
+	.inbox { top: 570px; height: 352px; cursor: pointer; }
+	.inbox .bar { color: #aedffc; font-size: 25px; font-weight: bold; margin-bottom: 16px; }
+	.inbox icon { font-size: 35px; }
+	.empty { color: #91b6cb; margin: auto; font-size: 23px; }
+	.entry { padding: 14px; height: 64px; overflow: hidden; border-left: 3px solid #ffa04e; background-color: #122e40; margin-bottom: 6px; }
+}

@@ -28,6 +28,6 @@
     "PerMapRanking": false,
     "LeaderboardType": "None",
     "CsProjName": "",
-    "StartupScene": "scenes/clone_equipment_showcase.scene"
+    "StartupScene": "scenes/character_lab.scene"
   }
 }

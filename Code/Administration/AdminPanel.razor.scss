@@ -1,0 +1,38 @@
+﻿AdminPanel {
+	position: absolute;
+	inset: 0;
+	justify-content: center;
+	align-items: center;
+	font-family: Roboto;
+	color: #edf2f7;
+	font-size: 17px;
+
+	.marker { position: absolute; transform: translate(-50%, -100%); background-color: #102535ee; padding: 4px 8px; border-radius: 4px; color: #85ffdb; pointer-events: none; }
+	.ticket { flex-shrink: 0; flex-direction: column; padding: 12px; gap: 7px; background-color: #192b3d; border-radius: 8px; }
+	.card {
+		width: 660px;
+		max-height: 92%;
+		overflow-y: scroll;
+		pointer-events: all;
+		flex-direction: column;
+		padding: 24px;
+		gap: 12px;
+		background-color: #111b26;
+		border: 1px solid #405265;
+		border-radius: 12px;
+	}
+	.line, .roles { align-items: center; gap: 8px; flex-shrink: 0; }
+	.line { justify-content: space-between; }
+	.roles { flex-wrap: wrap; }
+	.identity { flex-direction: column; flex-grow: 1; flex-shrink: 1; overflow: hidden; }
+	.identity label { white-space: nowrap; text-overflow: ellipsis; }
+	.title { font-size: 23px; font-weight: bold; }
+	.status { color: #8edbc7; }
+	.row { white-space: normal; color: #d7e3ed; flex-shrink: 0; }
+	button, textentry { padding: 10px 14px; border-radius: 5px; background-color: #283c51; }
+	textentry { background-color: #09121c; flex-grow: 1; min-height: 42px; }
+	button { cursor: pointer; }
+	button.danger { background-color: #783445; }
+	button.confirm { background-color: #167064; }
+	button:hover { background-color: #37668a; }
+}

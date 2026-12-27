@@ -1,0 +1,115 @@
+{
+  "RootObject": {
+    "__guid": "9624361d-27f0-4829-809f-eef9ca63b842",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Datapad",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "__guid": "49d1dcff-925d-41ef-9513-adefaaefc62a",
+        "__enabled": true,
+        "Flags": 0,
+        "BodyGroups": 18446744073709551615,
+        "CreateAttachments": false,
+        "LightmapOffset": null,
+        "LodOverride": null,
+        "MaterialGroup": null,
+        "MaterialOverride": null,
+        "Materials": null,
+        "Model": {
+          "Id": "a35119a9-f351-48ca-b910-4f188ff4d972",
+          "Path": "models/items/datapad/datapad.vmdl"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "RenderOptions": {
+          "GameLayer": true,
+          "OverlayLayer": false,
+          "BloomLayer": false,
+          "AfterUILayer": false
+        },
+        "RenderType": "On",
+        "Tint": "1,1,1,1"
+      },
+      {
+        "__type": "Roleplay.DatapadGrip",
+        "__guid": "0d4debd5-d221-416b-921e-954ccf9efb79",
+        "__enabled": true,
+        "Flags": 0,
+        "HoldPosition": "18,0,48",
+        "HoldAngles": "-35,180,0"
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "ce427a7d-3319-4861-8483-06d7923913e8",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "LeftGrip",
+        "Position": "0,-5.91,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [],
+        "Children": []
+      },
+      {
+        "__guid": "312608a1-14ee-4ad7-a189-86d1272f4de3",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "RightGrip",
+        "Position": "0,5.91,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [],
+        "Children": []
+      },
+      {
+        "__guid": "58d9a180-7e16-4eca-bb01-2cbfff8d41bb",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Display",
+        "Position": "0.52,-0.97,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [],
+        "Children": []
+      }
+    ]
+  }
+}

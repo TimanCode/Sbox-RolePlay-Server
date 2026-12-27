@@ -1,4 +1,5 @@
 using System;
+using Roleplay;
 
 namespace CloneWars.Equipment;
 
@@ -21,7 +22,7 @@ public enum CloneAnimTestPreset
 }
 
 /// <summary>
-/// Drives s&amp;box human.vanmgrph animations on a Clone Trooper SkinnedModelRenderer
+/// Drives s&amp;box human.ag animations on a Clone Trooper SkinnedModelRenderer
 /// (both in Editor and Play mode) and ensures every child armor/attachment
 /// SkinnedModelRenderer has BoneMergeTarget bound to the animated character body.
 /// </summary>
@@ -79,7 +80,7 @@ public sealed class CloneAnimationTester : Component, Component.ExecuteInEditor
 		if ( !_body.IsValid() )
 			return;
 
-		_body.UseAnimGraph = true;
+		HumanAnimation.Bind( _body );
 		// Hide the underlying naked citizen_human skin mesh (same as ClothingContainer HideBody)
 		// while keeping the skeleton & AnimGraph active for all BoneMerge armor children.
 		_body.SetBodyGroup( "head", 1 );
@@ -128,124 +129,53 @@ public sealed class CloneAnimationTester : Component, Component.ExecuteInEditor
 
 	private static void ApplyAnimParams( SkinnedModelRenderer body, CloneAnimTestPreset preset, float t )
 	{
-		// Reset defaults every frame so preset transitions stay crisp
-		body.Set( "b_grounded", true );
-		body.Set( "b_noclip", false );
-		body.Set( "b_climb", false );
-		body.Set( "b_jump", false );
-		body.Set( "duck", 0.0f );
-		body.Set( "sit", 0 );
-		body.Set( "holdtype", 0 );
-		body.Set( "move_x", 0.0f );
-		body.Set( "move_y", 0.0f );
-		body.Set( "move_z", 0.0f );
-		body.Set( "move_groundspeed", 0.0f );
-		body.Set( "wish_x", 0.0f );
-		body.Set( "wish_y", 0.0f );
-		body.Set( "wish_groundspeed", 0.0f );
-		body.Set( "aim_body_pitch", 0.0f );
-		body.Set( "aim_body", new Vector3( 100f, 0f, 0f ) );
-		body.Set( "aim_head", new Vector3( 100f, 0f, 0f ) );
-		body.Set( "aim_eyes", new Vector3( 100f, 0f, 0f ) );
-
-		switch ( preset )
+		if ( !body.Animation.IsValid ) return;
+		var parameters = body.Animation.Parameters;
+		bool climbing = preset == CloneAnimTestPreset.Climb;
+		bool jumping = preset == CloneAnimTestPreset.JumpLoop;
+		float speed = preset switch
 		{
-			case CloneAnimTestPreset.Idle:
-				break;
+			CloneAnimTestPreset.Walk => 110,
+			CloneAnimTestPreset.Run => 220,
+			CloneAnimTestPreset.Sprint => 340,
+			CloneAnimTestPreset.CrouchWalk => 95,
+			CloneAnimTestPreset.JumpLoop => 200,
+			_ => 0
+		};
+		float vertical = climbing ? 85 : jumping ? MathF.Sin( t * 4 ) * 120 : 0;
+		var velocity = new Vector3( speed, 0, vertical );
+		HumanAnimation.Motion( parameters, Rotation.Identity, velocity, velocity );
+		parameters.Set( "b_grounded", !climbing && !jumping );
+		parameters.Set( "b_climb", climbing );
+		parameters.Set( "b_jump", jumping );
+		parameters.Set( "b_noclip", false );
+		parameters.Set( "duck", preset switch
+		{
+			CloneAnimTestPreset.CrouchIdle or CloneAnimTestPreset.CrouchWalk => 1f,
+			CloneAnimTestPreset.LeanAndLook => 0.55f,
+			_ => 0f
+		} );
+		parameters.Set( "holdtype", preset switch
+		{
+			CloneAnimTestPreset.PistolAim => "pistol",
+			CloneAnimTestPreset.Sprint or CloneAnimTestPreset.CrouchIdle or
+				CloneAnimTestPreset.CrouchWalk or CloneAnimTestPreset.RifleAimAndLook => "rifle",
+			_ => "none"
+		} );
+		parameters.Set( "sit", preset switch
+		{
+			CloneAnimTestPreset.SitChair => "sitting_01",
+			CloneAnimTestPreset.SitGround => "sitting_ground_01",
+			_ => "not_sitting"
+		} );
 
-			case CloneAnimTestPreset.Walk:
-				body.Set( "move_x", 110f );
-				body.Set( "wish_x", 110f );
-				body.Set( "move_groundspeed", 110f );
-				body.Set( "wish_groundspeed", 110f );
-				break;
-
-			case CloneAnimTestPreset.Run:
-				body.Set( "move_x", 220f );
-				body.Set( "wish_x", 220f );
-				body.Set( "move_groundspeed", 220f );
-				body.Set( "wish_groundspeed", 220f );
-				break;
-
-			case CloneAnimTestPreset.Sprint:
-				body.Set( "move_x", 340f );
-				body.Set( "wish_x", 340f );
-				body.Set( "move_groundspeed", 340f );
-				body.Set( "wish_groundspeed", 340f );
-				body.Set( "holdtype", 2 );
-				break;
-
-			case CloneAnimTestPreset.CrouchIdle:
-				body.Set( "duck", 1.0f );
-				body.Set( "holdtype", 2 );
-				break;
-
-			case CloneAnimTestPreset.CrouchWalk:
-				body.Set( "duck", 1.0f );
-				body.Set( "holdtype", 2 );
-				body.Set( "move_x", 95f );
-				body.Set( "wish_x", 95f );
-				body.Set( "move_groundspeed", 95f );
-				body.Set( "wish_groundspeed", 95f );
-				break;
-
-			case CloneAnimTestPreset.RifleAimAndLook:
-			{
-				float yaw = MathF.Sin( t * 1.8f ) * 65f;
-				float pitch = MathF.Cos( t * 1.3f ) * 35f;
-				var look = new Vector3( 100f, yaw, pitch );
-				body.Set( "holdtype", 2 );
-				body.Set( "aim_body", look );
-				body.Set( "aim_head", look );
-				body.Set( "aim_eyes", look );
-				body.Set( "aim_body_pitch", pitch * 0.6f );
-				break;
-			}
-
-			case CloneAnimTestPreset.PistolAim:
-			{
-				float yaw = MathF.Sin( t * 2.2f ) * 55f;
-				var look = new Vector3( 100f, yaw, 10f );
-				body.Set( "holdtype", 1 );
-				body.Set( "aim_body", look );
-				body.Set( "aim_head", look );
-				break;
-			}
-
-			case CloneAnimTestPreset.LeanAndLook:
-			{
-				// Extreme forward pitch/lean + sweeping head look (reproduces backpack/rangefinder lean test)
-				float pitch = -55f + MathF.Sin( t * 1.6f ) * 25f;
-				float yaw = MathF.Sin( t * 1.2f ) * 75f;
-				var look = new Vector3( 80f, yaw, pitch );
-				body.Set( "duck", 0.55f );
-				body.Set( "aim_body_pitch", -45f );
-				body.Set( "aim_body", look );
-				body.Set( "aim_head", look );
-				break;
-			}
-
-			case CloneAnimTestPreset.SitChair:
-				body.Set( "sit", 1 );
-				break;
-
-			case CloneAnimTestPreset.SitGround:
-				body.Set( "sit", 4 );
-				break;
-
-			case CloneAnimTestPreset.Climb:
-				body.Set( "b_grounded", false );
-				body.Set( "b_climb", true );
-				body.Set( "move_z", 85f );
-				body.Set( "wish_z", 85f );
-				break;
-
-			case CloneAnimTestPreset.JumpLoop:
-				body.Set( "b_grounded", false );
-				body.Set( "b_jump", true );
-				body.Set( "move_x", 200f );
-				body.Set( "move_z", MathF.Sin( t * 4.0f ) * 120f );
-				break;
-		}
+		(float yaw, float pitch) = preset switch
+		{
+			CloneAnimTestPreset.RifleAimAndLook => (MathF.Sin( t * 1.8f ) * 65, MathF.Cos( t * 1.3f ) * 35),
+			CloneAnimTestPreset.PistolAim => (MathF.Sin( t * 2.2f ) * 55, -10f),
+			CloneAnimTestPreset.LeanAndLook => (MathF.Sin( t * 1.2f ) * 75, -55f + MathF.Sin( t * 1.6f ) * 25),
+			_ => (0f, 0f)
+		};
+		HumanAnimation.Look( parameters, yaw, pitch, 1, 1 );
 	}
 }

@@ -12,6 +12,7 @@ internal sealed class Physiology
 	readonly LabRules rules;
 	readonly HashSet<Guid> events;
 	internal Condition Body { get; private set; }
+	internal Func<bool> Protected;
 	internal bool Vacuum { get; private set; }
 	internal bool Sealed { get; private set; }
 
@@ -56,11 +57,16 @@ internal sealed class Physiology
 				if ( c.Kind == ActionKind.Adjust && c.Stat == stat ) n += c.Amount;
 			return Math.Clamp( n, 0, 100 );
 		}
+		if ( Body.Alive && Protected?.Invoke() == true )
+		{
+			changes.RemoveAll( c => c.Stat == Health && c.Amount < 0 );
+			fatal = false;
+		}
 		double hp = Predicted( Health ), blood = Predicted( BloodLoss ), air = Predicted( Oxygen );
 		if ( fatal || next.Down && next.Vitality <= 0 )
 			next = next with { Stage = Transition.Dead, Episode = Guid.NewGuid(), Wait = rules.RespawnWait,
 				Stable = false, Vitality = 0, Unconscious = true, Help = false };
-		else if ( next.Alive && (hp <= 0 || Critical( blood, air )) )
+		else if ( next.Alive && Protected?.Invoke() != true && (hp <= 0 || Critical( blood, air )) )
 			next = next with { Stage = Transition.Incapacitated, Vitality = 100, Episode = Guid.NewGuid() };
 		if ( next.Down )
 			next = next with { Unconscious = next.Vitality <= 35 || blood >= 60 || air <= 5,
@@ -158,6 +164,7 @@ internal sealed class Physiology
 		{
 			case LabAction.Hit:
 			case LabAction.Fatal:
+				if ( Protected?.Invoke() == true ) return false;
 				var plate = b.Plates.FirstOrDefault( p => p.Site == site && p.Worn );
 				double absorbed = Math.Min( amount * 0.5, plate?.Durability ?? 0 );
 				double damage = amount - absorbed;
