@@ -40,7 +40,7 @@ var shots = new (string id, Roleplay.CloneWeapon weapon, string focus, int yaw, 
     ("35_Rifle", Roleplay.CloneWeapon.DC15A, "R", -48, -12, 12, 0),
     ("36_Pistol", Roleplay.CloneWeapon.DC17, "R", -48, -12, 12, 0),
     ("37_Idle", Roleplay.CloneWeapon.None, "RestL", 56, -4, 14, 0),
-    ("38_Injector", Roleplay.CloneWeapon.BactaInjector, "Full", -45, 6, 42, 0),
+    ("38_Injector", Roleplay.CloneWeapon.BactaInjector, "Hands", -7, 15, 15, 0),
     ("39_Rifle", Roleplay.CloneWeapon.DC15A, "L", -48, -17, 12, 0),
     ("40_Pistol", Roleplay.CloneWeapon.DC17, "R", 48, -12, 12, 0)
 };
@@ -101,6 +101,8 @@ foreach ( var shot in shots )
 		{
 			"R" => entry.SocketWorld( tester.Rig.Weapon.Model, anchor, "grip" ),
 			"L" => tester.Rig.SupportTarget,
+			"Hands" => (sm.GetBoneWorldTransform( "finger_middle_0_R" ).Position +
+				sm.GetBoneWorldTransform( "finger_middle_0_L" ).Position) * .5f,
 			"RestR" => sm.GetBoneWorldTransform( "finger_middle_0_R" ).Position,
 			"RestL" => sm.GetBoneWorldTransform( "finger_middle_0_L" ).Position,
 			"Tool" => anchor.PointToWorld( tester.Rig.Weapon.Model.Bounds.Center ),

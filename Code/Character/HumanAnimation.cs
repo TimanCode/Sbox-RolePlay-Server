@@ -14,6 +14,7 @@ internal static class HumanAnimation
 		p.Set( "b_wide_stock", weapon is CloneWeapon.DC15X or CloneWeapon.WestarM5 or CloneWeapon.DC17m );
 		p.Set( "b_bandage", weapon == CloneWeapon.BactaBandage );
 		p.Set( "b_spray", weapon == CloneWeapon.BactaSpray );
+		p.Set( "b_injector", weapon == CloneWeapon.BactaInjector );
 		p.Set( "combat_look", weapon != CloneWeapon.None && !pad ? lookWeight : 0f );
 		p.Set( "b_fire", fire && !pad );
 		p.Set( "b_reload", reload && !pad );

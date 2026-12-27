@@ -75,11 +75,11 @@ try
 	var shell = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "l501_chest" );
 	Check( shell.Model.Bones.AllBones.Count( b => b.Name.StartsWith( "finger_" ) ) >= 30, "articulated gloves" );
 	Check( classes.Length == 8 && Roleplay.CloneWeaponCatalog.All.Count == 17, "catalog" );
-	foreach ( var kind in classes.Skip( 1 ).Concat( new[] { "bandage", "spray" } ) )
+	foreach ( var kind in classes.Skip( 1 ).Concat( new[] { "bandage", "spray", "injector" } ) )
 	{
 		string[] actions = kind switch
 		{
-			"tool" or "bandage" or "spray" => ["idle", "use"],
+			"tool" or "bandage" or "spray" or "injector" => ["idle", "use"],
 			"rifle" => ["idle", "aim", "fire", "aim_fire", "aim_wide", "aim_wide_fire", "aim_carbine", "aim_carbine_fire", "reload"],
 			"throw" => ["idle", "toss"],
 			_ => ["idle", "aim", "fire", "aim_fire", "reload"]
@@ -140,6 +140,7 @@ try
 		{
 			Roleplay.CloneWeapon.BactaBandage => "bandage",
 			Roleplay.CloneWeapon.BactaSpray => "spray",
+			Roleplay.CloneWeapon.BactaInjector => "injector",
 			_ => entry.HoldType
 		};
 		bool wide = entry.Id is Roleplay.CloneWeapon.DC15X or Roleplay.CloneWeapon.WestarM5 or Roleplay.CloneWeapon.DC17m;

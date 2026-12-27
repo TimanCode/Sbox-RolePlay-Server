@@ -28,7 +28,7 @@ public static class CloneWeaponCatalog
 		{
 			CloneWeapon.BactaBandage => Rotation.From( 0, -90, 180 ),
 			CloneWeapon.BactaSpray => Rotation.From( 0, -89, 90 ),
-			CloneWeapon.BactaInjector => Rotation.From( 0, 90, 180 ),
+			CloneWeapon.BactaInjector => Rotation.From( -2, 77.4f, 171.2f ),
 			_ => Hold switch
 			{
 				CloneHold.Rifle => Rotation.From( 3, 10, 90 ),
@@ -43,7 +43,7 @@ public static class CloneWeaponCatalog
 		// In hand space X runs down the metacarpals and -Z points into the right palm.
 		public Vector3 PalmCenter( bool left ) => Id switch
 		{
-			CloneWeapon.BactaInjector => new( 3.78f, 0, -1.36f ),
+			CloneWeapon.BactaInjector => new( 4.01f, 0, -1.94f ),
 			CloneWeapon.BactaBandage => new( 4.25f, 0, -1.45f ),
 			CloneWeapon.BactaSpray => new( 4.87f, 0, -1.61f ),
 			CloneWeapon.Z6 => new( 3.65f, -.43f, -1.54f ),

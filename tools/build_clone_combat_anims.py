@@ -200,6 +200,9 @@ def key(t, *keys):
 
 
 def pose(kind, action, t):
+    injector = kind == "injector"
+    if injector:
+        kind = "tool"
     ads = action.startswith("aim")
     wide_stock = action.startswith("aim_wide")
     carbine = action.startswith("aim_carbine")
@@ -479,7 +482,11 @@ def pose(kind, action, t):
             base = "finger_" + digit + "_"
             if digit != "thumb":
                 meta = bone(base + "meta")
-                if digit == "pinky" and kind in ("bandage", "spray"):
+                if injector and grasp and digit == "pinky":
+                    solve(meta, local=rot(-1, -22, 6))
+                elif injector and grasp and digit == "ring":
+                    solve(meta, local=rot(0, -16, 10))
+                elif digit == "pinky" and kind in ("bandage", "spray"):
                     solve(meta, local=rot(0, -22, -sign * 6))
                 else:
                     solve(meta)
@@ -503,6 +510,16 @@ def pose(kind, action, t):
                 bends = (49, 53, 32)
             if kind == "heavy_hip" and not grasp and digit == "index":
                 bends = (64, 71, 38)
+            if injector and grasp:
+                # The narrow shaft passes diagonally across the palm. Calibrated
+                # with the skinned cadet and undersuit fingers in injector space.
+                bends, spread, twist = {
+                    "index": ((32, 53, 41), -7, 3),
+                    "middle": ((37, 69, 43), 1, -3),
+                    "ring": ((29, 61, 42), 10, -14),
+                    "pinky": ((21, 60, 37), 16, -16),
+                    "thumb": ((34, 19, 18), 21, -114),
+                }[digit]
             if kind == "spray" and grasp:
                 bends = {"index": (3, 32, 44), "middle": (4, 49, 52), "ring": (0, 34, 41),
                          "pinky": (-3, 21, 24), "thumb": (-7, 8, 11)}[digit]
@@ -527,11 +544,11 @@ def pose(kind, action, t):
 
 def clips():
     OUT.mkdir(parents=True, exist_ok=True)
-    for kind in [*STANCES, "bandage", "spray"]:
+    for kind in [*STANCES, "bandage", "spray", "injector"]:
         actions = {"idle": 90, "aim": 90, "fire": 8, "aim_fire": 8, "reload": 45}
         if kind == "throw":
             actions = {"idle": 90, "toss": 24}
-        if kind in ("tool", "bandage", "spray"):
+        if kind in ("tool", "bandage", "spray", "injector"):
             actions = {"idle": 90, "use": 30}
         actions.update(walk=18, run=22)
         if kind == "heavy_hip":
@@ -562,6 +579,7 @@ def build_graph():
         ("b_aim", "datapad_open"),
         ("b_bandage", "datapad_open"),
         ("b_spray", "datapad_open"),
+        ("b_injector", "datapad_open"),
         ("b_carbine", "datapad_open"),
         ("b_wide_stock", "datapad_open"),
         ("move_groundspeed", "wish_groundspeed"),
@@ -697,8 +715,8 @@ def build_graph():
                 conduit.update(From=name, To="Off")
                 tr = conduit["Graph"]["nodes"][-1]
                 nodes = []
-                kind = next(k for k in [*STANCES, "bandage", "spray"] if clip.startswith(k + "_"))
-                if kind in ("bandage", "spray"):
+                kind = next(k for k in [*STANCES, "bandage", "spray", "injector"] if clip.startswith(k + "_"))
+                if kind in ("bandage", "spray", "injector"):
                     kind = "tool"
                 expire = ("!", ("&", ("=", "holdtype", kind), ("!", ("timer", timeout))))
                 tr.update(
@@ -741,12 +759,12 @@ def build_graph():
     none = ("=", "holdtype", "none")
     holds = [("Off", None, none, 0.16, 0)]
     actions = [("Off", None, none, 0.07, 0)]
-    for kind in [*STANCES, "bandage", "spray"]:
+    for kind in [*STANCES, "bandage", "spray", "injector"]:
         selected = ("=", "holdtype", kind)
-        special = {"throw": "toss", "tool": "use", "spray": "use", "bandage": "use"}.get(kind)
+        special = {"throw": "toss", "tool": "use", "spray": "use", "bandage": "use", "injector": "use"}.get(kind)
         if kind == "tool":
-            selected = ("&", selected, ("!", "b_spray"), ("!", "b_bandage"))
-        elif kind in ("spray", "bandage"):
+            selected = ("&", selected, ("!", "b_spray"), ("!", "b_bandage"), ("!", "b_injector"))
+        elif kind in ("spray", "bandage", "injector"):
             selected = ("&", ("=", "holdtype", "tool"), "b_" + kind)
         for aimed in [False] if special else [False, True]:
             choice = selected if special else ("&", selected, "b_aim" if aimed else ("!", "b_aim"))

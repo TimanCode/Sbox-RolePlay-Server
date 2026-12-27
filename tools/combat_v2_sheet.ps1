@@ -12,7 +12,7 @@ $labels=@(
     'Z-6   /   Lower   0.80 s','Z-6   /   Plant   1.40 s','Z-6   /   Seat cell   2.73 s','Z-6   /   Raise   3.83 s',
     'Bacta bandage   /   Cradle','Bacta spray   /   Grip','Z-6   /   Remove cell   1.90 s','Z-6   /   Return   4.30 s',
     'Idle   /   Right','Bacta injector   /   Grip','DC-15A   /   Right','DC-17   /   Right',
-    'Idle   /   Left','Bacta injector   /   Carry','DC-15A   /   Left','DC-17   /   Left'
+    'Idle   /   Left','Bacta injector   /   Both hands','DC-15A   /   Left','DC-17   /   Left'
 )
 function Save-CombatSheet([string]$file,[int[]]$ids){
     $step=$Size+[int]($Size*.013)

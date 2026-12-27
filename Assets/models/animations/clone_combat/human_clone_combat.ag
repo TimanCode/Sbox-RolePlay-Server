@@ -5236,6 +5236,288 @@
             ],
             "Kind": "LayerData"
           }
+        },
+        {
+          "Name": "injector_idle",
+          "Type": "BlendTree",
+          "IsExitState": false,
+          "Events": [
+            {
+              "Id": "hold_injector_idle",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            }
+          ],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": true,
+          "TransitionOrder": [],
+          "Position": "1260,1920",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "AnimationClipNode",
+                "Identifier": "33a2ca98-081a-5cb8-861f-3f46d59f41a3",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "Loop": true,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "ff3afbaa-d105-5242-a585-d3b4cc73cb22",
+                    "Path": "models/animations/clone_combat/injector_idle.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "PoseResultNode",
+                "Identifier": "3a5e76b8-0e4c-5c7b-b53b-db1612705a68",
+                "Position": "400,0",
+                "HandleOffsets": {},
+                "Pose": {
+                  "Identifier": "33a2ca98-081a-5cb8-861f-3f46d59f41a3",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoneMaskNode",
+                "Identifier": "ffa67ca4-dbfc-53de-a9ce-d324110bb5c5",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "BoneName": "upper_body",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "StateLayerDataNode",
+                "Identifier": "491492f5-d650-5e84-a264-d0ed60c4fd6d",
+                "Position": "320,0",
+                "HandleOffsets": {},
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "ffa67ca4-dbfc-53de-a9ce-d324110bb5c5",
+                  "Output": "Mask"
+                }
+              }
+            ],
+            "Kind": "LayerData"
+          }
+        },
+        {
+          "Name": "injector_walk",
+          "Type": "BlendTree",
+          "IsExitState": false,
+          "Events": [
+            {
+              "Id": "hold_injector_walk",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            }
+          ],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": true,
+          "TransitionOrder": [],
+          "Position": "0,2160",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "AnimationClipNode",
+                "Identifier": "6b8ffb02-8e91-5f97-a21c-543b9a5e4cff",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "Loop": true,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "82d2c006-de46-5214-8f3a-6ae0c8df564f",
+                    "Path": "models/animations/clone_combat/injector_walk.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "PoseResultNode",
+                "Identifier": "bd60d00f-2c7b-56af-85f8-1e60b1bfa1c2",
+                "Position": "400,0",
+                "HandleOffsets": {},
+                "Pose": {
+                  "Identifier": "6b8ffb02-8e91-5f97-a21c-543b9a5e4cff",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoneMaskNode",
+                "Identifier": "13d8563d-26b3-5544-a09d-476619a7fc8c",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "BoneName": "weapon_move",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "StateLayerDataNode",
+                "Identifier": "c1664c89-0474-5c83-9a02-b058c91621a5",
+                "Position": "320,0",
+                "HandleOffsets": {},
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "13d8563d-26b3-5544-a09d-476619a7fc8c",
+                  "Output": "Mask"
+                }
+              }
+            ],
+            "Kind": "LayerData"
+          }
+        },
+        {
+          "Name": "injector_run",
+          "Type": "BlendTree",
+          "IsExitState": false,
+          "Events": [
+            {
+              "Id": "hold_injector_run",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            }
+          ],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": true,
+          "TransitionOrder": [],
+          "Position": "420,2160",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "AnimationClipNode",
+                "Identifier": "9a534997-54ef-5d0c-97d1-dab6225f050d",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "Loop": true,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "9ee4cb68-30a7-54d6-90cf-40b81847e0cd",
+                    "Path": "models/animations/clone_combat/injector_run.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "PoseResultNode",
+                "Identifier": "d0c48fe8-da37-55eb-bf7a-e0ca6f0f36b7",
+                "Position": "400,0",
+                "HandleOffsets": {},
+                "Pose": {
+                  "Identifier": "9a534997-54ef-5d0c-97d1-dab6225f050d",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoneMaskNode",
+                "Identifier": "abd62cb5-a497-5e90-aab7-676aca711d9a",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "BoneName": "weapon_move",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "StateLayerDataNode",
+                "Identifier": "9d2f92d5-ec97-5eca-a171-0b371c43428e",
+                "Position": "320,0",
+                "HandleOffsets": {},
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "abd62cb5-a497-5e90-aab7-676aca711d9a",
+                  "Output": "Mask"
+                }
+              }
+            ],
+            "Kind": "LayerData"
+          }
         }
       ],
       "Conduits": [],
@@ -8893,9 +9175,27 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "BoolParameterNode",
             "Identifier": "f118af45-bf99-5c06-8bb9-a5e37bc9a304",
             "Position": "1680,5720",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "8690b0e6-0865-54c5-9094-3699169e749b",
+            "Position": "1960,5720",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "f118af45-bf99-5c06-8bb9-a5e37bc9a304",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "9c277f77-ea90-5b9f-b38b-600496095aca",
+            "Position": "2240,5720",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -8915,24 +9215,30 @@
                   "Identifier": "442b702b-ed72-5b37-833f-c0a0dc09d39b",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "8690b0e6-0865-54c5-9094-3699169e749b",
+                  "Output": "Result"
+                }
               }
             ]
           },
           {
             "_class": "FloatParameterNode",
-            "Identifier": "8690b0e6-0865-54c5-9094-3699169e749b",
-            "Position": "1960,5720",
+            "Identifier": "4c82cc08-8eb5-5e1e-ae91-89e03bb63cfb",
+            "Position": "2520,5720",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
           },
           {
             "_class": "FloatComparisonNode",
-            "Identifier": "9c277f77-ea90-5b9f-b38b-600496095aca",
-            "Position": "2240,5720",
+            "Identifier": "7a83768c-a9bf-5b58-9a1c-f74b70e725e3",
+            "Position": "2800,5720",
             "HandleOffsets": {},
             "Value": {
-              "Identifier": "8690b0e6-0865-54c5-9094-3699169e749b",
+              "Identifier": "4c82cc08-8eb5-5e1e-ae91-89e03bb63cfb",
               "Output": "Value"
             },
             "Comparand": {
@@ -8945,19 +9251,19 @@
           },
           {
             "_class": "AndNode",
-            "Identifier": "4c82cc08-8eb5-5e1e-ae91-89e03bb63cfb",
-            "Position": "2520,5720",
+            "Identifier": "233ad3cc-df6d-53a6-affb-1dc915cee6b6",
+            "Position": "3080,5720",
             "HandleOffsets": {},
             "Conditions": [
               {
                 "Input": {
-                  "Identifier": "f118af45-bf99-5c06-8bb9-a5e37bc9a304",
+                  "Identifier": "9c277f77-ea90-5b9f-b38b-600496095aca",
                   "Output": "Result"
                 }
               },
               {
                 "Input": {
-                  "Identifier": "9c277f77-ea90-5b9f-b38b-600496095aca",
+                  "Identifier": "7a83768c-a9bf-5b58-9a1c-f74b70e725e3",
                   "Output": "Result"
                 }
               }
@@ -8967,7 +9273,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "tool_idle",
             "Condition": {
-              "Identifier": "4c82cc08-8eb5-5e1e-ae91-89e03bb63cfb",
+              "Identifier": "233ad3cc-df6d-53a6-affb-1dc915cee6b6",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -9058,9 +9364,27 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "BoolParameterNode",
             "Identifier": "4d886f2d-a103-56ab-8a0e-2e0c148a83ed",
             "Position": "1680,5940",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "ca4572bd-8588-5d5b-be00-4dcb599f7bc6",
+            "Position": "1960,5940",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "4d886f2d-a103-56ab-8a0e-2e0c148a83ed",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "4cd867c6-3407-502c-b374-d2af6396d029",
+            "Position": "2240,5940",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -9080,24 +9404,30 @@
                   "Identifier": "8686f7ec-abfd-5dc8-85cb-9f78358fddb6",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "ca4572bd-8588-5d5b-be00-4dcb599f7bc6",
+                  "Output": "Result"
+                }
               }
             ]
           },
           {
             "_class": "FloatParameterNode",
-            "Identifier": "ca4572bd-8588-5d5b-be00-4dcb599f7bc6",
-            "Position": "1960,5940",
+            "Identifier": "4cc20371-bfcf-59f8-9ba9-4ee4bea64563",
+            "Position": "2520,5940",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
           },
           {
             "_class": "FloatComparisonNode",
-            "Identifier": "4cd867c6-3407-502c-b374-d2af6396d029",
-            "Position": "2240,5940",
+            "Identifier": "e2f14762-ddfa-5512-95f8-7dd0fab2bb9d",
+            "Position": "2800,5940",
             "HandleOffsets": {},
             "Value": {
-              "Identifier": "ca4572bd-8588-5d5b-be00-4dcb599f7bc6",
+              "Identifier": "4cc20371-bfcf-59f8-9ba9-4ee4bea64563",
               "Output": "Value"
             },
             "Comparand": {
@@ -9110,29 +9440,29 @@
           },
           {
             "_class": "NotNode",
-            "Identifier": "4cc20371-bfcf-59f8-9ba9-4ee4bea64563",
-            "Position": "2520,5940",
+            "Identifier": "5322d6c0-a8c9-59e9-a460-d7e587290245",
+            "Position": "3080,5940",
             "HandleOffsets": {},
             "Value": {
-              "Identifier": "4cd867c6-3407-502c-b374-d2af6396d029",
+              "Identifier": "e2f14762-ddfa-5512-95f8-7dd0fab2bb9d",
               "Output": "Result"
             }
           },
           {
             "_class": "FloatParameterNode",
-            "Identifier": "e2f14762-ddfa-5512-95f8-7dd0fab2bb9d",
-            "Position": "2800,5940",
+            "Identifier": "1b906d50-1b77-591a-a799-780dea7dd625",
+            "Position": "3360,5940",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
           },
           {
             "_class": "FloatComparisonNode",
-            "Identifier": "5322d6c0-a8c9-59e9-a460-d7e587290245",
-            "Position": "3080,5940",
+            "Identifier": "ad8983a6-54a6-5242-80a0-c23702b864b7",
+            "Position": "3640,5940",
             "HandleOffsets": {},
             "Value": {
-              "Identifier": "e2f14762-ddfa-5512-95f8-7dd0fab2bb9d",
+              "Identifier": "1b906d50-1b77-591a-a799-780dea7dd625",
               "Output": "Value"
             },
             "Comparand": {
@@ -9145,19 +9475,19 @@
           },
           {
             "_class": "AndNode",
-            "Identifier": "1b906d50-1b77-591a-a799-780dea7dd625",
-            "Position": "3360,5940",
+            "Identifier": "cb9246a4-7999-5b68-bd43-937fcf670530",
+            "Position": "3920,5940",
             "HandleOffsets": {},
             "Conditions": [
               {
                 "Input": {
-                  "Identifier": "4cc20371-bfcf-59f8-9ba9-4ee4bea64563",
+                  "Identifier": "5322d6c0-a8c9-59e9-a460-d7e587290245",
                   "Output": "Result"
                 }
               },
               {
                 "Input": {
-                  "Identifier": "5322d6c0-a8c9-59e9-a460-d7e587290245",
+                  "Identifier": "ad8983a6-54a6-5242-80a0-c23702b864b7",
                   "Output": "Result"
                 }
               }
@@ -9165,19 +9495,19 @@
           },
           {
             "_class": "AndNode",
-            "Identifier": "ad8983a6-54a6-5242-80a0-c23702b864b7",
-            "Position": "3640,5940",
+            "Identifier": "15a23e92-b778-5d53-9aca-f9161a602f18",
+            "Position": "4200,5940",
             "HandleOffsets": {},
             "Conditions": [
               {
                 "Input": {
-                  "Identifier": "4d886f2d-a103-56ab-8a0e-2e0c148a83ed",
+                  "Identifier": "4cd867c6-3407-502c-b374-d2af6396d029",
                   "Output": "Result"
                 }
               },
               {
                 "Input": {
-                  "Identifier": "1b906d50-1b77-591a-a799-780dea7dd625",
+                  "Identifier": "cb9246a4-7999-5b68-bd43-937fcf670530",
                   "Output": "Result"
                 }
               }
@@ -9187,7 +9517,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "tool_walk",
             "Condition": {
-              "Identifier": "ad8983a6-54a6-5242-80a0-c23702b864b7",
+              "Identifier": "15a23e92-b778-5d53-9aca-f9161a602f18",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -9278,9 +9608,27 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "BoolParameterNode",
             "Identifier": "19181dde-2206-55dc-bebd-5ca7eb094ab0",
             "Position": "1680,6160",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "4159eaf5-4eb1-50c4-ac2c-884d1b9d0cd5",
+            "Position": "1960,6160",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "19181dde-2206-55dc-bebd-5ca7eb094ab0",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "36661e5e-7883-5a03-8f33-10dc94e57c73",
+            "Position": "2240,6160",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -9300,24 +9648,30 @@
                   "Identifier": "8c9ad29d-5957-59ca-a5b2-0d7604a3b08a",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "4159eaf5-4eb1-50c4-ac2c-884d1b9d0cd5",
+                  "Output": "Result"
+                }
               }
             ]
           },
           {
             "_class": "FloatParameterNode",
-            "Identifier": "4159eaf5-4eb1-50c4-ac2c-884d1b9d0cd5",
-            "Position": "1960,6160",
+            "Identifier": "ae525aba-4baf-5d8d-8ba5-e73175a5ab81",
+            "Position": "2520,6160",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
           },
           {
             "_class": "FloatComparisonNode",
-            "Identifier": "36661e5e-7883-5a03-8f33-10dc94e57c73",
-            "Position": "2240,6160",
+            "Identifier": "5421cdff-c08b-5152-8b0e-2a0a70434080",
+            "Position": "2800,6160",
             "HandleOffsets": {},
             "Value": {
-              "Identifier": "4159eaf5-4eb1-50c4-ac2c-884d1b9d0cd5",
+              "Identifier": "ae525aba-4baf-5d8d-8ba5-e73175a5ab81",
               "Output": "Value"
             },
             "Comparand": {
@@ -9330,29 +9684,29 @@
           },
           {
             "_class": "NotNode",
-            "Identifier": "ae525aba-4baf-5d8d-8ba5-e73175a5ab81",
-            "Position": "2520,6160",
+            "Identifier": "5d42389e-eb5e-5945-ae75-17a88725796f",
+            "Position": "3080,6160",
             "HandleOffsets": {},
             "Value": {
-              "Identifier": "36661e5e-7883-5a03-8f33-10dc94e57c73",
+              "Identifier": "5421cdff-c08b-5152-8b0e-2a0a70434080",
               "Output": "Result"
             }
           },
           {
             "_class": "AndNode",
-            "Identifier": "5421cdff-c08b-5152-8b0e-2a0a70434080",
-            "Position": "2800,6160",
+            "Identifier": "6746b1f5-2f41-5625-9938-ac0a8bc60b0d",
+            "Position": "3360,6160",
             "HandleOffsets": {},
             "Conditions": [
               {
                 "Input": {
-                  "Identifier": "19181dde-2206-55dc-bebd-5ca7eb094ab0",
+                  "Identifier": "36661e5e-7883-5a03-8f33-10dc94e57c73",
                   "Output": "Result"
                 }
               },
               {
                 "Input": {
-                  "Identifier": "ae525aba-4baf-5d8d-8ba5-e73175a5ab81",
+                  "Identifier": "5d42389e-eb5e-5945-ae75-17a88725796f",
                   "Output": "Result"
                 }
               }
@@ -9362,7 +9716,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "tool_run",
             "Condition": {
-              "Identifier": "5421cdff-c08b-5152-8b0e-2a0a70434080",
+              "Identifier": "6746b1f5-2f41-5625-9938-ac0a8bc60b0d",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -10309,6 +10663,464 @@
             "Identifier": "a5cebc1e-455a-5856-9953-1ac4894232b1",
             "Position": "2650,7480",
             "HandleOffsets": {}
+          },
+          {
+            "_class": "IDParameterNode",
+            "Identifier": "5b2fc7ce-349f-5579-86f3-bc447f5a1172",
+            "Position": "0,7700",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+            "ParameterName": "holdtype"
+          },
+          {
+            "_class": "IDComparisonNode",
+            "Identifier": "741453c9-c21d-55a1-9a4a-acf496d3b167",
+            "Position": "280,7700",
+            "HandleOffsets": {},
+            "Id": {
+              "Identifier": "5b2fc7ce-349f-5579-86f3-bc447f5a1172",
+              "Output": "Value"
+            },
+            "Comparison": "Matches",
+            "Ids": [
+              "tool"
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "b398630f-bd12-575c-b4b9-daa72c64d84c",
+            "Position": "560,7700",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "1c55d4d8-2080-5a0c-bdd6-5413fd12e8a4",
+            "Position": "840,7700",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "741453c9-c21d-55a1-9a4a-acf496d3b167",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "b398630f-bd12-575c-b4b9-daa72c64d84c",
+                  "Output": "Value"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "e0a825f6-3df0-51af-b5c7-ccca8ca7e373",
+            "Position": "1120,7700",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
+            "ParameterName": "move_groundspeed"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "ae98459e-934b-5b8c-81b5-a9fa198ad2c7",
+            "Position": "1400,7700",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "e0a825f6-3df0-51af-b5c7-ccca8ca7e373",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 12,
+            "Epsilon": 0
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "88a28854-1d80-5ffc-a51b-85ce1e0d7222",
+            "Position": "1680,7700",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "1c55d4d8-2080-5a0c-bdd6-5413fd12e8a4",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "ae98459e-934b-5b8c-81b5-a9fa198ad2c7",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "GlobalTransitionNode",
+            "StateName": "injector_idle",
+            "Condition": {
+              "Identifier": "88a28854-1d80-5ffc-a51b-85ce1e0d7222",
+              "Output": "Result"
+            },
+            "DurationOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TimeOffsetOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "StartBoneMask": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TargetSyncID": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TransitionName": "Transition",
+            "Duration": 0.16,
+            "TimeMatch": "None",
+            "TimeOffset": 0,
+            "BlendWeightEasing": "InOutCubic",
+            "RootMotionBlend": "Blend",
+            "ClampDurationToSource": false,
+            "CanBeForced": false,
+            "BoneMaskBlendInTimePercentage": 0.33,
+            "Identifier": "80fd6ea5-7696-5cde-be0b-6d5b9a4da129",
+            "Position": "2650,7700",
+            "HandleOffsets": {}
+          },
+          {
+            "_class": "IDParameterNode",
+            "Identifier": "cf2af177-b756-50af-816a-7a804d209080",
+            "Position": "0,7920",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+            "ParameterName": "holdtype"
+          },
+          {
+            "_class": "IDComparisonNode",
+            "Identifier": "1c3ea3c6-5812-550c-add5-a3fe5c43c69c",
+            "Position": "280,7920",
+            "HandleOffsets": {},
+            "Id": {
+              "Identifier": "cf2af177-b756-50af-816a-7a804d209080",
+              "Output": "Value"
+            },
+            "Comparison": "Matches",
+            "Ids": [
+              "tool"
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "5bb2c751-375e-56cc-abe1-8c9e43f0d748",
+            "Position": "560,7920",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "26655bfb-0a39-5d66-bd33-0bf7aebd51d4",
+            "Position": "840,7920",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "1c3ea3c6-5812-550c-add5-a3fe5c43c69c",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "5bb2c751-375e-56cc-abe1-8c9e43f0d748",
+                  "Output": "Value"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "a08e5716-c00a-572a-8e65-d04ae93e3cdb",
+            "Position": "1120,7920",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
+            "ParameterName": "move_groundspeed"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "7e889e1e-cf73-5445-89a1-03920766e827",
+            "Position": "1400,7920",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "a08e5716-c00a-572a-8e65-d04ae93e3cdb",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 12,
+            "Epsilon": 0
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "f34b570c-3e74-5200-a3dd-997968b328d3",
+            "Position": "1680,7920",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "7e889e1e-cf73-5445-89a1-03920766e827",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "916bc262-6916-5410-aa36-1a2d31f3d6fd",
+            "Position": "1960,7920",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
+            "ParameterName": "move_groundspeed"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "76fbe5bc-267b-58b7-b86d-53fecb01fee0",
+            "Position": "2240,7920",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "916bc262-6916-5410-aa36-1a2d31f3d6fd",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 155,
+            "Epsilon": 0
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "71be8b3c-d4d4-55c2-8777-35cd5f46b536",
+            "Position": "2520,7920",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "f34b570c-3e74-5200-a3dd-997968b328d3",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "76fbe5bc-267b-58b7-b86d-53fecb01fee0",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "6894539d-a4e9-56bf-be5a-9e1b85f95df5",
+            "Position": "2800,7920",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "26655bfb-0a39-5d66-bd33-0bf7aebd51d4",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "71be8b3c-d4d4-55c2-8777-35cd5f46b536",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "GlobalTransitionNode",
+            "StateName": "injector_walk",
+            "Condition": {
+              "Identifier": "6894539d-a4e9-56bf-be5a-9e1b85f95df5",
+              "Output": "Result"
+            },
+            "DurationOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TimeOffsetOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "StartBoneMask": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TargetSyncID": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TransitionName": "Transition",
+            "Duration": 0.16,
+            "TimeMatch": "None",
+            "TimeOffset": 0,
+            "BlendWeightEasing": "InOutCubic",
+            "RootMotionBlend": "Blend",
+            "ClampDurationToSource": false,
+            "CanBeForced": false,
+            "BoneMaskBlendInTimePercentage": 0.33,
+            "Identifier": "47a2152b-b020-5a26-86d6-4b511ec16223",
+            "Position": "2650,7920",
+            "HandleOffsets": {}
+          },
+          {
+            "_class": "IDParameterNode",
+            "Identifier": "3bba9166-ad5b-57fb-9d7f-82ab81a35b8c",
+            "Position": "0,8140",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+            "ParameterName": "holdtype"
+          },
+          {
+            "_class": "IDComparisonNode",
+            "Identifier": "d2db175b-2150-577d-a985-822db7aa38c6",
+            "Position": "280,8140",
+            "HandleOffsets": {},
+            "Id": {
+              "Identifier": "3bba9166-ad5b-57fb-9d7f-82ab81a35b8c",
+              "Output": "Value"
+            },
+            "Comparison": "Matches",
+            "Ids": [
+              "tool"
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "4a94bab5-5e88-54d9-a4e1-2c404d602dc3",
+            "Position": "560,8140",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "177e1426-68be-5273-af09-600dbddb33b7",
+            "Position": "840,8140",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "d2db175b-2150-577d-a985-822db7aa38c6",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "4a94bab5-5e88-54d9-a4e1-2c404d602dc3",
+                  "Output": "Value"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "e3cd9ec5-ceb9-524e-8c82-9a2e82441c09",
+            "Position": "1120,8140",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
+            "ParameterName": "move_groundspeed"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "7dacf965-965b-5414-b405-5889281a34d1",
+            "Position": "1400,8140",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "e3cd9ec5-ceb9-524e-8c82-9a2e82441c09",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 155,
+            "Epsilon": 0
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "7a8b7673-38dc-52a9-865d-5687e79eb10d",
+            "Position": "1680,8140",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "7dacf965-965b-5414-b405-5889281a34d1",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "f2eee147-f614-5c11-a6b2-bc36c9578f60",
+            "Position": "1960,8140",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "177e1426-68be-5273-af09-600dbddb33b7",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "7a8b7673-38dc-52a9-865d-5687e79eb10d",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "GlobalTransitionNode",
+            "StateName": "injector_run",
+            "Condition": {
+              "Identifier": "f2eee147-f614-5c11-a6b2-bc36c9578f60",
+              "Output": "Result"
+            },
+            "DurationOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TimeOffsetOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "StartBoneMask": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TargetSyncID": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TransitionName": "Transition",
+            "Duration": 0.16,
+            "TimeMatch": "None",
+            "TimeOffset": 0,
+            "BlendWeightEasing": "InOutCubic",
+            "RootMotionBlend": "Blend",
+            "ClampDurationToSource": false,
+            "CanBeForced": false,
+            "BoneMaskBlendInTimePercentage": 0.33,
+            "Identifier": "a9b2e774-a712-5392-aed9-1852b1b0c235",
+            "Position": "2650,8140",
+            "HandleOffsets": {}
           }
         ],
         "Kind": "GlobalTransitions"
@@ -10356,9 +11168,24 @@
               "bandage_run",
               "spray_idle",
               "spray_walk",
-              "spray_run"
+              "spray_run",
+              "injector_idle",
+              "injector_walk",
+              "injector_run"
             ],
             "Conditions": [
+              {
+                "Identifier": null,
+                "Output": null
+              },
+              {
+                "Identifier": null,
+                "Output": null
+              },
+              {
+                "Identifier": null,
+                "Output": null
+              },
               {
                 "Identifier": null,
                 "Output": null
@@ -12537,6 +13364,100 @@
                 },
                 "BoneMask": {
                   "Identifier": "f4c22ec8-a9f8-5c58-87eb-5825621e2850",
+                  "Output": "Mask"
+                }
+              }
+            ],
+            "Kind": "LayerData"
+          }
+        },
+        {
+          "Name": "injector_use",
+          "Type": "BlendTree",
+          "IsExitState": false,
+          "Events": [
+            {
+              "Id": "action_injector_use",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            }
+          ],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": true,
+          "TransitionOrder": [],
+          "Position": "840,1200",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "AnimationClipNode",
+                "Identifier": "a849f86c-4a0f-58b0-8c8f-bc8c43b35181",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "Loop": false,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "f975b447-8430-570d-b158-5e4d1c8e7be1",
+                    "Path": "models/animations/clone_combat/injector_use.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "PoseResultNode",
+                "Identifier": "d90ea296-cc13-5c78-b470-8d934c91f68d",
+                "Position": "400,0",
+                "HandleOffsets": {},
+                "Pose": {
+                  "Identifier": "a849f86c-4a0f-58b0-8c8f-bc8c43b35181",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoneMaskNode",
+                "Identifier": "dcbfbf14-1fb2-5271-a200-72612dd879e6",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "BoneName": "upper_body",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "StateLayerDataNode",
+                "Identifier": "07ae20e6-0997-5585-ac64-82af59436f6e",
+                "Position": "320,0",
+                "HandleOffsets": {},
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "dcbfbf14-1fb2-5271-a200-72612dd879e6",
                   "Output": "Mask"
                 }
               }
@@ -15065,6 +15986,126 @@
             ],
             "Kind": "TransitionConduit"
           }
+        },
+        {
+          "From": "injector_use",
+          "To": "Off",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "IDParameterNode",
+                "Identifier": "c38d6414-e7ca-502e-9106-bf654c581d88",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+                "ParameterName": "holdtype"
+              },
+              {
+                "_class": "IDComparisonNode",
+                "Identifier": "42a8a4df-7aa5-5a06-b0a6-9c7775995ec2",
+                "Position": "280,0",
+                "HandleOffsets": {},
+                "Id": {
+                  "Identifier": "c38d6414-e7ca-502e-9106-bf654c581d88",
+                  "Output": "Value"
+                },
+                "Comparison": "Matches",
+                "Ids": [
+                  "tool"
+                ]
+              },
+              {
+                "_class": "TimeConditionNode",
+                "Identifier": "353bde6e-93d3-5801-b963-189e2d5614ff",
+                "Position": "560,0",
+                "HandleOffsets": {},
+                "Type": "TimeInState",
+                "Operator": "GreaterThanEqual",
+                "Value": 0.91,
+                "ValueInput": {
+                  "Identifier": null,
+                  "Output": null
+                }
+              },
+              {
+                "_class": "NotNode",
+                "Identifier": "2ed7f635-bc8b-575c-aa9e-cc672d326b22",
+                "Position": "840,0",
+                "HandleOffsets": {},
+                "Value": {
+                  "Identifier": "353bde6e-93d3-5801-b963-189e2d5614ff",
+                  "Output": "Result"
+                }
+              },
+              {
+                "_class": "AndNode",
+                "Identifier": "607f25f1-6b51-5b1d-b0a5-8da60fd01230",
+                "Position": "1120,0",
+                "HandleOffsets": {},
+                "Conditions": [
+                  {
+                    "Input": {
+                      "Identifier": "42a8a4df-7aa5-5a06-b0a6-9c7775995ec2",
+                      "Output": "Result"
+                    }
+                  },
+                  {
+                    "Input": {
+                      "Identifier": "2ed7f635-bc8b-575c-aa9e-cc672d326b22",
+                      "Output": "Result"
+                    }
+                  }
+                ]
+              },
+              {
+                "_class": "NotNode",
+                "Identifier": "ca471773-be63-5413-8206-87f7212f5d99",
+                "Position": "1400,0",
+                "HandleOffsets": {},
+                "Value": {
+                  "Identifier": "607f25f1-6b51-5b1d-b0a5-8da60fd01230",
+                  "Output": "Result"
+                }
+              },
+              {
+                "_class": "TransitionNode",
+                "Condition": {
+                  "Identifier": "ca471773-be63-5413-8206-87f7212f5d99",
+                  "Output": "Result"
+                },
+                "DurationOverride": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TimeOffsetOverride": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "StartBoneMask": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TargetSyncID": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "TransitionName": "injector_use to Off",
+                "Duration": 0.09,
+                "TimeMatch": "None",
+                "TimeOffset": 0,
+                "BlendWeightEasing": "InOutCubic",
+                "RootMotionBlend": "Blend",
+                "ClampDurationToSource": false,
+                "CanBeForced": false,
+                "BoneMaskBlendInTimePercentage": 0.33,
+                "Identifier": "d09895b1-ca58-51e5-a960-66322b8d4da9",
+                "Position": "1560,0",
+                "HandleOffsets": {}
+              }
+            ],
+            "Kind": "TransitionConduit"
+          }
         }
       ],
       "GlobalGraph": {
@@ -17297,9 +18338,27 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "BoolParameterNode",
             "Identifier": "b0b04e13-dd6f-5d7b-8aab-076fd3a83b06",
             "Position": "1680,4180",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "8e475efb-e2ce-5f74-9ca4-aa2a3658d881",
+            "Position": "1960,4180",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "b0b04e13-dd6f-5d7b-8aab-076fd3a83b06",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "98d168b8-f1ce-52d2-96e2-a41a96315117",
+            "Position": "2240,4180",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -17319,34 +18378,22 @@
                   "Identifier": "8516f2a6-de5f-5cfb-8b4a-b1ea9e771fe2",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "8e475efb-e2ce-5f74-9ca4-aa2a3658d881",
+                  "Output": "Result"
+                }
               }
             ]
-          },
-          {
-            "_class": "BoolParameterNode",
-            "Identifier": "8e475efb-e2ce-5f74-9ca4-aa2a3658d881",
-            "Position": "1960,4180",
-            "HandleOffsets": {},
-            "ParameterIdentifier": "4f21f050-9388-50ef-8469-37399094f1c9",
-            "ParameterName": "b_fire"
-          },
-          {
-            "_class": "NotNode",
-            "Identifier": "98d168b8-f1ce-52d2-96e2-a41a96315117",
-            "Position": "2240,4180",
-            "HandleOffsets": {},
-            "Value": {
-              "Identifier": "8e475efb-e2ce-5f74-9ca4-aa2a3658d881",
-              "Output": "Value"
-            }
           },
           {
             "_class": "BoolParameterNode",
             "Identifier": "81a8d1ef-b7dc-534c-804e-e8e72ac345f7",
             "Position": "2520,4180",
             "HandleOffsets": {},
-            "ParameterIdentifier": "2caecb4e-1f20-4828-93cf-a980b8f15a35",
-            "ParameterName": "b_reload"
+            "ParameterIdentifier": "4f21f050-9388-50ef-8469-37399094f1c9",
+            "ParameterName": "b_fire"
           },
           {
             "_class": "NotNode",
@@ -17359,24 +18406,12 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "BoolParameterNode",
             "Identifier": "f5566851-0536-56ba-b628-2be2ef425309",
             "Position": "3080,4180",
             "HandleOffsets": {},
-            "Conditions": [
-              {
-                "Input": {
-                  "Identifier": "98d168b8-f1ce-52d2-96e2-a41a96315117",
-                  "Output": "Result"
-                }
-              },
-              {
-                "Input": {
-                  "Identifier": "695e4f0e-e51c-55c7-b05f-5bd14efafda5",
-                  "Output": "Result"
-                }
-              }
-            ]
+            "ParameterIdentifier": "2caecb4e-1f20-4828-93cf-a980b8f15a35",
+            "ParameterName": "b_reload"
           },
           {
             "_class": "NotNode",
@@ -17385,7 +18420,7 @@
             "HandleOffsets": {},
             "Value": {
               "Identifier": "f5566851-0536-56ba-b628-2be2ef425309",
-              "Output": "Result"
+              "Output": "Value"
             }
           },
           {
@@ -17396,7 +18431,7 @@
             "Conditions": [
               {
                 "Input": {
-                  "Identifier": "b0b04e13-dd6f-5d7b-8aab-076fd3a83b06",
+                  "Identifier": "695e4f0e-e51c-55c7-b05f-5bd14efafda5",
                   "Output": "Result"
                 }
               },
@@ -17409,10 +18444,40 @@
             ]
           },
           {
+            "_class": "NotNode",
+            "Identifier": "63e5d512-b995-55f2-93f7-771339360d06",
+            "Position": "3920,4180",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "cd139f6e-31ed-537b-a96b-78e56136be64",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "9a5e7c6b-15cd-5094-8292-e340143ca970",
+            "Position": "4200,4180",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "98d168b8-f1ce-52d2-96e2-a41a96315117",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "63e5d512-b995-55f2-93f7-771339360d06",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
             "_class": "GlobalTransitionNode",
             "StateName": "tool_use",
             "Condition": {
-              "Identifier": "cd139f6e-31ed-537b-a96b-78e56136be64",
+              "Identifier": "9a5e7c6b-15cd-5094-8292-e340143ca970",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -17787,6 +18852,178 @@
             "Identifier": "458f10cd-5faa-56dc-8d24-d778c5420cd7",
             "Position": "2650,4620",
             "HandleOffsets": {}
+          },
+          {
+            "_class": "IDParameterNode",
+            "Identifier": "8b25ec22-6855-513d-92a8-7eb51581e908",
+            "Position": "0,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+            "ParameterName": "holdtype"
+          },
+          {
+            "_class": "IDComparisonNode",
+            "Identifier": "3ebf82c8-b509-58ff-97c9-ce5060536f57",
+            "Position": "280,4840",
+            "HandleOffsets": {},
+            "Id": {
+              "Identifier": "8b25ec22-6855-513d-92a8-7eb51581e908",
+              "Output": "Value"
+            },
+            "Comparison": "Matches",
+            "Ids": [
+              "tool"
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "5ffb50ce-f9f3-5e4d-a312-331af1c00081",
+            "Position": "560,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+            "ParameterName": "b_injector"
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "f043ff81-40cd-54c1-a52d-37d6dbaeb5e0",
+            "Position": "840,4840",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "3ebf82c8-b509-58ff-97c9-ce5060536f57",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "5ffb50ce-f9f3-5e4d-a312-331af1c00081",
+                  "Output": "Value"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "33b21e6e-ccd0-590b-b629-a14280e3d958",
+            "Position": "1120,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "4f21f050-9388-50ef-8469-37399094f1c9",
+            "ParameterName": "b_fire"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "005f3fd1-72a1-5d1e-b26b-1f54f889d09a",
+            "Position": "1400,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "33b21e6e-ccd0-590b-b629-a14280e3d958",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "ae54d10f-38d1-5c20-ace1-a41a5056a5ab",
+            "Position": "1680,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "2caecb4e-1f20-4828-93cf-a980b8f15a35",
+            "ParameterName": "b_reload"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "0632d439-a587-5802-a22d-67ebfdf32e5c",
+            "Position": "1960,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "ae54d10f-38d1-5c20-ace1-a41a5056a5ab",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "d8a611fb-83e1-5e90-8c6d-fda59f6ab11f",
+            "Position": "2240,4840",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "005f3fd1-72a1-5d1e-b26b-1f54f889d09a",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "0632d439-a587-5802-a22d-67ebfdf32e5c",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "6ad01055-0a1b-51cc-b594-4ce9d735342b",
+            "Position": "2520,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "d8a611fb-83e1-5e90-8c6d-fda59f6ab11f",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "fa68de52-8acb-58ee-9384-dcf062ce47a1",
+            "Position": "2800,4840",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "f043ff81-40cd-54c1-a52d-37d6dbaeb5e0",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "6ad01055-0a1b-51cc-b594-4ce9d735342b",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "GlobalTransitionNode",
+            "StateName": "injector_use",
+            "Condition": {
+              "Identifier": "fa68de52-8acb-58ee-9384-dcf062ce47a1",
+              "Output": "Result"
+            },
+            "DurationOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TimeOffsetOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "StartBoneMask": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TargetSyncID": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TransitionName": "Transition",
+            "Duration": 0.024,
+            "TimeMatch": "None",
+            "TimeOffset": 0,
+            "BlendWeightEasing": "InOutCubic",
+            "RootMotionBlend": "Blend",
+            "ClampDurationToSource": false,
+            "CanBeForced": false,
+            "BoneMaskBlendInTimePercentage": 0.33,
+            "Identifier": "15507e2f-cd12-5d7b-94d1-2975321775c9",
+            "Position": "2650,4840",
+            "HandleOffsets": {}
           }
         ],
         "Kind": "GlobalTransitions"
@@ -17821,9 +19058,14 @@
               "throw_toss",
               "tool_use",
               "bandage_use",
-              "spray_use"
+              "spray_use",
+              "injector_use"
             ],
             "Conditions": [
+              {
+                "Identifier": null,
+                "Output": null
+              },
               {
                 "Identifier": null,
                 "Output": null
@@ -20831,6 +22073,28 @@
       "Identifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
       "Type": "Bool",
       "Name": "b_spray",
+      "Group": "Clone Combat",
+      "RuntimeDefaultFloat": 0,
+      "RuntimeDefaultBool": false,
+      "RuntimeDefaultID": "",
+      "RuntimeDefaultVector": "0,0,0",
+      "DefaultFloat": 0,
+      "Min": 0,
+      "Max": 1,
+      "DefaultBool": false,
+      "DefaultID": "",
+      "EnumTypeName": "",
+      "ExpectedValues": [],
+      "ResolvedOptions": [],
+      "DefaultVector": "0,0,0",
+      "PreviewStartTargetIsSet": false,
+      "PreviewStartTargetIsBone": false,
+      "PreviewStartBone": ""
+    },
+    {
+      "Identifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
+      "Type": "Bool",
+      "Name": "b_injector",
       "Group": "Clone Combat",
       "RuntimeDefaultFloat": 0,
       "RuntimeDefaultBool": false,
