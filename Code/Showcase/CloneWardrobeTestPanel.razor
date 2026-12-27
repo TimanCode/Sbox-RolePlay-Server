@@ -1,0 +1,325 @@
+@using System
+@using System.Collections.Generic
+@using System.Linq
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	@if ( hidden )
+	{
+		<div class="hint-bar">
+			<label>Интерфейс скрыт · Нажмите H чтобы вернуть панель гардероба</label>
+		</div>
+	}
+	else
+	{
+		<div class="hint-bar">
+			<label>ПКМ + мышь / A-D — вращать камеру · Колесо / W-S — зум · Q-E — высота · R — сброс · H — скрыть UI</label>
+		</div>
+
+		<div class="dock left">
+			<div class="header">
+				<label class="title">ГАРДЕРОБ КЛОНА</label>
+				<label class="badge">@($"{FilteredItems.Count} / {Catalog.Count}")</label>
+			</div>
+
+			<div class="search-row">
+				<TextEntry Value:bind="@search" MaxLength=@(64) placeholder="Поиск (rex, 501, kama, officer...)" />
+				@if ( !string.IsNullOrEmpty( search ) )
+				{
+					<button class="mini" onclick="@(() => search = "")">✕</button>
+				}
+			</div>
+
+			<div class="section-label">Слот одежды</div>
+			<div class="pills">
+				@foreach ( var s in SlotFilters )
+				{
+					<button class="pill @(selectedSlot == s.Key ? "active" : "")" onclick="@(() => selectedSlot = s.Key)">@s.Label</button>
+				}
+			</div>
+
+			<div class="section-label">Легион / Подразделение</div>
+			<div class="pills">
+				@foreach ( var l in LegionFilters )
+				{
+					<button class="pill @(selectedLegion == l.Key ? "active" : "")" onclick="@(() => selectedLegion = l.Key)">@l.Label</button>
+				}
+			</div>
+
+			<div class="catalog">
+				@foreach ( var item in FilteredItems )
+				{
+					var worn = EquippedPaths.Contains( item.ResourcePath );
+					var slot = CloneWardrobe.Slot( item );
+					<button class="item @(worn ? "worn" : "")" onclick="@(() => ToggleItem(item))">
+						<div class="item-top">
+							<label class="item-title">@item.Title</label>
+							<label class="slot-tag">@slot</label>
+						</div>
+						<label class="item-id">@item.ResourceName</label>
+					</button>
+				}
+			</div>
+		</div>
+
+		<div class="dock right">
+			<div class="header">
+				<label class="title">НА ПЕРСОНАЖЕ</label>
+				<label class="badge">@($"{Equipped.Length} шт.")</label>
+			</div>
+
+			<div class="equipped-list">
+				@if ( Equipped.Length == 0 )
+				{
+					<div class="empty-state">
+						<label class="empty-title">Базовая модель: clone_undersuit</label>
+						<label class="empty-sub">Нажмите на любой предмет слева, чтобы надеть и скомбинировать</label>
+					</div>
+				}
+				else
+				{
+					@foreach ( var item in Equipped )
+					{
+						<div class="equipped-row">
+							<div class="equipped-info">
+								<label class="item-title">@item.Title</label>
+								<label class="item-id">@CloneWardrobe.Slot( item ) · @item.ResourceName</label>
+							</div>
+							<button class="mini danger" onclick="@(() => RemoveItem(item))">✕</button>
+						</div>
+					}
+				}
+			</div>
+
+			<div class="actions-row">
+				<button class="btn danger" onclick="@UndressAll">Раздеть (undersuit)</button>
+				<button class="btn accent" onclick="@RandomMix">Случайный микс</button>
+			</div>
+
+			<div class="section-label">Готовые пресеты для теста</div>
+			<div class="pills">
+				@foreach ( var preset in QuickPresets )
+				{
+					<button class="pill" onclick="@(() => ApplyPreset(preset.Items))">@preset.Label</button>
+				}
+			</div>
+
+			<div class="section-label">Анимация / Поза</div>
+			<div class="pills">
+				@foreach ( var pose in CloneWardrobeTester.PoseNames )
+				{
+					<button class="pill @(Tester?.ActivePose == pose ? "active" : "")" onclick="@(() => Tester?.SetPose(pose))">@pose</button>
+				}
+				<button class="pill @(Tester?.AutoRotate == true ? "active" : "")" onclick="@ToggleRotate">⟳ Крутить</button>
+			</div>
+
+			<div class="section-label">CloneWeapon</div>
+			<div class="pills">
+				@foreach ( var weapon in CloneWeaponCatalog.All )
+				{
+					<button class="pill @(Tester?.Weapon == weapon.Id ? "active" : "")" onclick="@(() => Tester?.Equip(weapon.Id))">@weapon.Title</button>
+				}
+			</div>
+			@if ( Tester.IsValid() )
+			{
+				<div class="pills">
+					<button class="pill @(Tester.Aiming ? "active" : "")" onclick="@(() => Tester.Aiming = !Tester.Aiming)">Aim (ADS)</button>
+					<button class="pill" onclick="@Tester.Fire">Fire</button>
+					<button class="pill" onclick="@Tester.Reload">Reload</button>
+					<button class="pill" onclick="@Tester.Jump">Jump</button>
+					<button class="pill @(Tester.Datapad ? "active" : "")" onclick="@(() => Tester.Datapad = !Tester.Datapad)">Datapad</button>
+				</div>
+			}
+
+			<div class="section-label">Камера</div>
+			<div class="pills">
+				<button class="pill" onclick="@(() => Cam?.FocusPreset("full"))">Весь рост</button>
+				<button class="pill" onclick="@(() => Cam?.FocusPreset("head"))">Шлем</button>
+				<button class="pill" onclick="@(() => Cam?.FocusPreset("chest"))">Торс</button>
+				<button class="pill" onclick="@(() => Cam?.FocusPreset("waist"))">Пояс/Кама</button>
+				<button class="pill" onclick="@(() => Cam?.FocusPreset("back"))">Спина</button>
+			</div>
+		</div>
+	}
+</root>
+
+@code {
+	readonly record struct FilterOpt( string Key, string Label );
+	readonly record struct PresetDef( string Label, string[] Items );
+
+	static readonly FilterOpt[] SlotFilters =
+	[
+		new( "all", "Все" ),
+		new( "helmet", "Шлемы" ),
+		new( "chest", "Нагрудники" ),
+		new( "legs", "Штаны" ),
+		new( "uniform", "Форма" ),
+		new( "pauldron", "Наплечники" ),
+		new( "kama", "Камы" ),
+		new( "backpack", "Рюкзаки" ),
+		new( "belt", "Ремни" ),
+		new( "holster", "Кобуры" ),
+		new( "chest_rig", "Ammo Rig" ),
+		new( "visor_group", "Визоры/Бинокли" ),
+		new( "antenna_group", "Антенны" ),
+		new( "rank_plaque", "Ранги" ),
+		new( "base_group", "Поддёвка" ),
+	];
+
+	static readonly FilterOpt[] LegionFilters =
+	[
+		new( "all", "Все" ),
+		new( "501st", "501st" ),
+		new( "212th", "212th" ),
+		new( "104th", "104th" ),
+		new( "327th", "327th" ),
+		new( "41st", "41st" ),
+		new( "41st_camo", "41st Camo" ),
+		new( "guard", "Guard" ),
+		new( "2nd_airborne", "Airborne" ),
+		new( "engineer", "Engineer" ),
+		new( "medic", "Medic" ),
+		new( "shadow", "Shadow" ),
+		new( "standard", "Standard" ),
+		new( "common", "Общие/Командиры" ),
+	];
+
+	static readonly PresetDef[] QuickPresets =
+	[
+		new( "Стандартный клон", [ "standard_helmet", "standard_chest", "standard_legs", "base_clone_belt" ] ),
+		new( "Капитан Рекс", [ "rex_helmet", "rex_chest", "rex_legs", "officer_pauldron_501st", "arc_kama_501st", "belt_pouches", "dc17_holster_rig" ] ),
+		new( "501st ARC", [ "legion501_arc_helmet", "legion501_arc_chest", "legion501_arc_legs", "arc_pauldron_501st", "arc_kama_501st", "arc_backpack", "chest_ammo_rig", "rangefinder_antenna", "belt_pouches", "dc17_holster_rig" ] ),
+		new( "Офицер", [ "clone_officer_rank_al", "clone_officer_cap", "officer_pauldron_501st", "rank_plaque_captain", "belt_pouches", "arc_kama_501st" ] ),
+		new( "Командир Коди", [ "cody_helmet", "cody_chest", "cody_legs", "commander_visor", "shoulder_antenna", "phase2_standard_backpack", "belt_pouches" ] ),
+		new( "Командир Вульф", [ "wolffe_helmet", "wolffe_chest", "wolffe_legs", "rangefinder_antenna", "shoulder_antenna", "arc_kama_104th", "belt_pouches", "dc17_holster_rig" ] ),
+		new( "Кадет (красный)", [ "clone_cadet_red_1", "clone_cadet_helmet" ] ),
+	];
+
+	CloneWardrobeTester Tester;
+	CloneWardrobeCamera Cam;
+	List<Clothing> Catalog = new();
+	string search = "";
+	string selectedSlot = "all";
+	string selectedLegion = "all";
+	bool hidden;
+
+	Clothing[] Equipped => Tester?.Wardrobe?.GetEquipped() ?? [];
+	HashSet<string> EquippedPaths => Equipped.Select( c => c.ResourcePath ).ToHashSet();
+
+	List<Clothing> FilteredItems => Catalog.Where( Matches ).ToList();
+
+	static List<Clothing> ReadCatalog() => CloneWardrobe.Catalog
+		.OrderBy( CloneWardrobe.Slot )
+		.ThenByDescending( c => c.ResourceName == "base_clone_belt" )
+		.ThenBy( c => c.Title )
+		.ToList();
+
+	protected override void OnStart()
+	{
+		Tester = Scene.GetAllComponents<CloneWardrobeTester>().FirstOrDefault();
+		Cam = Scene.GetAllComponents<CloneWardrobeCamera>().FirstOrDefault();
+		Catalog = ReadCatalog();
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( !Tester.IsValid() ) Tester = Scene.GetAllComponents<CloneWardrobeTester>().FirstOrDefault();
+		if ( !Cam.IsValid() ) Cam = Scene.GetAllComponents<CloneWardrobeCamera>().FirstOrDefault();
+		if ( Catalog.Count == 0 )
+			Catalog = ReadCatalog();
+
+		if ( Input.Keyboard.Pressed( "H" ) )
+			hidden = !hidden;
+	}
+
+	bool Matches( Clothing item )
+	{
+		var slot = CloneWardrobe.Slot( item );
+		if ( selectedSlot != "all" )
+		{
+			bool ok = selectedSlot switch
+			{
+				"visor_group"   => slot is "visor" or "macrobinoculars" or "cheek_flaps",
+				"antenna_group" => slot is "antenna" or "shoulder_antenna",
+				"chest_rig"     => slot is "chest_rig" or "bandolier" or "suspenders",
+				"uniform"       => slot is "uniform" or "cap",
+				"base_group"    => slot is "base" or "base_chest" or "base_legs",
+				_               => slot == selectedSlot,
+			};
+			if ( !ok ) return false;
+		}
+
+		if ( selectedLegion != "all" )
+		{
+			var tags = item.Tags ?? "";
+			if ( selectedLegion == "common" )
+			{
+				if ( tags.Contains( "legion:" ) ) return false;
+			}
+			else if ( !tags.Contains( $"legion:{selectedLegion}" ) )
+			{
+				return false;
+			}
+		}
+
+		if ( !string.IsNullOrWhiteSpace( search ) )
+		{
+			var q = search.Trim();
+			if ( !(item.Title?.Contains( q, StringComparison.OrdinalIgnoreCase ) == true
+				|| item.ResourceName.Contains( q, StringComparison.OrdinalIgnoreCase )
+				|| (item.Tags?.Contains( q, StringComparison.OrdinalIgnoreCase ) == true)) )
+				return false;
+		}
+
+		return true;
+	}
+
+	void ToggleItem( Clothing item )
+	{
+		Tester?.Wardrobe?.Toggle( item );
+		Tester?.RefreshOutfit();
+	}
+
+	void RemoveItem( Clothing item )
+	{
+		Tester?.Wardrobe?.Unequip( item );
+		Tester?.RefreshOutfit();
+	}
+
+	void UndressAll()
+	{
+		Tester?.Wardrobe?.ClearAll();
+		Tester?.RefreshOutfit();
+	}
+
+	void RandomMix()
+	{
+		Tester?.EquipRandomMix();
+		Tester?.RefreshOutfit();
+	}
+
+	void ApplyPreset( string[] items )
+	{
+		Tester?.Wardrobe?.LoadPreset( items );
+		Tester?.RefreshOutfit();
+	}
+
+	void ToggleRotate()
+	{
+		if ( Tester.IsValid() ) Tester.AutoRotate = !Tester.AutoRotate;
+	}
+
+	protected override int BuildHash() => HashCode.Combine(
+		hidden,
+		search,
+		selectedSlot,
+		selectedLegion,
+		Tester?.Wardrobe?.Outfit,
+		HashCode.Combine( Tester?.ActivePose, Tester?.Weapon, Tester?.Aiming, Tester?.Datapad ),
+		Tester?.AutoRotate,
+		Catalog.Count
+	);
+}

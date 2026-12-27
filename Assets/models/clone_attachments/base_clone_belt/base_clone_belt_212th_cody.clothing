@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Base Utility Belt - 212th Cody",
+  "Subtitle": "212th Cody",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:212th,item:base_clone_belt_212th_cody",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt_212th_cody.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt_212th_cody.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

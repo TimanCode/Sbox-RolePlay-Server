@@ -1,0 +1,500 @@
+{
+  "__guid": "bdebb200-ba13-5b6d-ac1f-769ce27f2c47",
+  "GameObjects": [
+    {
+      "Name": "Scene Information",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Flags": 0,
+      "Components": [
+        {
+          "__type": "Sandbox.SceneInformation",
+          "Title": "Clone Wardrobe Test",
+          "Description": "Interactive test scene for the modular Clone Clothing system over clone_undersuit.",
+          "__guid": "2c760a1a-81e2-5424-a374-dbdc5f3d16f7"
+        }
+      ],
+      "Children": [],
+      "__guid": "ddf23862-e532-543d-a9b4-e5852800e7e4"
+    },
+    {
+      "Name": "Armory_Fitting_Room",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Flags": 0,
+      "Components": [],
+      "Children": [
+        {
+          "Name": "Floor",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "6,6,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/plane.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_deck.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "b38a68fb-7fca-558f-bf62-2ab0bdcc7eb3"
+            }
+          ],
+          "Children": [],
+          "__guid": "2683a1f2-6325-554e-8db3-1ab75d60b2e9"
+        },
+        {
+          "Name": "BackWall",
+          "Position": "0,210,125",
+          "Rotation": "0,0,0,1",
+          "Scale": "9.5,0.4,5.2",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_wall.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "c1e8c2bb-8ab9-5f9e-8fed-5dd97fc08897"
+            }
+          ],
+          "Children": [],
+          "__guid": "f38abee1-42cd-52cc-b58f-083095869cc8"
+        },
+        {
+          "Name": "LeftWall",
+          "Position": "-220,10,125",
+          "Rotation": "0,0,0,1",
+          "Scale": "0.4,8.5,5.2",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_wall.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "c39859bd-ab5d-5ecf-85eb-065f1b43f81f"
+            }
+          ],
+          "Children": [],
+          "__guid": "ec817d01-45cb-5fc8-aa05-624b91ff02bc"
+        },
+        {
+          "Name": "RightWall",
+          "Position": "220,10,125",
+          "Rotation": "0,0,0,1",
+          "Scale": "0.4,8.5,5.2",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_wall.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "306e1b36-edbb-542f-9a78-98ba1f7769d0"
+            }
+          ],
+          "Children": [],
+          "__guid": "03f028c2-dcbe-5842-ae34-804d11da47cc"
+        },
+        {
+          "Name": "Pillar_L",
+          "Position": "-125,165,115",
+          "Rotation": "0,0,0,1",
+          "Scale": "0.55,0.65,4.8",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_pillar.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "cee1219f-76fe-541c-819e-651215af1329"
+            }
+          ],
+          "Children": [],
+          "__guid": "1f1fd74e-0a00-5c30-9e9b-28d903cce29c"
+        },
+        {
+          "Name": "Pillar_R",
+          "Position": "125,165,115",
+          "Rotation": "0,0,0,1",
+          "Scale": "0.55,0.65,4.8",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_pillar.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "c2667755-9a6f-50d8-af43-ed8b0a9ac6f3"
+            }
+          ],
+          "Children": [],
+          "__guid": "d572c4e5-c7ba-53cf-b61f-79f742da9e1d"
+        },
+        {
+          "Name": "LED_BackLow",
+          "Position": "0,198,10",
+          "Rotation": "0,0,0,1",
+          "Scale": "5.8,0.05,0.07",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_led_blue.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "989bb3be-37fb-52d0-ba1c-dd6d1105bb44"
+            }
+          ],
+          "Children": [],
+          "__guid": "87bcf79e-3e18-5051-9d80-7ffbd70bedca"
+        },
+        {
+          "Name": "LED_BackHigh",
+          "Position": "0,198,152",
+          "Rotation": "0,0,0,1",
+          "Scale": "5.8,0.05,0.07",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_led_blue.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "56b6d444-f9e0-5f45-954a-75efbfbb3c6b"
+            }
+          ],
+          "Children": [],
+          "__guid": "8ceb8470-5203-5841-b7a5-f408a7df6b40"
+        },
+        {
+          "Name": "LED_FloorL",
+          "Position": "-86,0,0.3",
+          "Rotation": "0,0,0,1",
+          "Scale": "0.06,3.6,0.015",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_led_blue.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "60924078-8749-5401-ab2e-42d9b30f3bc7"
+            }
+          ],
+          "Children": [],
+          "__guid": "3682e02e-7e4e-526b-b93b-8ccd95e8adde"
+        },
+        {
+          "Name": "LED_FloorR",
+          "Position": "86,0,0.3",
+          "Rotation": "0,0,0,1",
+          "Scale": "0.06,3.6,0.015",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.ModelRenderer",
+              "Model": "models/dev/box.vmdl",
+              "MaterialOverride": "materials/legion501_studio/studio_led_blue.vmat",
+              "RenderType": "On",
+              "BodyGroups": 18446744073709551615,
+              "Tint": "1,1,1,1",
+              "__guid": "5bd31594-cf8e-5a17-ba8c-f0cc22a8adf9"
+            }
+          ],
+          "Children": [],
+          "__guid": "30495695-3c43-514f-b070-3815b63d7718"
+        }
+      ],
+      "__guid": "feb71dfc-9e10-56f9-a33a-7ee6f7ade127"
+    },
+    {
+      "Name": "Studio_Lighting",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Flags": 0,
+      "Components": [],
+      "Children": [
+        {
+          "Name": "Ambient",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.AmbientLight",
+              "Color": "0.34,0.38,0.45,1",
+              "__guid": "02b0bdbd-9752-59f5-ab88-1236ae7c1dd1"
+            }
+          ],
+          "Children": [],
+          "__guid": "217d480a-3720-571e-ba37-566e7c63f969"
+        },
+        {
+          "Name": "Overhead_Softbox",
+          "Position": "0,-25,170",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.PointLight",
+              "LightColor": "0.95,0.97,1.0,1",
+              "Radius": 520.0,
+              "Shadows": false,
+              "Attenuation": 1.0,
+              "__guid": "d54471fc-027e-5d81-8498-df25463a8422"
+            }
+          ],
+          "Children": [],
+          "Tags": "light_point,light",
+          "__guid": "d8b4c571-3a3a-583a-b708-ab145003e9b7"
+        },
+        {
+          "Name": "Key_Warm",
+          "Position": "-110,-145,130",
+          "Rotation": "-0.0993074,0.199986,0.433526,0.87304",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.SpotLight",
+              "LightColor": "1.55,1.49,1.42,1",
+              "Radius": 620,
+              "ConeOuter": 64.0,
+              "ConeInner": 30.0,
+              "Shadows": true,
+              "Attenuation": 1.0,
+              "__guid": "39909ed9-419f-55e5-be9b-805b4603a894"
+            }
+          ],
+          "Children": [],
+          "Tags": "light_spot,light",
+          "__guid": "fa2e1acc-e482-535d-babf-fcc9ed289c7f"
+        },
+        {
+          "Name": "Fill_Cool",
+          "Position": "115,-135,75",
+          "Rotation": "-0.088312,0.0407815,0.903567,0.417257",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.SpotLight",
+              "LightColor": "0.75,0.86,1.02,1",
+              "Radius": 560,
+              "ConeOuter": 64.0,
+              "ConeInner": 30.0,
+              "Shadows": false,
+              "Attenuation": 1.0,
+              "__guid": "8bacca6c-ebf8-5d90-af89-81e756b4e461"
+            }
+          ],
+          "Children": [],
+          "Tags": "light_spot,light",
+          "__guid": "5a846702-999b-5149-9b45-d48ee287fde5"
+        },
+        {
+          "Name": "Rim_Right",
+          "Position": "115,110,115",
+          "Rotation": "0.188525,0.0756472,-0.908724,0.364632",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.SpotLight",
+              "LightColor": "0.45,0.82,1.5,1",
+              "Radius": 560,
+              "ConeOuter": 64.0,
+              "ConeInner": 30.0,
+              "Shadows": false,
+              "Attenuation": 1.0,
+              "__guid": "88ff78be-c665-5301-9841-e57d8ec2bb8c"
+            }
+          ],
+          "Children": [],
+          "Tags": "light_spot,light",
+          "__guid": "0b697813-c1b9-5d31-a08c-a2c26e461512"
+        },
+        {
+          "Name": "Rim_Left",
+          "Position": "-115,110,115",
+          "Rotation": "0.0756472,0.188525,-0.364632,0.908724",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.SpotLight",
+              "LightColor": "0.55,0.86,1.4,1",
+              "Radius": 560,
+              "ConeOuter": 64.0,
+              "ConeInner": 30.0,
+              "Shadows": false,
+              "Attenuation": 1.0,
+              "__guid": "ff18c5d4-04ad-51e7-bbdb-7f24ddd5fa14"
+            }
+          ],
+          "Children": [],
+          "Tags": "light_spot,light",
+          "__guid": "3dd485d7-3d90-5b22-8ba3-b05728039d6e"
+        },
+        {
+          "Name": "Back_Fill",
+          "Position": "0,140,88",
+          "Rotation": "0.111768,0.111768,-0.698218,0.698218",
+          "Scale": "1,1,1",
+          "Enabled": true,
+          "Flags": 0,
+          "Components": [
+            {
+              "__type": "Sandbox.SpotLight",
+              "LightColor": "0.90,0.94,1.0,1",
+              "Radius": 500,
+              "ConeOuter": 64.0,
+              "ConeInner": 30.0,
+              "Shadows": false,
+              "Attenuation": 1.0,
+              "__guid": "fefdbcc8-cc87-55ae-99b7-fb5485136100"
+            }
+          ],
+          "Children": [],
+          "Tags": "light_spot,light",
+          "__guid": "ec29a07b-9cb7-5e07-901f-9afb9f223518"
+        }
+      ],
+      "__guid": "a173782a-e3da-5f75-8922-ac00e52da909"
+    },
+    {
+      "Name": "Clone_Wardrobe_Mannequin",
+      "Position": "0,0,0",
+      "Rotation": "0,0,-0.707107,0.707107",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Flags": 0,
+      "Components": [
+        {
+          "__type": "Roleplay.CloneWardrobe",
+          "__guid": "b233699d-442b-5035-b1b4-921d09a099c6"
+        },
+        {
+          "__type": "Roleplay.CloneWardrobeTester",
+          "__guid": "15eabb60-5c96-52df-b3a3-8ce003ac2e22"
+        }
+      ],
+      "Children": [],
+      "__guid": "4a59334b-c266-547b-bfef-159fbe07e023"
+    },
+    {
+      "Name": "MainCamera",
+      "Position": "0,-112,50",
+      "Rotation": "-0.0345992,0.0345992,0.70626,0.70626",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Flags": 0,
+      "Components": [
+        {
+          "__type": "Sandbox.CameraComponent",
+          "IsMainCamera": true,
+          "FieldOfView": 45.0,
+          "BackgroundColor": "0.06,0.085,0.12,1",
+          "ZNear": 2.0,
+          "ZFar": 4000.0,
+          "Priority": 1,
+          "__guid": "60748b21-ca5a-5f62-921e-62b000148fb0"
+        },
+        {
+          "__type": "Roleplay.CloneWardrobeCamera",
+          "__guid": "7ca9442f-0ef3-53a6-9bc6-403f97025765"
+        }
+      ],
+      "Children": [],
+      "Tags": "maincamera",
+      "__guid": "503bc933-fb54-5834-967f-19c8e7479014"
+    },
+    {
+      "Name": "Wardrobe_UI",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Enabled": true,
+      "Flags": 0,
+      "Components": [
+        {
+          "__type": "Sandbox.ScreenPanel",
+          "Opacity": 1.0,
+          "ZIndex": 100,
+          "__guid": "a825c6b7-b420-5b37-9e80-e3a94e192fcf"
+        },
+        {
+          "__type": "Roleplay.CloneWardrobeTestPanel",
+          "__guid": "0a19f1cc-d239-514f-bf39-e137feab584e"
+        }
+      ],
+      "Children": [],
+      "__guid": "870b98c4-ecaa-503a-9bc9-e015b6016c00"
+    }
+  ],
+  "SceneProperties": {
+    "FixedUpdateFrequency": 50,
+    "MaxFixedUpdates": 5,
+    "NetworkFrequency": 30,
+    "NetworkInterpolation": true,
+    "PhysicsSubSteps": 1,
+    "ThreadedAnimation": true,
+    "TimeScale": 1,
+    "UseFixedUpdate": true,
+    "Metadata": {
+      "Title": "Clone Wardrobe Test"
+    },
+    "NavMesh": {
+      "Enabled": false
+    }
+  },
+  "ResourceVersion": 3,
+  "Title": "Clone Wardrobe Test",
+  "Description": "Interactive test scene for the modular Clone Clothing system over clone_undersuit.",
+  "__references": [],
+  "__version": 3
+}

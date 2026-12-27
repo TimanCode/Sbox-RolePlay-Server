@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Base Utility Belt - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,item:base_clone_belt",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

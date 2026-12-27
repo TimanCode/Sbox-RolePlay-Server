@@ -9,7 +9,7 @@ import re
 ASSETS = Path(__file__).resolve().parents[1] / "Assets"
 ROOTS = ("legions", "legion501", "standard_trooper", "clone_attachments")
 # Only the equipment replacements occupy outer slots. The inner suit is independent.
-# Accessory locations are semantic tags, never mutually-exclusive native slots.
+# Complete belts share Waist. Other accessories remain stackable.
 CATEGORIES = {
     "helmet": "Hat", "cap": "HatUniform", "visor": "Eyewear",
     "macrobinoculars": "GlassesSpecial", "antenna": "HeadTech", "cheek_flaps": "Headwear",
@@ -21,13 +21,13 @@ CATEGORIES = {
 }
 UNDER = {"base": "Chest, Groin", "base_chest": "Chest", "base_legs": "Groin"}
 OVER = {"helmet": "HeadTop", "cap": "HeadTop", "chest": "Chest", "legs": "Groin",
-        "uniform": "Chest, Groin"}
+        "uniform": "Chest, Groin", "belt": "Waist"}
 HIDE = {"chest": "Chest, Hands", "legs": "Legs, Feet", "helmet": "Head",
         "uniform": "Head, Chest, Hands, Legs, Feet", "base": "Head, Chest, Hands, Legs, Feet",
         "base_chest": "Chest, Hands", "base_legs": "Legs, Feet"}
 ATTACHMENTS = {
     "airborne_bandolier": "bandolier", "arc_kama": "kama", "arf_cheek_flaps": "cheek_flaps",
-    "belt_pouches": "belt", "chest_ammo_rig": "chest_rig", "clone_mortar_folded": "backpack",
+    "base_clone_belt": "belt", "belt_pouches": "belt", "chest_ammo_rig": "chest_rig", "clone_mortar_folded": "backpack",
     "dc17_holster_rig": "holster", "gree_suspenders": "suspenders",
     "macrobinoculars": "macrobinoculars", "macrobinoculars_bly": "macrobinoculars",
     "rangefinder_antenna": "antenna", "rank_plaque": "rank_plaque",
@@ -58,6 +58,10 @@ def describe(p):
         suffix = stem.removeprefix(parent).lstrip("_")
         unit = next((v for v in UNITS.values() if suffix == v or suffix.endswith("_" + v)), "")
         slot = ATTACHMENTS.get(parent, parent.split("_")[-1])
+        if parent == "base_clone_belt":
+            if suffix in ("41st_gree", "327th_bly", "212th_cody"):
+                unit = suffix.split("_")[0]
+            return slot, "Base Utility Belt", label(suffix) or "Standard", unit
         if slot == "jetpack":
             slot = "backpack"
         return slot, label(parent.removeprefix("clone_")), label(suffix) or "Standard", unit
@@ -159,7 +163,7 @@ def main():
         masks = [set(obj[k].split(", ")) - {"None"} for k in ("SlotsUnder", "SlotsOver")]
         records.append((slot, p, masks))
     # Independent rule for the expected conflicts, including full versus partial outfits.
-    exclusive = [{"cap", "helmet"}, {"uniform", "chest"}, {"uniform", "legs"},
+    exclusive = [{"belt"}, {"cap", "helmet"}, {"uniform", "chest"}, {"uniform", "legs"},
                  {"base", "base_chest"}, {"base", "base_legs"}]
     pairs = 0
     for (a, pa, ma), (b, pb, mb) in combinations(records, 2):

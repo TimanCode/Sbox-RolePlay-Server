@@ -213,6 +213,11 @@ public sealed class CharacterCamera : Component
 			previous = pawn.Seat;
 			jump = false;
 		}
+		if ( Watching == 0 && !pawn.DatapadOpen )
+		{
+			if ( Input.Pressed( "Reload" ) ) GetComponent<CharacterPresentation>()?.Reload();
+			else if ( Input.Pressed( "Attack1" ) ) GetComponent<CharacterPresentation>()?.Fire();
+		}
 		view = (view + Input.AnalogLook).Normal;
 		view.pitch = Math.Clamp( view.pitch, -85, 85 );
 		view.roll = 0;
@@ -257,6 +262,7 @@ public sealed class CharacterCamera : Component
 		if ( !pawn.Local || !Scene.Camera.IsValid() ) return;
 		if ( Watching != 0 )
 		{
+			GetComponent<CharacterPresentation>()?.PresentViewmodel( Scene.Camera, false );
 			var peer = Connection.All.FirstOrDefault( c => c.SteamId == Watching );
 			var targetPawn = Scene.GetAllComponents<CharacterMovement>().FirstOrDefault( p => p.Driver == peer?.Id );
 			if ( targetPawn.IsValid() )
@@ -282,5 +288,6 @@ public sealed class CharacterCamera : Component
 		var trace = Scene.Trace.Sphere( 5, eye, target ).IgnoreGameObjectHierarchy( GameObject ).Run();
 		Scene.Camera.WorldPosition = trace.StartedSolid ? eye : trace.EndPosition;
 		Scene.Camera.WorldRotation = rotation;
+		GetComponent<CharacterPresentation>().PresentViewmodel( Scene.Camera, FirstPerson && HideBody );
 	}
 }

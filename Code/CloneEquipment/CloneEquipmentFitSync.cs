@@ -8,7 +8,7 @@ namespace CloneWars.Equipment;
 /// - Switches dc17_holster_rig BodyGroup "KamaFit" between Standard (0, tight fit on legs)
 ///   and OverKama (1, expanded 360-deg fit over arc_kama) whenever arc_kama is equipped/removed.
 /// - Switches clone legs BodyGroup "Belt" between Standard (0) and None (1) whenever
-///   belt_pouches is equipped/removed.
+///   a standalone belt is equipped/removed on a showcase model.
 /// - Exposes exact DC-17 holster socket transforms for inventory-driven weapon holstering.
 /// </summary>
 [Title( "Clone Equipment Fit Sync" )]
@@ -25,7 +25,7 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 	public const string SocketRightOverKama = "holster_dc17_kama_R";
 
 	/// <summary>
-	/// If true, automatically hides the standard molded legs belt when belt_pouches is equipped.
+	/// Hide the molded legs belt when the model has a standalone belt.
 	/// </summary>
 	[Property]
 	public bool AutoHideStandardBeltWithPouches { get; set; } = true;
@@ -69,6 +69,7 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 
 		bool hasKama = false;
 		bool hasBeltPouches = false;
+		bool hasBaseBelt = false;
 		int hash = 17;
 
 		foreach ( var r in renderers )
@@ -83,6 +84,8 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 				hasKama = true;
 			else if ( path.Contains( "belt_pouches", StringComparison.OrdinalIgnoreCase ) )
 				hasBeltPouches = true;
+			else if ( path.Contains( "base_clone_belt", StringComparison.OrdinalIgnoreCase ) )
+				hasBaseBelt = true;
 		}
 
 		hash = unchecked( hash * 31 + (hasKama ? 1 : 0) );
@@ -101,18 +104,18 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 			if ( !r.IsValid() || r.Model is null )
 				continue;
 
-			ApplyFit( r, hasKama, hasBeltPouches, AutoHideStandardBeltWithPouches );
+			ApplyFit( r, hasKama, hasBeltPouches || hasBaseBelt, AutoHideStandardBeltWithPouches );
 		}
 	}
 
 	// Explicit wardrobe changes don't require polling the hierarchy every frame.
-	public static void ApplyFit( ModelRenderer renderer, bool hasKama, bool hasBeltPouches, bool syncBelt = true )
+	public static void ApplyFit( ModelRenderer renderer, bool hasKama, bool hideBuiltInBelt, bool syncBelt = true )
 	{
 		var name = renderer.Model.ResourceName;
 		if ( name == "dc17_holster_rig" )
 			renderer.SetBodyGroup( KamaFitBodyGroup, hasKama ? 1 : 0 );
 		else if ( syncBelt && name.EndsWith( "_legs" ) && name != "clone_undersuit_legs" )
-			renderer.SetBodyGroup( BeltBodyGroup, hasBeltPouches ? 1 : 0 );
+			renderer.SetBodyGroup( BeltBodyGroup, hideBuiltInBelt ? 1 : 0 );
 	}
 
 	/// <summary>
@@ -138,6 +141,8 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 			return null;
 
 		var socketName = GetDc17HolsterSocketName( isLeftSide, IsWearingKama );
+		if ( IsWearingKama && rig is SkinnedModelRenderer skin && skin.SceneModel.IsValid() )
+			return skin.SceneModel.GetAttachment( socketName, true );
 		var localTx = rig.Model.Attachments.GetTransform( socketName );
 		if ( !localTx.HasValue )
 			return null;

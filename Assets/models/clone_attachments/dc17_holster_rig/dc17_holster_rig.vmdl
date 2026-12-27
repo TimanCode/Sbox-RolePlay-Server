@@ -82,18 +82,18 @@
           {
             _class = "Attachment"
             name = "holster_dc17_kama_L"
-            parent_bone = "pelvis"
-            relative_origin = [ -4.6035, -0.8115, 10.0460 ]
-            relative_angles = [ 16.0, 0.0, -8.0 ]
+            parent_bone = "leg_upper_L"
+            relative_origin = [ 9.5518, 1.0975, -19.1672 ]
+            relative_angles = [ -9.2708, -177.9098, 166.5765 ]
             weight = 1.0
             ignore_rotation = false
           },
           {
             _class = "Attachment"
             name = "holster_dc17_kama_R"
-            parent_bone = "pelvis"
-            relative_origin = [ -4.6035, -0.8115, -10.0460 ]
-            relative_angles = [ 16.0, 0.0, 8.0 ]
+            parent_bone = "leg_upper_R"
+            relative_origin = [ 9.5517, 1.0973, 19.1672 ]
+            relative_angles = [ -22.5836, 178.9789, -166.2013 ]
             weight = 1.0
             ignore_rotation = false
           },

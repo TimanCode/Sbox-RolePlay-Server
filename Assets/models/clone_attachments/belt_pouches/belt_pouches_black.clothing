@@ -7,7 +7,7 @@
   "Model": "models/clone_attachments/belt_pouches/belt_pouches_black.vmdl",
   "HumanAltModel": "models/clone_attachments/belt_pouches/belt_pouches_black.vmdl",
   "SlotsUnder": "None",
-  "SlotsOver": "None",
+  "SlotsOver": "Waist",
   "HideBody": 0,
   "DeformationMode": "None",
   "AllowTintSelect": false

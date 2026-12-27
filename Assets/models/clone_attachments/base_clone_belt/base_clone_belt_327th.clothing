@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Base Utility Belt - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:327th,item:base_clone_belt_327th",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt_327th.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt_327th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}
