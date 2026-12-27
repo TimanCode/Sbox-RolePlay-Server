@@ -1,0 +1,272 @@
+CloneWardrobeTestPanel {
+	position: absolute;
+	inset: 0;
+	font-family: Roboto;
+	color: #e8f0f8;
+	font-size: 14px;
+	pointer-events: none;
+
+	.hint-bar {
+		position: absolute;
+		top: 14px;
+		left: 50%;
+		transform: translateX(-50%);
+		padding: 7px 16px;
+		background-color: #0d1724dd;
+		border: 1px solid #2b4564;
+		border-radius: 20px;
+		color: #9ec0e0;
+		font-size: 13px;
+		pointer-events: none;
+	}
+
+	.dock {
+		position: absolute;
+		top: 16px;
+		bottom: 16px;
+		flex-direction: column;
+		padding: 14px;
+		gap: 10px;
+		background-color: #0d1622e8;
+		border: 1px solid #2b4564;
+		border-radius: 12px;
+		pointer-events: all;
+	}
+
+	.dock.left {
+		left: 16px;
+		width: 390px;
+	}
+
+	.dock.right {
+		right: 16px;
+		width: 340px;
+	}
+
+	.header {
+		justify-content: space-between;
+		align-items: center;
+		flex-shrink: 0;
+		padding-bottom: 6px;
+		border-bottom: 1px solid #20364f;
+	}
+
+	.title {
+		font-size: 18px;
+		font-weight: bold;
+		letter-spacing: 0.6px;
+		color: #ffffff;
+	}
+
+	.badge {
+		padding: 3px 9px;
+		border-radius: 10px;
+		background-color: #19324d;
+		color: #7cc0ff;
+		font-size: 12px;
+		font-weight: bold;
+	}
+
+	.section-label {
+		font-size: 12px;
+		font-weight: bold;
+		color: #7e9bb8;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		flex-shrink: 0;
+	}
+
+	.search-row, .actions-row {
+		gap: 8px;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	textentry {
+		flex-grow: 1;
+		min-height: 36px;
+		padding: 8px 12px;
+		border-radius: 6px;
+		background-color: #070e16;
+		border: 1px solid #26405e;
+		color: #f0f6fc;
+		font-size: 14px;
+	}
+
+	.pills {
+		flex-wrap: wrap;
+		gap: 5px;
+		flex-shrink: 0;
+	}
+
+	.pill {
+		padding: 5px 9px;
+		border-radius: 5px;
+		background-color: #162638;
+		border: 1px solid #27405d;
+		color: #c7d9ea;
+		font-size: 12px;
+		cursor: pointer;
+	}
+
+	.pill:hover {
+		background-color: #213a56;
+		color: #ffffff;
+	}
+
+	.pill.active {
+		background-color: #1c62ad;
+		border-color: #4aa3ff;
+		color: #ffffff;
+		font-weight: bold;
+	}
+
+	.catalog, .equipped-list {
+		flex-direction: column;
+		gap: 6px;
+		overflow-y: scroll;
+		flex-grow: 1;
+		padding-right: 4px;
+	}
+
+	.equipped-list {
+		max-height: 40%;
+		min-height: 120px;
+	}
+
+	.item {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 8px 10px;
+		gap: 2px;
+		border-radius: 6px;
+		background-color: #132131;
+		border: 1px solid #213750;
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+
+	.item:hover {
+		background-color: #1c3149;
+		border-color: #3a6491;
+	}
+
+	.item.worn {
+		background-color: #12365c;
+		border-color: #47a3ff;
+	}
+
+	.item-top {
+		justify-content: space-between;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.item-title {
+		font-size: 13px;
+		font-weight: bold;
+		color: #f2f7fc;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.slot-tag {
+		padding: 2px 6px;
+		border-radius: 4px;
+		background-color: #0b1622;
+		color: #6ab4ff;
+		font-size: 11px;
+		flex-shrink: 0;
+	}
+
+	.item-id {
+		font-size: 11px;
+		color: #82a0bc;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.equipped-row {
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 7px 9px;
+		border-radius: 6px;
+		background-color: #132539;
+		border: 1px solid #27476a;
+		flex-shrink: 0;
+	}
+
+	.equipped-info {
+		flex-direction: column;
+		flex-grow: 1;
+		overflow: hidden;
+	}
+
+	.empty-state {
+		flex-direction: column;
+		padding: 14px;
+		gap: 4px;
+		border-radius: 8px;
+		background-color: #101d2c;
+		border: 1px dashed #2d4968;
+	}
+
+	.empty-title {
+		font-size: 14px;
+		font-weight: bold;
+		color: #7cc0ff;
+	}
+
+	.empty-sub {
+		font-size: 12px;
+		color: #8aa7c4;
+		white-space: normal;
+	}
+
+	.btn, .mini {
+		padding: 8px 12px;
+		border-radius: 6px;
+		background-color: #203752;
+		border: 1px solid #355880;
+		color: #ffffff;
+		font-size: 13px;
+		font-weight: bold;
+		cursor: pointer;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.btn {
+		flex-grow: 1;
+	}
+
+	.mini {
+		padding: 5px 9px;
+		flex-shrink: 0;
+	}
+
+	.btn:hover, .mini:hover {
+		background-color: #2d4e73;
+	}
+
+	.danger {
+		background-color: #6b2434;
+		border-color: #a63d55;
+	}
+
+	.danger:hover {
+		background-color: #8a2e43;
+	}
+
+	.accent {
+		background-color: #1a5da3;
+		border-color: #469cf5;
+	}
+
+	.accent:hover {
+		background-color: #2374c9;
+	}
+}

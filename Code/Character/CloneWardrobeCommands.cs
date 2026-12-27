@@ -9,7 +9,8 @@ public static class CloneWardrobeCommands
 	{
 		if ( !CharacterLab.Authority || caller == null || !Game.ActiveScene.IsValid() ) return null;
 		return Game.ActiveScene.GetAllComponents<CharacterMovement>()
-			.FirstOrDefault( p => p.Driver == caller.Id )?.GetComponent<CloneWardrobe>();
+			.FirstOrDefault( p => p.Driver == caller.Id )?.GetComponent<CloneWardrobe>()
+			?? Game.ActiveScene.GetAllComponents<CloneWardrobeTester>().FirstOrDefault()?.GetComponent<CloneWardrobe>();
 	}
 
 	[ConCmd( "clone_clothing_list", Help = "Filter clone clothing by name, slot, or legion." )]
