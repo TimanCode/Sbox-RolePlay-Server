@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Base Utility Belt - 104th",
+  "Subtitle": "104th",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:104th,item:base_clone_belt_104th",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt_104th.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt_104th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

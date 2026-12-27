@@ -171,6 +171,7 @@
 
 	static readonly PresetDef[] QuickPresets =
 	[
+		new( "Стандартный клон", [ "standard_helmet", "standard_chest", "standard_legs", "base_clone_belt" ] ),
 		new( "Капитан Рекс", [ "rex_helmet", "rex_chest", "rex_legs", "officer_pauldron_501st", "arc_kama_501st", "belt_pouches", "dc17_holster_rig" ] ),
 		new( "501st ARC", [ "legion501_arc_helmet", "legion501_arc_chest", "legion501_arc_legs", "arc_pauldron_501st", "arc_kama_501st", "arc_backpack", "chest_ammo_rig", "rangefinder_antenna", "belt_pouches", "dc17_holster_rig" ] ),
 		new( "Офицер", [ "clone_officer_rank_al", "clone_officer_cap", "officer_pauldron_501st", "rank_plaque_captain", "belt_pouches", "arc_kama_501st" ] ),
@@ -192,14 +193,17 @@
 
 	List<Clothing> FilteredItems => Catalog.Where( Matches ).ToList();
 
+	static List<Clothing> ReadCatalog() => CloneWardrobe.Catalog
+		.OrderBy( CloneWardrobe.Slot )
+		.ThenByDescending( c => c.ResourceName == "base_clone_belt" )
+		.ThenBy( c => c.Title )
+		.ToList();
+
 	protected override void OnStart()
 	{
 		Tester = Scene.GetAllComponents<CloneWardrobeTester>().FirstOrDefault();
 		Cam = Scene.GetAllComponents<CloneWardrobeCamera>().FirstOrDefault();
-		Catalog = CloneWardrobe.Catalog
-			.OrderBy( c => CloneWardrobe.Slot( c ) )
-			.ThenBy( c => c.Title )
-			.ToList();
+		Catalog = ReadCatalog();
 	}
 
 	protected override void OnUpdate()
@@ -207,7 +211,7 @@
 		if ( !Tester.IsValid() ) Tester = Scene.GetAllComponents<CloneWardrobeTester>().FirstOrDefault();
 		if ( !Cam.IsValid() ) Cam = Scene.GetAllComponents<CloneWardrobeCamera>().FirstOrDefault();
 		if ( Catalog.Count == 0 )
-			Catalog = CloneWardrobe.Catalog.OrderBy( c => CloneWardrobe.Slot( c ) ).ThenBy( c => c.Title ).ToList();
+			Catalog = ReadCatalog();
 
 		if ( Input.Keyboard.Pressed( "H" ) )
 			hidden = !hidden;

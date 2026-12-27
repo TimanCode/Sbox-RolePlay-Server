@@ -38,6 +38,17 @@ try
 	Update();
 	Check( Part( "clone_undersuit_nohead" ).GetBodyGroup( "Bottom" ) == 1 &&
 		Part( "clone_undersuit_legs" ).GetBodyGroup( "Fit" ) == 1, "Helmet with leg plates" );
+	Check( Part( "standard_legs" ).GetBodyGroup( "Belt" ) == 1, "Bare waist" );
+	Check( w.Equip( "base_clone_belt" ), "Original belt" );
+	Update();
+	Check( Part( "base_clone_belt" ).BoneMergeTarget == Part( "human" ) &&
+		Part( "standard_legs" ).GetBodyGroup( "Belt" ) == 1, "Standalone belt only" );
+	Check( w.Equip( "belt_pouches" ) && !w.Outfit.Contains( "base_clone_belt" ) &&
+		w.Equip( "base_clone_belt_shadow" ) && !w.Outfit.Contains( "belt_pouches" ), "Belt replacement" );
+	Check( w.LoadPreset( new[] { "base_clone_belt" } ), "Belt over undersuit" );
+	Update();
+	Check( Part( "base_clone_belt" ).BoneMergeTarget == Part( "clone_undersuit" ).BoneMergeTarget &&
+		Visible().Length == 3, "Belt without armor" );
 	var names = "l501_helmet,rex_chest,standard_legs,arc_pauldron,rank_plaque,arc_kama,belt_pouches,dc17_holster_rig,chest_ammo_rig,rangefinder_antenna,commander_visor,arc_backpack".Split( ',' );
 	Check( w.LoadPreset( names ), "Mixed preset" );
 	Update();
@@ -51,7 +62,7 @@ try
 		names.All( n => Part( n ).BoneMergeTarget == Part( "human" ) ), "Ragdoll copy" );
 	Check( w.Unequip( "arc_kama" ) && w.Toggle( Roleplay.CloneWardrobe.Resolve( "belt_pouches" ) ), "Remove accessories" );
 	Update();
-	Check( Part( "standard_legs" ).GetBodyGroup( "Belt" ) == 0 && Part( "dc17_holster_rig" ).GetBodyGroup( "KamaFit" ) == 0, "Ragdoll fit restored" );
+	Check( Part( "standard_legs" ).GetBodyGroup( "Belt" ) == 1 && Part( "dc17_holster_rig" ).GetBodyGroup( "KamaFit" ) == 0, "Ragdoll fit restored" );
 	Mode( Roleplay.Locomotion.Grounded );
 	typeof(Roleplay.CharacterCamera).GetField( "offset", flags ).SetValue( camera, Vector2.Zero );
 	Update();
@@ -88,6 +99,17 @@ try
 		var renderer = Part( c.ResourceName );
 		Check( renderer.Model.Name == c.HumanAltModel && renderer.BoneMergeTarget == Part( "human" ) &&
 			renderer.DeformationMode == SkinnedModelRenderer.DeformationModeType.None, c.ResourceName );
+		if ( Roleplay.CloneWardrobe.Slot( c ) == "legs" )
+			Check( renderer.GetBodyGroup( "Belt" ) == 1, $"Bare waist on {c.ResourceName}" );
+		if ( Roleplay.CloneWardrobe.Slot( c ) == "kama" )
+		{
+			var morphs = Enumerable.Range( 0, renderer.Model.MorphCount ).Select( renderer.Model.GetMorphName );
+			Check( renderer.GameObject.GetComponent<CloneWars.Equipment.CloneKamaDrape>().IsValid() &&
+				morphs.ToHashSet().SetEquals( new[] { "lift_L", "lift_R" } ) &&
+				renderer.Model.Bones.AllBones.Select( b => b.Name ).ToHashSet().IsSupersetOf(
+					new[] { "pelvis", "leg_upper_L", "leg_upper_R", "leg_lower_L", "leg_lower_R" } ),
+				$"Panel rig on {c.ResourceName}" );
+		}
 	}
 	return new { checks, registered = all.Length };
 }

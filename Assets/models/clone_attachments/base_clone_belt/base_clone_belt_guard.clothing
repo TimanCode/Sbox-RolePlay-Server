@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Base Utility Belt - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:guard,item:base_clone_belt_guard",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt_guard.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt_guard.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -87,7 +87,9 @@ internal sealed class CloneOutfit
 			var slot = CloneWardrobe.Slot( item );
 			if ( slot is "base" or "base_chest" or "base_legs" ) continue;
 			var part = Attach( item );
-			CloneEquipmentFitSync.ApplyFit( part, slots.Contains( "kama" ), slots.Contains( "belt" ) );
+			if ( slot == "kama" ) part.GameObject.Components.Create<CloneKamaDrape>();
+			// Modular legs always leave the waist free, even when the belt slot is empty.
+			CloneEquipmentFitSync.ApplyFit( part, slots.Contains( "kama" ), hideBuiltInBelt: true );
 			if ( slot != "uniform" ) continue;
 			if ( item.ResourceName.StartsWith( "clone_officer" ) )
 			{
