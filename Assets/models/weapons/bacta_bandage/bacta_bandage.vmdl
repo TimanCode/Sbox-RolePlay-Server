@@ -35,7 +35,7 @@
             _class = "Attachment"
             name = "muzzle"
             parent_bone = ""
-            relative_origin = [ 0.0965000, 0.0000000, 0.0370000 ]
+            relative_origin = [ 0.1190000, 0.0000000, 0.0000000 ]
             relative_angles = [ 0.0, 0.0, 0.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -44,7 +44,7 @@
             _class = "Attachment"
             name = "use_point"
             parent_bone = ""
-            relative_origin = [ 0.0965000, 0.0000000, 0.0370000 ]
+            relative_origin = [ 0.1190000, 0.0000000, 0.0000000 ]
             relative_angles = [ 0.0, 0.0, 0.0 ]
             weight = 1.0
             ignore_rotation = false
@@ -68,22 +68,8 @@
             _class = "PhysicsShapeBox"
             surface_prop = "metal"
             collision_tags = "solid"
-            origin = [ -0.0180000, 0.0000000, 0.0000000 ]
-            dimensions = [ 0.0820000, 0.0950000, 0.0820000 ]
-          },
-          {
-            _class = "PhysicsShapeBox"
-            surface_prop = "metal"
-            collision_tags = "solid"
-            origin = [ 0.0390000, 0.0000000, 0.0040000 ]
-            dimensions = [ 0.0400000, 0.1010000, 0.0800000 ]
-          },
-          {
-            _class = "PhysicsShapeBox"
-            surface_prop = "metal"
-            collision_tags = "solid"
-            origin = [ 0.0760000, 0.0000000, 0.0360000 ]
-            dimensions = [ 0.0390000, 0.0820000, 0.0150000 ]
+            origin = [ 0.0310000, 0.0000000, 0.0000000 ]
+            dimensions = [ 0.1700000, 0.0880000, 0.0330000 ]
           },
         ]
       },
