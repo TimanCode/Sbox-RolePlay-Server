@@ -109,7 +109,7 @@
         {
           "__type": "Sandbox.SkinnedModelRenderer",
           "__guid": "7a8ba9fa-3240-4150-90c0-4f0626b314a7",
-          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "Animation": { "Graph": "models/citizen_human/animgraphs/human.ag" },
           "BodyGroups": 0,
           "Model": "models/citizen_human/human.vmdl",
           "RenderType": "On",
@@ -378,7 +378,7 @@
         {
           "__type": "Sandbox.SkinnedModelRenderer",
           "__guid": "5e9383a4-1132-453f-8fa0-82921483b9e8",
-          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "Animation": { "Graph": "models/citizen_human/animgraphs/human.ag" },
           "BodyGroups": 0,
           "Model": "models/citizen_human/human.vmdl",
           "RenderType": "On",
@@ -621,7 +621,7 @@
         {
           "__type": "Sandbox.SkinnedModelRenderer",
           "__guid": "99c1c4fa-86d5-439c-9a36-cf542e38d0f9",
-          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "Animation": { "Graph": "models/citizen_human/animgraphs/human.ag" },
           "BodyGroups": 0,
           "Model": "models/citizen_human/human.vmdl",
           "RenderType": "On",
@@ -812,7 +812,7 @@
         {
           "__type": "Sandbox.SkinnedModelRenderer",
           "__guid": "da192295-6a57-45d5-9ea6-96bb5c0e3f02",
-          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "Animation": { "Graph": "models/citizen_human/animgraphs/human.ag" },
           "BodyGroups": 0,
           "Model": "models/citizen_human/human.vmdl",
           "RenderType": "On",
@@ -977,7 +977,7 @@
         {
           "__type": "Sandbox.SkinnedModelRenderer",
           "__guid": "253201cb-24dd-4742-9abc-f6a1a637231c",
-          "AnimationGraph": "models/citizen_human/animgraphs/human.vanmgrph",
+          "Animation": { "Graph": "models/citizen_human/animgraphs/human.ag" },
           "BodyGroups": 0,
           "Model": "models/citizen_human/human.vmdl",
           "RenderType": "On",
@@ -1227,7 +1227,7 @@
   },
   "ResourceVersion": 3,
   "Title": "Clone Equipment Live AnimGraph Test",
-  "Description": "5 fully-loaded animated Clone Troopers testing every rigged attachment across all human.vanmgrph animations.",
+  "Description": "5 fully-loaded animated Clone Troopers testing every rigged attachment across all human.ag animations.",
   "__references": [],
   "__version": 3
 }

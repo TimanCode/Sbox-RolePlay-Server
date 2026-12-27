@@ -1,0 +1,38 @@
+CharacterTerminal {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background-color: #07121bf9;
+	align-items: center;
+	justify-content: center;
+	pointer-events: all;
+	color: #e7f2fa;
+	font-family: Roboto;
+	font-size: 19px;
+
+	.console { flex-direction: column; width: 82%; max-width: 930px; }
+	.eyebrow, .index { color: #7adeff; font-weight: bold; font-size: 15px; letter-spacing: 2px; }
+	.title { font-size: 46px; font-weight: bold; margin-bottom: 34px; margin-top: 10px; }
+	.slots, .controls { gap: 14px; }
+	.slot {
+		flex-direction: column;
+		flex-grow: 1;
+		width: 30%;
+		padding: 24px;
+		height: 160px;
+		justify-content: space-between;
+		background-color: #112534;
+		border: 2px solid #264252;
+		cursor: pointer;
+		&:hover { background-color: #18384b; }
+		&.active { border-color: #76ddff; background-color: #153449; }
+	}
+	.service { color: #b7cfdc; font-size: 16px; }
+	.name { font-size: 24px; font-weight: bold; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+	.hint { color: #9fb6c5; margin-top: 34px; margin-bottom: 12px; font-size: 16px; }
+	TextEntry { flex-grow: 1; background-color: #10212e; padding: 14px; color: white; border: 1px solid #385569; }
+	button { align-items: center; justify-content: center; background-color: #274256; padding: 14px 26px; cursor: pointer; font-weight: bold; }
+	button.primary { background-color: #80deff; color: #071a26; }
+	button:hover { background-color: white; color: #071a26; }
+	.error { margin-top: 16px; height: 28px; color: #ffb595; }
+}

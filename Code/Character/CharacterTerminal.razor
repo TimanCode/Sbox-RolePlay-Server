@@ -1,0 +1,76 @@
+@using System
+@using System.Linq
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	<div class="console">
+		<label class="eyebrow">ГАЛАКТИЧЕСКАЯ РЕСПУБЛИКА   /   ЛИЧНЫЙ СОСТАВ</label>
+		<label class="title">Выбор персонажа</label>
+		@if ( cards == null )
+		{
+			<label>Загрузка личных дел…</label>
+		}
+		else
+		{
+			<div class="slots">
+				@for ( int i = 1; i <= 3; i++ )
+				{
+					var slot = i;
+					var entry = cards.FirstOrDefault( c => c.Slot == slot );
+					<div class="slot @(selected == slot ? "active" : "")" onclick=@(() => Select( slot ))>
+						<label class="index">@($"0{slot}    /    {entry?.Number ?? "СВОБОДНО"}")</label>
+						<label class="name">@(entry?.Callsign ?? "+ Создать")</label>
+						<label class="service">@(entry?.Service ?? "")</label>
+					</div>
+				}
+			</div>
+			<label class="hint">ПОЗЫВНОЙ     /     2–24 символа, буквы, цифры и дефис</label>
+			<div class="controls">
+				<TextEntry Value:bind="@name" MaxLength=@(24) placeholder="Введите позывной" />
+				@if ( Current == null )
+				{
+					<button class="primary" onclick=@Create>Создать</button>
+				}
+				else
+				{
+					<button onclick=@Rename>Сохранить</button>
+					<button class="primary" onclick=@Play>Войти</button>
+				}
+			</div>
+			<label class="error">@error</label>
+		}
+	</div>
+</root>
+
+@code {
+	internal CharacterLab Lab { get; set; }
+	SelectionCard[] cards;
+	SelectionCard Current => cards?.FirstOrDefault( c => c.Slot == selected );
+	Guid token;
+	int selected = 1;
+	string name = "", error = "";
+
+	internal void Display( SelectionCard[] entries, Guid revision, string message )
+	{
+		cards = entries;
+		token = revision;
+		if ( string.IsNullOrEmpty( message ) ) Select( selected );
+		error = message;
+		StateHasChanged();
+	}
+
+	void Select( int slot )
+	{
+		selected = slot;
+		name = Current?.Callsign ?? "";
+		error = "";
+	}
+
+	void Create() => Lab.SubmitCharacter( "create", token, selected, Guid.Empty, name );
+	void Rename() => Lab.SubmitCharacter( "rename", token, selected, Current.Id, name );
+	void Play() => Lab.SubmitCharacter( "play", token, selected, Current.Id, "" );
+	protected override int BuildHash() => HashCode.Combine( selected, token, name, error );
+}

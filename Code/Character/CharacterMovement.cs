@@ -17,6 +17,10 @@ public sealed class CharacterMovement : Component
 	[Property] public float Braking { get; set; } = 820;
 	[Property] public float TurnRate { get; set; } = 480;
 	[Property] public float JumpSpeed { get; set; } = 285;
+	internal Guid CharacterId { get; set; }
+	[Sync( SyncFlags.FromHost )] public string CharacterNumber { get; internal set; }
+	[Sync( SyncFlags.FromHost )] public string Service { get; internal set; }
+	[Sync( SyncFlags.FromHost )] public string Callsign { get; internal set; }
 	[Sync( SyncFlags.FromHost )] public Guid Driver { get; private set; }
 	[Sync( SyncFlags.FromHost )] public uint Ack { get; private set; }
 	[Sync( SyncFlags.FromHost )] public Vector3 Velocity { get; private set; }
@@ -28,6 +32,28 @@ public sealed class CharacterMovement : Component
 	[Sync( SyncFlags.FromHost )] public Locomotion Mode { get; private set; }
 	[Sync( SyncFlags.FromHost )] public Gait Gait { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool Duck { get; private set; }
+	[Sync( SyncFlags.FromHost )] public bool DatapadOpen { get; private set; }
+	public bool CanReadDatapad => Life == Life.Alive && !Unconscious && !Invisible
+		&& Mode is not (Locomotion.Ragdoll or Locomotion.Ladder);
+
+	public void SetDatapad( bool open )
+	{
+		if ( !Local ) return;
+		if ( CharacterLab.Authority ) DatapadOpen = open && CanReadDatapad;
+		else RequestDatapad( open );
+	}
+
+	[Rpc.Host]
+	void RequestDatapad( bool open )
+	{
+		if ( Rpc.Caller == peer && Rpc.Caller?.Id == Driver )
+			DatapadOpen = open && CanReadDatapad;
+	}
+	[Sync( SyncFlags.FromHost )] public bool Invisible { get; private set; }
+	[Sync( SyncFlags.FromHost )] public int JailSeconds { get; private set; }
+	bool flying;
+	Vector3 origin;
+	bool AdminMode( string mode ) => Administration.DedicatedAdministration.Active( peer, mode );
 	public bool Local => !Application.IsDedicatedServer && Connection.Local?.Id == Driver;
 
 	readonly HashSet<Guid> locks = new();
@@ -44,19 +70,21 @@ public sealed class CharacterMovement : Component
 	Activity lastActivity;
 	double elapsed, lastSpeed;
 	CharacterController motor;
-	public const int Run = 1, Crouch = 4, Jump = 8, AimButton = 16;
+	public const int Run = 1, Crouch = 4, Jump = 8, AimButton = 16, Ascend = 32;
 
 	internal void Bind( Connection connection, Physiology physiology, CharacterController controller )
 	{
 		peer = connection;
 		Driver = peer.Id;
 		simulation = physiology;
+		simulation.Protected = () => AdminMode( "god" );
 		motor = controller;
 		ApplyCondition();
 	}
 
 	internal void Unbind()
 	{
+		simulation.Protected = null;
 		peer = null;
 		ClearInput();
 	}
@@ -99,7 +127,7 @@ public sealed class CharacterMovement : Component
 	{
 		if ( !CharacterLab.Authority || caller == null || caller != peer || caller.Id != Driver || budget < 1 ) return;
 		budget--;
-		if ( id <= accepted || id - accepted > 4096 || (flags & ~(Run | Crouch | Jump | AimButton)) != 0 ||
+		if ( id <= accepted || id - accepted > 4096 || (flags & ~(Run | Crouch | Jump | AimButton | Ascend)) != 0 ||
 			!float.IsFinite( move.LengthSquared ) || move.LengthSquared > 1.001f || move.z != 0 ||
 			!float.IsFinite( view.yaw ) || Math.Abs( view.yaw ) > 180 ||
 			!float.IsFinite( view.pitch ) || Math.Abs( view.pitch ) > 89 || view.roll != 0 ) return;
@@ -135,6 +163,7 @@ public sealed class CharacterMovement : Component
 			elapsed = 0;
 		}
 		Unconscious = b.Unconscious;
+		if ( !CanReadDatapad ) DatapadOpen = false;
 		Limp = b.Limp;
 		CallingMedic = b.Help;
 	}
@@ -152,6 +181,39 @@ public sealed class CharacterMovement : Component
 		age += dt;
 		recovery = Math.Max( 0, recovery - dt );
 		jumpCooldown = Math.Max( 0, jumpCooldown - dt );
+		Invisible = AdminMode( "hide" ) && b.Alive && recovery == 0;
+		var jail = Administration.DedicatedAdministration.Restriction( peer, "jail" );
+		JailSeconds = jail == null ? 0 : Math.Max( 0, (int)Math.Ceiling( (jail.Until - DateTime.UtcNow).TotalSeconds ) );
+		bool fly = jail == null && AdminMode( "fly" ) && b.Alive && Seat == Occupancy.OnFoot && locks.Count == 0 && recovery == 0;
+		if ( fly != flying )
+		{
+			if ( fly ) origin = WorldPosition;
+			else WorldPosition = origin;
+			flying = fly;
+			motor.Enabled = !fly;
+			motor.Velocity = Velocity = Wish = Vector3.Zero;
+			climbing = inJump = false;
+			elapsed = 0;
+		}
+		if ( flying )
+		{
+			if ( age > 0.25f ) ClearInput();
+			jump = false;
+			Ack = accepted;
+			var direction = Aim.ToRotation() * axes + Vector3.Up *
+				(((buttons & Ascend) != 0 ? 1 : 0) - ((buttons & Crouch) != 0 ? 1 : 0));
+			Velocity = Wish = direction.Normal * ((buttons & Run) == 0 ? 320 : 750);
+			WorldPosition += Velocity * dt;
+			Mode = Locomotion.Airborne;
+			Gait = Gait.Idle;
+			elapsed += dt;
+			if ( elapsed >= 0.1 )
+			{
+				simulation.Tick( elapsed, Activity.Idle );
+				elapsed = 0;
+			}
+			return;
+		}
 		if ( jump && elapsed > 0 )
 		{
 			simulation.Tick( elapsed, lastActivity, ladderSpeed: lastSpeed );
@@ -160,7 +222,7 @@ public sealed class CharacterMovement : Component
 			b = simulation.Body;
 		}
 		if ( jump && (jumpCooldown > 0 || !simulation.CanJump) ) jump = false;
-		bool blocked = locks.Count > 0 || (!b.Alive && !b.CanCrawl) || Seat != Occupancy.OnFoot || recovery > 0;
+		bool blocked = jail != null || locks.Count > 0 || (!b.Alive && !b.CanCrawl) || Seat != Occupancy.OnFoot || recovery > 0;
 		if ( blocked || age > 0.25f ) ClearInput();
 		Ack = accepted;
 		Combat = b.CanFight && (buttons & AimButton) != 0 ? Combat.Aiming : Combat.Unarmed;
@@ -239,6 +301,28 @@ public sealed class CharacterMovement : Component
 		}
 		Mode = recovery > 0 || Life == Life.Dead ? Locomotion.Ragdoll : climbing ? Locomotion.Ladder :
 			motor.IsOnGround ? Locomotion.Grounded : Locomotion.Airborne;
+	}
+
+	internal bool MoveNear( CharacterMovement target )
+	{
+		if ( !CharacterLab.Authority || flying || target.flying || locks.Count > 0 ||
+			Life != Life.Alive || Seat != Occupancy.OnFoot || !motor.IsValid() ) return false;
+		for ( int i = 0; i < 8; ++i )
+		{
+			var point = target.WorldPosition + Rotation.FromYaw( i * 45 ).Forward * 64;
+			var floor = Scene.Trace.Ray( point + Vector3.Up * 40, point - Vector3.Up * 80 )
+				.IgnoreGameObjectHierarchy( GameObject ).Run();
+			if ( !floor.Hit || floor.StartedSolid || floor.Normal.z < 0.8f ) continue;
+			var spawn = floor.EndPosition + Vector3.Up * 2;
+			if ( Scene.Trace.Sphere( 16, spawn + Vector3.Up * 16, spawn + Vector3.Up * 56 )
+				.IgnoreGameObjectHierarchy( GameObject ).Run().Hit ||
+				Scene.GetAllComponents<CharacterMovement>().Any( p => p != this && p.WorldPosition.Distance( spawn ) < 40 ) ) continue;
+			WorldPosition = spawn;
+			motor.Velocity = Velocity = Wish = Vector3.Zero;
+			ClearInput();
+			return true;
+		}
+		return false;
 	}
 
 	bool TouchingLadder()

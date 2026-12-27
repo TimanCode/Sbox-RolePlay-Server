@@ -1,0 +1,336 @@
+@using System
+@using System.Linq
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	<div class="terminal" style="@ScaleStyle">
+		<div class="rail">
+			<button class="nav" onclick="@Home" title="Главная"><icon>home</icon></button>
+			<button class="nav" onclick="@(() => Launch(2))" title="Заявки"><icon>mail_outline</icon></button>
+			<button class="nav" onclick="@Refresh" title="Обновить"><icon>refresh</icon></button>
+			<div class="space"></div>
+			<label class="clock">@DateTime.Now.ToString("HH:mm")</label>
+		</div>
+		@if ( home )
+		{
+			<div class="apps">
+				@foreach ( var app in apps )
+				{
+					<button class="tile" onclick="@(() => Launch(app.Index))">
+						<icon>@app.Icon</icon>
+						<label class="title">@app.Name</label>
+						<label class="detail">@app.Detail</label>
+					</button>
+				}
+			</div>
+			<div class="profile">
+				<label class="name">@(data?.Identity ?? status)</label>
+				<label>@data?.Service</label>
+				<label>@data?.Position</label>
+			</div>
+			<div class="inbox" onclick="@(() => Launch(2))">
+				<div class="bar"><icon>mail_outline</icon><label>Заявки и приглашения</label></div>
+				@if ( data == null || data.Requests.Length == 0 )
+				{
+					<label class="empty">@(data == null ? status : "Новых заявок нет")</label>
+				}
+				else
+				{
+					@foreach ( var item in data.Requests.Take(3) )
+					{
+						<label class="entry">@item.Title</label>
+					}
+				}
+			</div>
+		}
+		else
+		{
+		<div class="desk">
+			<div class="bar">
+				<label class="brand">ГАР   /   КАДРОВАЯ СЛУЖБА</label>
+				<div class="space"></div>
+				<button onclick="@Home">Приложения</button>
+				<button onclick="@Refresh">Обновить</button>
+			</div>
+		@if ( data != null )
+		{
+			<div class="heading">@data.Identity</div>
+			<div class="sub">@($"{data.Service}   ·   {data.Position}")</div>
+			<div class="bar tabs">
+				@foreach ( var item in tabs )
+				{
+					<button class="@(tab == item ? "active" : "")" onclick="@(() => Switch(item))">@item</button>
+				}
+			</div>
+			<div class="body">
+				@if ( tab == tabs[0] )
+				{
+					@if ( data.History.Length == 0 ) { <label>Записей о службе пока нет</label> }
+					@foreach ( var line in data.History ) { <div class="row">@line</div> }
+				}
+				else if ( tab == tabs[1] )
+				{
+					@if ( data.Roster.Length == 0 ) { <label>Состав недоступен или список пуст</label> }
+					@foreach ( var person in data.Roster )
+					{
+						<div class="row">
+							<label class="number">@person.Number</label><label class="field">@person.Callsign</label>
+							<label class="field">@person.Grade</label><label class="field">@person.Position</label>
+							@if ( person.Number != null && data.Actions.Length > 0 )
+							{
+								<button onclick="@(() => Select(person))">Выбрать</button>
+							}
+						</div>
+					}
+				}
+				else if ( tab == tabs[2] )
+				{
+					@foreach ( var r in data.Requests )
+					{
+						<div class="row">
+							<label>@r.Title</label><div class="space"></div>
+							@if ( r.Invitation )
+							{
+								<button onclick="@(() => Send("accept",r.Id))">Принять</button>
+								<button onclick="@(() => Send("decline",r.Id))">Отклонить</button>
+							}
+							else if ( r.Own ) { <button onclick="@(() => Send("cancel",r.Id))">Отозвать</button> }
+							else
+							{
+								<button onclick="@(() => Send("approve",r.Id))">Одобрить</button>
+								<button onclick="@(() => Send("reject",r.Id))">Отклонить</button>
+							}
+						</div>
+					}
+					@if ( data.Requests.Length == 0 ) { <label>Нет открытых заявок и приглашений</label> }
+					@if ( data.Unit != null )
+					{
+						<div class="caption">НОВАЯ ЗАЯВКА</div>
+						<div class="bar">
+							@foreach ( var pair in data.Units.Where( u => u.Key != data.Unit ) )
+							{
+								<button class="@(unit == pair.Key ? "active" : "")" onclick="@(() => unit = pair.Key)">@pair.Value</button>
+							}
+						</div>
+						<div class="bar wrap">
+							<button class="@(grade == "" ? "active" : "")" onclick="@ClearGrade">Сохранить звание</button>
+							@foreach ( var g in data.Grades )
+							{
+								<button class="@(grade == g.Id ? "active" : "")" onclick="@(() => grade = g.Id)">@g.Id</button>
+							}
+						</div>
+						<TextEntry Value:bind="@reason" MaxLength=@(160) placeholder="Причина перевода или увольнения" />
+						<div class="bar">
+							<button class="primary" onclick="@Transfer">Запросить перевод</button>
+							@if ( data.Unit != "ct" ) { <button onclick="@(() => Send("discharge","","",reason))">Запросить увольнение в CT</button> }
+						</div>
+					}
+				}
+				else
+				{
+					@if ( data.Actions.Length == 0 ) { <label>Нет доступных кадровых действий</label> }
+					else
+					{
+						<div class="bar wrap">
+							@foreach ( var key in data.Actions )
+							{
+								<button class="@(op == key ? "active" : "")" onclick="@(() => Choose(key))">@titles.GetValueOrDefault(key,key)</button>
+							}
+						</div>
+						<TextEntry Value:bind="@target" MaxLength=@(7) placeholder="Номер персонажа, например CT-0001" />
+						@if ( op == "enroll" )
+						{
+							<div class="bar">
+								@foreach ( var pair in data.Units )
+								{
+									<button class="@(unit == pair.Key ? "active" : "")" onclick="@(() => unit = pair.Key)">@pair.Value</button>
+								}
+							</div>
+						}
+						@if ( NeedsGrade )
+						{
+							<div class="bar wrap">
+								@foreach ( var g in data.Grades )
+								{
+									<button class="@(grade == g.Id ? "active" : "")" onclick="@(() => grade = g.Id)">@g.Name</button>
+								}
+							</div>
+						}
+						<TextEntry Value:bind="@reason" MaxLength=@(160) placeholder="Основание действия" />
+						<div class="bar"><button class="primary" onclick="@Execute">@(titles.GetValueOrDefault(op,"Выберите действие"))</button></div>
+					}
+				}
+			</div>
+			<div class="bar foot">
+				@if ( confirm != "" )
+				{
+					<label>@summary</label><div class="space"></div>
+					<button class="primary" onclick="@Confirm">Подтвердить</button>
+					<button onclick="@Cancel">Отмена</button>
+				}
+				else
+				{
+					<label>@status</label><div class="space"></div>
+					@if (tab != tabs[3])
+					{
+						@if (offset > 0) { <button onclick="@Prev">Назад</button> }
+						<label>@($"Стр. {offset / Size + 1}")</label>
+						@if (More) { <button onclick="@Next">Далее</button> }
+					}
+				}
+			</div>
+		}
+		else { <label>@status</label> }
+		</div>
+		}
+	</div>
+</root>
+
+@code {
+	internal CharacterLab Lab { get; set; }
+	readonly string[] tabs = ["Личное дело","Состав","Заявки","Управление"];
+	readonly Dictionary<string,string> titles = new()
+	{
+		["invite"]="Пригласить", ["promote"]="Повысить", ["demote"]="Понизить", ["kick"]="Уволить в CT",
+		["deputy"]="Назначить заместителя", ["removedeputy"]="Снять заместителя", ["enroll"]="Зачислить",
+		["expel"]="Уволить в CT (админ)", ["setrank"]="Изменить звание", ["assigncommander"]="Назначить командира",
+		["removecommander"]="Снять командира"
+	};
+	StaffPage data;
+	string tab, op="", unit="ct", grade="", reason="", target="", status="Загрузка…", confirm="", summary="";
+	int offset, serial;
+	double ready, deadline;
+	Guid selected;
+	string selectedNumber;
+	bool refreshPending;
+	bool NeedsGrade => op is "promote" or "demote" or "setrank";
+	int Size => tab == tabs[0] ? 10 : 25;
+	bool More => tab == tabs[0] ? data.History.Length == Size : tab == tabs[1] ? data.Roster.Length == Size : data.Requests.Length >= Size;
+
+	protected override void OnStart()
+	{
+		base.OnStart();
+		tab = tabs[0];
+		if ( !Lab.IsValid() ) return;
+		Lab.StaffChanged += Receive;
+		Refresh();
+	}
+
+	protected override void OnDisabled()
+	{
+		if ( Lab.IsValid() ) Lab.StaffChanged -= Receive;
+		base.OnDisabled();
+	}
+
+	internal CharacterMovement Pawn { get; set; }
+	float Zoom => Math.Min( Screen.Width / 1664f, Screen.Height / 1000f ) * Panel.ScaleFromScreen;
+	string ScaleStyle => FormattableString.Invariant( $"transform: scale({Zoom});" );
+	bool home = true;
+	readonly (int Index, string Icon, string Name, string Detail)[] apps = [
+		(1, "groups", "Подразделение", "Состав и управление"),
+		(0, "badge", "Личное дело", "История службы"),
+		(2, "inbox", "Заявки", "Приглашения и переводы")
+	];
+
+	void Home()
+	{
+		home = true;
+		Cancel();
+		if ( offset != 0 || data == null ) { offset = 0; Refresh(); }
+		selected = Guid.Empty;
+		target = selectedNumber = "";
+		serial++;
+	}
+
+	void Launch( int index )
+	{
+		home = false;
+		serial++;
+		Switch( tabs[index] );
+	}
+
+	void Receive( StaffPage page )
+	{
+		deadline = 0;
+		data = page;
+		if ( page == null )
+		{
+			confirm = "";
+			status = "Данные изменились. Обновите список";
+			serial++;
+			return;
+		}
+		if ( tab == tabs[2] && unit == data.Unit )
+			unit = data.Units.Keys.FirstOrDefault( u => u != data.Unit ) ?? "";
+		confirm = page.Confirmation;
+		if ( !data.Actions.Contains( op ) ) op = data.Actions.FirstOrDefault() ?? "";
+		status = page.Notice.Split( ' ' )[0] switch
+		{
+			"OK" => "Готово", "HierarchyDenied" => "Недостаточно старшинства", "PermissionDenied" => "Нет полномочий",
+			"AlreadyMember" => "Персонаж уже зачислен", "InvalidRank" => "Звание недоступно",
+			"ReasonRequired" => "Укажите причину", "RequestConflict" => "Проверьте открытые заявки",
+			"BaseUnitProtected" => "Из CT доступен только перевод", "NotMember" => "Персонаж не в подразделении",
+			"InvitationExpired" => "Приглашение недоступно", "PositionOccupied" => "Должность занята",
+			_ => page.Notice
+		};
+		serial++;
+	}
+
+	protected override void OnUpdate()
+	{
+		base.OnUpdate();
+		if ( refreshPending && RealTime.NowDouble >= ready ) Refresh();
+		if ( deadline != 0 && RealTime.NowDouble >= deadline )
+		{
+			deadline = 0;
+			status = "Нет ответа. Обновите данные перед повтором";
+		}
+	}
+
+	void Send( string action, string id, string value = "", string why = "" )
+	{
+		if ( !Lab.IsValid() ) return;
+		if ( RealTime.NowDouble < ready ) { status = "Повторите через мгновение"; return; }
+		deadline = RealTime.NowDouble + 5;
+		ready = RealTime.NowDouble + 0.3;
+		confirm = "";
+		status = "Ожидаем ответ сервера…";
+		Lab.SubmitStaff( action, id, value, why, offset, data?.Revision ?? 0, id == selectedNumber ? selected : Guid.Empty );
+	}
+	void Refresh()
+	{
+		refreshPending = RealTime.NowDouble < ready;
+		if ( !refreshPending ) Send( "", "" );
+	}
+	void Switch( string next )
+	{
+		var reload = offset != 0;
+		tab = next;
+		offset = 0;
+		Cancel();
+		unit = tab == tabs[2] && data != null ? data.Units.Keys.FirstOrDefault( u => u != data.Unit ) ?? "" : "ct";
+		grade = reason = "";
+		if ( reload ) Refresh();
+	}
+	void Select( StaffRow row ) { selected = row.Id; target = selectedNumber = row.Number; Switch( tabs[3] ); }
+	void Choose( string key ) { op = key; grade = ""; Cancel(); }
+	void ClearGrade() => grade = "";
+	void Transfer() => Send( "transfer", unit, grade, reason );
+	void Execute()
+	{
+		if ( op == "" || confirm != "" ) return;
+		if ( NeedsGrade && grade == "" ) { status = "Выберите звание"; return; }
+		var value = op == "enroll" ? unit : NeedsGrade ? grade : "";
+		summary = $"{titles[op]} · {target} {value}";
+		Send( op, target.ToUpperInvariant(), value, reason );
+	}
+	void Confirm() => Send( "confirm", confirm );
+	void Cancel() { confirm = status = ""; }
+	void Prev() { offset = Math.Max(0,offset-Size); Refresh(); }
+	void Next() { offset += Size; Refresh(); }
+	protected override int BuildHash() => HashCode.Combine( Zoom, DateTime.Now.Minute,
+		HashCode.Combine( serial, tab, op, grade, unit, status, confirm, offset ), home );
+}

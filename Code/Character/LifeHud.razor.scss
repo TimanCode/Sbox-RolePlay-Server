@@ -7,6 +7,7 @@ LifeHud {
 	font-size: 16px;
 	align-items: center;
 	justify-content: center;
+	.notice { position: absolute; top: 24px; padding: 10px 18px; border-radius: 6px; background-color: #102535ee; color: #85ffdb; }
 	.shade { position: absolute; inset: 0; background-color: #050910ef; }
 	.meters, .state {
 		flex-direction: column;

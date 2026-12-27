@@ -5,6 +5,14 @@
 @inherits PanelComponent
 
 <root>
+	@if ( Pawn.IsValid() && Pawn.JailSeconds > 0 )
+	{
+		<label class="notice" style="top: 76px;">@($"Джайл · осталось {TimeSpan.FromSeconds( Pawn.JailSeconds )}")</label>
+	}
+	@if ( Pawn.IsValid() && Pawn.GetComponent<Administration.AdminEndpoint>() is { } endpoint && endpoint.NoticeUntil > RealTime.NowDouble )
+	{
+		<label class="notice">@endpoint.Notice</label>
+	}
 	@if ( Pawn.IsValid() && Stats.IsValid() && Stats.Status is { } info && HasValues )
 	{
 		@if ( Pawn.Unconscious )

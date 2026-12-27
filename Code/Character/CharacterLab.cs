@@ -1,9 +1,13 @@
 using System;
+using Roleplay.Administration;
 
 namespace Roleplay;
 
-public sealed class CharacterLab : Component, Component.INetworkListener
+public sealed partial class CharacterLab : Component, Component.INetworkListener, IChatEvent
 {
+	[ConVar( "rp_test_guests", ConVarFlags.Server )]
+	public static bool TestGuests { get; set; }
+
 	internal static bool Authority => Networking.IsHost && (Application.IsDedicatedServer || Game.IsEditor);
 
 	enum Phase { Connected, Authenticated, AccountLoaded, CharacterSelection, SpawnSelection, Loading, Playing, Disconnecting }
@@ -13,12 +17,23 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 		public Phase State;
 		public long Account;
 		public Guid Character;
+		public Guid Token = Guid.NewGuid();
+		public double NextIntent;
+		public double NextMutation;
+		public double NextPersonnel, ConfirmUntil;
+		public Units.Command PendingPersonnel, Confirmed;
+		public Units.ServiceRecord PreviewRecord;
 		public float Deadline = Time.Now + 60;
 		public CharacterMovement Pawn;
+		public bool Guest;
+		public GameObject VoiceObject;
+		public bool Muted;
+		public double NextVoiceCheck;
+		public double NextSave;
 	}
 
 	readonly Dictionary<Connection, Session> sessions = new();
-	readonly Dictionary<long, Guid> characters = new();
+	CharacterRegistry registry;
 	readonly Dictionary<Guid, Vector3> lastPositions = new();
 	readonly Dictionary<Guid, LabSave> savedStats = new();
 	readonly StatUpdateScheduler updates = new();
@@ -29,6 +44,15 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 		updates.Tick( RealTime.NowDouble, 8 );
 		foreach ( var pair in sessions )
 		{
+			var session = pair.Value;
+			if ( Application.IsDedicatedServer && session.State == Phase.Playing && RealTime.NowDouble >= session.NextVoiceCheck )
+				UpdateVoice( pair.Key, session );
+			if ( session.State == Phase.Playing && !session.Guest && Application.IsDedicatedServer &&
+				RealTime.NowDouble >= session.NextSave && session.Pawn.IsValid() )
+			{
+				Save( session );
+				break;
+			}
 			if ( pair.Value.State != Phase.Connected || Time.Now < pair.Value.Deadline ) continue;
 			pair.Value.State = Phase.Disconnecting;
 			pair.Key.Kick( "Lab connection timeout" );
@@ -38,7 +62,21 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 
 	protected override void OnStart()
 	{
+		if ( Application.IsDedicatedServer && !Networking.IsActive && !Networking.IsConnecting )
+		{
+			Networking.CreateLobby( new Sandbox.Network.LobbyConfig
+			{
+				MaxPlayers = 64,
+				Hidden = true,
+				DestroyWhenHostLeaves = true
+			} );
+		}
+		if ( !Application.IsDedicatedServer ) OpenTerminal();
 		if ( !Authority ) return;
+		try { registry = LoadRegistry(); }
+		catch ( Exception error ) { Log.Error( error ); }
+		DedicatedAdministration.Start();
+		InitializeUnits();
 		foreach ( var peer in Connection.All )
 		{
 			Connect( peer );
@@ -53,6 +91,36 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 
 	void Component.INetworkListener.OnConnected( Connection peer ) => Connect( peer );
 	void Component.INetworkListener.OnActive( Connection peer ) => Activate( peer );
+
+	static void UpdateVoice( Connection peer, Session session )
+	{
+		session.NextVoiceCheck = RealTime.NowDouble + 0.25;
+		bool muted = DedicatedAdministration.Restriction( peer, "mute" ) != null;
+		if ( session.VoiceObject.IsValid() && session.Muted == muted ) return;
+
+		// Voice follows network ownership. Keep the character itself under dedicated authority.
+		var channel = new GameObject( false, "Player voice" );
+		var voice = channel.Components.Create<Voice>();
+		voice.WorldspacePlayback = false;
+		voice.PushToTalkInput = "Voice";
+		voice.Enabled = !muted;
+		channel.Enabled = true;
+		if ( !channel.NetworkSpawn( new NetworkSpawnOptions
+			{ Owner = muted ? null : peer, OwnerTransfer = OwnerTransfer.Fixed, OrphanedMode = NetworkOrphaned.Destroy } ) )
+		{
+			channel.Destroy();
+			if ( muted && session.VoiceObject.IsValid() ) session.VoiceObject.Destroy();
+			return;
+		}
+		if ( session.VoiceObject.IsValid() ) session.VoiceObject.Destroy();
+		session.VoiceObject = channel;
+		session.Muted = muted;
+	}
+
+	void IChatEvent.OnChatMessage( ChatMessageEvent e )
+	{
+		if ( DedicatedAdministration.Restriction( e.Sender, "mute" ) != null ) e.Suppress = true;
+	}
 
 	void Connect( Connection peer )
 	{
@@ -69,25 +137,53 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 	void Activate( Connection peer )
 	{
 		if ( !Authority || !sessions.TryGetValue( peer, out var session ) || session.State != Phase.Connected ) return;
+		var duplicate = sessions.Values.Any( s => s != session && s.State != Phase.Connected && !s.Guest && s.Account == (long)peer.SteamId );
+		session.Guest = duplicate && Application.IsDedicatedServer && TestGuests;
 		if ( ((!peer.IsActive || peer.SteamId == 0) && !(Game.IsEditor && peer == Connection.Local)) ||
-			sessions.Values.Any( s => s != session && s.State == Phase.Playing && s.Account == peer.SteamId ) )
+			(duplicate && !session.Guest) || (Application.IsDedicatedServer && !Networking.IsActive) )
 		{
 			session.State = Phase.Disconnecting;
 			peer.Kick( "Invalid or duplicate lab session" );
 			return;
 		}
 
-		// Lab only: one temporary account and one character per authenticated connection.
-		session.State = Phase.Authenticated;
-		session.Account = peer.SteamId;
-		if ( !characters.ContainsKey( session.Account ) ) characters.Add( session.Account, Guid.NewGuid() );
-		session.State = Phase.AccountLoaded;
-		session.State = Phase.CharacterSelection;
-		session.Character = characters[session.Account];
-		session.State = Phase.SpawnSelection;
-		for ( int i = -1; i < 36; i++ )
+		if ( DedicatedAdministration.Restriction( peer, "ban" ) is { } ban )
 		{
-			var point = WorldPosition + new Vector3( i % 6 - 2, i / 6 - 2, 0 ) * 56;
+			session.State = Phase.Disconnecting;
+			peer.Kick( $"Бан до {ban.Until:dd.MM.yyyy HH:mm} UTC · {ban.Reason}" );
+			return;
+		}
+		session.State = Phase.Authenticated;
+		session.Account = session.Guest ? 0L : (long)peer.SteamId;
+		if ( session.Guest )
+		{
+			session.Character = Guid.NewGuid();
+			Spawn( peer, session, false );
+			return;
+		}
+		if ( Game.IsEditor && session.Account == 0 ) session.Account = 1;
+		try
+		{
+			if ( registry == null ) throw new InvalidOperationException();
+			if ( Application.IsDedicatedServer && !registry.Known( session.Account ) &&
+				CharacterFiles.Load( session.Account ) is { } old )
+			{
+				if ( registry.Contains( old.Id ) ) throw new InvalidOperationException( "Duplicate character id" );
+				CharacterFiles.Store( session.Account, old.Id, old.Save, old.Position );
+				if ( registry.Create( session.Account, 1, "Clone", old.Id ) is { } error ) throw new InvalidOperationException( error );
+			}
+			session.State = Phase.AccountLoaded;
+			session.State = Phase.CharacterSelection;
+		}
+		catch ( Exception error ) { StorageFailure( peer, session, error ); }
+	}
+
+	void Spawn( Connection peer, Session session, bool restart )
+	{
+		session.State = Phase.SpawnSelection;
+		for ( int i = -1; i < 100; i++ )
+		{
+			var point = WorldPosition + new Vector3( i % 10 - 4, i / 10 - 4, 0 ) * 56;
 			if ( i < 0 && !lastPositions.TryGetValue( session.Character, out point ) ) continue;
 			var floor = Scene.Trace.Ray( point + Vector3.Up * 80, point - Vector3.Up * 32 ).Run();
 			if ( !floor.Hit || floor.Normal.z < 0.8f ) continue;
@@ -102,11 +198,29 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 			motor.Radius = 16;
 			motor.Height = 72;
 			var stats = root.Components.Create<CharacterStats>();
-			stats.Bind( session.Character, peer, updates, savedStats.GetValueOrDefault( session.Character ) );
+			try
+			{
+				stats.Bind( session.Character, peer, updates, savedStats.GetValueOrDefault( session.Character ), restart );
+			}
+			catch ( Exception error )
+			{
+				Log.Error( error );
+				root.Destroy();
+				break;
+			}
 			session.Pawn = root.Components.Create<CharacterMovement>();
+			session.Pawn.CharacterId = session.Character;
+			if ( !session.Guest )
+			{
+				var card = registry.Active( session.Character ).Card;
+				session.Pawn.CharacterNumber = card.Number;
+				session.Pawn.Callsign = card.Callsign;
+			}
+			BindService( session );
 			session.Pawn.Bind( peer, stats.Simulation, motor );
 			root.Components.Create<CharacterCamera>();
 			root.Components.Create<CharacterPresentation>();
+			var admin = Application.IsDedicatedServer && !session.Guest ? root.Components.Create<AdminEndpoint>() : null;
 			root.Enabled = true;
 			if ( Networking.IsActive && !root.NetworkSpawn( new NetworkSpawnOptions
 				{ Owner = null, OwnerTransfer = OwnerTransfer.Fixed, OrphanedMode = NetworkOrphaned.Destroy } ) )
@@ -115,6 +229,9 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 				break;
 			}
 			session.State = Phase.Playing;
+			if ( Application.IsDedicatedServer ) UpdateVoice( peer, session );
+			if ( admin != null ) DedicatedAdministration.Join( peer, admin );
+			Log.Info( $"Character active: {peer.Id}, playing: {sessions.Values.Count( s => s.State == Phase.Playing )}" );
 			return;
 		}
 		session.State = Phase.Disconnecting;
@@ -123,15 +240,15 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 
 	internal bool Respawn( CharacterMovement pawn, Physiology simulation, Guid death, Guid request )
 	{
-		if ( !Authority || !sessions.Values.Any( s => s.Pawn == pawn && s.State == Phase.Playing ) ) return false;
+		if ( !Authority || !sessions.Values.Any( s => s.Pawn == pawn && Current( s ) ) ) return false;
 		var old = pawn.WorldPosition;
 		try
 		{
 			return simulation.Respawn( death, request, () =>
 			{
-				for ( int i = 0; i < 36; i++ )
+				for ( int i = 0; i < 100; i++ )
 				{
-					var point = WorldPosition + new Vector3( i % 6 - 2, i / 6 - 2, 0 ) * 56;
+					var point = WorldPosition + new Vector3( i % 10 - 4, i / 10 - 4, 0 ) * 56;
 					var floor = Scene.Trace.Ray( point + Vector3.Up * 80, point - Vector3.Up * 32 ).IgnoreGameObjectHierarchy( pawn.GameObject ).Run();
 					if ( !floor.Hit || floor.Normal.z < 0.8f ) continue;
 					var spawn = floor.EndPosition + Vector3.Up * 2;
@@ -150,13 +267,44 @@ public sealed class CharacterLab : Component, Component.INetworkListener
 		}
 	}
 
+	bool Save( Session session )
+	{
+		if ( session.Guest || !Current( session ) ) return false;
+		session.NextSave = RealTime.NowDouble + 30;
+		try
+		{
+			var snapshot = session.Pawn.GetComponent<CharacterStats>().SaveLab();
+			savedStats[session.Character] = snapshot;
+			if ( session.Pawn.Mode == Locomotion.Grounded ) lastPositions[session.Character] = session.Pawn.WorldPosition;
+			if ( Application.IsDedicatedServer )
+				CharacterFiles.Store( session.Account, session.Character, snapshot,
+					lastPositions.TryGetValue( session.Character, out var position ) ? position : null );
+			return true;
+		}
+		catch ( Exception error ) { Log.Error( error ); return false; }
+	}
+
+	protected override void OnDestroy()
+	{
+		CloseTerminal();
+		if ( !Application.IsDedicatedServer ) return;
+		foreach ( var session in sessions.Values )
+			if ( session.Pawn.IsValid() ) Save( session );
+		foreach ( var session in sessions.Values )
+			if ( session.VoiceObject.IsValid() ) session.VoiceObject.Destroy();
+		StopUnits();
+		DedicatedAdministration.Stop();
+	}
+
 	void Component.INetworkListener.OnDisconnected( Connection peer )
 	{
 		if ( !Authority || !sessions.Remove( peer, out var session ) ) return;
-		session.State = Phase.Disconnecting;
+		DedicatedAdministration.Leave( peer );
+		units?.Refresh();
+		if ( session.VoiceObject.IsValid() ) session.VoiceObject.Destroy();
 		if ( !session.Pawn.IsValid() ) return;
-		savedStats[session.Character] = session.Pawn.GetComponent<CharacterStats>().SaveLab();
-		if ( session.Pawn.Mode == Locomotion.Grounded ) lastPositions[session.Character] = session.Pawn.WorldPosition;
+		Save( session );
+		session.State = Phase.Disconnecting;
 		session.Pawn.Unbind();
 		session.Pawn.GameObject.Destroy();
 	}

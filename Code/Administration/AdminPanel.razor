@@ -1,0 +1,372 @@
+﻿@using System
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay.Administration
+@inherits PanelComponent
+
+<root>
+	@if ( !Open && Endpoint.IsValid() && Endpoint.Current is { Watching: > 0 } observed )
+	{
+		<label class="marker" style="left: 50%; top: 94%;">@($"Наблюдение · {observed.Watching} · F7 для выхода")</label>
+	}
+	@if ( Esp && !Open && Scene.Camera.IsValid() )
+	{
+		@foreach ( var target in Scene.GetAllComponents<CharacterMovement>() )
+		{
+			if ( target.Local ) continue;
+			var point = Scene.Camera.PointToScreenNormal( target.WorldPosition + Vector3.Up * 80, out var behind );
+			if ( behind ) continue;
+			var name = Connection.All.FirstOrDefault( c => c.Id == target.Driver )?.DisplayName;
+			var distance = (int)(target.WorldPosition.Distance( Scene.Camera.WorldPosition ) * 0.0254f);
+			<label class="marker" style="@Position(point)">@($"{name} · {Endpoint.HealthLabel( target.Driver )} · {distance} м")</label>
+		}
+	}
+	@if ( Open && (!Endpoint.IsValid() || Endpoint.Current == null) )
+	{
+		<div class="card"><label>@(Pending ? "Загрузка…" : "Нет соединения с сервисом")</label><button onclick="@Toggle">Закрыть  F7</button></div>
+	}
+	@if ( Open && Endpoint.IsValid() && Endpoint.Current is { } view )
+	{
+		<div class="card">
+			<div class="line"><label class="title">@($"Администрация · {view.Role}")</label><button onclick="@Toggle">Закрыть  F7</button></div>
+			<div class="line">
+				<label>@(view.Duty ? "На дежурстве" : "Вне дежурства")</label>
+				@if ( view.CanDuty || view.Duty )
+				{
+					<button onclick="@(() => Send(view.Duty ? "off" : "on"))">@(view.Duty ? "Завершить" : "Начать")</button>
+				}
+			</div>
+			<div class="line">
+				<button onclick="@(() => Send("mine"))">Мои репорты</button>
+				@if ( view.Modes != null )
+				{
+					<button onclick="@(() => Send("queue"))">@($"Очередь · {view.OpenCount}")</button>
+				}
+				@if ( view.Tickets != null )
+				{
+					<button onclick="@(() => Send("own"))">К панели</button>
+				}
+			</div>
+			@if ( view.Watching != 0 )
+			{
+				<button class="confirm" onclick="@(() => Send("unwatch"))">@($"Завершить наблюдение · {view.Watching}")</button>
+			}
+			@if ( view.Tickets is { } tickets )
+			{
+				@if ( !view.Queue )
+				{
+					<TextEntry Value:bind="@message" MaxLength=@(200) placeholder="Кто нарушил правила и что произошло?" />
+					<button class="confirm" onclick="@(() => SubmitText("report",0,message))">Отправить репорт</button>
+				}
+				<div class="line">
+					<label>@(view.Queue ? "Открытые репорты" : "Мои обращения")</label>
+					<button onclick="@(() => Tickets(view,view.TicketPage))">Обновить</button>
+				</div>
+				@if ( tickets.Length == 0 ) { <label>Обращений нет</label> }
+				@foreach ( var ticket in tickets )
+				{
+					<div class="ticket">
+						<label class="status">@($"#{ticket.Number} · {ticket.Name} · {ticket.Created:dd.MM HH:mm} UTC")</label>
+						@if ( view.Queue ) { <button onclick="@(() => CopyId(ticket.Author))">@($"SteamID · {ticket.Author}")</button> }
+						<label class="row">@ticket.Message</label>
+						<label class="row">@(ticket.Answer != null ? $"Закрыто · {ticket.Answer}" : ticket.Handler == 0 ? "Ожидает" : "В работе")</label>
+						@if ( view.Queue )
+						{
+							@if ( ticket.Handler == (long)Connection.Local.SteamId )
+							{
+								@if ( replying == ticket.Number )
+								{
+									<TextEntry Value:bind="@reply" MaxLength=@(200) placeholder="Ответ игроку" />
+									<button class="confirm" onclick="@(() => SubmitText("answer",ticket.Number,reply))">Ответить и закрыть</button>
+								}
+								else { <button onclick="@(() => StartReply(ticket.Number))">Ответить</button> }
+							}
+							else { <button onclick="@(() => Send("claim",ticket.Number))">Взять в работу</button> }
+						}
+					</div>
+				}
+				<div class="line">
+					@if ( view.TicketPage > 0 ) { <button onclick="@(() => Tickets(view,view.TicketPage-1))">Назад</button> }
+					@if ( view.MoreTickets ) { <button onclick="@(() => Tickets(view,view.TicketPage+1))">Далее</button> }
+				</div>
+			}
+			else if ( view.Modes is { } modes )
+			{
+				<div class="roles">
+					@foreach ( var item in Tools )
+					{
+						var active = modes.Contains( item.Key );
+						<button class="@(active ? "confirm" : "")" onclick="@(() => Mode(item.Key,!active))">@($"{item.Value} · {(active ? "вкл" : "выкл")}")</button>
+					}
+				</div>
+				@if ( modes.Contains( "fly" ) ) { <label class="row">Пробел ↑ · Ctrl ↓ · Shift быстрее. Выключение вернёт к точке старта.</label> }
+			}
+			@if ( view.Tickets == null && (view.Read || view.History) )
+			{
+				<div class="line">
+					<TextEntry Value:bind="@search" MaxLength=@(17) placeholder="SteamID64" />
+					@if ( view.Read )
+					{
+						<button onclick="@Lookup">Найти</button>
+						<button onclick="@(() => Players(0))">Игроки</button>
+						<button onclick="@(() => Browse(false,0))">Состав</button>
+					}
+					@if ( view.History )
+					{
+						<button onclick="@(() => Browse(true,0))">История</button>
+					}
+				</div>
+				@if ( view.Players is { } online )
+				{
+					<div class="line"><label>Игроки онлайн · @(page + 1)</label><button onclick="@(() => Players(page))">Обновить</button></div>
+					@foreach ( var player in online )
+					{
+						<div class="line">
+							<div class="identity"><label>@player.Name</label><label class="status">@player.Id</label></div>
+							<button onclick="@(() => CopyId(player.Id))">@(copied == player.Id ? "Скопировано" : "Копировать")</button>
+							@if ( player.CanRead )
+							{
+								<button onclick="@(() => Inspect(player.Id))">Просмотр</button>
+							}
+						</div>
+					}
+					@if ( online.Length == 0 ) { <label>На этой странице нет игроков</label> }
+					<div class="line">
+						@if ( page > 0 ) { <button onclick="@(() => Players(page-1))">Назад</button> }
+						@if ( view.MorePlayers ) { <button onclick="@(() => Players(page+1))">Далее</button> }
+					</div>
+				}
+				@foreach ( var row in view.Rows )
+				{
+					<label class="row">@row</label>
+				}
+				@if ( browsing )
+				{
+					<div class="line">
+						@if ( page > 0 ) { <button onclick="@(() => Browse(history,page-1))">Назад</button> }
+						<label>@(page + 1)</label>
+						@if ( view.Rows.Length == 10 ) { <button onclick="@(() => Browse(history,page+1))">Далее</button> }
+					</div>
+				}
+				@if ( view.Choices.Length > 0 || view.Restrictions != null )
+				{
+					<TextEntry Value:bind="@reason" MaxLength=@(200) placeholder="Причина действия (обязательно)" />
+				}
+				@if ( view.Restrictions is { } restrictions )
+				{
+					@if ( view.Online )
+					{
+						<div class="roles">
+							<button onclick="@(() => Preview("goto"))">К игроку</button>
+							<button onclick="@(() => Preview("bring"))">Ко мне</button>
+							<button onclick="@(() => Preview("watch"))">Наблюдать</button>
+							<button class="danger" onclick="@(() => Preview("kick"))">Кик</button>
+						</div>
+					}
+					<div class="line"><label>Срок в минутах · 1–525600</label><TextEntry Value:bind="@minutes" MaxLength=@(6) /></div>
+					@foreach ( var penalty in restrictions )
+					{
+						<div class="line">
+							<label class="row">@($"{Actions[penalty.Kind]} до {penalty.Until:dd.MM.yyyy HH:mm} UTC")</label>
+							<button onclick="@(() => Preview("un" + penalty.Kind))">Снять</button>
+						</div>
+						<label class="row">@penalty.Reason</label>
+					}
+					<div class="roles">
+						@foreach ( var kind in Timed )
+						{
+							if ( kind == "jail" && !view.Online || restrictions.Any( x => x.Kind == kind ) ) continue;
+							<button class="danger" onclick="@(() => Preview(kind))">@Actions[kind]</button>
+						}
+					</div>
+				}
+				@if ( view.Choices.Length > 0 )
+				{
+					<label class="status">Изменить роль</label>
+					<div class="roles">
+						@foreach ( var role in view.Choices )
+						{
+							<button onclick="@(() => Prepare(role))">@role</button>
+						}
+					</div>
+				}
+				@if ( view.Confirmation != Guid.Empty && change != null )
+				{
+					@if ( change.Action == "preview" )
+					{
+						<label class="status">@($"{Actions[change.Role]}{(change.Minutes > 0 ? $" · {change.Minutes} мин." : "")}")</label>
+					}
+					<div class="line"><button class="confirm" onclick="@Confirm">Подтвердить</button><button onclick="@(() => Send("close"))">Отмена</button></div>
+				}
+			}
+			<label class="status">@(Pending ? "Ожидание ответа…" : feedback ?? Status(view.Status))</label>
+		</div>
+	}
+</root>
+
+@code {
+	static readonly string[] Timed = ["mute", "jail", "ban"];
+	static readonly Dictionary<string,string> Actions = new()
+	{
+		["goto"] = "К игроку", ["bring"] = "Ко мне", ["watch"] = "Наблюдать", ["kick"] = "Кик",
+		["ban"] = "Бан", ["mute"] = "Мут чата и голоса", ["jail"] = "Джайл",
+		["unban"] = "Снять бан", ["unmute"] = "Снять мут", ["unjail"] = "Снять джайл"
+	};
+	string minutes = "10";
+	string feedback;
+	void Preview( string action )
+	{
+		if ( Pending ) return;
+		if ( string.IsNullOrWhiteSpace( reason ) ) { feedback = "Укажите причину"; return; }
+		int duration = 0;
+		if ( Timed.Contains( action ) && (!int.TryParse( minutes, out duration ) || duration is < 1 or > 525600) )
+		{
+			feedback = "Укажите срок от 1 до 525600 минут";
+			return;
+		}
+		var v = Endpoint.Current;
+		change = new( v.Generation, Guid.NewGuid(), "preview", v.Target, v.Revision, action, reason.Trim(), Minutes: duration );
+		Post( change );
+	}
+
+	static readonly Dictionary<string,string> Tools = new()
+	{
+		["fly"] = "Noclip", ["hide"] = "Невидимость", ["god"] = "Бессмертие", ["esp"] = "ESP"
+	};
+	bool Esp => Endpoint.IsValid() && Endpoint.Current?.Modes?.Contains( "esp" ) == true;
+	static string Position( Vector2 point ) => FormattableString.Invariant( $"left: {point.x * 100}%; top: {point.y * 100}%;" );
+	string message = "", reply = "";
+	long replying;
+	void StartReply( long number ) { replying = number; reply = ""; }
+	void Tickets( Projection view, int index ) => Send( view.Queue ? "queue" : "mine", index: index );
+	void Mode( string mode, bool enable )
+	{
+		if ( !Pending ) Post( new( Endpoint.Current.Generation, Guid.NewGuid(), "mode", enable ? 1 : 0, Role: mode ) );
+	}
+	void SubmitText( string action, long number, string text )
+	{
+		if ( Pending || string.IsNullOrWhiteSpace( text ) ) return;
+		Post( new( Endpoint.Current.Generation, Guid.NewGuid(), action, number, Reason: text ) );
+	}
+
+	internal AdminEndpoint Endpoint;
+	internal bool Open;
+	string search = "", reason = "";
+	Intent change;
+	bool history, browsing;
+	int page;
+	int waiting = -1;
+	double sent;
+	bool Pending => Endpoint.IsValid() && waiting == Endpoint.Serial && RealTime.NowDouble - sent < 2;
+
+	static string Status( string status ) => status switch
+	{
+		"ConfirmAction" => "Проверьте действие, игрока и причину", "Offline" => "Игрок вышел",
+		"Blocked" => "Телепортация недоступна. Проверьте Noclip, джайл и свободное место.",
+		"Sent" => "Репорт отправлен", "Answered" => "Ответ отправлен, репорт закрыт",
+		"AlreadyOpen" => "У вас уже есть открытый репорт", "Cooldown" => "Между репортами должно пройти 30 секунд",
+		"Ready" => "Готово", "OK" => "Выполнено", "Denied" => "Доступ запрещён",
+		"Stale" or "Conflict" => "Данные изменились. Повторите поиск.",
+		"Confirm" => "Проверьте аккаунт и новую роль", "RoleChanged" => "Ваша роль изменена", _ => "Сервис недоступен"
+	};
+
+	internal void Toggle()
+	{
+		if ( !Endpoint.IsValid() ) return;
+		Open = !Open;
+		change = null;
+		browsing = false;
+		waiting = -1;
+		if ( Endpoint.Current == null )
+		{
+			if ( Open )
+			{
+				waiting = Endpoint.Serial;
+				sent = RealTime.NowDouble;
+				Endpoint.RequestOwn();
+			}
+			return;
+		}
+		Send( Open ? "own" : "close" );
+	}
+
+	protected override void OnDisabled()
+	{
+		if ( Open && Endpoint.IsValid() ) Toggle();
+		base.OnDisabled();
+	}
+
+	void Send( string action, long target = 0, int index = 0 )
+	{
+		if ( Pending ) return;
+		browsing = action is "list" or "history";
+		if ( action == "mine" && Endpoint.Current.Status == "Sent" ) message = "";
+		Post( new( Endpoint.Current.Generation, Guid.NewGuid(), action, target, Page: index ) );
+	}
+
+	void Post( Intent intent )
+	{
+		feedback = null;
+		waiting = Endpoint.Serial;
+		sent = RealTime.NowDouble;
+		Endpoint.SubmitIntent( intent );
+	}
+
+	long copied;
+
+	void CopyId( long id )
+	{
+		Clipboard.SetText( id.ToString() );
+		copied = id;
+	}
+
+	void Players( int index )
+	{
+		if ( Pending ) return;
+		copied = 0;
+		page = index;
+		Send( "players", index: index );
+	}
+
+	void Inspect( long id )
+	{
+		if ( Pending ) return;
+		search = id.ToString();
+		reason = "";
+		change = null;
+		Send( "get", id );
+	}
+
+	void Lookup()
+	{
+		if ( long.TryParse( search, out var id ) ) Inspect( id );
+	}
+
+	void Browse( bool audit, int index )
+	{
+		if ( Pending ) return;
+		long id = 0;
+		if ( audit && !long.TryParse( search, out id ) ) return;
+		page = index;
+		history = audit;
+		Send( audit ? "history" : "list", id, page );
+	}
+
+	void Prepare( string role )
+	{
+		if ( Pending || string.IsNullOrWhiteSpace( reason ) ) return;
+		var v = Endpoint.Current;
+		change = new( v.Generation, Guid.NewGuid(), "prepare", v.Target, v.Revision, role, reason );
+		Post( change );
+	}
+
+	void Confirm()
+	{
+		if ( !Pending && change != null ) Post( change with { Action = change.Action == "preview" ? "execute" : "set", Confirmation = Endpoint.Current.Confirmation } );
+	}
+
+	protected override int BuildHash() => HashCode.Combine( Open, Endpoint?.Serial, Pending, page, browsing, copied, HashCode.Combine( replying, feedback ),
+		Esp && !Open ? (int)(RealTime.NowDouble * 30) : 0 );
+}
+
+

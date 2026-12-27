@@ -65,6 +65,82 @@ public sealed class CharacterCamera : Component
 	}
 
 	LifeHud hud;
+	Administration.AdminPanel administration;
+
+	[ConCmd( "rp_admin" )]
+	static void ToggleLocalAdmin()
+	{
+		if ( Application.IsDedicatedServer || !Game.ActiveScene.IsValid() ) return;
+		foreach ( var camera in Game.ActiveScene.GetAllComponents<CharacterCamera>() )
+		{
+			if ( !camera.pawn.IsValid() || !camera.pawn.Local ) continue;
+			camera.ToggleAdmin();
+			return;
+		}
+		Log.Warning( "Нет активного локального персонажа" );
+	}
+
+	PersonnelPanel staff;
+
+	bool holstering;
+	TimeSince drawing;
+	bool wasOpen;
+
+	void UpdateDatapad()
+	{
+		if ( Input.Keyboard.Pressed( "DOWNARROW" ) )
+		{
+			holstering = true;
+			pawn.SetDatapad( false );
+		}
+		else if ( Input.Keyboard.Pressed( "UPARROW" ) && pawn.CanReadDatapad && Watching == 0
+			&& !(administration.IsValid() && administration.Open) )
+		{
+			holstering = false;
+			pawn.SetDatapad( true );
+		}
+
+		if ( pawn.DatapadOpen && !wasOpen ) drawing = 0;
+		wasOpen = pawn.DatapadOpen;
+		if ( holstering || !pawn.DatapadOpen || !pawn.CanReadDatapad || Watching != 0
+			|| (administration.IsValid() && administration.Open) )
+		{
+			if ( staff.IsValid() ) staff.GameObject.Destroy();
+			return;
+		}
+		if ( staff.IsValid() ) return;
+		// In first person the hidden body may skip animation evaluation.
+		if ( !GetComponent<CharacterPresentation>().DatapadReady && !(HideBody && drawing >= 1f) ) return;
+		var ui = new GameObject( false, "Datapad" );
+		ui.NetworkMode = NetworkMode.Never;
+		ui.Components.Create<ScreenPanel>();
+		staff = ui.Components.Create<PersonnelPanel>();
+		staff.Pawn = pawn;
+		staff.Lab = Scene.GetAllComponents<CharacterLab>().FirstOrDefault();
+		ui.Enabled = true;
+	}
+
+	void ToggleAdmin()
+	{
+		if ( staff.IsValid() ) return;
+		var endpoint = GetComponent<Administration.AdminEndpoint>();
+		if ( !endpoint.IsValid() )
+		{
+			Log.Warning( "Компонент администрации недоступен для этого персонажа" );
+			return;
+		}
+		if ( !administration.IsValid() )
+		{
+			var ui = new GameObject( false, "Administration" );
+			ui.NetworkMode = NetworkMode.Never;
+			ui.Components.Create<ScreenPanel>();
+			administration = ui.Components.Create<Administration.AdminPanel>();
+			administration.Endpoint = endpoint;
+			ui.Enabled = true;
+		}
+		administration.Endpoint = endpoint;
+		administration.Toggle();
+	}
 	bool cursor;
 	MouseVisibility priorCursor;
 	void UpdateCursor( bool show )
@@ -78,15 +154,17 @@ public sealed class CharacterCamera : Component
 	protected override void OnDisabled()
 	{
 		CloseStats();
+		if ( staff.IsValid() ) staff.GameObject.Destroy();
 		UpdateCursor( false );
 		if ( hud.IsValid() ) hud.GameObject.Destroy();
+		if ( administration.IsValid() ) administration.GameObject.Destroy();
 	}
 
 	protected override void OnUpdate()
 	{
 		if ( debug.IsValid() && (!pawn.Local || Networking.IsActive) ) CloseStats();
 		if ( !pawn.Local ) return;
-		if ( Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
+		if ( !staff.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
 		if ( debug.IsValid() ) return;
 		if ( !hud.IsValid() )
 		{
@@ -98,7 +176,11 @@ public sealed class CharacterCamera : Component
 			hud.Stats = GetComponent<CharacterStats>();
 			panel.Enabled = true;
 		}
-		UpdateCursor( pawn.Life != Life.Alive );
+		UpdateDatapad();
+		if ( Input.Keyboard.Pressed( "F7" ) ) ToggleAdmin();
+		bool menu = staff.IsValid() || administration.IsValid() && administration.Open;
+		UpdateCursor( pawn.Life != Life.Alive || menu );
+		if ( menu ) { jump = false; return; }
 		if ( pawn.Unconscious ) { jump = false; return; }
 		if ( previous != pawn.Seat )
 		{
@@ -127,17 +209,20 @@ public sealed class CharacterCamera : Component
 
 	public void Cycle() => mode = (mode + 1) % 3;
 
+	long Watching => administration.IsValid() && administration.Endpoint.IsValid()
+		? administration.Endpoint.Current?.Watching ?? 0 : 0;
+
 	protected override void OnFixedUpdate()
 	{
 		if ( !pawn.Local ) return;
-		if ( debug.IsValid() )
+		if ( Watching != 0 || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
 		{
 			pawn.Send( Vector3.Zero, view, 0 );
 			return;
 		}
 		var move = Input.AnalogMove.WithZ( 0 );
 		int flags = (Input.Down( "Run" ) ? Run : 0) |
-			(Input.Down( "Duck" ) ? Crouch : 0) | (Input.Down( "Attack2" ) ? AimButton : 0) | (jump ? Jump : 0);
+			(Input.Down( "Duck" ) ? Crouch : 0) | (Input.Down( "Attack2" ) ? AimButton : 0) | (jump ? Jump : 0) | (Input.Down( "Jump" ) ? Ascend : 0);
 		pawn.Send( move.Length > 1 ? move.Normal : move, view, flags );
 		jump = false;
 	}
@@ -145,6 +230,21 @@ public sealed class CharacterCamera : Component
 	protected override void OnPreRender()
 	{
 		if ( !pawn.Local || !Scene.Camera.IsValid() ) return;
+		if ( Watching != 0 )
+		{
+			var peer = Connection.All.FirstOrDefault( c => c.SteamId == Watching );
+			var targetPawn = Scene.GetAllComponents<CharacterMovement>().FirstOrDefault( p => p.Driver == peer?.Id );
+			if ( targetPawn.IsValid() )
+			{
+				var focus = targetPawn.WorldPosition + Vector3.Up * (targetPawn.Duck ? 40 : 60);
+				var aim = targetPawn.Aim.ToRotation();
+				var hit = Scene.Trace.Sphere( 4, focus, focus - aim.Forward * 110 )
+					.IgnoreGameObjectHierarchy( targetPawn.GameObject ).Run();
+				Scene.Camera.WorldPosition = hit.EndPosition;
+				Scene.Camera.WorldRotation = aim;
+				return;
+			}
+		}
 		var rotation = view.ToRotation();
 		var eye = WorldPosition + Vector3.Up * (64 - 22 * GetComponent<CharacterPresentation>().Stance);
 		if ( pawn.Life != Life.Alive ) eye = WorldPosition + Vector3.Up * 22;

@@ -1,0 +1,7 @@
+Layer0
+{
+	shader "standard.vfx"
+	TextureColor "models/items/datapad/display.png"
+	TextureRoughness "models/items/datapad/finish.png"
+	g_flModelTintAmount "1"
+}
