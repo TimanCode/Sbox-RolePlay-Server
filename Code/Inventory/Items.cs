@@ -6,8 +6,8 @@ namespace Roleplay.Units;
 
 internal enum Pocket { Grid, Quick, Wear, Pack, Stock, Ground }
 internal enum ItemKind { Ordinary, Ammo, Weapon, Armor, Clothing, Backpack, Medicine, Document }
-internal record ItemType( string Name, string Icon, int Width, int Height, int Grams,
-	int Limit = 1, ItemKind Kind = ItemKind.Ordinary, int Slot = -1, int Columns = 0, int Rows = 0 );
+internal record ItemType( string Name, int Width, int Height, int Grams,
+	int Limit = 1, ItemKind Kind = ItemKind.Ordinary, int Slot = -1, int Columns = 0, int Rows = 0, string Garment = null );
 
 internal static class Items
 {
@@ -22,20 +22,30 @@ internal static class Items
 		("Рюкзак", "ui/gear/pack.png"),
 		("Другое", "ui/gear/datapad.png")
 	];
-	public static readonly Dictionary<string, ItemType> Types = new()
+	public static IReadOnlyDictionary<string, ItemType> Types { get; } = new Dictionary<string, ItemType>()
 	{
-		["gas"] = new( "Газ тибанна", "propane_tank", 1, 2, 2, 250, ItemKind.Ammo ),
-		["plate"] = new( "Лист дюрастали", "layers", 3, 2, 16000 ),
-		["chip"] = new( "Микросхема", "memory", 1, 1, 80, 10 ),
-		["case"] = new( "Футляр", "inventory_2", 4, 1, 1200 ),
-		["pack"] = new( "Полевой рюкзак", "backpack", 2, 3, 1500, 1, ItemKind.Backpack, 5, 8, 4 )
+		["gas"] = new( "Газ тибанна", 1, 2, 2, 250, ItemKind.Ammo ),
+		["plate"] = new( "Лист дюрастали", 3, 2, 16000 ),
+		["chip"] = new( "Микросхема", 1, 1, 80, 10 ),
+		["case"] = new( "Футляр", 4, 1, 1200 ),
+		["pack"] = new( "Полевой рюкзак", 2, 3, 1500, 1, ItemKind.Backpack, 5, 8, 4, "phase2_standard_backpack" ),
+		["standard_helmet"] = new( "Белый шлем", 2, 2, 1200, 1, ItemKind.Armor, 0, Garment: "standard_helmet" ),
+		["standard_chest"] = new( "Белый нагрудник", 3, 3, 4200, 1, ItemKind.Armor, 1, Garment: "standard_chest" ),
+		["standard_legs"] = new( "Белые поножи", 2, 3, 3100, 1, ItemKind.Armor, 3, Garment: "standard_legs" ),
+		["l501_helmet"] = new( "Шлем 501-го", 2, 2, 1200, 1, ItemKind.Armor, 0, Garment: "l501_helmet" ),
+		["l501_chest"] = new( "Нагрудник 501-го", 3, 3, 4200, 1, ItemKind.Armor, 1, Garment: "l501_chest" ),
+		["l501_legs"] = new( "Поножи 501-го", 2, 3, 3100, 1, ItemKind.Armor, 3, Garment: "l501_legs" )
 	};
+
+	public static IEnumerable<Item> SampleArmor() => Types.Where( pair => pair.Value.Kind == ItemKind.Armor )
+		.Select( pair => new Item( Guid.NewGuid(), pair.Key, 1, new( Pocket.Stock ) ) );
 }
 
 internal record Place( Pocket Area, int X = 0, int Y = 0, bool Turn = false );
 internal record Item( Guid Id, string Type, int Count, Place At, List<Item> Contents = null )
 {
 	public ItemType Info() => Items.Types[Type];
+	public string Preview() => $"ui/gear/{Info().Garment ?? Type}.png";
 	public long Mass() => (long)Info().Grams * Count + (Contents?.Sum( i => i.Mass() ) ?? 0);
 	public int Width() => At.Turn ? Info().Height : Info().Width;
 	public int Height() => At.Turn ? Info().Width : Info().Height;
@@ -46,6 +56,9 @@ internal record Item( Guid Id, string Type, int Count, Place At, List<Item> Cont
 internal sealed class Bag
 {
 	public long Revision { get; set; }
+	public bool ArmorStocked { get; set; }
+	public string WornGarments() => string.Join( "|", List.Where( i => i.At.Area == Pocket.Wear )
+		.OrderBy( i => i.At.X ).Select( i => i.Info().Garment ).Where( name => name != null ) );
 	public List<Item> List { get; set; } = new();
 	public long Mass() => List.Sum( i => i.Mass() );
 	public Item Pack() => List.FirstOrDefault( i => i.At.Area == Pocket.Wear && i.Info().Kind == ItemKind.Backpack );
@@ -100,8 +113,23 @@ internal sealed class Bag
 		if ( amount < item.Count ) Insert( item with { Count = item.Count - amount }, item.At );
 	}
 
-	public void Receive( Item item )
+	public void Unequip( Guid id )
 	{
+		var item = Find( id );
+		if ( item.At.Area != Pocket.Wear ) throw new UnitError( "InvalidTarget" );
+		// Find space before removing the original so a full bag leaves it equipped.
+		Receive( item );
+		Remove( item );
+	}
+
+	public void Receive( Item item, Place destination = null )
+	{
+		if ( destination != null )
+		{
+			if ( !Fits( item, destination, false ) ) throw new UnitError( "NoSpace" );
+			Insert( item, destination );
+			return;
+		}
 		foreach ( var area in new[] { Pocket.Grid, Pocket.Pack } )
 		{
 			if ( area == Pocket.Pack && Pack() == null ) continue;

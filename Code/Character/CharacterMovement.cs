@@ -13,7 +13,7 @@ public sealed class CharacterMovement : Component
 	[Property] public float WalkSpeed { get; set; } = 60;
 	[Property] public float RunSpeed { get; set; } = 185;
 	internal bool Overloaded { get; set; }
-	[Sync( SyncFlags.FromHost )] public bool BackpackEquipped { get; internal set; }
+	[Sync( SyncFlags.FromHost )] public string InventoryOutfit { get; internal set; } = "";
 	internal Action Died { get; set; }
 	[Property] public float ClimbSpeed { get; set; } = 95;
 	[Property] public float Acceleration { get; set; } = 720;

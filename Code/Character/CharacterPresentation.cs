@@ -15,7 +15,7 @@ public sealed class CharacterPresentation : Component
 		&& body.Animation.IsTagActive( "pad_idle" );
 	ModelPhysics ragdoll;
 	string applied;
-	bool appliedBackpack;
+	string appliedInventory;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
 	float impact, landing, landingTime, jumpTime;
 	string landingDirection = "standing";
@@ -130,18 +130,19 @@ public sealed class CharacterPresentation : Component
 	Clothing[] VisibleOutfit()
 	{
 		var items = wardrobe?.GetEquipped() ?? [];
-		if ( !pawn.BackpackEquipped || CloneWardrobe.Resolve( "phase2_standard_backpack" ) is not { } pack )
-			return items;
-		return [.. items.Where( item => CloneWardrobe.Slot( item ) != "backpack" ), pack];
+		if ( string.IsNullOrEmpty( pawn.InventoryOutfit ) ) return items;
+		var worn = pawn.InventoryOutfit.Split( '|' ).Select( CloneWardrobe.Resolve ).Where( c => c != null ).ToArray();
+		var slots = worn.Select( CloneWardrobe.Slot ).ToHashSet();
+		return [.. items.Where( item => !slots.Contains( CloneWardrobe.Slot( item ) ) ), .. worn];
 	}
 
 	protected override void OnUpdate()
 	{
 		if ( !body.IsValid() ) return;
-		if ( applied != Outfit || appliedBackpack != pawn.BackpackEquipped )
+		if ( applied != Outfit || appliedInventory != pawn.InventoryOutfit )
 		{
 			applied = Outfit;
-			appliedBackpack = pawn.BackpackEquipped;
+			appliedInventory = pawn.InventoryOutfit;
 			var items = VisibleOutfit();
 			uniform.Dress( items );
 			if ( ragdoll.IsValid() ) ragdollUniform.Dress( items );

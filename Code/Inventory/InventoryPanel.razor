@@ -6,7 +6,7 @@
 @namespace Roleplay
 @inherits PanelComponent
 
-<root onmouseup="@Release">
+<root onmouseup="@((PanelEvent e) => Release(e))">
 	<div class="console" style="@ScaleStyle">
 		@if ( view == null )
 		{
@@ -21,21 +21,27 @@
 					<div class="@(area == Pocket.Pack ? "environment" : "inventory")">
 						@if ( area == Pocket.Pack )
 						{
+							var warehouse = ShowingStock;
+							var available = Available;
 							<div class="heading">
-								<label>Окружение</label>
-								@if ( view.Nearby.Length > 0 ) { <label class="hint">@($"{view.Nearby.Length} рядом · Нажмите для подбора")</label> }
+								<label>@(warehouse ? "Склад" : "Окружение")</label>
+								@if ( view.Stock != null )
+								{
+									<button class="hint" onclick="@ToggleStock">@(warehouse ? "Окружение" : "Склад")</button>
+								}
+								else if ( available.Count > 0 ) { <label class="hint">@($"{available.Count} рядом · Нажмите для подбора")</label> }
 							</div>
 							<div class="grid" style="@Size(Items.Columns, Items.GroundRows)">
 								@for ( var n = 0; n < Items.Columns * Items.GroundRows; n++ )
 								{
 									var cell = new Place( Pocket.Ground, n % Items.Columns, n / Items.Columns );
 									<div class="ground-cell" style="@CellPosition(cell)">
-										@if ( n < view.Nearby.Length )
+										@if ( n < available.Count )
 										{
-											var item = view.Nearby[n];
-											<button class="ground-item" title="@($"{item.Info().Name} · {Details(item)}")" onclick="@(() => Send("take", item))">
-												@if ( item.Info().Slot >= 0 ) { <img class="gear-icon" src="@Items.EquipmentSlots[item.Info().Slot].Icon" /> }
-												else { <icon>@item.Info().Icon</icon> }
+											var item = available[n];
+											<button class="ground-item" onmouseover="@(() => Hover(cell))" onmouseout="@(() => Leave(cell))"
+												onmousedown="@((PanelEvent e) => Begin(item, cell, e))">
+												<img class="preview" src="@item.Preview()" />
 												@if ( item.Count > 1 ) { <label class="qty">@item.Count</label> }
 											</button>
 										}
@@ -73,9 +79,7 @@
 								@foreach ( var item in view.Bag.Visible().Where( i => i.At.Area == area ) )
 								{
 									<div class="object @(selected?.Id == item.Id ? "active" : "")" style="@Position(item)">
-										@if ( item.Info().Slot >= 0 ) { <img class="gear-icon" src="@Items.EquipmentSlots[item.Info().Slot].Icon" /> }
-										else { <icon>@item.Info().Icon</icon> }
-										@if ( item.Width() > 1 ) { <label>@item.Info().Name</label> }
+										<img class="preview" style="@PreviewStyle(item)" src="@item.Preview()" />
 										@if ( item.Count > 1 ) { <label class="qty">@item.Count</label> }
 									</div>
 								}
@@ -102,16 +106,16 @@
 										{
 											var p = new Place( Pocket.Wear, n );
 											var item = At( p );
-											<div title="@(item?.Info().Name ?? Items.EquipmentSlots[n].Name)" class="slot @(item != null ? "filled" : "") @Highlight(p)" onmouseover="@(() => Hover(p))" onmouseout="@(() => Leave(p))"
+											<div class="slot @(item != null ? "filled" : "") @Highlight(p)" onmouseover="@(() => Hover(p))" onmouseout="@(() => Leave(p))"
 												onmousedown="@((PanelEvent e) => Begin(item, p, e))" onrightclick="@(() => Select(item))">
-												<img class="gear-icon" src="@Items.EquipmentSlots[n].Icon" />
+												@if ( item != null ) { <img class="preview" src="@item.Preview()" /> }
+												else { <img class="gear-icon" src="@Items.EquipmentSlots[n].Icon" /> }
 												<label>@Items.EquipmentSlots[n].Name</label>
 											</div>
 										}
 									</div>
 								}
 							</div>
-							<label class="note">Перетащите предмет в слот экипировки</label>
 							<label class="section">Быстрый доступ</label>
 							<div class="bar">
 								@for ( var n = 0; n < Items.QuickSlots; n++ )
@@ -121,16 +125,19 @@
 									<div class="quick @(item != null ? "filled" : "") @Highlight(p)" onmouseover="@(() => Hover(p))" onmouseout="@(() => Leave(p))"
 										onmousedown="@((PanelEvent e) => Begin(item, p, e))" onrightclick="@(() => Select(item))">
 										<label class="key">@(p.X + 1)</label>
-										@if ( item != null ) { <icon>@item.Info().Icon</icon><label class="qty">@item.Count</label> }
+										@if ( item != null )
+										{
+											<img class="preview" src="@item.Preview()" />
+											@if ( item.Count > 1 ) { <label class="qty">@item.Count</label> }
+										}
 									</div>
 								}
 							</div>
-							<label class="note">Предметы выпадут при смерти</label>
-							@if ( selected != null )
-							{
-								<div class="actions">
+							<div class="actions">
+								@if ( selected != null && !External && !held )
+								{
 									<label class="name">@selected.Info().Name</label>
-								<label>@Details(selected)</label>
+									<label>@Details(selected)</label>
 									@if ( selected.Count > 1 )
 									{
 										<div class="bar">
@@ -141,26 +148,19 @@
 										</div>
 									}
 									<div class="bar">
+										@if ( selected.At.Area == Pocket.Wear )
+										{
+											<button onclick="@(() => Send("unequip", selected))">Снять</button>
+										}
+										else if ( selected.Info().Slot >= 0 )
+										{
+											<button onclick="@(() => Send("move", selected, new Place(Pocket.Wear, selected.Info().Slot)))">Надеть</button>
+										}
 										<button class="red" onclick="@(() => Send("drop", selected))">Выбросить</button>
 										<button onclick="@Cancel">×</button>
 									</div>
-								</div>
-							}
-							else
-							{
-								<div class="summary">
-									<label class="section">Осмотр</label>
-									@if ( Focused is { } focus )
-									{
-										<label class="name">@focus.Info().Name</label>
-										<label>@Details(focus)</label>
-									}
-									else
-									{
-										<label>Наведите на предмет</label>
-									}
-								</div>
-							}
+								}
+							</div>
 						</div>
 					}
 				}
@@ -183,6 +183,26 @@
 			</div>
 		}
 	</div>
+	@if ( Dragging )
+	{
+		<div class="drag-preview" @ref="ghost" style="@GhostSize">
+			<img class="preview" style="@PreviewStyle(selected, turned)" src="@selected.Preview()" />
+			@if ( amount > 1 ) { <label class="qty">@amount</label> }
+		</div>
+	}
+	else if ( HoveredItem is { } hovered )
+	{
+		<div class="item-info" @ref="infoPanel" style="@($"width:{InfoWidth}px;height:{InfoHeight}px;")">
+			<label class="info-title">@hovered.Info().Name</label>
+			<label class="info-caption">Серийный номер</label>
+			<label class="info-serial">@(hovered.Id.ToString("N")[..12].ToUpperInvariant())</label>
+			<label class="info-text">@Description(hovered)</label>
+			<div class="info-stats">
+				<label class="info-weight">@($"{hovered.Mass()/1000f:0.###} кг")</label>
+				<label>@($"{hovered.Count} шт.")</label>
+			</div>
+		</div>
+	}
 </root>
 
 @code {
@@ -191,7 +211,41 @@
 	Place hover, origin;
 	Item selected;
 	int amount;
-	bool turned, held, moved;
+	bool turned, held, moved, showStock;
+	Panel ghost;
+	Panel infoPanel;
+	const int InfoWidth = 300, InfoHeight = 210;
+	Item HoveredItem => held || hover == null || view == null ? null
+		: hover.Area == Pocket.Ground ? Available.ElementAtOrDefault( hover.Y * Items.Columns + hover.X ) : At( hover );
+	static string Description( Item item ) => item.Type switch
+	{
+		"standard_helmet" => "Белый шлем клона с тёмным Т-образным визором. Часть стандартного комплекта брони.",
+		"standard_chest" => "Белая броня клона. В комплект входят нагрудник, наплечники и пластины для рук.",
+		"standard_legs" => "Белые бронепластины для бёдер, коленей и голеней. Надеваются поверх комбинезона.",
+		"l501_helmet" => "Шлем бойца 501-го легиона. Синяя полоса проходит от макушки до визора.",
+		"l501_chest" => "Нагрудник с синей разметкой 501-го легиона. Надевается вместе с бронёй рук и плеч.",
+		"l501_legs" => "Поножи бойца 501-го легиона. На белых наколенниках нанесены синие метки.",
+		"pack" => $"Добавляет {item.Info().Columns} × {item.Info().Rows} ячейки. При снятии рюкзака все вещи остаются внутри.",
+		"gas" => "Баллон со сжатым газом тибанна для бластеров. В одной стопке до 250 единиц.",
+		"plate" => "Тяжёлый лист дюрастали. Материал для обшивки техники и корпусных деталей.",
+		"chip" => "Компактная микросхема для электронных устройств. В одной стопке до 10 штук.",
+		"case" => "Жёсткий футляр с защёлками. Для размещения в узком отделении поверните его клавишей R.",
+		_ => item.Info().Name
+	};
+	Vector2 pressed;
+	int grabX, grabY;
+	bool External => selected?.At.Area is Pocket.Ground or Pocket.Stock;
+	bool Dragging => held && moved && selected != null;
+	int DragWidth => turned ? selected.Info().Height : selected.Info().Width;
+	int DragHeight => turned ? selected.Info().Width : selected.Info().Height;
+	string GhostSize => Size( DragWidth, DragHeight ) + ScaleStyle;
+	bool ShowingStock => showStock && view.Stock != null;
+	System.Collections.Generic.IReadOnlyList<Item> Available => ShowingStock ? view.Stock.List : view.Nearby;
+	void ToggleStock()
+	{
+		Cancel();
+		showStock = !showStock;
+	}
 	string loading = "Загрузка…", notice;
 	TimeSince opened;
 	RealTimeSince lastCheck;
@@ -200,7 +254,6 @@
 	string ScaleStyle => FormattableString.Invariant( $"transform: scale({Zoom});" );
 	string Weight => (view.Bag.Mass() > Items.Capacity ? "Перегруз · Только шаг    " : "") + $"{view.Bag.Mass()/1000f:0.###} / {Items.Capacity/1000f} кг";
 	Item At( Place p ) => view.Bag.Visible().FirstOrDefault( i => i.Covers( p ) );
-	Item Focused => selected ?? (hover == null ? null : At( hover ));
 	static string Details( Item i ) => $"{i.Width()} × {i.Height()}  ·  {i.Mass()/1000f:0.###} кг  ·  {i.Count} шт.";
 	const int CellSize = 44;
 	static string CellPosition( Place p )
@@ -208,6 +261,11 @@
 		return $"left:{p.X*CellSize}px;top:{p.Y*CellSize}px;width:{CellSize}px;height:{CellSize}px;";
 	}
 	static string Size( int w, int h ) => $"width:{w*CellSize}px;height:{h*CellSize}px;";
+	static string PreviewStyle( Item i, bool? rotate = null )
+	{
+		int size = Math.Max( i.Width(), i.Height() ) * CellSize - 10;
+		return $"width:{size}px;height:{size}px;transform:rotate({((rotate ?? i.At.Turn) ? 90 : 0)}deg);";
+	}
 	static string Position( Item i )
 	{
 		return $"left:{i.At.X*CellSize+2}px;top:{i.At.Y*CellSize+2}px;width:{i.Width()*CellSize-4}px;height:{i.Height()*CellSize-4}px;";
@@ -243,7 +301,7 @@
 	void Send( string action, Item i, Place p = null )
 	{
 		if ( i == null ) return;
-		var request = new BagRequest( action, i.Id, p, amount, view.Bag.Revision );
+		var request = new BagRequest( action, i.Id, p, amount, view.Bag.Revision, view.Warehouse, view.Stock?.Revision ?? 0 );
 		Cancel();
 		Lab.InventoryAction( request );
 	}
@@ -251,6 +309,7 @@
 	{
 		selected = null;
 		held = moved = false;
+		grabX = grabY = 0;
 		notice = null;
 	}
 	void Adjust( int delta ) => amount = Math.Clamp( amount + delta, 1, selected.Count );
@@ -267,8 +326,12 @@
 		if ( e is MousePanelEvent mouse && mouse.Button != "mouseleft" ) return;
 		hover = p;
 		bool rotate = selected != null && item == selected && selected.At.Turn != turned;
-		if ( selected == null ) Select( item );
+		if ( selected == null || p.Area == Pocket.Ground ) Select( item );
 		origin = hover;
+		pressed = Mouse.Position;
+		bool grid = selected != null && item == selected && p.Area is Pocket.Grid or Pocket.Pack;
+		grabX = grid ? p.X - item.At.X : 0;
+		grabY = grid ? p.Y - item.At.Y : 0;
 		held = true;
 		moved = rotate || selected != null && item != selected;
 	}
@@ -278,11 +341,25 @@
 		if ( held && p != origin ) moved = true;
 	}
 	void Leave( Place p ) { if ( hover == p ) hover = null; }
-	Place Target() => hover with { Turn = turned && hover.Area is Pocket.Grid or Pocket.Pack };
-	void Release()
+	Place Target() => hover.Area is Pocket.Grid or Pocket.Pack
+		? hover with { X = hover.X - grabX, Y = hover.Y - grabY, Turn = turned } : hover;
+	void Release( PanelEvent e )
 	{
-		if ( held && moved && selected != null && hover != null ) Send( "move", selected, Target() );
+		if ( !held || e is MousePanelEvent mouse && mouse.Button != "mouseleft" ) return;
 		held = false;
+		if ( selected == null ) return;
+		var action = selected.At.Area switch { Pocket.Stock => "withdraw", Pocket.Ground => "take", _ => "move" };
+		if ( External && !moved && hover == origin ) Send( action, selected );
+		else if ( moved && hover != null && hover.Area != Pocket.Ground && CanPlace( Target() ) )
+			Send( action, selected, Target() );
+		else if ( moved || External ) Cancel();
+		grabX = grabY = 0;
+	}
+	bool CanPlace( Place dest )
+	{
+		var target = At( dest );
+		bool merge = !External && target != null && target.Id != selected.Id && target.Type == selected.Type && target.Count < selected.Info().Limit;
+		return merge || view.Bag.Fits( selected, dest, !External && amount == selected.Count );
 	}
 	string Highlight( Place p )
 	{
@@ -290,9 +367,7 @@
 		var dest = Target();
 		var preview = selected with { At = dest };
 		if ( !preview.Covers( p ) ) return "";
-		var target = At( dest );
-		bool merge = target != null && target.Id != selected.Id && target.Type == selected.Type && target.Count < selected.Info().Limit;
-		return merge || view.Bag.Fits( selected, dest, amount == selected.Count ) ? "valid" : "invalid";
+		return CanPlace( dest ) ? "valid" : "invalid";
 	}
 	protected override void OnUpdate()
 	{
@@ -303,7 +378,45 @@
 			Lab.InventoryAction( new( view == null ? "read" : "nearby" ) );
 		}
 		if ( view == null && opened > 3 ) loading = "Инвентарь недоступен. Выберите зарегистрированного персонажа";
-		if ( selected != null && Input.Keyboard.Pressed( "R" ) ) { turned = !turned; moved = true; }
+		if ( held && (Mouse.Position - pressed).Length > 4 ) moved = true;
+		if ( selected != null && Input.Keyboard.Pressed( "R" ) )
+		{
+			if ( held ) (grabX, grabY) = turned ? (grabY, selected.Info().Height - 1 - grabX)
+				: (selected.Info().Height - 1 - grabY, grabX);
+			turned = !turned;
+			moved = true;
+		}
+		PositionGhost();
+		PositionInfo();
 	}
-	protected override int BuildHash() => HashCode.Combine( view, hover, selected, amount, turned, Zoom, loading, notice );
+	protected override void OnTreeBuilt()
+	{
+		base.OnTreeBuilt();
+		PositionGhost();
+		PositionInfo();
+	}
+	void PositionInfo()
+	{
+		if ( held || hover == null || !infoPanel.IsValid() ) return;
+		float scale = Panel.ScaleFromScreen;
+		var cursor = Mouse.Position * scale;
+		float right = Screen.Width * scale - InfoWidth - 8;
+		float bottom = Screen.Height * scale - InfoHeight - 8;
+		float x = cursor.x + 18;
+		float y = cursor.y + 14;
+		if ( x > right ) x = cursor.x - InfoWidth - 18;
+		if ( y > bottom ) y = cursor.y - InfoHeight - 14;
+		infoPanel.Style.Left = Math.Clamp( x, 8, Math.Max( 8, right ) );
+		infoPanel.Style.Top = Math.Clamp( y, 8, Math.Max( 8, bottom ) );
+	}
+	void PositionGhost()
+	{
+		if ( !Dragging || !ghost.IsValid() ) return;
+		var cursor = Mouse.Position * Panel.ScaleFromScreen;
+		float x = DragWidth * 0.5f - grabX - 0.5f;
+		float y = DragHeight * 0.5f - grabY - 0.5f;
+		ghost.Style.Left = cursor.x + x * CellSize * Zoom - DragWidth * CellSize * 0.5f;
+		ghost.Style.Top = cursor.y + y * CellSize * Zoom - DragHeight * CellSize * 0.5f;
+	}
+	protected override int BuildHash() => HashCode.Combine( view, hover, selected, amount, (turned, showStock, held, Dragging), Zoom, loading, notice );
 }

@@ -22,7 +22,7 @@ public sealed partial class CharacterLab
 	static void ApplyBag( CharacterMovement pawn, Bag bag )
 	{
 		pawn.Overloaded = bag.Mass() > Items.Capacity;
-		pawn.BackpackEquipped = bag.Pack() != null;
+		pawn.InventoryOutfit = bag.WornGarments();
 	}
 
 	void BindInventory( Session session )
@@ -30,6 +30,14 @@ public sealed partial class CharacterLab
 		if ( stock == null || units == null || session.Guest ) return;
 		var pawn = session.Pawn;
 		var id = session.Character;
+		if ( SampleStock && !Application.IsDedicatedServer && !stock.Current.Bags.ContainsKey( id ) )
+		{
+			units.ChangeBag( id, 0, (_, bag) =>
+			{
+				foreach ( var item in Items.SampleArmor() ) bag.Receive( item );
+				bag.Receive( new( Guid.NewGuid(), "pack", 1, new( Pocket.Grid ), new() ) );
+			} );
+		}
 		ApplyBag( pawn, stock.Current.Read( id ) );
 		pawn.Died = () =>
 		{
@@ -137,15 +145,17 @@ public sealed partial class CharacterLab
 					bool deposit = request.Action == "deposit";
 					var result = units.Execute( actor, new( Guid.NewGuid(), deposit ? Units.Operation.Deposit : Units.Operation.Withdraw,
 						request.Id, Terminal: desk, SourceRevision: deposit ? request.Revision : request.StockRevision,
-						DestinationRevision: deposit ? request.StockRevision : request.Revision ) );
+						DestinationRevision: deposit ? request.StockRevision : request.Revision, Destination: request.To ) );
 					if ( result.Code != "OK" ) throw new UnitError( result.Code );
 					break;
 				case "move":
+				case "unequip":
 				case "drop":
 				case "take":
 					units.ChangeBag( id, request.Revision, (data, bag) =>
 					{
-						if ( request.Action == "take" ) data.Take( bag, request.Id, Near );
+						if ( request.Action == "take" ) data.Take( bag, request.Id, Near, request.To );
+						else if ( request.Action == "unequip" ) bag.Unequip( request.Id );
 						else if ( request.Action == "drop" ) data.DropItem( bag, bag.Find( request.Id ), FloorSpot( pawn, 0 ) );
 						else if ( request.To != null ) bag.Move( request.Id, request.To, request.Count );
 						else throw new UnitError( "InvalidTarget" );

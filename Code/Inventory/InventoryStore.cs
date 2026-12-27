@@ -26,10 +26,10 @@ internal sealed class InventoryData
 		Ground.Add( item.Id, new( item with { At = new( Pocket.Ground ) }, point ) );
 	}
 
-	public void Take( Bag bag, Guid id, Func<Spot, bool> near )
+	public void Take( Bag bag, Guid id, Func<Spot, bool> near, Place destination = null )
 	{
 		if ( !Ground.TryGetValue( id, out var drop ) || !near( drop.Position ) ) throw new UnitError( "OutOfRange" );
-		bag.Receive( drop.Item );
+		bag.Receive( drop.Item, destination );
 		Ground.Remove( id );
 	}
 }
@@ -50,10 +50,10 @@ internal sealed class InventoryStore( Func<Actor, bool> atDesk, Func<string, Inv
 	{
 		warehouses[container] = unit;
 		var ledger = Load( data.Inventory );
-		if ( ledger.Bags.ContainsKey( container ) ) return;
-		var stock = new Bag();
-		ledger.Bags.Add( container, stock );
-		if ( samples )
+		bool existing = ledger.Bags.TryGetValue( container, out var stock );
+		if ( existing && (!samples || stock.ArmorStocked) ) return;
+		if ( !existing ) ledger.Bags.Add( container, stock = new Bag() );
+		if ( samples && !existing )
 		{
 			void Add( string type, int count = 1 ) => stock.List.Add( new( Guid.NewGuid(), type, count,
 				new( Pocket.Stock ), type == "pack" ? new() : null ) );
@@ -64,6 +64,12 @@ internal sealed class InventoryStore( Func<Actor, bool> atDesk, Func<string, Inv
 			Add( "plate" );
 			Add( "plate" );
 			Add( "pack" );
+		}
+		if ( samples )
+		{
+			stock.List.AddRange( Items.SampleArmor() );
+			stock.ArmorStocked = true;
+			if ( existing ) stock.Revision++;
 		}
 		data.Inventory = encode( ledger );
 	}
@@ -84,7 +90,7 @@ internal sealed class InventoryStore( Func<Actor, bool> atDesk, Func<string, Inv
 			if ( item.Mass() + to.Mass() > maxMass ) throw new UnitError( "OverCapacity" );
 			to.List.Add( item with { At = new( Pocket.Stock ) } );
 		}
-		else to.Receive( item );
+		else to.Receive( item, c.Destination );
 		data.Inventory = encode( ledger );
 		return new( item.Id, item.Type, item.Mass(), item.Count, src, dst, default, 0 );
 	}

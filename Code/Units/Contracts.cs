@@ -18,7 +18,7 @@ internal record Definition( string Id, string Name, long MaxMass, int Deputies, 
 internal record Actor( CommandContext Account, Guid Character );
 internal record Command( Guid Request, Operation Action, Guid Target = default, string Unit = null,
 	string Value = null, string Reason = null, Guid Terminal = default, Material Kind = default,
-	long Delta = 0, long SourceRevision = 0, long DestinationRevision = 0 );
+	long Delta = 0, long SourceRevision = 0, long DestinationRevision = 0, Place Destination = null );
 internal record Result( string Code, Guid Id = default );
 internal record Member( string Unit, DateTime Joined, Position Position = Position.None );
 internal record Invitation( Guid Id, Actor From, Actor To, string Unit );
