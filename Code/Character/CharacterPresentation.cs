@@ -15,6 +15,7 @@ public sealed class CharacterPresentation : Component
 		&& body.Animation.IsTagActive( "pad_idle" );
 	ModelPhysics ragdoll;
 	string applied;
+	bool appliedBackpack;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
 	float impact, landing, landingTime;
 	bool forwardJump;
@@ -49,13 +50,22 @@ public sealed class CharacterPresentation : Component
 		HumanAnimation.Bind( body, "models/items/datapad/animations/human_datapad.ag" );
 	}
 
+	Clothing[] VisibleOutfit()
+	{
+		var items = wardrobe?.GetEquipped() ?? [];
+		if ( !pawn.BackpackEquipped || CloneWardrobe.Resolve( "phase2_standard_backpack" ) is not { } pack )
+			return items;
+		return [.. items.Where( item => CloneWardrobe.Slot( item ) != "backpack" ), pack];
+	}
+
 	protected override void OnUpdate()
 	{
 		if ( !body.IsValid() ) return;
-		if ( applied != Outfit )
+		if ( applied != Outfit || appliedBackpack != pawn.BackpackEquipped )
 		{
 			applied = Outfit;
-			var items = wardrobe?.GetEquipped() ?? [];
+			appliedBackpack = pawn.BackpackEquipped;
+			var items = VisibleOutfit();
 			uniform.Dress( items );
 			if ( ragdoll.IsValid() ) ragdollUniform.Dress( items );
 		}
@@ -66,7 +76,7 @@ public sealed class CharacterPresentation : Component
 			visual.WorldTransform = WorldTransform;
 			var skin = visual.Components.Create<SkinnedModelRenderer>();
 			ragdollUniform = new CloneOutfit( skin );
-			ragdollUniform.Dress( wardrobe?.GetEquipped() ?? [] );
+			ragdollUniform.Dress( VisibleOutfit() );
 			ragdoll = visual.Components.Create<ModelPhysics>();
 			ragdoll.Renderer = skin;
 			ragdoll.Model = body.Model;

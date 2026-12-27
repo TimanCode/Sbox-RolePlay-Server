@@ -81,6 +81,26 @@ public sealed class CharacterCamera : Component
 	}
 
 	PersonnelPanel staff;
+	InventoryPanel inventory;
+
+	void UpdateInventory()
+	{
+		bool tab = Input.Keyboard.Pressed( "TAB" );
+		if ( inventory.IsValid() )
+		{
+			if ( tab || Input.Keyboard.Pressed( "ESCAPE" ) || pawn.Life != Life.Alive || pawn.Unconscious )
+				inventory.GameObject.Destroy();
+			return;
+		}
+		if ( !tab || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen || staff.IsValid()
+			|| (administration.IsValid() && administration.Open) ) return;
+		var ui = new GameObject( false, "Inventory" );
+		ui.NetworkMode = NetworkMode.Never;
+		ui.Components.Create<ScreenPanel>().ZIndex = 110;
+		inventory = ui.Components.Create<InventoryPanel>();
+		inventory.Lab = Scene.GetAllComponents<CharacterLab>().FirstOrDefault();
+		ui.Enabled = true;
+	}
 
 	bool holstering;
 	TimeSince drawing;
@@ -154,6 +174,7 @@ public sealed class CharacterCamera : Component
 	protected override void OnDisabled()
 	{
 		CloseStats();
+		if ( inventory.IsValid() ) inventory.GameObject.Destroy();
 		if ( staff.IsValid() ) staff.GameObject.Destroy();
 		UpdateCursor( false );
 		if ( hud.IsValid() ) hud.GameObject.Destroy();
@@ -164,7 +185,7 @@ public sealed class CharacterCamera : Component
 	{
 		if ( debug.IsValid() && (!pawn.Local || Networking.IsActive) ) CloseStats();
 		if ( !pawn.Local ) return;
-		if ( !staff.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
+		if ( !inventory.IsValid() && !staff.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
 		if ( debug.IsValid() ) return;
 		if ( !hud.IsValid() )
 		{
@@ -176,9 +197,13 @@ public sealed class CharacterCamera : Component
 			hud.Stats = GetComponent<CharacterStats>();
 			panel.Enabled = true;
 		}
-		UpdateDatapad();
-		if ( Input.Keyboard.Pressed( "F7" ) ) ToggleAdmin();
-		bool menu = staff.IsValid() || administration.IsValid() && administration.Open;
+		UpdateInventory();
+		if ( !inventory.IsValid() )
+		{
+			UpdateDatapad();
+			if ( Input.Keyboard.Pressed( "F7" ) ) ToggleAdmin();
+		}
+		bool menu = inventory.IsValid() || staff.IsValid() || administration.IsValid() && administration.Open;
 		UpdateCursor( pawn.Life != Life.Alive || menu );
 		if ( menu ) { jump = false; return; }
 		if ( pawn.Unconscious ) { jump = false; return; }
@@ -215,7 +240,7 @@ public sealed class CharacterCamera : Component
 	protected override void OnFixedUpdate()
 	{
 		if ( !pawn.Local ) return;
-		if ( Watching != 0 || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
+		if ( Watching != 0 || inventory.IsValid() || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
 		{
 			pawn.Send( Vector3.Zero, view, 0 );
 			return;
