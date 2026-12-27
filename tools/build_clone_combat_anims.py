@@ -99,6 +99,26 @@ Objects:  {{
         if name not in frames[0]:
             continue
         node = 1000 + 4 * i
+        if name == "pelvis" and "hip_position" in frames[0]:
+            positions = basis.apply([f["hip_position"] for f in frames]) * 2.54
+            translation_node = 2000
+            lines.append(' AnimationCurveNode: 2000, "AnimCurveNode::T", "" {\n  Properties70: {')
+            for axis, value in zip("XYZ", positions[0]):
+                lines.append(f'   P: "d|{axis}", "Number", "", "A",{value}')
+            lines.append("  }\n }")
+            links.extend(['C: "OO",2000,2', f'C: "OP",2000,{bone},"Lcl Translation"'])
+            for j, axis in enumerate("XYZ"):
+                curve = translation_node + j + 1
+                lines.append(f""" AnimationCurve: {curve}, "AnimCurve::", "" {{
+  Default: {positions[0,j]}
+  KeyVer: 4008
+  KeyTime: *{len(frames)} {{ a: {times} }}
+  KeyValueFloat: *{len(frames)} {{ a: {fmt(positions[:,j])} }}
+  KeyAttrFlags: *1 {{ a: 4 }}
+  KeyAttrDataFloat: *4 {{ a: 0,0,0,0 }}
+  KeyAttrRefCount: *1 {{ a: {len(frames)} }}
+ }}""")
+                links.append(f'C: "OP",{curve},{translation_node},"d|{axis}"')
         lines.append(f' AnimationCurveNode: {node}, "AnimCurveNode::R", "" {{\n  Properties70: {{')
         for axis, value in zip("XYZ", angles[0]):
             lines.append(f'   P: "d|{axis}", "Number", "", "A",{value}')
@@ -147,16 +167,32 @@ def frame(x, y):
 # Wrist landmarks in the Human model frame, followed by pitch, yaw and roll.
 # ADS has its own bracing and head posture. The port hand cradles the barrel.
 STANCES = {
-    "pistol": ((16, -3, 51, 10, 7, 88), (21, -2.2, 58, 4, 7, 89)),
-    "dual_pistol": ((16, -10, 52, 10, 2, 81), (21, -8, 59, -1, 1, 84)),
-    "rifle": ((7.8, -11.2, 49, 13, 25, 85), (7.7, -10.65, 53.8, 4.6, 13, 88)),
+    "pistol": ((16, -3, 51, 10, 7, 88), (20, -3.55, 58.2, 5, 7, 87)),
+    "dual_pistol": ((16, -10, 52, 10, 2, 81), (20, -4.55, 58.2, 5, 10, 87)),
+    "rifle": ((10.5, -11, 50.5, 14, 28, 85), (12.6, -7.65, 55.65, 4.6, 7, 87)),
     "heavy_hip": ((4, -11, 39, 6, 6, 87), (5, -10, 41, -2, 6, 86)),
     "launcher": ((9, -11, 56, -3, 8, 90), (9, -10.5, 57, 0, 8, 90)),
     "throw": ((10, -12, 56, -23, -10, 80), (10, -12, 56, -23, -10, 80)),
     "tool": ((14, -5, 49, 12, 15, 80), (14, -5, 49, 12, 15, 80)),
 }
-SUPPORT = {"rifle": (14.5, 0, 1.8), "heavy_hip": (11.024, 0, 6.929), "launcher": (6.299, 0, 2.755)}
-GRIP = V([3.75, 0, -1.38])
+SUPPORT = {
+    "rifle": (10.46, 0, 3.17),
+    "heavy_hip": (11.464, 0, 7.209),
+    "launcher": (6.299, 0, 3.695),
+    "bandage": (4.2, .60, .4),
+}
+GRIP = V([3.65, 0, -1.47])
+
+
+def z6_vertices():
+    path = ASSETS / "models/weapons/z6_rotary_blaster/z6_rotary_blaster.obj"
+    with path.open() as src:
+        points = V([line.split()[1:4] for line in src if line.startswith("v ")], dtype=float)
+    return points[:, [0, 2, 1]] * [39.37, -39.37, 39.37] - [-20.125, 0, -1.067]
+
+
+Z6_POINTS = z6_vertices()
+Z6_FLOOR = .018 - np.min(Z6_POINTS @ rot(54, 9).as_matrix()[2])
 
 
 def key(t, *keys):
@@ -165,7 +201,22 @@ def key(t, *keys):
 
 def pose(kind, action, t):
     ads = action.startswith("aim")
-    right = V(STANCES[kind][ads], dtype=float)
+    wide_stock = action.startswith("aim_wide")
+    carbine = action.startswith("aim_carbine")
+    braced = kind == "rifle" and ads and not wide_stock
+    tool = kind in ("bandage", "spray")
+    right = V(STANCES["tool" if tool else kind][ads], dtype=float)
+    if braced:
+        # Keep the original fixed stocks. Bring the shorter carbine about five inches
+        # closer, tuck the chin, elevate the firing shoulder and cant the sights.
+        right = V([6.87 if carbine else 12.45, -9.77 if carbine else -9.87,
+                   53.62 if carbine else 53.2, 7.76, 6.21, 64.94])
+    if wide_stock:
+        right = V([13, -9.1, 54.5, 4.6, 8, 87], dtype=float)
+    if kind == "bandage":
+        right = V([11, -2.35, 49, 0, 94, 87], dtype=float)
+    if kind == "spray":
+        right = V([13, 1, 49, 3, 29, 87], dtype=float)
     a = 2 * pi * t
     breath = sin(a) + 0.13 * sin(2 * a)
     right[:3] += V([0.07 * sin(a + 0.7), 0.13 * sin(a), 0.19 * breath])
@@ -179,7 +230,31 @@ def pose(kind, action, t):
         "tool": -12,
         "pistol": -8,
         "dual_pistol": -3,
+        "bandage": -12,
+        "spray": -12,
     }[kind]
+    # The wardrobe speeds (95 / 220 in/s) cycle from right heel strike to the
+    # next in 18 / 22 samples. Arm lag and two vertical impulses per stride.
+    gait = {"walk": 1, "run": 1.75}.get(action, 0)
+    roll = -1.5
+    if braced:
+        yaw, roll, lean = -24, -10, 10 + .28 * breath
+    if gait:
+        beat = sin(2 * a - .7)
+        yaw += gait * 5.2 * sin(a + .45)
+        roll += gait * 2.8 * sin(a - .45)
+        lean += gait * (2.1 + 1.25 * beat)
+        right += gait * V([.81 * sin(a), .92 * sin(a - .25), .58 * beat,
+                          2.4 * sin(2 * a - 1.4), 3.4 * sin(a - .9), 2.8 * sin(a + .25)])
+        if kind == "heavy_hip":
+            right[:3] += [-1.2, 1.4, 1.8]
+        if action == "run":
+            right += V([1.7, -.5, -1.3, 8, 5, -6])
+            if kind == "heavy_hip":
+                right += [-2, 0, 1.7, -6, 0, 0]
+    plant = kind == "heavy_hip" and action == "reload"
+    load = 0
+    seconds = t * 4.6
     reload = action == "reload"
     kick = swap = release = 0
     if action.endswith("fire"):
@@ -187,6 +262,11 @@ def pose(kind, action, t):
         power = {"pistol": 10, "dual_pistol": 12, "rifle": 5, "heavy_hip": 3, "launcher": 8}[kind]
         right += kick * V([-1.35, 0, 0.42, -power, -1.3, -1.6])
         lean -= 1.8 * kick
+    elif plant:
+        load = key(seconds, (0, 0), (.36, .12), (1.10, .93), (1.35, 1), (3.4, 1), (3.64, .95), (4.32, .04), (4.6, 0))
+        yaw = -22 + 15 * load
+        lean = 10 + 16 * load
+        roll = -1.5 + 6 * load
     elif reload:
         swap = key(t, (0, 0), (0.24, 1), (0.59, 0.87), (0.69, 1), (0.76, 0.8), (1, 0))
         right += swap * V(
@@ -230,43 +310,91 @@ def pose(kind, action, t):
         return world[i][0]
 
     solve("pelvis")
+    if plant:
+        # Keep both boots planted while the hips drop and the knees travel forward.
+        hips = V([-.34 - 2.1 * load, 0, 34.84 - 6.2 * load])
+        out["hip_position"] = hips
+        world[idx["pelvis"]] = hips, world[idx["pelvis"]][1]
+        for side, sign in [("R", -1), ("L", 1)]:
+            thigh, shin, ankle = [k + "_" + side for k in ("leg_upper", "leg_lower", "ankle")]
+            hip = solve(thigh)
+            foot = V([-3.55 if sign < 0 else -.38, -6.25 if sign < 0 else 4.91, 3.39])
+            u, v = [np.linalg.norm(BONES[idx[k]][2]) for k in (shin, ankle)]
+            axis = unit(foot - hip)
+            d = np.linalg.norm(foot - hip)
+            along = (u*u - v*v + d*d) / (2*d)
+            pole = V([1, sign * .43, 0])
+            knee = hip + axis * along + unit(pole - axis * (axis @ pole)) * np.sqrt(u*u - along*along)
+            solve(thigh, frame(knee - hip, pole))
+            solve(shin, frame(foot - knee, pole))
+            solve(ankle, R.from_quat([.7012,.09108,-.36887,.60329] if sign < 0 else [.6496,.27926,-.18993,.68114]))
     for j, weight in enumerate([0.22, 0.58, 1.0]):
-        solve("spine_" + str(j), rot(lean * weight, yaw * weight, -1.5 * weight) * rot(-90, 0, -90))
-    cant = 4 if ads and kind == "rifle" else 1
-    solve("neck_0", rot(lean + 3, yaw * 0.25, cant) * rot(-67, 0, -90))
-    solve("head", rot(3 + 14 * swap - 2 * kick, yaw * 0.08 - 7 * swap, cant) * rot(-90, 0, -90))
+        solve("spine_" + str(j), rot(lean * weight, yaw * weight, roll * weight) * rot(-90, 0, -90))
+    cant = 10 if wide_stock else 24 if braced else 1
+    solve("neck_0", rot(lean + 3, yaw * 0.25, 39 if braced else cant * 1.8) * rot(-67, 0, -90))
+    solve("head", rot((20 if braced else 8 if wide_stock else 3) + 19 * load + 14 * swap - 2 * kick, yaw * 0.08 - 7 * swap, cant) * rot(-90, 0, -90))
 
     # Match the wrist-to-socket calibration in CloneWeaponCatalog. A pistol grip
     # rakes back relative to the bore. The rotary control sits below the forearm.
     pitch, bearing = {
-        "rifle": (-21, 21),
+        "rifle": (3, 10),
         "launcher": (-22, 19),
         "heavy_hip": (16, 13),
-        "pistol": (-15, 22),
-        "dual_pistol": (-15, 18),
+        "pistol": (0, 9),
+        "dual_pistol": (0, 9),
         "throw": (-7, 20),
         "tool": (-10, 18),
+        "bandage": (0, -90),
+        "spray": (0, -89),
     }[kind]
     weapon = rot(*right[3:]) * rot(0, 7, 87).inv()
-    trigger_hand = weapon * rot(pitch, bearing, 87)
-    offset = {"rifle": [2.2, 2.1, 0], "launcher": [1.5, 0, 0]}.get(kind, [0, 0, 0])
-    grip = right[:3] + trigger_hand.apply(GRIP + offset)
+    wrist_roll = {"rifle": 90, "pistol": 90, "dual_pistol": 90, "bandage": 180, "spray": 90}.get(kind, 87)
+    palm = {"heavy_hip": [3.65, -.43, -1.54], "launcher": [5.25, 0, -1.38],
+            "spray": [4.87, 0, -1.61], "bandage": [4.25, 0, -1.45]}.get(kind, GRIP)
+    basis = rot(pitch, bearing, wrist_roll)
+    trigger_hand = weapon * basis
+    grip = right[:3] + trigger_hand.apply(palm)
+    if plant:
+        # Project every vertex onto the ground normal. The muzzle ring, not
+        # the AABB corner, is the lowest point of the tilted cannon.
+        angles = key(seconds, (0, 6,-1,0), (.43,16,15,-8), (1.35,54,9,0),
+                     (3.4,54,9,0), (4.1,20,16,-7), (4.6,6,-1,0))
+        weapon = rot(*angles)
+        trigger_hand = weapon * basis
+        ground = -np.min(Z6_POINTS @ weapon.as_matrix()[2])
+        grip = key(seconds, (0, *grip), (.43, 10,-9,41), (1.35,11,-7,Z6_FLOOR),
+                   (3.4,11,-7,Z6_FLOOR), (4.1,10,-9,41), (4.6,*grip))
+        grip[2] = max(grip[2], ground)
+        right[:3] = grip - trigger_hand.apply(palm)
     if kind in SUPPORT:
-        heavy = kind == "heavy_hip"
-        left_rot = weapon * rot(12 if heavy else -9, -53 if heavy else -46, 174 if heavy else 8)
-        left = grip + weapon.apply(SUPPORT[kind]) - left_rot.apply([3.4, 0, 1.55])
+        orientation = {"heavy_hip": (4,-15,178), "bandage": (0,-90,0)}.get(kind, (-6,-72,4))
+        left_rot = weapon * rot(*orientation)
+        left = grip + weapon.apply(SUPPORT[kind]) - left_rot.apply([3.65, 0, 1.85])
     elif kind == "dual_pistol":
         left = right[:3] * [1, -1, 1] + [-1.4, 0, -2.5]
         left_rot = (
-            rot(right[3] + 3, -right[4], 180 - right[5]) * rot(0, -7, 93).inv() * rot(pitch, -bearing, 93)
+            rot(right[3] + 3, -right[4], 180 - right[5]) * rot(0, -7, 93).inv() * rot(pitch, -bearing, 90)
         )
     elif kind == "pistol":
-        left = right[:3] + [0.7, 4.8, -0.52]
-        left_rot = rot(8, -30, 86)
+        left = right[:3] + weapon.apply([1.32, 5.7, -1.3])
+        left_rot = weapon * rot(-2.4, -23.1, 83.5)
     else:
         left = V([11, 6, 46]) if kind == "tool" else V([13, 7, 50])
+        if kind == "spray":
+            left = V([9, 10, 41])
         left_rot = rot(-9, -36, 53)
-    if reload:
+    if plant:
+        # Unlatch the spent cell, stow it, draw a fresh one and seat it with a tap.
+        port = grip + weapon.apply([6.7, 4.2, 1.3]) + [-3, 1.7, 0]
+        belt = V([4, 9, 29])
+        left = key(seconds, (0,*left), (1.36,*left), (1.62,*port),
+                   (1.81,*(port+[0,3,1])), (2.15,*belt), (2.39,*(belt+[0,1.4,-2])),
+                   (2.73,*(port+[0,4,0])), (2.94,*port), (3.04,*(port+[0,1,0])),
+                   (3.13,*port), (3.4,*left), (4.6,*left))
+        swap = key(seconds, (0,0), (1.36,0), (1.65,1), (3.13,1), (3.4,0), (4.6,0))
+        delta = left_rot.inv() * rot(4,-32,83)
+        left_rot *= R.from_rotvec(delta.as_rotvec() * swap)
+    elif reload:
         if kind == "dual_pistol":
             left += swap * V([-7, 1, -10])
             left_rot = rot(37 * swap, -16, 101)
@@ -296,9 +424,14 @@ def pose(kind, action, t):
         # Scapular motion follows reach, with a higher shoulder for the launcher.
         reach = np.clip((target[0] - 7) / 15, 0, 1)
         protract = yaw - sign * (11 + 22 * reach)
+        if sign > 0 and kind == "heavy_hip":
+            protract -= 9 * max(load, min(1, gait))
         if sign < 0 or kind in ("pistol", "dual_pistol"):
             protract += sign * reach * 14
         lift = (target[2] - 49) * 0.31 + (10 if kind == "launcher" and sign < 0 else 0)
+        if braced and sign < 0:
+            lift += 10
+            protract += 11
         solve(clav, rot(0, protract, sign * lift) * rot(0, 90 * sign, 180 if sign > 0 else 0))
         upper, lower = bone("arm_upper"), bone("arm_lower")
         shoulder = solve(upper)
@@ -316,7 +449,7 @@ def pose(kind, action, t):
         fore = frame(shoulder + axis * d - elbow, shoulder - elbow)
         solve(upper, arm)
         solve(lower, fore)
-        if sign > 0 and (kind not in SUPPORT or reload):
+        if sign > 0 and ((kind not in SUPPORT and kind not in ("pistol", "dual_pistol")) or (reload and not plant)):
             # Free wrist follows the forearm when the hand sweeps past the belt.
             fwd = hand.as_matrix()[:, 0]
             line = fore.as_matrix()[:, 0]
@@ -333,37 +466,78 @@ def pose(kind, action, t):
             twist = (np.rad2deg(2 * np.arctan2(x, w)) + 180) % 360 - 180
             for j, amount in enumerate(factors):
                 solve(segment + "_twist" + str(j), local=rot(0, 0, twist * amount))
-        for digit in ("index", "middle", "ring", "pinky", "thumb"):
+        # Human phalanges extend along +X and flex about local Y. The thumb
+        # also needs CMC opposition (roll), mirrored with the palm normal.
+        grasp = sign < 0 or kind == "dual_pistol"
+        for digit, bends, spread, twist in [
+            ("index", (55, 62, 37), -6, 3),
+            ("middle", (58, 65, 39), 1, -3),
+            ("ring", (58, 67, 38), 10, -14),
+            ("pinky", (31, 66, 34), 16, -16),
+            ("thumb", (38, 21, 17), 19, -112),
+        ]:
             base = "finger_" + digit + "_"
             if digit != "thumb":
-                solve(bone(base + "meta"))
-            trigger = (
-                digit == "index" and (sign < 0 or kind == "dual_pistol") and kind not in ("throw", "tool")
-            )
-            curl = [22 + kick * 9, 38, 19] if trigger else [61, 76, 41]
-            if sign > 0 and kind == "pistol":
-                curl = [44, 61, 37]
-            if digit == "thumb":
-                curl = [26, 25, 26]
-            for j, value in enumerate(curl):
-                name = bone(base + str(j))
-                x, _y, z = R.from_quat(BONES[idx[name]][3]).as_euler("xyz", degrees=True)
-                relaxed = release if sign < 0 else (0.65 if kind in ("tool", "throw") else 0)
-                solve(
-                    name,
-                    local=rot(-sign * value * (1 - 0.82 * relaxed), z if digit == "thumb" else z * 0.45, x),
-                )
+                meta = bone(base + "meta")
+                if digit == "pinky" and kind in ("bandage", "spray"):
+                    solve(meta, local=rot(0, -22, -sign * 6))
+                else:
+                    solve(meta)
+            if digit == "index" and grasp and kind not in ("throw", "tool", "spray", "bandage"):
+                bends = (-9 + 3 * kick, 14, 17)
+                spread = -3
+            if not grasp and kind == "pistol":
+                # Wrap the outside of the trigger fist. The thumb lies along the frame.
+                bends, spread, twist = {
+                    "index": ((37, 35, 25), -10, -1),
+                    "middle": ((46, 42, 29), -1, -7),
+                    "ring": ((42, 47, 28), 4, -25),
+                    "pinky": ((24, 52, 28), 13, -21),
+                    "thumb": ((-4, 18, 19), 38, -115),
+                }[digit]
+            if not grasp and kind in ("rifle", "launcher"):
+                bends = {"index": (38, 51, 35), "middle": (43, 54, 35),
+                         "ring": (40, 52, 33), "pinky": (21, 48, 29),
+                         "thumb": (45, 16, 11)}[digit]
+            if kind == "heavy_hip" and grasp and digit == "index":
+                bends = (49, 53, 32)
+            if kind == "heavy_hip" and not grasp and digit == "index":
+                bends = (64, 71, 38)
+            if kind == "spray" and grasp:
+                bends = {"index": (3, 32, 44), "middle": (4, 49, 52), "ring": (0, 34, 41),
+                         "pinky": (-3, 21, 24), "thumb": (-7, 8, 11)}[digit]
+                if digit == "thumb":
+                    spread, twist = 41, -80
+            if kind == "bandage":
+                bends = {"index": (7, 45, 40), "middle": (8, 54, 43), "ring": (4, 39, 43),
+                         "pinky": (-6, 14, 24), "thumb": (38, 21, 21)}[digit]
+                if digit == "thumb":
+                    spread, twist = 7, -119
+                elif digit == "pinky":
+                    spread, twist = 24, -8
+            relaxed = release if sign < 0 else (.55 if kind in ("tool", "throw", "spray") else 0)
+            for j, value in enumerate(bends):
+                solve(bone(base + str(j)), local=rot(
+                    -sign * value * (1 - .82 * relaxed),
+                    spread if j == 0 else 0,
+                    -sign * twist if j == 0 else 0,
+                ))
     return out
 
 
 def clips():
     OUT.mkdir(parents=True, exist_ok=True)
-    for kind in STANCES:
+    for kind in [*STANCES, "bandage", "spray"]:
         actions = {"idle": 90, "aim": 90, "fire": 8, "aim_fire": 8, "reload": 45}
         if kind == "throw":
             actions = {"idle": 90, "toss": 24}
-        if kind == "tool":
+        if kind in ("tool", "bandage", "spray"):
             actions = {"idle": 90, "use": 30}
+        actions.update(walk=18, run=22)
+        if kind == "heavy_hip":
+            actions["reload"] = 138
+        if kind == "rifle":
+            actions.update(aim_wide=90, aim_wide_fire=8, aim_carbine=90, aim_carbine_fire=8)
         for action, count in actions.items():
             name = kind + "_" + action
             export(name, [pose(kind, action, i / count) for i in range(count + 1)])
@@ -386,6 +560,11 @@ def build_graph():
         ("b_landing", "datapad_open"),
         ("b_fire", "datapad_open"),
         ("b_aim", "datapad_open"),
+        ("b_bandage", "datapad_open"),
+        ("b_spray", "datapad_open"),
+        ("b_carbine", "datapad_open"),
+        ("b_wide_stock", "datapad_open"),
+        ("move_groundspeed", "wish_groundspeed"),
     ]:
         p = deepcopy(params[template])
         p.update(Name=name, Identifier=guid(name), Group="Clone Combat")
@@ -492,12 +671,14 @@ def build_graph():
                     path = (OUT / (clip + ".anim")).relative_to(ASSETS).as_posix()
                     resource = guid(clip + ".anim")
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
-            if not masked:
+            if clip == "heavy_hip_reload" or not masked:
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
+                if name.endswith(("_walk", "_run")):
+                    masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
             sm["States"].append(state)
             nodes = []
@@ -516,7 +697,9 @@ def build_graph():
                 conduit.update(From=name, To="Off")
                 tr = conduit["Graph"]["nodes"][-1]
                 nodes = []
-                kind = next(k for k in STANCES if clip.startswith(k + "_"))
+                kind = next(k for k in [*STANCES, "bandage", "spray"] if clip.startswith(k + "_"))
+                if kind in ("bandage", "spray"):
+                    kind = "tool"
                 expire = ("!", ("&", ("=", "holdtype", kind), ("!", ("timer", timeout))))
                 tr.update(
                     Identifier=guid(key + "end"),
@@ -558,21 +741,40 @@ def build_graph():
     none = ("=", "holdtype", "none")
     holds = [("Off", None, none, 0.16, 0)]
     actions = [("Off", None, none, 0.07, 0)]
-    for kind in STANCES:
+    for kind in [*STANCES, "bandage", "spray"]:
         selected = ("=", "holdtype", kind)
-        special = {"throw": "toss", "tool": "use"}.get(kind)
+        special = {"throw": "toss", "tool": "use", "spray": "use", "bandage": "use"}.get(kind)
+        if kind == "tool":
+            selected = ("&", selected, ("!", "b_spray"), ("!", "b_bandage"))
+        elif kind in ("spray", "bandage"):
+            selected = ("&", ("=", "holdtype", "tool"), "b_" + kind)
         for aimed in [False] if special else [False, True]:
             choice = selected if special else ("&", selected, "b_aim" if aimed else ("!", "b_aim"))
             name = kind + ("_aim" if aimed else "_idle")
-            holds.append((name, name, choice, 0.16, 0))
+            if aimed and kind == "rifle":
+                short = ("&", choice, "b_carbine")
+                holds.append(("rifle_aim_carbine", "rifle_aim_carbine", short, .16, 0))
+                actions.append(("rifle_aim_carbine_fire", "rifle_aim_carbine_fire", ("&", short, "b_fire"), .024, .18))
+                wide = ("&", choice, "b_wide_stock")
+                holds.append(("rifle_aim_wide", "rifle_aim_wide", wide, .16, 0))
+                actions.append(("rifle_aim_wide_fire", "rifle_aim_wide_fire", ("&", wide, "b_fire"), .024, .18))
+                choice = ("&", choice, ("!", "b_wide_stock"), ("!", "b_carbine"))
+            if aimed:
+                holds.append((name, name, choice, .16, 0))
+            else:
+                slow = ("<", "move_groundspeed", 12)
+                jog = ("<", "move_groundspeed", 155)
+                for suffix, speed in [("idle", slow), ("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
+                    state = kind + "_" + suffix
+                    holds.append((state, state, ("&", choice, speed), .16, 0))
             name = kind + "_" + (special or ("aim_fire" if aimed else "fire"))
             trigger = "b_fire" if not special else ("!", ("&", ("!", "b_fire"), ("!", "b_reload")))
             actions.append(
-                (name, name, ("&", choice, trigger), 0.024, {"throw": 0.71, "tool": 0.91}.get(kind, 0.18))
+                (name, name, ("&", choice, trigger), 0.024, {"toss": .71, "use": .91}.get(special, .18))
             )
         if not special:
             name = kind + "_reload"
-            actions.append((name, name, ("&", selected, "b_reload"), 0.095, 1.39))
+            actions.append((name, name, ("&", selected, "b_reload"), 0.095, 4.50 if kind == "heavy_hip" else 1.39))
     layer("hold", holds, True, 520)
     layer("action", actions, True, 790)
     pad["Position"], pad_layer["Position"] = "0,1060", "390,1060"

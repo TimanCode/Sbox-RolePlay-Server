@@ -10,12 +10,13 @@
    {
     _class = "MaterialGroupList"
     children = [ { _class = "DefaultMaterialGroup" remaps = [
+ { from = "weave_gloves.vmat" to = "models/legions/clone_undersuit/weave_gloves.vmat" },
  { from = "chest.vmat" to = "models/legions/legion212/roles/legion212_commander_chest.vmat" },
     ] use_global_default = false } ]
    },
    {
     _class = "RenderMeshList"
-    children = [ { _class = "RenderMeshFile" filename = "models/legion501/l501_chest.fbx" import_scale = 1.0 } ]
+    children = [ { _class = "RenderMeshFile" name = "gloves" filename = "models/legions/clone_undersuit/clone_undersuit_gloves.fbx" import_scale = 1.0 }, { _class = "RenderMeshFile" filename = "models/legion501/l501_chest.fbx" import_scale = 1.0 } ]
    },
   ]
  }

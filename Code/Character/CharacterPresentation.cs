@@ -62,6 +62,7 @@ public sealed class CharacterPresentation : Component
 		nextAction = CloneWeaponCatalog.Get( Weapon ).Hold switch
 		{
 			CloneHold.Throw => .82f,
+			CloneHold.HeavyHip when isReload => 4.6f,
 			CloneHold.Tool => 1.02f,
 			_ => isReload ? 1.5f : .28f
 		};
@@ -180,7 +181,7 @@ public sealed class CharacterPresentation : Component
 		if ( !body.IsValid() ) return;
 		if ( !pawn.CanReadDatapad || pawn.Seat != Occupancy.OnFoot ) weapons.Reset();
 		else weapons.Update( Time.Delta, pawn.DatapadOpen );
-		if ( weapons.SupportWeight > 0 ) uniform.MergeFinalPose();
+		if ( weapons.HasFinalPose ) uniform.MergeFinalPose();
 	}
 
 	void PlayClip( string name, float start = 0, bool loop = false, float rate = 1 )
@@ -278,7 +279,7 @@ public sealed class CharacterPresentation : Component
 		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
-		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f );
+		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, body.Animation.IsTagActive( "action_heavy_hip_reload" ) ? 0 : aimWeight / .65f );
 	}
 
 	protected override void OnDestroy()

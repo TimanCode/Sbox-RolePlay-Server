@@ -322,7 +322,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",21.748227,-2.4207292,0.00026161194
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.080299,-0.99796103,25.921266
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.3920058,-0.26591552,26.001263
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -331,34 +331,34 @@ Objects:  {
  }
  AnimationCurveNode: 1056, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",6.080298953304988
-   P: "d|Y", "Number", "", "A",-0.9979610317122344
-   P: "d|Z", "Number", "", "A",25.921265607597334
+   P: "d|X", "Number", "", "A",6.392005836545256
+   P: "d|Y", "Number", "", "A",-0.26591551889583104
+   P: "d|Z", "Number", "", "A",26.001262896117225
   }
  }
  AnimationCurve: 1057, "AnimCurve::", "" {
-  Default: 6.080298953304988
+  Default: 6.392005836545256
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 6.080299,6.1432306,6.1434895,6.1269001,6.1184486,6.1087605,6.1051022,6.0998283,6.080299 }
+  KeyValueFloat: *9 { a: 6.3920058,6.4550682,6.4553276,6.4387029,6.4302337,6.4205254,6.4168596,6.4115749,6.3920058 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1058, "AnimCurve::", "" {
-  Default: -0.9979610317122344
+  Default: -0.26591551889583104
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.99796103,-0.89895731,-0.89854104,-0.92506123,-0.93845493,-0.95371295,-0.9594483,-0.96769131,-0.99796103 }
+  KeyValueFloat: *9 { a: -0.26591552,-0.16700019,-0.16658428,-0.19308108,-0.2064629,-0.22170731,-0.22743752,-0.23567313,-0.26591552 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1059, "AnimCurve::", "" {
-  Default: 25.921265607597334
+  Default: 26.001262896117225
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 25.921266,25.926024,25.926044,25.924756,25.924109,25.923375,25.9231,25.922705,25.921266 }
+  KeyValueFloat: *9 { a: 26.001263,26.006825,26.006848,26.005348,26.004593,26.003735,26.003414,26.002952,26.001263 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -367,7 +367,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",8.9208315,0,-2.9067994e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.4797815,-0.064047223,-29.976223
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.5769553,-0.85812406,-29.977006
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -376,34 +376,34 @@ Objects:  {
  }
  AnimationCurveNode: 1060, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",1.4797815460266193
-   P: "d|Y", "Number", "", "A",-0.06404722310208814
-   P: "d|Z", "Number", "", "A",-29.97622349768619
+   P: "d|X", "Number", "", "A",1.5769552922320027
+   P: "d|Y", "Number", "", "A",-0.8581240617824495
+   P: "d|Z", "Number", "", "A",-29.9770055102967
   }
  }
  AnimationCurve: 1061, "AnimCurve::", "" {
-  Default: 1.4797815460266193
+  Default: 1.5769552922320027
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 1.4797815,1.4923479,1.4941308,1.4887313,1.4819025,1.4748876,1.4698747,1.4714149,1.4797815 }
+  KeyValueFloat: *9 { a: 1.5769553,1.5983232,1.6014901,1.592057,1.5801131,1.5679463,1.5592502,1.5620271,1.5769553 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1062, "AnimCurve::", "" {
-  Default: -0.06404722310208814
+  Default: -0.8581240617824495
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.064047223,-0.020936546,-0.018218036,-0.032907617,-0.046077161,-0.059769313,-0.068136765,-0.068067307,-0.064047223 }
+  KeyValueFloat: *9 { a: -0.85812406,-0.81388675,-0.81098204,-0.82620742,-0.84002641,-0.85433887,-0.86312902,-0.86291955,-0.85812406 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1063, "AnimCurve::", "" {
-  Default: -29.97622349768619
+  Default: -29.9770055102967
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -29.976223,-30.611765,-30.711781,-30.420347,-30.051072,-29.679428,-29.413914,-29.50305,-29.976223 }
+  KeyValueFloat: *9 { a: -29.977006,-30.612537,-30.712558,-30.421122,-30.051832,-29.68017,-29.41464,-29.503786,-29.977006 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -434,7 +434,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",14.497778,-2.0034581,1.9995873
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-78.008195,-70.518052,70.814451
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-78.495566,-70.82998,71.34346
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -443,34 +443,34 @@ Objects:  {
  }
  AnimationCurveNode: 1072, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-78.00819481253362
-   P: "d|Y", "Number", "", "A",-70.51805185463488
-   P: "d|Z", "Number", "", "A",70.81445147528349
+   P: "d|X", "Number", "", "A",-78.49556578694602
+   P: "d|Y", "Number", "", "A",-70.82997994957225
+   P: "d|Z", "Number", "", "A",71.34346018617957
   }
  }
  AnimationCurve: 1073, "AnimCurve::", "" {
-  Default: -78.00819481253362
+  Default: -78.49556578694602
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -78.008195,-77.106512,-77.026973,-77.34511,-77.648346,-77.966172,-78.177573,-78.170985,-78.008195 }
+  KeyValueFloat: *9 { a: -78.495566,-77.558681,-77.47164,-77.800342,-78.115456,-78.447257,-78.668665,-78.663792,-78.495566 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1074, "AnimCurve::", "" {
-  Default: -70.51805185463488
+  Default: -70.82997994957225
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -70.518052,-71.115164,-71.156732,-70.980913,-70.83552,-70.667254,-70.550416,-70.519813,-70.518052 }
+  KeyValueFloat: *9 { a: -70.82998,-71.258051,-71.291177,-71.168318,-71.063546,-70.9403,-70.854842,-70.832077,-70.82998 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1075, "AnimCurve::", "" {
-  Default: 70.81445147528349
+  Default: 71.34346018617957
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 70.814451,71.015868,70.938909,70.965657,71.126638,71.281021,71.433791,71.331679,70.814451 }
+  KeyValueFloat: *9 { a: 71.34346,71.498803,71.413457,71.454184,71.629774,71.801155,71.96601,71.86618,71.34346 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -479,7 +479,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",16.760554,3.6334992e-06,-0.00017440796
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-66.93463,-13.34872,67.279327
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-67.199923,-17.959107,68.672186
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -488,34 +488,34 @@ Objects:  {
  }
  AnimationCurveNode: 1076, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-66.93463042613651
-   P: "d|Y", "Number", "", "A",-13.348719588517366
-   P: "d|Z", "Number", "", "A",67.27932657068833
+   P: "d|X", "Number", "", "A",-67.19992320728906
+   P: "d|Y", "Number", "", "A",-17.95910744941741
+   P: "d|Z", "Number", "", "A",68.6721855017742
   }
  }
  AnimationCurve: 1077, "AnimCurve::", "" {
-  Default: -66.93463042613651
+  Default: -67.19992320728906
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -66.93463,-66.697844,-66.639303,-66.709075,-66.847755,-67.001108,-67.084996,-67.051211,-66.93463 }
+  KeyValueFloat: *9 { a: -67.199923,-67.160585,-67.109729,-67.112904,-67.205689,-67.310663,-67.360063,-67.316452,-67.199923 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1078, "AnimCurve::", "" {
-  Default: -13.348719588517366
+  Default: -17.95910744941741
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -13.34872,-15.676176,-15.839483,-15.415134,-14.99315,-14.296373,-13.678626,-13.441701,-13.34872 }
+  KeyValueFloat: *9 { a: -17.959107,-18.21889,-18.277259,-18.433742,-18.487226,-18.367823,-18.19353,-18.074801,-17.959107 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1079, "AnimCurve::", "" {
-  Default: 67.27932657068833
+  Default: 68.6721855017742
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 67.279327,66.445243,66.244803,66.49608,67.008147,67.574533,67.909927,67.779355,67.279327 }
+  KeyValueFloat: *9 { a: 68.672186,68.403713,68.226593,68.319368,68.703413,69.113731,69.323185,69.159116,68.672186 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -524,7 +524,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",13.378156,9.6893311e-06,-0.00021316528
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",9.2848012,0,0
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",8.7805975,0,0
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -533,16 +533,16 @@ Objects:  {
  }
  AnimationCurveNode: 1080, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",9.284801172541732
+   P: "d|X", "Number", "", "A",8.780597504835981
    P: "d|Y", "Number", "", "A",0.0
    P: "d|Z", "Number", "", "A",0.0
   }
  }
  AnimationCurve: 1081, "AnimCurve::", "" {
-  Default: 9.284801172541732
+  Default: 8.780597504835981
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 9.2848012,9.0230605,9.0027108,9.0509399,9.1024929,9.1852247,9.2560522,9.2799218,9.2848012 }
+  KeyValueFloat: *9 { a: 8.7805975,8.7554982,8.7475061,8.7273436,8.72184,8.736453,8.7559964,8.768418,8.7805975 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -560,7 +560,7 @@ Objects:  {
   Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0,-1.5902773e-15,0,0,0,0,-1.5902773e-15,0,0 }
+  KeyValueFloat: *9 { a: 0,0,1.5902773e-15,1.5902773e-15,0,-3.1805547e-15,-1.5902773e-15,-1.5902773e-15,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -569,7 +569,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",-8.7203979e-05,-4.8446654e-06,-0.00022285462
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",20.890803,0,0
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",19.756344,0,0
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -578,16 +578,16 @@ Objects:  {
  }
  AnimationCurveNode: 1084, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",20.890802638218908
+   P: "d|X", "Number", "", "A",19.75634438588096
    P: "d|Y", "Number", "", "A",0.0
    P: "d|Z", "Number", "", "A",0.0
   }
  }
  AnimationCurve: 1085, "AnimCurve::", "" {
-  Default: 20.890802638218908
+  Default: 19.75634438588096
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 20.890803,20.301886,20.256099,20.364615,20.480609,20.666756,20.826118,20.879824,20.890803 }
+  KeyValueFloat: *9 { a: 19.756344,19.699871,19.681889,19.636523,19.62414,19.657019,19.700992,19.728941,19.756344 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -605,7 +605,7 @@ Objects:  {
   Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0,0,0,0,0,0,0,0,0 }
+  KeyValueFloat: *9 { a: 0,0,0,-3.1805547e-15,-3.1805547e-15,0,0,0,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -614,7 +614,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",26.756418,3.3912658e-05,-0.00019378662
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.2722219e-14,1.2722219e-14,48.533968
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.5902773e-14,0,54.256302
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -623,34 +623,34 @@ Objects:  {
  }
  AnimationCurveNode: 1088, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-1.2722218725854067e-14
-   P: "d|Y", "Number", "", "A",1.2722218725854067e-14
-   P: "d|Z", "Number", "", "A",48.53396832196744
+   P: "d|X", "Number", "", "A",-1.5902773407317584e-14
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",54.25630156655848
   }
  }
  AnimationCurve: 1089, "AnimCurve::", "" {
-  Default: -1.2722218725854067e-14
+  Default: -1.5902773407317584e-14
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -1.2722219e-14,0,6.3611094e-15,6.3611094e-15,6.3611094e-15,6.3611094e-15,-6.3611094e-15,3.1805547e-15,-1.2722219e-14 }
+  KeyValueFloat: *9 { a: -1.5902773e-14,0,0,0,0,-1.5902773e-14,-1.5902773e-14,6.3611094e-15,-1.5902773e-14 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1090, "AnimCurve::", "" {
-  Default: 1.2722218725854067e-14
+  Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 1.2722219e-14,0,0,0,0,-1.2722219e-14,0,-1.2722219e-14,1.2722219e-14 }
+  KeyValueFloat: *9 { a: 0,0,0,0,0,1.2722219e-14,1.2722219e-14,0,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1091, "AnimCurve::", "" {
-  Default: 48.53396832196744
+  Default: 54.25630156655848
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 48.533968,58.581293,59.456211,56.666895,53.849112,50.390166,47.759007,47.396686,48.533968 }
+  KeyValueFloat: *9 { a: 54.256302,60.270779,60.978176,59.306617,57.3844,55.024907,53.252849,53.130003,54.256302 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -659,7 +659,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",12.419906,1.9378662e-05,-0.00018409729
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-18.594595,0,-3.1805547e-15
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-19.588643,0,0
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -668,16 +668,16 @@ Objects:  {
  }
  AnimationCurveNode: 1092, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-18.594594838682855
+   P: "d|X", "Number", "", "A",-19.588642578960588
    P: "d|Y", "Number", "", "A",0.0
-   P: "d|Z", "Number", "", "A",-3.1805546814635168e-15
+   P: "d|Z", "Number", "", "A",0.0
   }
  }
  AnimationCurve: 1093, "AnimCurve::", "" {
-  Default: -18.594594838682855
+  Default: -19.588642578960588
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -18.594595,-19.61642,-19.754359,-19.391817,-18.968327,-18.530301,-18.255186,-18.299376,-18.594595 }
+  KeyValueFloat: *9 { a: -19.588643,-18.362606,-18.314934,-18.628905,-18.824665,-19.093498,-19.312395,-19.436245,-19.588643 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -686,16 +686,16 @@ Objects:  {
   Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0,0,0,0,0,0,0,1.2722219e-14,0 }
+  KeyValueFloat: *9 { a: 0,0,0,0,0,0,0,0,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1095, "AnimCurve::", "" {
-  Default: -3.1805546814635168e-15
+  Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -3.1805547e-15,-3.1805547e-15,3.1805547e-15,0,-9.541664e-15,-3.1805547e-15,0,6.3611094e-15,-3.1805547e-15 }
+  KeyValueFloat: *9 { a: 0,-1.5902773e-15,-3.1805547e-15,9.541664e-15,0,0,6.3611094e-15,3.1805547e-15,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -749,7 +749,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",24.839874,2.4223327e-05,-0.00014533997
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-30.069116,-18.180539,-26.797074
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-33.105942,-10.631971,-33.115851
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -758,34 +758,34 @@ Objects:  {
  }
  AnimationCurveNode: 1100, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-30.069116400720194
-   P: "d|Y", "Number", "", "A",-18.180539204012096
-   P: "d|Z", "Number", "", "A",-26.797074264824218
+   P: "d|X", "Number", "", "A",-33.10594178003486
+   P: "d|Y", "Number", "", "A",-10.631971301113145
+   P: "d|Z", "Number", "", "A",-33.115850741614686
   }
  }
  AnimationCurve: 1101, "AnimCurve::", "" {
-  Default: -30.069116400720194
+  Default: -33.10594178003486
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -30.069116,-32.235521,-32.500645,-31.761244,-30.927463,-30.042324,-29.463582,-29.520874,-30.069116 }
+  KeyValueFloat: *9 { a: -33.105942,-31.624968,-31.556271,-31.936128,-32.17231,-32.510209,-32.801098,-32.957762,-33.105942 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1102, "AnimCurve::", "" {
-  Default: -18.180539204012096
+  Default: -10.631971301113145
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -18.180539,-16.374896,-16.317557,-16.727903,-17.038713,-17.525419,-18.011324,-18.192031,-18.180539 }
+  KeyValueFloat: *9 { a: -10.631971,-8.6897197,-8.6130637,-9.0900264,-9.4103093,-9.8540427,-10.219416,-10.412779,-10.631971 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1103, "AnimCurve::", "" {
-  Default: -26.797074264824218
+  Default: -33.115850741614686
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -26.797074,-27.883388,-27.915152,-27.684272,-27.503785,-27.211123,-26.906294,-26.789599,-26.797074 }
+  KeyValueFloat: *9 { a: -33.115851,-30.580335,-30.598669,-31.421063,-31.822864,-32.172722,-32.259135,-32.424784,-33.115851 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -794,7 +794,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.872596,3.0835328,2.3715121
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",62.15684,-26,23.931795
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",115,4,38
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -803,34 +803,34 @@ Objects:  {
  }
  AnimationCurveNode: 1104, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",62.1568398505919
-   P: "d|Y", "Number", "", "A",-25.999999999999986
-   P: "d|Z", "Number", "", "A",23.93179546611979
+   P: "d|X", "Number", "", "A",114.99999999999997
+   P: "d|Y", "Number", "", "A",4.000000000000005
+   P: "d|Z", "Number", "", "A",37.99999999999999
   }
  }
  AnimationCurve: 1105, "AnimCurve::", "" {
-  Default: 62.1568398505919
+  Default: 114.99999999999997
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 62.15684,62.15684,62.15684,62.15684,62.15684,62.15684,62.15684,62.15684,62.15684 }
+  KeyValueFloat: *9 { a: 115,115,115,115,115,115,115,115,115 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1106, "AnimCurve::", "" {
-  Default: -25.999999999999986
+  Default: 4.000000000000005
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -26,-26,-26,-26,-26,-26,-26,-26,-26 }
+  KeyValueFloat: *9 { a: 4,4,4,4,4,4,4,4,4 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1107, "AnimCurve::", "" {
-  Default: 23.93179546611979
+  Default: 37.99999999999999
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 23.931795,23.931795,23.931795,23.931795,23.931795,23.931795,23.931795,23.931795,23.931795 }
+  KeyValueFloat: *9 { a: 38,38,38,38,38,38,38,38,38 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -839,7 +839,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",4.3369835,-0.00013565063,-0.0001550293
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.90112922,-25,-8.8584062
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.7066654e-15,-18,-1.8804096e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -848,34 +848,34 @@ Objects:  {
  }
  AnimationCurveNode: 1108, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.9011292156692892
-   P: "d|Y", "Number", "", "A",-25.00000000000001
-   P: "d|Z", "Number", "", "A",-8.858406171339615
+   P: "d|X", "Number", "", "A",1.7066654258046938e-15
+   P: "d|Y", "Number", "", "A",-18.0
+   P: "d|Z", "Number", "", "A",-1.880409596109103e-15
   }
  }
  AnimationCurve: 1109, "AnimCurve::", "" {
-  Default: 0.9011292156692892
+  Default: 1.7066654258046938e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.90112922,0.90112922,0.90112922,0.90112922,0.90112922,0.90112922,0.90112922,0.90112922,0.90112922 }
+  KeyValueFloat: *9 { a: 1.7066654e-15,-2.0517518e-17,1.7496213e-15,4.8853543e-16,-3.1479126e-16,-7.7255041e-16,1.54318e-15,1.7925771e-15,1.7066654e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1110, "AnimCurve::", "" {
-  Default: -25.00000000000001
+  Default: -18.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -25,-25,-25,-25,-25,-25,-25,-25,-25 }
+  KeyValueFloat: *9 { a: -18,-18,-18,-18,-18,-18,-18,-18,-18 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1111, "AnimCurve::", "" {
-  Default: -8.858406171339615
+  Default: -1.880409596109103e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -8.8584062,-8.8584062,-8.8584062,-8.8584062,-8.8584062,-8.8584062,-8.8584062,-8.8584062,-8.8584062 }
+  KeyValueFloat: *9 { a: -1.8804096e-15,-2.4119009e-15,-8.8090042e-16,7.2767376e-16,-5.5392959e-16,2.3362479e-15,-8.4820333e-16,1.1860876e-16,-1.8804096e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -884,7 +884,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",3.5999354,-0.00016471862,-0.00022285462
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",5.6207467e-05,-26,3.1342632e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3.1061273e-16,-19,-5.5266762e-16
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -893,34 +893,34 @@ Objects:  {
  }
  AnimationCurveNode: 1112, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",5.620746665548075e-05
-   P: "d|Y", "Number", "", "A",-26.0
-   P: "d|Z", "Number", "", "A",3.134263224042816e-05
+   P: "d|X", "Number", "", "A",-3.1061273472513126e-16
+   P: "d|Y", "Number", "", "A",-19.0
+   P: "d|Z", "Number", "", "A",-5.526676184957082e-16
   }
  }
  AnimationCurve: 1113, "AnimCurve::", "" {
-  Default: 5.620746665548075e-05
+  Default: -3.1061273472513126e-16
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 5.6207467e-05,5.6207467e-05,5.6207467e-05,5.6207467e-05,5.6207467e-05,5.6207467e-05,5.6207467e-05,5.6207467e-05,5.6207467e-05 }
+  KeyValueFloat: *9 { a: -3.1061273e-16,-2.0819644e-16,-1.3478106e-15,-1.1404551e-15,-1.3879763e-16,4.4898988e-16,-1.1057557e-15,1.1408756e-15,-3.1061273e-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1114, "AnimCurve::", "" {
-  Default: -26.0
+  Default: -19.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -26,-26,-26,-26,-26,-26,-26,-26,-26 }
+  KeyValueFloat: *9 { a: -19,-19,-19,-19,-19,-19,-19,-19,-19 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1115, "AnimCurve::", "" {
-  Default: 3.134263224042816e-05
+  Default: -5.526676184957082e-16
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 3.1342632e-05,3.1342632e-05,3.1342632e-05,3.1342632e-05,3.1342632e-05,3.1342632e-05,3.1342632e-05,3.1342632e-05,3.1342632e-05 }
+  KeyValueFloat: *9 { a: -5.5266762e-16,1.2441329e-15,2.2554614e-16,1.9084674e-16,8.2942191e-16,3.2796244e-16,-1.6508741e-17,-7.9556346e-16,-5.5266762e-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -938,13 +938,13 @@ Objects:  {
  }
  AnimationCurveNode: 1116, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",3.6184056213264326
-   P: "d|Y", "Number", "", "A",-0.09819891817384133
-   P: "d|Z", "Number", "", "A",4.729933097944644
+   P: "d|X", "Number", "", "A",3.618405621326443
+   P: "d|Y", "Number", "", "A",-0.09819891817385405
+   P: "d|Z", "Number", "", "A",4.729933097944643
   }
  }
  AnimationCurve: 1117, "AnimCurve::", "" {
-  Default: 3.6184056213264326
+  Default: 3.618405621326443
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056 }
@@ -953,7 +953,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1118, "AnimCurve::", "" {
-  Default: -0.09819891817384133
+  Default: -0.09819891817385405
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918 }
@@ -962,7 +962,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1119, "AnimCurve::", "" {
-  Default: 4.729933097944644
+  Default: 4.729933097944643
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331 }
@@ -974,7 +974,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",6.7673921,-7.7514648e-05,-0.00035850525
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.6499063,-44,-4.501853
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1,-37,-10
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -983,111 +983,21 @@ Objects:  {
  }
  AnimationCurveNode: 1120, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",1.6499063083091756
-   P: "d|Y", "Number", "", "A",-43.99999999999998
-   P: "d|Z", "Number", "", "A",-4.5018529510076135
+   P: "d|X", "Number", "", "A",1.0000000000000013
+   P: "d|Y", "Number", "", "A",-36.99999999999999
+   P: "d|Z", "Number", "", "A",-9.999999999999995
   }
  }
  AnimationCurve: 1121, "AnimCurve::", "" {
-  Default: 1.6499063083091756
+  Default: 1.0000000000000013
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 1.6499063,1.6499063,1.6499063,1.6499063,1.6499063,1.6499063,1.6499063,1.6499063,1.6499063 }
+  KeyValueFloat: *9 { a: 1,1,1,1,1,1,1,1,1 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1122, "AnimCurve::", "" {
-  Default: -43.99999999999998
-  KeyVer: 4008
-  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -44,-44,-44,-44,-44,-44,-44,-44,-44 }
-  KeyAttrFlags: *1 { a: 4 }
-  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
-  KeyAttrRefCount: *1 { a: 9 }
- }
- AnimationCurve: 1123, "AnimCurve::", "" {
-  Default: -4.5018529510076135
-  KeyVer: 4008
-  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -4.501853,-4.501853,-4.501853,-4.501853,-4.501853,-4.501853,-4.501853,-4.501853,-4.501853 }
-  KeyAttrFlags: *1 { a: 4 }
-  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
-  KeyAttrRefCount: *1 { a: 9 }
- }
- Model: 131, "Model::finger_index_1_L", "LimbNode" {
-  Version: 232
-  Properties70: {
-   P: "Lcl Translation", "Lcl Translation", "", "A",4.2928243,-9.6893311e-05,-0.00045539856
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.00015293991,-61,2.973556e-05
-   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
-  }
- }
- NodeAttribute: 231, "NodeAttribute::finger_index_1_L", "LimbNode" {
-  TypeFlags: "Skeleton"
- }
- AnimationCurveNode: 1124, "AnimCurveNode::R", "" {
-  Properties70: {
-   P: "d|X", "Number", "", "A",-0.00015293991092604542
-   P: "d|Y", "Number", "", "A",-61.0
-   P: "d|Z", "Number", "", "A",2.973556034252176e-05
-  }
- }
- AnimationCurve: 1125, "AnimCurve::", "" {
-  Default: -0.00015293991092604542
-  KeyVer: 4008
-  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.00015293991,-0.00015293991,-0.00015293991,-0.00015293991,-0.00015293991,-0.00015293991,-0.00015293991,-0.00015293991,-0.00015293991 }
-  KeyAttrFlags: *1 { a: 4 }
-  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
-  KeyAttrRefCount: *1 { a: 9 }
- }
- AnimationCurve: 1126, "AnimCurve::", "" {
-  Default: -61.0
-  KeyVer: 4008
-  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -61,-61,-61,-61,-61,-61,-61,-61,-61 }
-  KeyAttrFlags: *1 { a: 4 }
-  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
-  KeyAttrRefCount: *1 { a: 9 }
- }
- AnimationCurve: 1127, "AnimCurve::", "" {
-  Default: 2.973556034252176e-05
-  KeyVer: 4008
-  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 2.973556e-05,2.973556e-05,2.973556e-05,2.973556e-05,2.973556e-05,2.973556e-05,2.973556e-05,2.973556e-05,2.973556e-05 }
-  KeyAttrFlags: *1 { a: 4 }
-  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
-  KeyAttrRefCount: *1 { a: 9 }
- }
- Model: 132, "Model::finger_index_2_L", "LimbNode" {
-  Version: 232
-  Properties70: {
-   P: "Lcl Translation", "Lcl Translation", "", "A",2.784985,-0.00017440796,-0.00054744722
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",5.0566633e-05,-37,-0.00010095063
-   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
-  }
- }
- NodeAttribute: 232, "NodeAttribute::finger_index_2_L", "LimbNode" {
-  TypeFlags: "Skeleton"
- }
- AnimationCurveNode: 1128, "AnimCurveNode::R", "" {
-  Properties70: {
-   P: "d|X", "Number", "", "A",5.056663265943225e-05
-   P: "d|Y", "Number", "", "A",-36.99999999999999
-   P: "d|Z", "Number", "", "A",-0.00010095063492916373
-  }
- }
- AnimationCurve: 1129, "AnimCurve::", "" {
-  Default: 5.056663265943225e-05
-  KeyVer: 4008
-  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 5.0566633e-05,5.0566633e-05,5.0566633e-05,5.0566633e-05,5.0566633e-05,5.0566633e-05,5.0566633e-05,5.0566633e-05,5.0566633e-05 }
-  KeyAttrFlags: *1 { a: 4 }
-  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
-  KeyAttrRefCount: *1 { a: 9 }
- }
- AnimationCurve: 1130, "AnimCurve::", "" {
   Default: -36.99999999999999
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
@@ -1096,11 +1006,101 @@ Objects:  {
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
- AnimationCurve: 1131, "AnimCurve::", "" {
-  Default: -0.00010095063492916373
+ AnimationCurve: 1123, "AnimCurve::", "" {
+  Default: -9.999999999999995
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.00010095063,-0.00010095063,-0.00010095063,-0.00010095063,-0.00010095063,-0.00010095063,-0.00010095063,-0.00010095063,-0.00010095063 }
+  KeyValueFloat: *9 { a: -10,-10,-10,-10,-10,-10,-10,-10,-10 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 9 }
+ }
+ Model: 131, "Model::finger_index_1_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.2928243,-9.6893311e-05,-0.00045539856
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-4.8705978e-15,-35,4.8705978e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 231, "NodeAttribute::finger_index_1_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1124, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-4.870597807410666e-15
+   P: "d|Y", "Number", "", "A",-34.99999999999999
+   P: "d|Z", "Number", "", "A",4.870597807410666e-15
+  }
+ }
+ AnimationCurve: 1125, "AnimCurve::", "" {
+  Default: -4.870597807410666e-15
+  KeyVer: 4008
+  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
+  KeyValueFloat: *9 { a: -4.8705978e-15,9.7411956e-15,-3.5026876e-15,-9.7411956e-15,1.2076321e-14,0,0,0,-4.8705978e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 9 }
+ }
+ AnimationCurve: 1126, "AnimCurve::", "" {
+  Default: -34.99999999999999
+  KeyVer: 4008
+  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
+  KeyValueFloat: *9 { a: -35,-35,-35,-35,-35,-35,-35,-35,-35 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 9 }
+ }
+ AnimationCurve: 1127, "AnimCurve::", "" {
+  Default: 4.870597807410666e-15
+  KeyVer: 4008
+  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
+  KeyValueFloat: *9 { a: 4.8705978e-15,-9.7411956e-15,1.1109106e-14,9.7411956e-15,-1.7147266e-14,0,0,0,4.8705978e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 9 }
+ }
+ Model: 132, "Model::finger_index_2_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.784985,-0.00017440796,-0.00054744722
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.9070417e-15,-25,6.092773e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 232, "NodeAttribute::finger_index_2_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1128, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",1.9070417422547988e-15
+   P: "d|Y", "Number", "", "A",-25.00000000000001
+   P: "d|Z", "Number", "", "A",6.092773033065198e-15
+  }
+ }
+ AnimationCurve: 1129, "AnimCurve::", "" {
+  Default: 1.9070417422547988e-15
+  KeyVer: 4008
+  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
+  KeyValueFloat: *9 { a: 1.9070417e-15,-5.3332099e-15,7.5956318e-16,7.9998148e-15,1.0278504e-14,-1.5191264e-15,1.5191264e-15,-2.6666049e-15,1.9070417e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 9 }
+ }
+ AnimationCurve: 1130, "AnimCurve::", "" {
+  Default: -25.00000000000001
+  KeyVer: 4008
+  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
+  KeyValueFloat: *9 { a: -25,-25,-25,-25,-25,-25,-25,-25,-25 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 9 }
+ }
+ AnimationCurve: 1131, "AnimCurve::", "" {
+  Default: 6.092773033065198e-15
+  KeyVer: 4008
+  KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
+  KeyValueFloat: *9 { a: 6.092773e-15,-5.3332099e-15,-3.4261681e-15,7.9998148e-15,-2.2786895e-15,6.8523362e-15,-6.8523362e-15,-2.6666049e-15,6.092773e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1118,13 +1118,13 @@ Objects:  {
  }
  AnimationCurveNode: 1132, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-1.8893752163240851
+   P: "d|X", "Number", "", "A",-1.8893752163240933
    P: "d|Y", "Number", "", "A",3.1024500898086265
-   P: "d|Z", "Number", "", "A",-6.525111594667437
+   P: "d|Z", "Number", "", "A",-6.5251115946674405
   }
  }
  AnimationCurve: 1133, "AnimCurve::", "" {
-  Default: -1.8893752163240851
+  Default: -1.8893752163240933
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752 }
@@ -1142,7 +1142,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1135, "AnimCurve::", "" {
-  Default: -6.525111594667437
+  Default: -6.5251115946674405
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116 }
@@ -1154,7 +1154,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",6.7903898,-7.7514648e-05,-0.00031974793
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.2398547,-44,-3.4481749
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",7,-46,-1
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1163,34 +1163,34 @@ Objects:  {
  }
  AnimationCurveNode: 1136, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",2.239854657483295
-   P: "d|Y", "Number", "", "A",-44.00000000000001
-   P: "d|Z", "Number", "", "A",-3.448174899267674
+   P: "d|X", "Number", "", "A",7.000000000000014
+   P: "d|Y", "Number", "", "A",-46.00000000000003
+   P: "d|Z", "Number", "", "A",-1.0000000000000164
   }
  }
  AnimationCurve: 1137, "AnimCurve::", "" {
-  Default: 2.239854657483295
+  Default: 7.000000000000014
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 2.2398547,2.2398547,2.2398547,2.2398547,2.2398547,2.2398547,2.2398547,2.2398547,2.2398547 }
+  KeyValueFloat: *9 { a: 7,7,7,7,7,7,7,7,7 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1138, "AnimCurve::", "" {
-  Default: -44.00000000000001
+  Default: -46.00000000000003
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -44,-44,-44,-44,-44,-44,-44,-44,-44 }
+  KeyValueFloat: *9 { a: -46,-46,-46,-46,-46,-46,-46,-46,-46 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1139, "AnimCurve::", "" {
-  Default: -3.448174899267674
+  Default: -1.0000000000000164
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -3.4481749,-3.4481749,-3.4481749,-3.4481749,-3.4481749,-3.4481749,-3.4481749,-3.4481749,-3.4481749 }
+  KeyValueFloat: *9 { a: -1,-1,-1,-1,-1,-1,-1,-1,-1 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1199,7 +1199,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",5.3289772,-8.7203979e-05,-0.00046993256
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.00018584816,-61,2.4003877e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.4574201e-15,-42,9.2806389e-16
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1208,34 +1208,34 @@ Objects:  {
  }
  AnimationCurveNode: 1140, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.00018584816092289156
-   P: "d|Y", "Number", "", "A",-61.0
-   P: "d|Z", "Number", "", "A",2.4003877246797797e-05
+   P: "d|X", "Number", "", "A",6.457420098890202e-15
+   P: "d|Y", "Number", "", "A",-42.0
+   P: "d|Z", "Number", "", "A",9.280638889596745e-16
   }
  }
  AnimationCurve: 1141, "AnimCurve::", "" {
-  Default: -0.00018584816092289156
+  Default: 6.457420098890202e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.00018584816,-0.00018584816,-0.00018584816,-0.00018584816,-0.00018584816,-0.00018584816,-0.00018584816,-0.00018584816,-0.00018584816 }
+  KeyValueFloat: *9 { a: 6.4574201e-15,1.0453012e-14,6.0570022e-16,9.2806389e-16,-7.9911842e-15,3.0675282e-15,9.2806389e-16,-7.0631203e-15,6.4574201e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1142, "AnimCurve::", "" {
-  Default: -61.0
+  Default: -42.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -61,-61,-61,-61,-61,-61,-61,-61,-61 }
+  KeyValueFloat: *9 { a: -42,-42,-42,-42,-42,-42,-42,-42,-42 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1143, "AnimCurve::", "" {
-  Default: 2.4003877246797797e-05
+  Default: 9.280638889596745e-16
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 2.4003877e-05,2.4003877e-05,2.4003877e-05,2.4003877e-05,2.4003877e-05,2.4003877e-05,2.4003877e-05,2.4003877e-05,2.4003877e-05 }
+  KeyValueFloat: *9 { a: 9.2806389e-16,-6.0570022e-16,-1.0453012e-14,6.4574201e-15,3.0675282e-15,-7.9911842e-15,6.4574201e-15,9.5249483e-15,9.2806389e-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1244,7 +1244,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",3.1532667,-0.0001259613,-0.00035850525
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.02055824,-37,0.00087140635
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-5.2810035e-15,-29,1.3657604e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1253,34 +1253,34 @@ Objects:  {
  }
  AnimationCurveNode: 1144, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.02055823962387261
-   P: "d|Y", "Number", "", "A",-37.0
-   P: "d|Z", "Number", "", "A",0.0008714063524599067
+   P: "d|X", "Number", "", "A",-5.281003534708283e-15
+   P: "d|Y", "Number", "", "A",-29.000000000000004
+   P: "d|Z", "Number", "", "A",1.3657603771211749e-15
   }
  }
  AnimationCurve: 1145, "AnimCurve::", "" {
-  Default: -0.02055823962387261
+  Default: -5.281003534708283e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.02055824,-0.02055824,-0.02055824,-0.02055824,-0.02055824,-0.02055824,-0.02055824,-0.02055824,-0.02055824 }
+  KeyValueFloat: *9 { a: -5.2810035e-15,-8.4982759e-16,1.8210138e-15,-7.041338e-15,-6.0701518e-15,1.3050811e-15,8.3464191e-15,1.0167433e-14,-5.2810035e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1146, "AnimCurve::", "" {
-  Default: -37.0
+  Default: -29.000000000000004
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -37,-37,-37,-37,-37,-37,-37,-37,-37 }
+  KeyValueFloat: *9 { a: -29,-29,-29,-29,-29,-29,-29,-29,-29 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1147, "AnimCurve::", "" {
-  Default: 0.0008714063524599067
+  Default: 1.3657603771211749e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.00087140635,0.00087140635,0.00087140635,0.00087140635,0.00087140635,0.00087140635,0.00087140635,0.00087140635,0.00087140635 }
+  KeyValueFloat: *9 { a: 1.3657604e-15,-3.0654156e-15,-7.041338e-15,1.8210138e-15,-8.2857398e-15,1.3050811e-15,-5.1593278e-16,-7.5572708e-15,1.3657604e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1298,13 +1298,13 @@ Objects:  {
  }
  AnimationCurveNode: 1148, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-13.273806876892426
+   P: "d|X", "Number", "", "A",-13.273806876892435
    P: "d|Y", "Number", "", "A",-1.8256971311208057
-   P: "d|Z", "Number", "", "A",-15.78452402617401
+   P: "d|Z", "Number", "", "A",-15.784524026174008
   }
  }
  AnimationCurve: 1149, "AnimCurve::", "" {
-  Default: -13.273806876892426
+  Default: -13.273806876892435
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807 }
@@ -1322,7 +1322,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1151, "AnimCurve::", "" {
-  Default: -15.78452402617401
+  Default: -15.784524026174008
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524 }
@@ -1334,7 +1334,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",6.1848721,-4.8446654e-05,-0.00030036926
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.3656624,-44,-2.9858885
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",25,-42,4
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1343,34 +1343,34 @@ Objects:  {
  }
  AnimationCurveNode: 1152, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",2.3656624264361477
-   P: "d|Y", "Number", "", "A",-43.999999999999986
-   P: "d|Z", "Number", "", "A",-2.9858884898427296
+   P: "d|X", "Number", "", "A",25.00000000000001
+   P: "d|Y", "Number", "", "A",-42.00000000000001
+   P: "d|Z", "Number", "", "A",3.9999999999999867
   }
  }
  AnimationCurve: 1153, "AnimCurve::", "" {
-  Default: 2.3656624264361477
+  Default: 25.00000000000001
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 2.3656624,2.3656624,2.3656624,2.3656624,2.3656624,2.3656624,2.3656624,2.3656624,2.3656624 }
+  KeyValueFloat: *9 { a: 25,25,25,25,25,25,25,25,25 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1154, "AnimCurve::", "" {
-  Default: -43.999999999999986
+  Default: -42.00000000000001
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -44,-44,-44,-44,-44,-44,-44,-44,-44 }
+  KeyValueFloat: *9 { a: -42,-42,-42,-42,-42,-42,-42,-42,-42 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1155, "AnimCurve::", "" {
-  Default: -2.9858884898427296
+  Default: 3.9999999999999867
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -2.9858885,-2.9858885,-2.9858885,-2.9858885,-2.9858885,-2.9858885,-2.9858885,-2.9858885,-2.9858885 }
+  KeyValueFloat: *9 { a: 4,4,4,4,4,4,4,4,4 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1379,7 +1379,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",4.6510631,-0.00010173797,-0.00045539856
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.7783086e-05,-61,-3.5381698e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.8595986e-15,-47,-4.2767841e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1388,34 +1388,34 @@ Objects:  {
  }
  AnimationCurveNode: 1156, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",2.7783086104180543e-05
-   P: "d|Y", "Number", "", "A",-61.0
-   P: "d|Z", "Number", "", "A",-3.538169763592903e-05
+   P: "d|X", "Number", "", "A",1.8595986327345247e-15
+   P: "d|Y", "Number", "", "A",-47.0
+   P: "d|Z", "Number", "", "A",-4.27678405634523e-15
   }
  }
  AnimationCurve: 1157, "AnimCurve::", "" {
-  Default: 2.7783086104180543e-05
+  Default: 1.8595986327345247e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 2.7783086e-05,2.7783086e-05,2.7783086e-05,2.7783086e-05,2.7783086e-05,2.7783086e-05,2.7783086e-05,2.7783086e-05,2.7783086e-05 }
+  KeyValueFloat: *9 { a: 1.8595986e-15,1.8595986e-15,8.5535681e-15,0,-1.4689951e-14,-5.5787959e-15,-4.2767841e-15,4.2767841e-15,1.8595986e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1158, "AnimCurve::", "" {
-  Default: -61.0
+  Default: -47.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -61,-61,-61,-61,-61,-61,-61,-61,-61 }
+  KeyValueFloat: *9 { a: -47,-47,-47,-47,-47,-47,-47,-47,-47 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1159, "AnimCurve::", "" {
-  Default: -3.538169763592903e-05
+  Default: -4.27678405634523e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -3.5381698e-05,-3.5381698e-05,-3.5381698e-05,-3.5381698e-05,-3.5381698e-05,-3.5381698e-05,-3.5381698e-05,-3.5381698e-05,-3.5381698e-05 }
+  KeyValueFloat: *9 { a: -4.2767841e-15,-4.2767841e-15,-3.7191973e-15,0,9.85558e-15,1.2830352e-14,1.8595986e-15,-1.8595986e-15,-4.2767841e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1424,7 +1424,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.9247633,-7.7514648e-05,-0.00029552461
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-7.3687986e-05,-37,9.0353735e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",4.6975292e-18,-28,6.5546748e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1433,34 +1433,34 @@ Objects:  {
  }
  AnimationCurveNode: 1160, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-7.368798616140194e-05
-   P: "d|Y", "Number", "", "A",-37.0
-   P: "d|Z", "Number", "", "A",9.035373533935528e-05
+   P: "d|X", "Number", "", "A",4.697529211273994e-18
+   P: "d|Y", "Number", "", "A",-28.0
+   P: "d|Z", "Number", "", "A",6.554674781641303e-15
   }
  }
  AnimationCurve: 1161, "AnimCurve::", "" {
-  Default: -7.368798616140194e-05
+  Default: 4.697529211273994e-18
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -7.3687986e-05,-7.3687986e-05,-7.3687986e-05,-7.3687986e-05,-7.3687986e-05,-7.3687986e-05,-7.3687986e-05,-7.3687986e-05,-7.3687986e-05 }
+  KeyValueFloat: *9 { a: 4.6975292e-18,-1.0485601e-14,6.1142516e-15,1.7476001e-15,3.0594746e-15,6.1142516e-15,-1.7476001e-15,-4.3666515e-15,4.6975292e-18 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1162, "AnimCurve::", "" {
-  Default: -37.0
+  Default: -28.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -37,-37,-37,-37,-37,-37,-37,-37,-37 }
+  KeyValueFloat: *9 { a: -28,-28,-28,-28,-28,-28,-28,-28,-28 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1163, "AnimCurve::", "" {
-  Default: 9.035373533935528e-05
+  Default: 6.554674781641303e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 9.0353735e-05,9.0353735e-05,9.0353735e-05,9.0353735e-05,9.0353735e-05,9.0353735e-05,9.0353735e-05,9.0353735e-05,9.0353735e-05 }
+  KeyValueFloat: *9 { a: 6.5546748e-15,2.6143539e-15,-4.8023771e-15,-4.3572564e-16,8.7614882e-16,-4.8023771e-15,4.3572564e-16,4.3666515e-15,6.5546748e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1478,13 +1478,13 @@ Objects:  {
  }
  AnimationCurveNode: 1164, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-12.925169042214714
+   P: "d|X", "Number", "", "A",-12.925169042214732
    P: "d|Y", "Number", "", "A",-15.773141631484616
-   P: "d|Z", "Number", "", "A",-22.947641846163734
+   P: "d|Z", "Number", "", "A",-22.947641846163727
   }
  }
  AnimationCurve: 1165, "AnimCurve::", "" {
-  Default: -12.925169042214714
+  Default: -12.925169042214732
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169 }
@@ -1502,7 +1502,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1167, "AnimCurve::", "" {
-  Default: -22.947641846163734
+  Default: -22.947641846163727
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642 }
@@ -1514,7 +1514,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",5.3256485,-4.8446654e-05,-0.00031974793
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.1224379,-44,-0.11729576
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",21,-24,13
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1523,34 +1523,34 @@ Objects:  {
  }
  AnimationCurveNode: 1168, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.12243790076130368
-   P: "d|Y", "Number", "", "A",-44.00000000000001
-   P: "d|Z", "Number", "", "A",-0.11729576442280432
+   P: "d|X", "Number", "", "A",21.00000000000001
+   P: "d|Y", "Number", "", "A",-23.999999999999996
+   P: "d|Z", "Number", "", "A",12.999999999999991
   }
  }
  AnimationCurve: 1169, "AnimCurve::", "" {
-  Default: 0.12243790076130368
+  Default: 21.00000000000001
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.1224379,0.1224379,0.1224379,0.1224379,0.1224379,0.1224379,0.1224379,0.1224379,0.1224379 }
+  KeyValueFloat: *9 { a: 21,21,21,21,21,21,21,21,21 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1170, "AnimCurve::", "" {
-  Default: -44.00000000000001
+  Default: -23.999999999999996
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -44,-44,-44,-44,-44,-44,-44,-44,-44 }
+  KeyValueFloat: *9 { a: -24,-24,-24,-24,-24,-24,-24,-24,-24 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1171, "AnimCurve::", "" {
-  Default: -0.11729576442280432
+  Default: 12.999999999999991
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.11729576,-0.11729576,-0.11729576,-0.11729576,-0.11729576,-0.11729576,-0.11729576,-0.11729576,-0.11729576 }
+  KeyValueFloat: *9 { a: 13,13,13,13,13,13,13,13,13 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1559,7 +1559,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",3.7357604,-6.7825315e-05,-0.00044570922
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.034063614,-61,0.011812012
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-4.6432394e-15,-52,2.2646592e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1568,34 +1568,34 @@ Objects:  {
  }
  AnimationCurveNode: 1172, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.034063614447404994
-   P: "d|Y", "Number", "", "A",-61.0
-   P: "d|Z", "Number", "", "A",0.01181201167023129
+   P: "d|X", "Number", "", "A",-4.64323938754856e-15
+   P: "d|Y", "Number", "", "A",-52.0
+   P: "d|Z", "Number", "", "A",2.2646591658200234e-15
   }
  }
  AnimationCurve: 1173, "AnimCurve::", "" {
-  Default: -0.034063614447404994
+  Default: -4.64323938754856e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.034063614,-0.034063614,-0.034063614,-0.034063614,-0.034063614,-0.034063614,-0.034063614,-0.034063614,-0.034063614 }
+  KeyValueFloat: *9 { a: -4.6432394e-15,1.1665059e-14,2.2646592e-15,1.1392106e-16,-1.3815797e-14,4.5293183e-15,-2.3785802e-15,-9.2864788e-15,-4.6432394e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1174, "AnimCurve::", "" {
-  Default: -61.0
+  Default: -52.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -61,-61,-61,-61,-61,-61,-61,-61,-61 }
+  KeyValueFloat: *9 { a: -52,-52,-52,-52,-52,-52,-52,-52,-52 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1175, "AnimCurve::", "" {
-  Default: 0.01181201167023129
+  Default: 2.2646591658200234e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.011812012,0.011812012,0.011812012,0.011812012,0.011812012,0.011812012,0.011812012,0.011812012,0.011812012 }
+  KeyValueFloat: *9 { a: 2.2646592e-15,-2.1507381e-15,-4.6432394e-15,7.0218196e-15,1.3815797e-14,-9.2864788e-15,-2.3785802e-15,4.5293183e-15,2.2646592e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1604,7 +1604,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.1147353,-7.2669984e-05,-0.00034881591
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.046387655,-37,0.1589063
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3.0594746e-15,-28,-8.7614882e-16
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1613,34 +1613,34 @@ Objects:  {
  }
  AnimationCurveNode: 1176, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.046387655221634204
-   P: "d|Y", "Number", "", "A",-37.00000000000001
-   P: "d|Z", "Number", "", "A",0.15890629734656672
+   P: "d|X", "Number", "", "A",-3.0594745686607784e-15
+   P: "d|Y", "Number", "", "A",-28.0
+   P: "d|Z", "Number", "", "A",-8.761488178507687e-16
   }
  }
  AnimationCurve: 1177, "AnimCurve::", "" {
-  Default: -0.046387655221634204
+  Default: -3.0594745686607784e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.046387655,-0.046387655,-0.046387655,-0.046387655,-0.046387655,-0.046387655,-0.046387655,-0.046387655,-0.046387655 }
+  KeyValueFloat: *9 { a: -3.0594746e-15,-3.4998977e-15,7.8665492e-15,-1.0490298e-14,-6.9904004e-15,-9.1737262e-15,3.9356234e-15,-6.1189491e-15,-3.0594746e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1178, "AnimCurve::", "" {
-  Default: -37.00000000000001
+  Default: -28.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -37,-37,-37,-37,-37,-37,-37,-37,-37 }
+  KeyValueFloat: *9 { a: -28,-28,-28,-28,-28,-28,-28,-28,-28 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1179, "AnimCurve::", "" {
-  Default: 0.15890629734656672
+  Default: -8.761488178507687e-16
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.1589063,0.1589063,0.1589063,0.1589063,0.1589063,0.1589063,0.1589063,0.1589063,0.1589063 }
+  KeyValueFloat: *9 { a: -8.7614882e-16,-5.6832235e-15,1.316572e-15,-3.9403209e-15,1.7429026e-15,3.9262283e-15,3.9356234e-15,-1.7522976e-15,-8.7614882e-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1682,7 +1682,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",14.497778,-2.0034533,-1.9996841
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",86.31119,71.65918,78.619451
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",85.985804,72.186501,78.304784
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1691,34 +1691,34 @@ Objects:  {
  }
  AnimationCurveNode: 1192, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",86.31119012327062
-   P: "d|Y", "Number", "", "A",71.65917998144369
-   P: "d|Z", "Number", "", "A",78.61945119817811
+   P: "d|X", "Number", "", "A",85.98580358604407
+   P: "d|Y", "Number", "", "A",72.18650131144928
+   P: "d|Z", "Number", "", "A",78.30478443900579
   }
  }
  AnimationCurve: 1193, "AnimCurve::", "" {
-  Default: 86.31119012327062
+  Default: 85.98580358604407
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 86.31119,85.66429,85.599795,85.844741,86.093909,86.348553,86.518003,86.494784,86.31119 }
+  KeyValueFloat: *9 { a: 85.985804,85.30755,85.24008,85.496336,85.756329,86.022202,86.199142,86.175614,85.985804 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1194, "AnimCurve::", "" {
-  Default: 71.65917998144369
+  Default: 72.18650131144928
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 71.65918,72.236473,72.281262,72.107094,71.956036,71.782706,71.659955,71.634902,71.65918 }
+  KeyValueFloat: *9 { a: 72.186501,72.762554,72.807214,72.633528,72.48295,72.310099,72.18766,72.162565,72.186501 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1195, "AnimCurve::", "" {
-  Default: 78.61945119817811
+  Default: 78.30478443900579
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 78.619451,79.091601,79.031081,78.979635,79.081944,79.167935,79.275005,79.155774,78.619451 }
+  KeyValueFloat: *9 { a: 78.304784,78.74667,78.683276,78.642745,78.755477,78.852274,78.966549,78.847039,78.304784 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1727,7 +1727,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",16.760565,-1.2111664e-05,3.8757324e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",67.988379,-0.16436348,89.380875
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",66.510148,8.8969948,81.920231
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1736,34 +1736,34 @@ Objects:  {
  }
  AnimationCurveNode: 1196, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",67.9883789594428
-   P: "d|Y", "Number", "", "A",-0.16436348459063713
-   P: "d|Z", "Number", "", "A",89.38087499398137
+   P: "d|X", "Number", "", "A",66.51014840788042
+   P: "d|Y", "Number", "", "A",8.896994755006256
+   P: "d|Z", "Number", "", "A",81.92023067849011
   }
  }
  AnimationCurve: 1197, "AnimCurve::", "" {
-  Default: 67.9883789594428
+  Default: 66.51014840788042
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 67.988379,68.057167,68.094691,68.072986,67.99155,67.911641,67.873123,67.902819,67.988379 }
+  KeyValueFloat: *9 { a: 66.510148,66.423156,66.453391,66.45472,66.392655,66.349432,66.354506,66.409877,66.510148 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1198, "AnimCurve::", "" {
-  Default: -0.16436348459063713
+  Default: 8.896994755006256
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.16436348,5.2618099,5.4938036,4.5114164,3.6537811,2.1904642,0.61420163,-0.072264763,-0.16436348 }
+  KeyValueFloat: *9 { a: 8.8969948,11.194283,11.290507,10.914615,10.666703,10.147644,9.5969953,9.2452817,8.8969948 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1199, "AnimCurve::", "" {
-  Default: 89.38087499398137
+  Default: 81.92023067849011
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 89.380875,87.811677,87.860748,88.091338,88.154348,88.435402,88.925031,89.237478,89.380875 }
+  KeyValueFloat: *9 { a: 81.920231,81.266453,81.351807,81.444015,81.33345,81.318916,81.466362,81.671954,81.920231 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1772,7 +1772,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",13.378176,2.3012161e-05,-3.8757324e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-10.904156,0,0
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-9.4053043,0,1.5902773e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1781,16 +1781,16 @@ Objects:  {
  }
  AnimationCurveNode: 1200, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-10.90415614395087
+   P: "d|X", "Number", "", "A",-9.405304343383953
    P: "d|Y", "Number", "", "A",0.0
-   P: "d|Z", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",1.5902773407317584e-15
   }
  }
  AnimationCurve: 1201, "AnimCurve::", "" {
-  Default: -10.90415614395087
+  Default: -9.405304343383953
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -10.904156,-10.078771,-10.048317,-10.193482,-10.312566,-10.524828,-10.763254,-10.87586,-10.904156 }
+  KeyValueFloat: *9 { a: -9.4053043,-9.0894681,-9.0787323,-9.1283228,-9.1554698,-9.2204147,-9.2936194,-9.3464067,-9.4053043 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1805,10 +1805,10 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1203, "AnimCurve::", "" {
-  Default: 0.0
+  Default: 1.5902773407317584e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0,0,0,0,0,0,1.5902773e-15,0,0 }
+  KeyValueFloat: *9 { a: 1.5902773e-15,0,-1.5902773e-15,0,-1.5902773e-15,0,1.5902773e-15,-1.5902773e-15,1.5902773e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1817,7 +1817,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",-4.8446654e-05,2.1800995e-05,-1.9378662e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-24.534351,0,0
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-21.161935,0,0
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1826,16 +1826,16 @@ Objects:  {
  }
  AnimationCurveNode: 1204, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-24.534351323889435
+   P: "d|X", "Number", "", "A",-21.161934772613872
    P: "d|Y", "Number", "", "A",0.0
    P: "d|Z", "Number", "", "A",0.0
   }
  }
  AnimationCurve: 1205, "AnimCurve::", "" {
-  Default: -24.534351323889435
+  Default: -21.161934772613872
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -24.534351,-22.677235,-22.608714,-22.935334,-23.203273,-23.680864,-24.217322,-24.470686,-24.534351 }
+  KeyValueFloat: *9 { a: -21.161935,-20.451303,-20.427148,-20.538726,-20.599807,-20.745933,-20.910644,-21.029415,-21.161935 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1862,7 +1862,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",26.756439,2.664566e-05,9.6893311e-06
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.1805547e-15,0,21.291938
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.2722219e-14,0,44.430858
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1871,16 +1871,16 @@ Objects:  {
  }
  AnimationCurveNode: 1208, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",3.1805546814635168e-15
+   P: "d|X", "Number", "", "A",1.2722218725854067e-14
    P: "d|Y", "Number", "", "A",0.0
-   P: "d|Z", "Number", "", "A",21.29193777946544
+   P: "d|Z", "Number", "", "A",44.430858107627735
   }
  }
  AnimationCurve: 1209, "AnimCurve::", "" {
-  Default: 3.1805546814635168e-15
+  Default: 1.2722218725854067e-14
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 3.1805547e-15,-6.3611094e-15,-6.3611094e-15,0,-1.9083328e-14,-6.3611094e-15,-3.1805547e-15,9.541664e-15,3.1805547e-15 }
+  KeyValueFloat: *9 { a: 1.2722219e-14,-6.3611094e-15,-6.3611094e-15,6.3611094e-15,-3.1805547e-15,6.3611094e-15,1.9083328e-14,6.3611094e-15,1.2722219e-14 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1889,16 +1889,16 @@ Objects:  {
   Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0,0,0,0,0,0,0,0,0 }
+  KeyValueFloat: *9 { a: 0,0,1.2722219e-14,0,2.5444437e-14,0,0,0,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1211, "AnimCurve::", "" {
-  Default: 21.29193777946544
+  Default: 44.430858107627735
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 21.291938,37.958577,38.924856,35.021935,31.390079,26.356682,21.649475,20.255923,21.291938 }
+  KeyValueFloat: *9 { a: 44.430858,54.621196,55.331847,52.604287,50.172684,47.078681,44.545831,43.892956,44.430858 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1907,7 +1907,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",12.419959,3.3912658e-05,2.9067994e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",14.603329,0,-3.1805547e-15
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",14.990535,0,0
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -1916,16 +1916,16 @@ Objects:  {
  }
  AnimationCurveNode: 1212, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",14.603328847652225
+   P: "d|X", "Number", "", "A",14.990534705337929
    P: "d|Y", "Number", "", "A",0.0
-   P: "d|Z", "Number", "", "A",-3.1805546814635168e-15
+   P: "d|Z", "Number", "", "A",0.0
   }
  }
  AnimationCurve: 1213, "AnimCurve::", "" {
-  Default: 14.603328847652225
+  Default: 14.990534705337929
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 14.603329,12.765875,12.604962,13.253184,13.815309,14.376716,14.680125,14.688136,14.603329 }
+  KeyValueFloat: *9 { a: 14.990535,13.50658,13.375966,13.898504,14.355723,14.809752,15.053794,15.058191,14.990535 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1940,10 +1940,10 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1215, "AnimCurve::", "" {
-  Default: -3.1805546814635168e-15
+  Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -3.1805547e-15,-4.770832e-15,3.1805547e-15,-1.5902773e-15,-1.5902773e-15,0,-3.1805547e-15,0,-3.1805547e-15 }
+  KeyValueFloat: *9 { a: 0,-4.770832e-15,1.5902773e-15,-3.1805547e-15,-4.770832e-15,0,0,-3.1805547e-15,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -1997,7 +1997,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",24.839948,2.4223327e-05,2.9067994e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",26.747109,5.3625876,-6.3161008
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",25.912407,5.3299864,-38.219131
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2006,34 +2006,34 @@ Objects:  {
  }
  AnimationCurveNode: 1220, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",26.7471092317268
-   P: "d|Y", "Number", "", "A",5.362587627087497
-   P: "d|Z", "Number", "", "A",-6.316100804032271
+   P: "d|X", "Number", "", "A",25.91240690828521
+   P: "d|Y", "Number", "", "A",5.3299864073761
+   P: "d|Z", "Number", "", "A",-38.21913053607073
   }
  }
  AnimationCurve: 1221, "AnimCurve::", "" {
-  Default: 26.7471092317268
+  Default: 25.91240690828521
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 26.747109,23.491463,23.213788,24.332113,25.314823,26.320768,26.906259,26.93522,26.747109 }
+  KeyValueFloat: *9 { a: 25.912407,24.69715,24.572722,25.064783,25.487538,25.868358,26.043628,26.013798,25.912407 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1222, "AnimCurve::", "" {
-  Default: 5.362587627087497
+  Default: 5.3299864073761
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 5.3625876,1.7202271,1.4567358,2.5314637,3.5082472,4.6236903,5.3631453,5.4812448,5.3625876 }
+  KeyValueFloat: *9 { a: 5.3299864,0.90382093,0.56566773,1.9263156,3.1517162,4.507422,5.3685166,5.4840336,5.3299864 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1223, "AnimCurve::", "" {
-  Default: -6.316100804032271
+  Default: -38.21913053607073
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -6.3161008,-9.9031673,-10.099915,-9.5196883,-8.7692561,-7.4892563,-5.9548966,-5.5322585,-6.3161008 }
+  KeyValueFloat: *9 { a: -38.219131,-38.432217,-38.50805,-38.522897,-38.378838,-38.099326,-37.695433,-37.66665,-38.219131 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2042,7 +2042,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.8725741,3.0836586,-2.3717351
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-62.156839,26,23.931801
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-112,38,19
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2051,34 +2051,34 @@ Objects:  {
  }
  AnimationCurveNode: 1224, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-62.15683896688169
-   P: "d|Y", "Number", "", "A",26.00000000000001
-   P: "d|Z", "Number", "", "A",23.93180132231719
+   P: "d|X", "Number", "", "A",-112.0
+   P: "d|Y", "Number", "", "A",38.0
+   P: "d|Z", "Number", "", "A",19.000000000000014
   }
  }
  AnimationCurve: 1225, "AnimCurve::", "" {
-  Default: -62.15683896688169
+  Default: -112.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -62.156839,-62.156839,-62.156839,-62.156839,-62.156839,-62.156839,-62.156839,-62.156839,-62.156839 }
+  KeyValueFloat: *9 { a: -112,-112,-112,-112,-112,-112,-112,-112,-112 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1226, "AnimCurve::", "" {
-  Default: 26.00000000000001
+  Default: 38.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 26,26,26,26,26,26,26,26,26 }
+  KeyValueFloat: *9 { a: 38,38,38,38,38,38,38,38,38 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1227, "AnimCurve::", "" {
-  Default: 23.93180132231719
+  Default: 19.000000000000014
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 23.931801,23.931801,23.931801,23.931801,23.931801,23.931801,23.931801,23.931801,23.931801 }
+  KeyValueFloat: *9 { a: 19,19,19,19,19,19,19,19,19 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2087,7 +2087,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",4.3369591,-4.3601991e-05,-4.8446654e-06
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.90115323,25,-8.8584341
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.8301053e-15,21,-1.1478701e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2096,34 +2096,34 @@ Objects:  {
  }
  AnimationCurveNode: 1228, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.9011532285384523
-   P: "d|Y", "Number", "", "A",24.999999999999996
-   P: "d|Z", "Number", "", "A",-8.858434060523475
+   P: "d|X", "Number", "", "A",-1.8301053284782326e-15
+   P: "d|Y", "Number", "", "A",21.000000000000004
+   P: "d|Z", "Number", "", "A",-1.1478700669832938e-15
   }
  }
  AnimationCurve: 1229, "AnimCurve::", "" {
-  Default: -0.9011532285384523
+  Default: -1.8301053284782326e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.90115323,-0.90115323,-0.90115323,-0.90115323,-0.90115323,-0.90115323,-0.90115323,-0.90115323,-0.90115323 }
+  KeyValueFloat: *9 { a: -1.8301053e-15,-4.0934116e-15,3.1945759e-15,-6.2084641e-16,3.104232e-16,-4.5590464e-15,-2.5123406e-15,1.2706478e-15,-1.8301053e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1230, "AnimCurve::", "" {
-  Default: 24.999999999999996
+  Default: 21.000000000000004
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 25,25,25,25,25,25,25,25,25 }
+  KeyValueFloat: *9 { a: 21,21,21,21,21,21,21,21,21 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1231, "AnimCurve::", "" {
-  Default: -8.858434060523475
+  Default: -1.1478700669832938e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -8.8584341,-8.8584341,-8.8584341,-8.8584341,-8.8584341,-8.8584341,-8.8584341,-8.8584341,-8.8584341 }
+  KeyValueFloat: *9 { a: -1.1478701e-15,4.0934116e-15,-2.1660046e-16,-3.3497875e-15,1.6748937e-15,1.581071e-15,-4.6563481e-16,-6.2339401e-15,-1.1478701e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2132,7 +2132,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",3.5998869,-1.4533997e-05,-3.8757324e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.3713572e-05,26,3.0344196e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.4579817e-16,17,1.6446739e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2141,34 +2141,34 @@ Objects:  {
  }
  AnimationCurveNode: 1232, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-2.3713572236615624e-05
-   P: "d|Y", "Number", "", "A",26.00000000000001
-   P: "d|Z", "Number", "", "A",3.0344196434756857e-05
+   P: "d|X", "Number", "", "A",2.4579816821010395e-16
+   P: "d|Y", "Number", "", "A",17.00000000000001
+   P: "d|Z", "Number", "", "A",1.6446739465860276e-15
   }
  }
  AnimationCurve: 1233, "AnimCurve::", "" {
-  Default: -2.3713572236615624e-05
+  Default: 2.4579816821010395e-16
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -2.3713572e-05,-2.3713572e-05,-2.3713572e-05,-2.3713572e-05,-2.3713572e-05,-2.3713572e-05,-2.3713572e-05,-2.3713572e-05,-2.3713572e-05 }
+  KeyValueFloat: *9 { a: 2.4579817e-16,-4.6882237e-15,7.8438036e-16,-4.9159634e-16,-5.7563588e-15,6.6636383e-15,2.0133712e-15,-1.3988758e-15,2.4579817e-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1234, "AnimCurve::", "" {
-  Default: 26.00000000000001
+  Default: 17.00000000000001
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 26,26,26,26,26,26,26,26,26 }
+  KeyValueFloat: *9 { a: 17,17,17,17,17,17,17,17,17 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1235, "AnimCurve::", "" {
-  Default: 3.0344196434756857e-05
+  Default: 1.6446739465860276e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 3.0344196e-05,3.0344196e-05,3.0344196e-05,3.0344196e-05,3.0344196e-05,3.0344196e-05,3.0344196e-05,3.0344196e-05,3.0344196e-05 }
+  KeyValueFloat: *9 { a: 1.6446739e-15,9.0727944e-16,-5.5105606e-15,-3.2893479e-15,-8.6029359e-16,-3.8279301e-15,2.7128091e-15,1.3988758e-15,1.6446739e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2186,13 +2186,13 @@ Objects:  {
  }
  AnimationCurveNode: 1236, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-3.6184126988086573
+   P: "d|X", "Number", "", "A",-3.618412698808652
    P: "d|Y", "Number", "", "A",0.0981856746328403
-   P: "d|Z", "Number", "", "A",4.729937175830991
+   P: "d|Z", "Number", "", "A",4.729937175830989
   }
  }
  AnimationCurve: 1237, "AnimCurve::", "" {
-  Default: -3.6184126988086573
+  Default: -3.618412698808652
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127 }
@@ -2210,7 +2210,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1239, "AnimCurve::", "" {
-  Default: 4.729937175830991
+  Default: 4.729937175830989
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372 }
@@ -2222,7 +2222,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",6.7674576,0.0001223278,4.8446654e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.649894,22,-4.5018564
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3,-9,-3
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2231,34 +2231,34 @@ Objects:  {
  }
  AnimationCurveNode: 1240, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-1.649893955506041
-   P: "d|Y", "Number", "", "A",22.000000000000007
-   P: "d|Z", "Number", "", "A",-4.501856354379097
+   P: "d|X", "Number", "", "A",3.000000000000012
+   P: "d|Y", "Number", "", "A",-8.999999999999988
+   P: "d|Z", "Number", "", "A",-2.9999999999999996
   }
  }
  AnimationCurve: 1241, "AnimCurve::", "" {
-  Default: -1.649893955506041
+  Default: 3.000000000000012
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -1.649894,-1.649894,-1.649894,-1.649894,-1.649894,-1.649894,-1.649894,-1.649894,-1.649894 }
+  KeyValueFloat: *9 { a: 3,3,3,3,3,3,3,3,3 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1242, "AnimCurve::", "" {
-  Default: 22.000000000000007
+  Default: -8.999999999999988
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 22,29.912557,30.383959,27.724953,25.380492,22.929066,21.440769,21.420727,22 }
+  KeyValueFloat: *9 { a: -9,-6.3624809,-6.205347,-7.0916824,-7.8731695,-8.6903114,-9.1864102,-9.1930908,-9 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1243, "AnimCurve::", "" {
-  Default: -4.501856354379097
+  Default: -2.9999999999999996
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -4.5018564,-4.5018564,-4.5018564,-4.5018564,-4.5018564,-4.5018564,-4.5018564,-4.5018564,-4.5018564 }
+  KeyValueFloat: *9 { a: -3,-3,-3,-3,-3,-3,-3,-3,-3 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2267,7 +2267,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",4.2928484,0.00014897346,0
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",4.132381e-05,38,-7.8828353e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.2840061e-15,14,-1.8826607e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2276,34 +2276,34 @@ Objects:  {
  }
  AnimationCurveNode: 1244, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",4.1323809740855026e-05
-   P: "d|Y", "Number", "", "A",38.0
-   P: "d|Z", "Number", "", "A",-7.882835276048423e-06
+   P: "d|X", "Number", "", "A",-2.284006105324859e-15
+   P: "d|Y", "Number", "", "A",13.999999999999995
+   P: "d|Z", "Number", "", "A",-1.8826607327336815e-15
   }
  }
  AnimationCurve: 1245, "AnimCurve::", "" {
-  Default: 4.1323809740855026e-05
+  Default: -2.284006105324859e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 4.132381e-05,4.132381e-05,4.132381e-05,4.132381e-05,4.132381e-05,4.132381e-05,4.132381e-05,4.132381e-05,4.132381e-05 }
+  KeyValueFloat: *9 { a: -2.2840061e-15,1.3217303e-14,1.1792099e-14,8.1157049e-16,-2.5127671e-15,-4.371877e-15,7.7288404e-15,-2.6906923e-15,-2.2840061e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1246, "AnimCurve::", "" {
-  Default: 38.0
+  Default: 13.999999999999995
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 38,38,38,38,38,38,38,38,38 }
+  KeyValueFloat: *9 { a: 14,14,14,14,14,14,14,14,14 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1247, "AnimCurve::", "" {
-  Default: -7.882835276048423e-06
+  Default: -1.8826607327336815e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -7.8828353e-06,-7.8828353e-06,-7.8828353e-06,-7.8828353e-06,-7.8828353e-06,-7.8828353e-06,-7.8828353e-06,-7.8828353e-06,-7.8828353e-06 }
+  KeyValueFloat: *9 { a: -1.8826607e-15,1.6228807e-15,2.2489977e-15,9.0075835e-16,-1.9107491e-15,-5.36799e-16,1.4787225e-16,-1.9325955e-15,-1.8826607e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2312,7 +2312,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.7851303,0.00016835213,-0.00010173797
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.00011027492,19,-9.9786929e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-4.031257e-15,17,2.6134029e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2321,34 +2321,34 @@ Objects:  {
  }
  AnimationCurveNode: 1248, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.00011027491676079053
-   P: "d|Y", "Number", "", "A",19.000000000000014
-   P: "d|Z", "Number", "", "A",-9.9786928586643e-05
+   P: "d|X", "Number", "", "A",-4.031257016691366e-15
+   P: "d|Y", "Number", "", "A",17.00000000000001
+   P: "d|Z", "Number", "", "A",2.6134029305942687e-15
   }
  }
  AnimationCurve: 1249, "AnimCurve::", "" {
-  Default: -0.00011027491676079053
+  Default: -4.031257016691366e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.00011027492,-0.00011027492,-0.00011027492,-0.00011027492,-0.00011027492,-0.00011027492,-0.00011027492,-0.00011027492,-0.00011027492 }
+  KeyValueFloat: *9 { a: -4.031257e-15,1.2737194e-15,-5.3451903e-15,-7.2758764e-15,9.3764473e-15,6.2077412e-15,6.9718058e-16,-1.340319e-14,-4.031257e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1250, "AnimCurve::", "" {
-  Default: 19.000000000000014
+  Default: 17.00000000000001
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 19,19,19,19,19,19,19,19,19 }
+  KeyValueFloat: *9 { a: 17,17,17,17,17,17,17,17,17 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1251, "AnimCurve::", "" {
-  Default: -9.9786928586643e-05
+  Default: 2.6134029305942687e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -9.9786929e-05,-9.9786929e-05,-9.9786929e-05,-9.9786929e-05,-9.9786929e-05,-9.9786929e-05,-9.9786929e-05,-9.9786929e-05,-9.9786929e-05 }
+  KeyValueFloat: *9 { a: 2.6134029e-15,1.7982978e-15,-7.9884405e-16,-4.3032653e-15,-1.8145589e-15,2.5356923e-15,3.3200727e-15,-3.6110593e-15,2.6134029e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2366,13 +2366,13 @@ Objects:  {
  }
  AnimationCurveNode: 1252, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",1.8893675482542969
-   P: "d|Y", "Number", "", "A",-3.1024234291279553
-   P: "d|Z", "Number", "", "A",-6.525090303669207
+   P: "d|X", "Number", "", "A",1.8893675482542887
+   P: "d|Y", "Number", "", "A",-3.1024234291279424
+   P: "d|Z", "Number", "", "A",-6.525090303669208
   }
  }
  AnimationCurve: 1253, "AnimCurve::", "" {
-  Default: 1.8893675482542969
+  Default: 1.8893675482542887
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675 }
@@ -2381,7 +2381,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1254, "AnimCurve::", "" {
-  Default: -3.1024234291279553
+  Default: -3.1024234291279424
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234 }
@@ -2390,7 +2390,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1255, "AnimCurve::", "" {
-  Default: -6.525090303669207
+  Default: -6.525090303669208
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903 }
@@ -2402,7 +2402,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",6.7903656,0.00012838364,2.9067994e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.2398306,61,-3.4482006
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3,58,1
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2411,34 +2411,34 @@ Objects:  {
  }
  AnimationCurveNode: 1256, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-2.2398306019473586
-   P: "d|Y", "Number", "", "A",61.0
-   P: "d|Z", "Number", "", "A",-3.4482006424501894
+   P: "d|X", "Number", "", "A",-2.999999999999998
+   P: "d|Y", "Number", "", "A",58.00000000000003
+   P: "d|Z", "Number", "", "A",0.9999999999999992
   }
  }
  AnimationCurve: 1257, "AnimCurve::", "" {
-  Default: -2.2398306019473586
+  Default: -2.999999999999998
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -2.2398306,-2.2398306,-2.2398306,-2.2398306,-2.2398306,-2.2398306,-2.2398306,-2.2398306,-2.2398306 }
+  KeyValueFloat: *9 { a: -3,-3,-3,-3,-3,-3,-3,-3,-3 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1258, "AnimCurve::", "" {
-  Default: 61.0
+  Default: 58.00000000000003
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 61,61,61,61,61,61,61,61,61 }
+  KeyValueFloat: *9 { a: 58,58,58,58,58,58,58,58,58 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1259, "AnimCurve::", "" {
-  Default: -3.4482006424501894
+  Default: 0.9999999999999992
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -3.4482006,-3.4482006,-3.4482006,-3.4482006,-3.4482006,-3.4482006,-3.4482006,-3.4482006,-3.4482006 }
+  KeyValueFloat: *9 { a: 1,1,1,1,1,1,1,1,1 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2447,7 +2447,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",5.3290109,0.00015745163,-5.3291321e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.0001885116,76,1.4832412e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.3472236e-15,65,4.0436274e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2456,34 +2456,34 @@ Objects:  {
  }
  AnimationCurveNode: 1260, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.00018851159924539878
-   P: "d|Y", "Number", "", "A",76.0
-   P: "d|Z", "Number", "", "A",1.4832412056454754e-05
+   P: "d|X", "Number", "", "A",6.3472236155575684e-15
+   P: "d|Y", "Number", "", "A",65.0
+   P: "d|Z", "Number", "", "A",4.043627404166741e-15
   }
  }
  AnimationCurve: 1261, "AnimCurve::", "" {
-  Default: 0.00018851159924539878
+  Default: 6.3472236155575684e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.0001885116,0.0001885116,0.0001885116,0.0001885116,0.0001885116,0.0001885116,0.0001885116,0.0001885116,0.0001885116 }
+  KeyValueFloat: *9 { a: 6.3472236e-15,-2.4261764e-14,6.3472236e-15,-1.4434478e-14,-2.2521733e-14,0,-1.2694447e-14,3.521618e-14,6.3472236e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1262, "AnimCurve::", "" {
-  Default: 76.0
+  Default: 65.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 76,76,76,76,76,76,76,76,76 }
+  KeyValueFloat: *9 { a: 65,65,65,65,65,65,65,65,65 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1263, "AnimCurve::", "" {
-  Default: 1.4832412056454754e-05
+  Default: 4.043627404166741e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 1.4832412e-05,1.4832412e-05,1.4832412e-05,1.4832412e-05,1.4832412e-05,1.4832412e-05,1.4832412e-05,1.4832412e-05,1.4832412e-05 }
+  KeyValueFloat: *9 { a: 4.0436274e-15,-3.8083342e-14,4.0436274e-15,-1.6738075e-14,-2.9432522e-14,0,-8.0872548e-15,3.7519777e-14,4.0436274e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2492,7 +2492,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",3.1533541,0.00019378662,-6.7825315e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.020556443,41,0.00087059652
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",8.6801922e-15,39,3.0738173e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2501,34 +2501,34 @@ Objects:  {
  }
  AnimationCurveNode: 1264, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.020556443033762743
-   P: "d|Y", "Number", "", "A",40.99999999999999
-   P: "d|Z", "Number", "", "A",0.000870596522218027
+   P: "d|X", "Number", "", "A",8.68019220492623e-15
+   P: "d|Y", "Number", "", "A",38.99999999999999
+   P: "d|Z", "Number", "", "A",3.073817272900569e-15
   }
  }
  AnimationCurve: 1265, "AnimCurve::", "" {
-  Default: 0.020556443033762743
+  Default: 8.68019220492623e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.020556443,0.020556443,0.020556443,0.020556443,0.020556443,0.020556443,0.020556443,0.020556443,0.020556443 }
+  KeyValueFloat: *9 { a: 8.6801922e-15,6.4301431e-15,8.0557691e-17,9.8057734e-15,3.7773055e-15,1.9289316e-15,-1.5272564e-15,-3.2950726e-15,8.6801922e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1266, "AnimCurve::", "" {
-  Default: 40.99999999999999
+  Default: 38.99999999999999
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 41,41,41,41,41,41,41,41,41 }
+  KeyValueFloat: *9 { a: 39,39,39,39,39,39,39,39,39 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1267, "AnimCurve::", "" {
-  Default: 0.000870596522218027
+  Default: 3.073817272900569e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.00087059652,0.00087059652,0.00087059652,0.00087059652,0.00087059652,0.00087059652,0.00087059652,0.00087059652,0.00087059652 }
+  KeyValueFloat: *9 { a: 3.0738173e-15,-4.4711415e-15,-3.3455603e-15,-3.2757681e-15,4.7117013e-15,6.8307051e-16,2.8332574e-15,-4.5409337e-15,3.0738173e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2546,13 +2546,13 @@ Objects:  {
  }
  AnimationCurveNode: 1268, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",13.273808978598378
+   P: "d|X", "Number", "", "A",13.27380897859837
    P: "d|Y", "Number", "", "A",1.825657400448402
-   P: "d|Z", "Number", "", "A",-15.78440411400708
+   P: "d|Z", "Number", "", "A",-15.784404114007081
   }
  }
  AnimationCurve: 1269, "AnimCurve::", "" {
-  Default: 13.273808978598378
+  Default: 13.27380897859837
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809 }
@@ -2570,7 +2570,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1271, "AnimCurve::", "" {
-  Default: -15.78440411400708
+  Default: -15.784404114007081
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404 }
@@ -2582,7 +2582,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",6.184901,0.0001550293,1.9378662e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.3657198,61,-2.985945
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-14,58,10
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2591,34 +2591,34 @@ Objects:  {
  }
  AnimationCurveNode: 1272, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-2.3657198338036447
-   P: "d|Y", "Number", "", "A",61.0
-   P: "d|Z", "Number", "", "A",-2.985944957832905
+   P: "d|X", "Number", "", "A",-13.999999999999998
+   P: "d|Y", "Number", "", "A",58.00000000000003
+   P: "d|Z", "Number", "", "A",10.000000000000005
   }
  }
  AnimationCurve: 1273, "AnimCurve::", "" {
-  Default: -2.3657198338036447
+  Default: -13.999999999999998
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -2.3657198,-2.3657198,-2.3657198,-2.3657198,-2.3657198,-2.3657198,-2.3657198,-2.3657198,-2.3657198 }
+  KeyValueFloat: *9 { a: -14,-14,-14,-14,-14,-14,-14,-14,-14 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1274, "AnimCurve::", "" {
-  Default: 61.0
+  Default: 58.00000000000003
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 61,61,61,61,61,61,61,61,61 }
+  KeyValueFloat: *9 { a: 58,58,58,58,58,58,58,58,58 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1275, "AnimCurve::", "" {
-  Default: -2.985944957832905
+  Default: 10.000000000000005
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -2.985945,-2.985945,-2.985945,-2.985945,-2.985945,-2.985945,-2.985945,-2.985945,-2.985945 }
+  KeyValueFloat: *9 { a: 10,10,10,10,10,10,10,10,10 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2627,7 +2627,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",4.6511017,0.00023981095,-6.2980651e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.00018423661,76,-1.6455021e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.1977058e-15,67,-9.0829035e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2636,34 +2636,34 @@ Objects:  {
  }
  AnimationCurveNode: 1276, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.0001842366086094949
-   P: "d|Y", "Number", "", "A",76.0
-   P: "d|Z", "Number", "", "A",-1.6455020837855293e-05
+   P: "d|X", "Number", "", "A",-2.1977058064265322e-15
+   P: "d|Y", "Number", "", "A",67.0
+   P: "d|Z", "Number", "", "A",-9.082903534146928e-15
   }
  }
  AnimationCurve: 1277, "AnimCurve::", "" {
-  Default: 0.0001842366086094949
+  Default: -2.1977058064265322e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.00018423661,0.00018423661,0.00018423661,0.00018423661,0.00018423661,0.00018423661,0.00018423661,0.00018423661,0.00018423661 }
+  KeyValueFloat: *9 { a: -2.1977058e-15,-2.9349056e-14,-1.5773381e-14,-6.7878376e-15,2.1977058e-15,-2.2561219e-14,-1.3575675e-14,6.7878376e-15,-2.1977058e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1278, "AnimCurve::", "" {
-  Default: 76.0
+  Default: 67.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 76,76,76,76,76,76,76,76,76 }
+  KeyValueFloat: *9 { a: 67,67,67,67,67,67,67,67,67 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1279, "AnimCurve::", "" {
-  Default: -1.6455020837855293e-05
+  Default: -9.082903534146928e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -1.6455021e-05,-1.6455021e-05,-1.6455021e-05,-1.6455021e-05,-1.6455021e-05,-1.6455021e-05,-1.6455021e-05,-1.6455021e-05,-1.6455021e-05 }
+  KeyValueFloat: *9 { a: -9.0829035e-15,-2.705399e-14,-1.8068447e-14,-4.4927717e-15,9.0829035e-15,-2.2561219e-14,-8.9855434e-15,4.4927717e-15,-9.0829035e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2672,7 +2672,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.9248311,0.00017683029,-6.2980651e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",5.6312053e-05,41,0.00010853197
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.3392493e-15,38,1.1497957e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2681,34 +2681,34 @@ Objects:  {
  }
  AnimationCurveNode: 1280, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",5.6312052897123136e-05
-   P: "d|Y", "Number", "", "A",40.99999999999999
-   P: "d|Z", "Number", "", "A",0.00010853197293433011
+   P: "d|X", "Number", "", "A",3.3392492786237234e-15
+   P: "d|Y", "Number", "", "A",38.0
+   P: "d|Z", "Number", "", "A",1.1497957342877429e-15
   }
  }
  AnimationCurve: 1281, "AnimCurve::", "" {
-  Default: 5.6312052897123136e-05
+  Default: 3.3392492786237234e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 5.6312053e-05,5.6312053e-05,5.6312053e-05,5.6312053e-05,5.6312053e-05,5.6312053e-05,5.6312053e-05,5.6312053e-05,5.6312053e-05 }
+  KeyValueFloat: *9 { a: 3.3392493e-15,3.1051401e-15,8.1096054e-15,6.7955531e-15,-1.1088874e-14,1.3140523e-15,9.6577668e-15,-8.3437145e-15,3.3392493e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1282, "AnimCurve::", "" {
-  Default: 40.99999999999999
+  Default: 38.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 41,41,41,41,41,41,41,41,41 }
+  KeyValueFloat: *9 { a: 38,38,38,38,38,38,38,38,38 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1283, "AnimCurve::", "" {
-  Default: 0.00010853197293433011
+  Default: 1.1497957342877429e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.00010853197,0.00010853197,0.00010853197,0.00010853197,0.00010853197,0.00010853197,0.00010853197,0.00010853197,0.00010853197 }
+  KeyValueFloat: *9 { a: 1.1497957e-15,7.7968263e-15,2.7923611e-15,-1.0239238e-15,-4.5438498e-16,3.8162849e-15,-3.838462e-17,3.8546695e-15,1.1497957e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2726,13 +2726,13 @@ Objects:  {
  }
  AnimationCurveNode: 1284, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",12.92510321199506
-   P: "d|Y", "Number", "", "A",15.773091622471847
-   P: "d|Z", "Number", "", "A",-22.94747354013967
+   P: "d|X", "Number", "", "A",12.925103211995062
+   P: "d|Y", "Number", "", "A",15.77309162247186
+   P: "d|Z", "Number", "", "A",-22.947473540139683
   }
  }
  AnimationCurve: 1285, "AnimCurve::", "" {
-  Default: 12.92510321199506
+  Default: 12.925103211995062
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103 }
@@ -2741,7 +2741,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1286, "AnimCurve::", "" {
-  Default: 15.773091622471847
+  Default: 15.77309162247186
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: 15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092 }
@@ -2750,7 +2750,7 @@ Objects:  {
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1287, "AnimCurve::", "" {
-  Default: -22.94747354013967
+  Default: -22.947473540139683
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
   KeyValueFloat: *9 { a: -22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474 }
@@ -2762,7 +2762,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",5.3256439,0.00014291763,-1.9378662e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.12235963,61,-0.11744264
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-16,31,16
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2771,34 +2771,34 @@ Objects:  {
  }
  AnimationCurveNode: 1288, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",-0.12235963156358916
-   P: "d|Y", "Number", "", "A",61.0
-   P: "d|Z", "Number", "", "A",-0.11744264077927011
+   P: "d|X", "Number", "", "A",-16.0
+   P: "d|Y", "Number", "", "A",31.000000000000007
+   P: "d|Z", "Number", "", "A",15.999999999999995
   }
  }
  AnimationCurve: 1289, "AnimCurve::", "" {
-  Default: -0.12235963156358916
+  Default: -16.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.12235963,-0.12235963,-0.12235963,-0.12235963,-0.12235963,-0.12235963,-0.12235963,-0.12235963,-0.12235963 }
+  KeyValueFloat: *9 { a: -16,-16,-16,-16,-16,-16,-16,-16,-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1290, "AnimCurve::", "" {
-  Default: 61.0
+  Default: 31.000000000000007
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 61,61,61,61,61,61,61,61,61 }
+  KeyValueFloat: *9 { a: 31,31,31,31,31,31,31,31,31 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1291, "AnimCurve::", "" {
-  Default: -0.11744264077927011
+  Default: 15.999999999999995
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: -0.11744264,-0.11744264,-0.11744264,-0.11744264,-0.11744264,-0.11744264,-0.11744264,-0.11744264,-0.11744264 }
+  KeyValueFloat: *9 { a: 16,16,16,16,16,16,16,16,16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2807,7 +2807,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",3.735799,0.0001550293,-3.3912658e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.034089771,76,0.011875651
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,66,0
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2816,34 +2816,34 @@ Objects:  {
  }
  AnimationCurveNode: 1292, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.03408977073868209
-   P: "d|Y", "Number", "", "A",76.00000000000003
-   P: "d|Z", "Number", "", "A",0.011875650926966005
+   P: "d|X", "Number", "", "A",0.0
+   P: "d|Y", "Number", "", "A",65.99999999999999
+   P: "d|Z", "Number", "", "A",0.0
   }
  }
  AnimationCurve: 1293, "AnimCurve::", "" {
-  Default: 0.03408977073868209
+  Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.034089771,0.034089771,0.034089771,0.034089771,0.034089771,0.034089771,0.034089771,0.034089771,0.034089771 }
+  KeyValueFloat: *9 { a: 0,-2.819225e-14,-6.5581443e-15,1.1156616e-14,8.5178174e-15,-1.3116289e-14,-4.5984712e-15,-1.5075962e-14,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1294, "AnimCurve::", "" {
-  Default: 76.00000000000003
+  Default: 65.99999999999999
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 76,76,76,76,76,76,76,76,76 }
+  KeyValueFloat: *9 { a: 66,66,66,66,66,66,66,66,66 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1295, "AnimCurve::", "" {
-  Default: 0.011875650926966005
+  Default: 0.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.011875651,0.011875651,0.011875651,0.011875651,0.011875651,0.011875651,0.011875651,0.011875651,0.011875651 }
+  KeyValueFloat: *9 { a: 0,-2.5893015e-14,-4.2589087e-15,-3.3956248e-16,1.3116289e-14,-8.5178174e-15,4.5984712e-15,-1.7375197e-14,0 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
@@ -2852,7 +2852,7 @@ Objects:  {
   Version: 232
   Properties70: {
    P: "Lcl Translation", "Lcl Translation", "", "A",2.114774,0.00016714097,-9.6893311e-05
-   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.046380811,41,0.15890777
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",7.127368e-16,34,-3.1079743e-15
    P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
   }
  }
@@ -2861,34 +2861,34 @@ Objects:  {
  }
  AnimationCurveNode: 1296, "AnimCurveNode::R", "" {
   Properties70: {
-   P: "d|X", "Number", "", "A",0.04638081107593236
-   P: "d|Y", "Number", "", "A",41.00000000000002
-   P: "d|Z", "Number", "", "A",0.15890777226438685
+   P: "d|X", "Number", "", "A",7.127368042410762e-16
+   P: "d|Y", "Number", "", "A",34.0
+   P: "d|Z", "Number", "", "A",-3.107974302601714e-15
   }
  }
  AnimationCurve: 1297, "AnimCurve::", "" {
-  Default: 0.04638081107593236
+  Default: 7.127368042410762e-16
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.046380811,0.046380811,0.046380811,0.046380811,0.046380811,0.046380811,0.046380811,0.046380811,0.046380811 }
+  KeyValueFloat: *9 { a: 7.127368e-16,1.8344039e-15,1.1216671e-15,-6.2159486e-15,-3.6688079e-15,8.0503525e-15,-6.8293441e-15,1.6299388e-15,7.127368e-16 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1298, "AnimCurve::", "" {
-  Default: 41.00000000000002
+  Default: 34.0
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 41,41,41,41,41,41,41,41,41 }
+  KeyValueFloat: *9 { a: 34,34,34,34,34,34,34,34,34 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }
  }
  AnimationCurve: 1299, "AnimCurve::", "" {
-  Default: 0.15890777226438685
+  Default: -3.107974302601714e-15
   KeyVer: 4008
   KeyTime: *9 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800 }
-  KeyValueFloat: *9 { a: 0.15890777,0.15890777,0.15890777,0.15890777,0.15890777,0.15890777,0.15890777,0.15890777,0.15890777 }
+  KeyValueFloat: *9 { a: -3.1079743e-15,5.6083356e-16,3.6688079e-15,1.4254736e-15,-1.1216671e-15,-8.6464004e-16,-8.7396996e-15,-2.8275575e-15,-3.1079743e-15 }
   KeyAttrFlags: *1 { a: 4 }
   KeyAttrDataFloat: *4 { a: 0,0,0,0 }
   KeyAttrRefCount: *1 { a: 9 }

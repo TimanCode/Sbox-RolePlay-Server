@@ -67,7 +67,7 @@ public sealed class CloneViewmodelRig : Component
 		if ( second.IsValid() ) Place( second, 1 );
 		kick *= MathF.Exp( -18 * dt );
 		equip = Math.Max( 0, equip - dt * 4 );
-		reload = Math.Max( 0, reload - dt / 1.5f );
+		reload = Math.Max( 0, reload - dt / (item.Hold == CloneHold.HeavyHip ? 4.6f : 1.5f) );
 	}
 
 	public void Fire() => kick = 1;

@@ -1,4 +1,4 @@
-﻿// Run via sbox-cli run_csharp. This advances a private SceneModel by fixed 30 Hz steps.
+// Run via sbox-cli run_csharp. This advances a private SceneModel by fixed 30 Hz steps.
 var scene = new Scene();
 using var scope = scene.Push();
 try
@@ -71,16 +71,20 @@ try
 	tester.RefreshOutfit();
 	var gloves = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "clone_undersuit_chest" );
 	var classes = Roleplay.CloneWeaponCatalog.All.Select( x => x.HoldType ).Distinct().ToArray();
+	Check( Roleplay.CloneWeaponCatalog.Get( Roleplay.CloneWeapon.DC15S ).Asset == "dc15a_carbine", "carbine" );
+	var shell = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "l501_chest" );
+	Check( shell.Model.Bones.AllBones.Count( b => b.Name.StartsWith( "finger_" ) ) >= 30, "articulated gloves" );
 	Check( classes.Length == 8 && Roleplay.CloneWeaponCatalog.All.Count == 17, "catalog" );
-	foreach ( var kind in classes.Skip( 1 ) )
+	foreach ( var kind in classes.Skip( 1 ).Concat( new[] { "bandage", "spray" } ) )
 	{
 		string[] actions = kind switch
 		{
-			"tool" => ["idle", "use"],
+			"tool" or "bandage" or "spray" => ["idle", "use"],
+			"rifle" => ["idle", "aim", "fire", "aim_fire", "aim_wide", "aim_wide_fire", "aim_carbine", "aim_carbine_fire", "reload"],
 			"throw" => ["idle", "toss"],
 			_ => ["idle", "aim", "fire", "aim_fire", "reload"]
 		};
-		foreach ( var action in actions )
+		foreach ( var action in actions.Concat( new[] { "walk", "run" } ) )
 		{
 			var clip = Sandbox.Animation.Clip.Load( folder + kind + "_" + action + ".anim" );
 			Check( !clip.IsError && clip.SkeletonName == skeleton && MathF.Abs( clip.FrameRate - 30 ) < .001f && clip.FrameCount > 2, clip.Name );
@@ -95,8 +99,14 @@ try
 					Check( MathF.Abs( (previous.Inverse * q).w ) > .9238f, $"rotation discontinuity {clip.Name} {bone.Name} {i}" );
 					previous = q;
 				}
-				Check( (start.Position - bone.LocalTransform.Position).Length < .01f, $"{clip.Name} scale {bone.Name}" );
-				if ( action is "idle" or "aim" )
+				if ( kind == "heavy_hip" && action == "reload" && bone.Name == "pelvis" )
+				{
+					Check( clip.FrameCount == 139 && Math.Abs( start.Position.z - 34.84f ) < .02f &&
+						Math.Abs( clip.GetLocalTransform( .5f, bone.Index ).Position.z - 28.64f ) < .02f &&
+						(end.Position - start.Position).Length < .02f, "weighted squat" );
+				}
+				else Check( (start.Position - bone.LocalTransform.Position).Length < .01f, $"{clip.Name} scale {bone.Name}" );
+				if ( action is "idle" or "aim" or "walk" or "run" or "aim_wide" or "aim_carbine" )
 					Check( MathF.Abs( (start.Rotation.Inverse * end.Rotation).w ) > .9999f, $"{clip.Name} loop {bone.Name}" );
 			}
 			++clips;
@@ -126,9 +136,24 @@ try
 		Step( 30 );
 		bool unarmed = entry.HoldType == "none";
 		bool special = entry.HoldType is "throw" or "tool";
-		string hold = "hold_" + entry.HoldType + "_idle";
+		string group = entry.Id switch
+		{
+			Roleplay.CloneWeapon.BactaBandage => "bandage",
+			Roleplay.CloneWeapon.BactaSpray => "spray",
+			_ => entry.HoldType
+		};
+		bool wide = entry.Id is Roleplay.CloneWeapon.DC15X or Roleplay.CloneWeapon.WestarM5 or Roleplay.CloneWeapon.DC17m;
+		bool carbine = entry.Id == Roleplay.CloneWeapon.DC15S;
+		bool heavy = entry.Id == Roleplay.CloneWeapon.Z6;
+		string hold = "hold_" + group + "_idle";
 		Check( body.UseAnimGraph && (unarmed ? !rig.Weapon.IsValid() : Tag( hold ) &&
 			rig.Weapon.Enabled && !rig.Weapon.Model.IsError), "idle / mounted model" );
+		if ( !unarmed )
+		{
+			Check( body.TryGetBoneTransformAnimation( "finger_pinky_2_R", out var pinky ) &&
+				(pinky.Position - sm.GetBoneWorldTransform( "finger_pinky_2_R" ).Position).Length < .01f,
+				"authored little finger" );
+		}
 		Clearance();
 		Check( rig.Offhand.IsValid() == entry.Dual, "offhand" );
 		Grip();
@@ -136,19 +161,57 @@ try
 		{
 			tester.SetPose( pose );
 			Step( 20 );
-			Check( body.UseAnimGraph && (unarmed || Tag( hold )), pose );
+			var locomotion = pose is "Walk" or "Run" ? $"hold_{group}_{pose.ToLowerInvariant()}" : hold;
+			Check( body.UseAnimGraph && (unarmed || Tag( locomotion )), pose );
 			Grip();
+			if ( entry.Id == Roleplay.CloneWeapon.DC15A && pose is "Walk" or "Run" )
+			{
+				// Measure relative to the moving pelvis so a rigid torso riding the
+				// lower-body locomotion cannot pass the test.
+				Transform Relative( string name ) => sm.GetBoneWorldTransform( "pelvis" ).ToLocal( sm.GetBoneWorldTransform( name ) );
+				var chest = Relative( "spine_2" );
+				var wrist = Relative( "hand_R" );
+				float twist = 0, sway = 0;
+				for ( int i = 0; i < (pose == "Walk" ? 18 : 22); ++i )
+				{
+					Step( 1 );
+					twist = Math.Max( twist, (chest.Rotation.Forward - Relative( "spine_2" ).Rotation.Forward).Length );
+					sway = Math.Max( sway, (wrist.Position - Relative( "hand_R" ).Position).Length );
+					Grip();
+				}
+				Check( twist > .05f && sway > .65f, $"{pose} torso {twist}, wrist {sway}" );
+			}
 		}
 		tester.Aiming = true;
 		Step( 16 );
-		if ( !special ) hold = "hold_" + entry.HoldType + "_aim";
+		if ( !special ) hold = "hold_" + group + (wide ? "_aim_wide" : carbine ? "_aim_carbine" : "_aim");
 		Check( unarmed || Tag( hold ), "ADS" );
 		Grip();
 		Clearance();
+		if ( entry.Id is Roleplay.CloneWeapon.DC15A or Roleplay.CloneWeapon.DC15S )
+		{
+			// Check the original stock against the firing shoulder throughout a breath.
+			// Both legacy meshes have their longitudinal axis along model +Y.
+			var bounds = rig.Weapon.Model.Bounds;
+			Check( MathF.Abs( bounds.Size.y - (carbine ? 25.197f : 49.606f) ) < .01f, "original barrel length" );
+			for ( int i = 0; i < 90; ++i )
+			{
+				Step( 1 );
+				var mount = rig.Weapon.WorldTransform;
+				var bore = new Transform( mount.Position, mount.Rotation * entry.ModelRotation.Inverse );
+				var shoulder = bore.PointToLocal( sm.GetBoneWorldTransform( "arm_upper_R" ).Position );
+				var eye = bore.PointToLocal( sm.GetBoneWorldTransform( "eye_R" ).Position );
+				var stock = new Vector3( bounds.Mins.y, carbine ? 0 : .2f, 1.1f );
+				Check( (stock - shoulder).Length < 3.8f && stock.z < shoulder.z + 1.5f, $"shoulder {shoulder}" );
+				Check( Math.Abs( eye.y - stock.y ) < 1.2f && eye.z > bounds.Maxs.z && eye.x > stock.x, $"visor {eye}" );
+				if ( i % 5 == 0 ) Clearance();
+				Grip();
+			}
+		}
 		tester.Jump();
 		tester.Fire();
 		var tags = new HashSet<string>();
-		string action = "action_" + entry.HoldType + (special ? entry.HoldType == "tool" ? "_use" : "_toss" : "_aim_fire");
+		string action = "action_" + group + (special ? entry.HoldType == "tool" ? "_use" : "_toss" : wide ? "_aim_wide_fire" : carbine ? "_aim_carbine_fire" : "_aim_fire");
 		for ( int i = 0; i < 38; ++i )
 		{
 			if ( i == 10 && !special ) tester.Reload();
@@ -157,15 +220,32 @@ try
 				if ( Tag( "air_" + stage ) ) tags.Add( stage );
 			Check( body.UseAnimGraph && (unarmed || Tag( hold )), $"lost hold at {i}" );
 			if ( i == 3 && !unarmed ) Check( Tag( action ), action );
-			if ( i == 12 && entry.Support && !special ) Check( rig.SupportWeight is > 0 and < 1, "IK release" );
+			if ( i == 12 && entry.Support && !special && !heavy ) Check( rig.SupportWeight is > 0 and < 1, "IK release" );
 			if ( i == 18 && !special && !unarmed )
 			{
 				Check( Tag( "action_" + entry.HoldType + "_reload" ), "airborne reload" );
-				Check( rig.SupportWeight == 0, "IK locked on reload" );
+				Check( rig.SupportWeight == (heavy ? 1 : 0), "reload IK" );
 			}
 			if ( i == 18 && entry.HoldType == "throw" ) Check( !rig.Weapon.Enabled, "grenade release" );
 		}
 		Check( tags.Count == 5, "air stages " + string.Join( ",", tags ) );
+		if ( heavy )
+		{
+			// First 28 frames ran above. Check real mesh contact and brace throughout the swap.
+			var vertices = rig.Weapon.Model.GetVertices();
+			Step( 15 );
+			var fixedMount = rig.Weapon.WorldTransform;
+			for ( int i = 43; i <= 100; ++i )
+			{
+				var mount = rig.Weapon.WorldTransform;
+				float bottom = vertices.Min( v => mount.PointToWorld( v.Position ).z );
+				Check( bottom is >= 0 and < .05f && (mount.Position - fixedMount.Position).Length < .02f, $"plant {i}: {bottom}" );
+				if ( i == 64 ) Check( rig.SupportWeight == 0, "power cell hand release" );
+				Step( 1 );
+			}
+			Step( 12 );
+			Check( Tag( "action_heavy_hip_reload" ) && rig.SupportWeight == 1, "two-handed lift" );
+		}
 		Step( 32 );
 		Grip();
 		tester.Datapad = true;

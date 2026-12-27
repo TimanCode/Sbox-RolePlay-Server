@@ -11,7 +11,7 @@ public enum CloneHold { None, Pistol, DualPistol, Rifle, HeavyHip, Launcher, Thr
 public static class CloneWeaponCatalog
 {
 	public readonly record struct Entry( CloneWeapon Id, string Title, string Asset, CloneHold Hold,
-		bool Legacy = false, bool Support = false, float GripHeight = 0, float SightHeight = 2.5f, float GripForward = 0 )
+		bool Legacy = false, bool Support = false, float SightHeight = 2.5f )
 	{
 		public string Path => $"models/weapons/{Asset}/{Asset}.vmdl";
 		public string HoldType => Types[(int)Hold];
@@ -24,15 +24,52 @@ public static class CloneWeaponCatalog
 		};
 		public bool Dual => Hold == CloneHold.DualPistol;
 		// Bore-relative wrist angles used in build_clone_combat_anims.py.
-		public Rotation Wrist( bool left ) => Hold switch
+		public Rotation Wrist( bool left ) => Id switch
 		{
-			CloneHold.Rifle => Rotation.From( -21, 21, 87 ),
-			CloneHold.Launcher => Rotation.From( -22, 19, 87 ),
-			CloneHold.HeavyHip => Rotation.From( 16, 13, 87 ),
-			CloneHold.Pistol => Rotation.From( -15, 22, 87 ),
-			CloneHold.DualPistol => Rotation.From( -15, left ? -18 : 18, left ? 93 : 87 ),
-			CloneHold.Throw => Rotation.From( -7, 20, 87 ),
-			_ => Rotation.From( -10, 18, 87 )
+			CloneWeapon.BactaBandage => Rotation.From( 0, -90, 180 ),
+			CloneWeapon.BactaSpray => Rotation.From( 0, -89, 90 ),
+			CloneWeapon.BactaInjector => Rotation.From( 0, 90, 180 ),
+			_ => Hold switch
+			{
+				CloneHold.Rifle => Rotation.From( 3, 10, 90 ),
+				CloneHold.Launcher => Rotation.From( -22, 19, 87 ),
+				CloneHold.HeavyHip => Rotation.From( 16, 13, 87 ),
+				CloneHold.Pistol or CloneHold.DualPistol => Rotation.From( 0, left ? -9 : 9, 90 ),
+				CloneHold.Throw => Rotation.From( -7, 20, 87 ),
+				_ => Rotation.From( -10, 18, 87 )
+			}
+		};
+
+		// In hand space X runs down the metacarpals and -Z points into the right palm.
+		public Vector3 PalmCenter( bool left ) => Id switch
+		{
+			CloneWeapon.BactaInjector => new( 3.78f, 0, -1.36f ),
+			CloneWeapon.BactaBandage => new( 4.25f, 0, -1.45f ),
+			CloneWeapon.BactaSpray => new( 4.87f, 0, -1.61f ),
+			CloneWeapon.Z6 => new( 3.65f, -.43f, -1.54f ),
+			CloneWeapon.RPS6 => new( 5.25f, 0, -1.38f ),
+			_ => new( 3.65f, 0, left ? 1.47f : -1.47f )
+		};
+
+		// Measured from the imported attachment to the middle of the gripping surface
+		// in bore space (inches). Several legacy grips are actually trigger pivots.
+		Vector3 ContactOffset( bool support ) => (Id, support) switch
+		{
+			(CloneWeapon.BactaBandage, false) => new( -.7f, 0, 0 ),
+			(CloneWeapon.BactaBandage, true) => new( 3.5f, .6f, .4f ),
+			(CloneWeapon.BactaSpray, false) => new( .1575f, .19f, -.19f ),
+			(CloneWeapon.DC15A, false) => new( -1.46f, .20f, -2.12f ),
+			(CloneWeapon.DC15A, true) => new( -5.5f, .20f, -.75f ),
+			(CloneWeapon.DC15S, false) => new( -1, 0, -.87f ),
+			(CloneWeapon.DC15S, true) => new( .35f, 0, 1.68f ),
+			(CloneWeapon.DC17 or CloneWeapon.DualDC17, false) => new( -1.48f, 0, -1.96f ),
+			(CloneWeapon.DC15X or CloneWeapon.DC17m, false) => new( -1.55f, 0, -.42f ),
+			(CloneWeapon.DC15X, true) => new( -4.5f, 0, 1.58f ),
+			(CloneWeapon.DC17m, true) => new( 1.65f, 0, -1.05f ),
+			(CloneWeapon.WestarM5, true) => new( -2.95f, 0, -1.1f ),
+			(CloneWeapon.Z6, false) => new( -.44f, 0, -.28f ),
+			(CloneWeapon.RPS6, true) => new( 0, 0, .94f ),
+			_ => Vector3.Zero
 		};
 
 		public Rotation ModelRotation => Legacy ? Rotation.FromYaw( -90 ) : Rotation.Identity;
@@ -44,7 +81,8 @@ public static class CloneWeaponCatalog
 			var value = model.Attachments.GetTransform( name );
 			if ( !value.HasValue && name == "grip" ) value = model.Attachments.GetTransform( "grip_R" );
 			var socket = value ?? Transform.Zero;
-			return new Transform( socket.Position * (Legacy ? 0.0254f : 1f), socket.Rotation );
+			var offset = name is "grip" or "grip_R" or "grip_L" ? ContactOffset( name == "grip_L" ) : Vector3.Zero;
+			return new Transform( socket.Position * (Legacy ? 0.0254f : 1f) + offset, socket.Rotation );
 		}
 
 		public Transform Mount( Model model, Transform anchor )
@@ -61,24 +99,24 @@ public static class CloneWeaponCatalog
 
 	static readonly string[] Types = [ "none", "pistol", "dual_pistol", "rifle", "heavy_hip", "launcher", "throw", "tool" ];
 
-	public static IReadOnlyList<Entry> All => Entries;
-	static readonly Entry[] Entries =
+	public static IReadOnlyList<Entry> All => Loadout;
+	static readonly Entry[] Loadout =
 	[
 		new( CloneWeapon.None, "None", "", CloneHold.None ),
-		new( CloneWeapon.DC15A, "DC-15A", "dc15a_blaster", CloneHold.Rifle, true, true, 2.1f, 4.5f, 2.2f ),
-		new( CloneWeapon.DC15S, "DC-15S", "dc15s_blaster", CloneHold.Rifle, true, true, 1.95f, 3.8f, 2.2f ),
-		new( CloneWeapon.DC15X, "DC-15X", "dc15x_sniper", CloneHold.Rifle, true, true, .3f, 4.7f, 2.0f ),
-		new( CloneWeapon.DC17, "DC-17", "dc17_blaster", CloneHold.Pistol, true, false, 1.94f, 2.5f, 2.12f ),
-		new( CloneWeapon.DualDC17, "Dual DC-17", "dc17_blaster", CloneHold.DualPistol, true, false, 1.94f, 2.5f, 2.12f ),
-		new( CloneWeapon.WestarM5, "WESTAR-M5", "westar_m5", CloneHold.Rifle, false, true, 0, 6 ),
-		new( CloneWeapon.DC17m, "DC-17m", "dc17m_blaster", CloneHold.Rifle, true, true, .3f, 6, 2.0f ),
-		new( CloneWeapon.Z6, "Z-6", "z6_rotary_blaster", CloneHold.HeavyHip, true, true, 0, 8 ),
-		new( CloneWeapon.RPS6, "RPS-6", "rps6_launcher", CloneHold.Launcher, true, true, 0, 7, 1.5f ),
+		new( CloneWeapon.DC15A, "DC-15A", "dc15a_blaster", CloneHold.Rifle, true, true, 6.65f ),
+		new( CloneWeapon.DC15S, "DC-15S", "dc15a_carbine", CloneHold.Rifle, true, true, 6.46f ),
+		new( CloneWeapon.DC15X, "DC-15X", "dc15x_sniper", CloneHold.Rifle, true, true, 5.2f ),
+		new( CloneWeapon.DC17, "DC-17", "dc17_blaster", CloneHold.Pistol, true, false, 4.56f ),
+		new( CloneWeapon.DualDC17, "Dual DC-17", "dc17_blaster", CloneHold.DualPistol, true, false, 4.56f ),
+		new( CloneWeapon.WestarM5, "WESTAR-M5", "westar_m5", CloneHold.Rifle, false, true, 6 ),
+		new( CloneWeapon.DC17m, "DC-17m", "dc17m_blaster", CloneHold.Rifle, true, true, 6.5f ),
+		new( CloneWeapon.Z6, "Z-6", "z6_rotary_blaster", CloneHold.HeavyHip, true, true, 8 ),
+		new( CloneWeapon.RPS6, "RPS-6", "rps6_launcher", CloneHold.Launcher, true, true, 7 ),
 		new( CloneWeapon.PlasmaCutter, "Plasma Cutter", "plasma_cutter", CloneHold.Tool ),
 		new( CloneWeapon.Multitool, "Multitool", "multitool", CloneHold.Tool ),
 		new( CloneWeapon.Defibrillator, "Defibrillator", "defibrillator", CloneHold.Tool, false, true ),
 		new( CloneWeapon.BactaInjector, "Bacta Injector", "bacta_injector", CloneHold.Tool ),
-		new( CloneWeapon.BactaBandage, "Bacta Bandage", "bacta_bandage", CloneHold.Tool ),
+		new( CloneWeapon.BactaBandage, "Bacta Bandage", "bacta_bandage", CloneHold.Tool, Support: true ),
 		new( CloneWeapon.BactaGrenade, "Bacta Grenade", "bacta_grenade", CloneHold.Throw ),
 		new( CloneWeapon.BactaSpray, "Bacta Spray", "bacta_spray", CloneHold.Tool )
 	];

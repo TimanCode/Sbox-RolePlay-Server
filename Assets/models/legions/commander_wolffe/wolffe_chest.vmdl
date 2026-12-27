@@ -13,6 +13,7 @@
           {
             _class = "DefaultMaterialGroup"
             remaps = [
+              { from = "weave_gloves.vmat" to = "models/legions/clone_undersuit/weave_gloves.vmat" },
               { from = "chest.vmat" to = "models/legions/commander_wolffe/wolffe_chest.vmat" },
               { from = "wolffe_shoulder_R.vmat" to = "models/legions/commander_wolffe/wolffe_shoulder_R.vmat" },
               { from = "wolffe_shoulder_L.vmat" to = "models/legions/commander_wolffe/wolffe_shoulder_L.vmat" },
@@ -25,6 +26,7 @@
       {
         _class = "RenderMeshList"
         children = [
+          { _class = "RenderMeshFile" name = "gloves" filename = "models/legions/clone_undersuit/clone_undersuit_gloves.fbx" import_scale = 1.0 },
           {
             _class = "RenderMeshFile"
             filename = "models/legions/commander_wolffe/wolffe_chest.fbx"

@@ -37,8 +37,11 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		fire = reload = false;
 	}
 
-	public void Fire() => fire = !Datapad;
-	public void Reload() => reload = !Datapad;
+	bool GroundReload => Weapon == CloneWeapon.Z6 && body.IsValid() && body.Animation.IsValid &&
+		body.Animation.IsTagActive( "action_heavy_hip_reload" );
+
+	public void Fire() => fire = !Datapad && !GroundReload;
+	public void Reload() => reload = !Datapad && !GroundReload;
 	public void Jump()
 	{
 		if ( ActivePose == "Bind" ) ActivePose = "Idle";
@@ -120,7 +123,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public void FinishPose( float dt )
 	{
 		Rig?.Update( dt, Datapad );
-		if ( Rig?.SupportWeight > 0 ) outfit.MergeFinalPose();
+		if ( Rig?.HasFinalPose == true ) outfit.MergeFinalPose();
 	}
 
 	public void AdvancePreview( float dt )

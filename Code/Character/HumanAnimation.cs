@@ -10,6 +10,10 @@ internal static class HumanAnimation
 	{
 		p.Set( "holdtype", CloneWeaponCatalog.Get( weapon ).HoldType );
 		p.Set( "b_aim", aim );
+		p.Set( "b_carbine", weapon == CloneWeapon.DC15S );
+		p.Set( "b_wide_stock", weapon is CloneWeapon.DC15X or CloneWeapon.WestarM5 or CloneWeapon.DC17m );
+		p.Set( "b_bandage", weapon == CloneWeapon.BactaBandage );
+		p.Set( "b_spray", weapon == CloneWeapon.BactaSpray );
 		p.Set( "combat_look", weapon != CloneWeapon.None && !pad ? lookWeight : 0f );
 		p.Set( "b_fire", fire && !pad );
 		p.Set( "b_reload", reload && !pad );
@@ -39,6 +43,7 @@ internal static class HumanAnimation
 
 	internal static void Motion( GraphParameters parameters, Rotation basis, Vector3 velocity, Vector3 wish )
 	{
+		parameters.Set( "move_groundspeed", velocity.WithZ( 0 ).Length );
 		parameters.Set( "move_x", basis.Forward.Dot( velocity ) );
 		parameters.Set( "move_y", basis.Right.Dot( velocity ) );
 		parameters.Set( "move_z", velocity.z );
