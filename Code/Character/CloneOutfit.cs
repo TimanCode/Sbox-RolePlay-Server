@@ -17,6 +17,12 @@ internal sealed class CloneOutfit
 		skin.BodyGroups = 0; // No dithered Human pixels through the suit. Keep the animated bones.
 	}
 
+	internal void MergeFinalPose()
+	{
+		foreach ( var piece in pieces )
+			if ( piece.Enabled ) piece.SceneModel?.MergeBones( skin.SceneModel );
+	}
+
 	public void SetVisible( bool visible )
 	{
 		skin.Enabled = visible;

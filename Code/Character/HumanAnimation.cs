@@ -4,6 +4,27 @@ namespace Roleplay;
 
 internal static class HumanAnimation
 {
+	internal const string CombatGraph = "models/animations/clone_combat/human_clone_combat.ag";
+
+	internal static void Weapon( GraphParameters p, CloneWeapon weapon, bool aim, bool fire, bool reload, bool pad, float lookWeight = 0 )
+	{
+		p.Set( "holdtype", CloneWeaponCatalog.Get( weapon ).HoldType );
+		p.Set( "b_aim", aim );
+		p.Set( "combat_look", weapon != CloneWeapon.None && !pad ? lookWeight : 0f );
+		p.Set( "b_fire", fire && !pad );
+		p.Set( "b_reload", reload && !pad );
+		p.Set( "datapad_open", pad );
+	}
+
+	internal static void Air( GraphParameters p, bool grounded, bool jump, float vertical, bool landing, string direction )
+	{
+		p.Set( "b_grounded", grounded );
+		p.Set( "b_jump", jump );
+		p.Set( "airborne_vel_z", vertical );
+		p.Set( "land_type", direction );
+		p.Set( "b_landing", landing );
+	}
+
 	internal static void Bind( SkinnedModelRenderer body, string path = "models/citizen_human/animgraphs/human.ag" )
 	{
 		var graph = Graph.Load( path );

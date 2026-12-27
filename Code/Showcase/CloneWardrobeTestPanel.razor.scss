@@ -41,6 +41,7 @@ CloneWardrobeTestPanel {
 	.dock.right {
 		right: 16px;
 		width: 340px;
+		overflow-y: scroll;
 	}
 
 	.header {

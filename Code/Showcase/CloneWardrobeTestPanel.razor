@@ -116,6 +116,24 @@
 				<button class="pill @(Tester?.AutoRotate == true ? "active" : "")" onclick="@ToggleRotate">⟳ Крутить</button>
 			</div>
 
+			<div class="section-label">CloneWeapon</div>
+			<div class="pills">
+				@foreach ( var weapon in CloneWeaponCatalog.All )
+				{
+					<button class="pill @(Tester?.Weapon == weapon.Id ? "active" : "")" onclick="@(() => Tester?.Equip(weapon.Id))">@weapon.Title</button>
+				}
+			</div>
+			@if ( Tester.IsValid() )
+			{
+				<div class="pills">
+					<button class="pill @(Tester.Aiming ? "active" : "")" onclick="@(() => Tester.Aiming = !Tester.Aiming)">Aim (ADS)</button>
+					<button class="pill" onclick="@Tester.Fire">Fire</button>
+					<button class="pill" onclick="@Tester.Reload">Reload</button>
+					<button class="pill" onclick="@Tester.Jump">Jump</button>
+					<button class="pill @(Tester.Datapad ? "active" : "")" onclick="@(() => Tester.Datapad = !Tester.Datapad)">Datapad</button>
+				</div>
+			}
+
 			<div class="section-label">Камера</div>
 			<div class="pills">
 				<button class="pill" onclick="@(() => Cam?.FocusPreset("full"))">Весь рост</button>
@@ -300,7 +318,7 @@
 		selectedSlot,
 		selectedLegion,
 		Tester?.Wardrobe?.Outfit,
-		Tester?.ActivePose,
+		HashCode.Combine( Tester?.ActivePose, Tester?.Weapon, Tester?.Aiming, Tester?.Datapad ),
 		Tester?.AutoRotate,
 		Catalog.Count
 	);

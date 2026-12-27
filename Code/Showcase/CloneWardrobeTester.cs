@@ -20,7 +20,30 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	SkinnedModelRenderer body;
 	CloneOutfit outfit;
 	string applied = "\0";
-	GameObject visual;
+	GameObject visual, tablet;
+	public CloneWeapon Weapon { get; private set; }
+	public CloneWeaponRig Rig { get; private set; }
+	public float JumpHeight => visual.IsValid() ? visual.LocalPosition.z : 0;
+	public bool Aiming { get; set; }
+	public bool Datapad { get; set; }
+	bool fire, reload;
+	float jumpTime = 2;
+	const float Flight = .72f;
+
+	public void Equip( CloneWeapon id )
+	{
+		Weapon = id;
+		if ( ActivePose is "Bind" or "Rifle" or "Pistol" ) ActivePose = "Idle";
+		fire = reload = false;
+	}
+
+	public void Fire() => fire = !Datapad;
+	public void Reload() => reload = !Datapad;
+	public void Jump()
+	{
+		if ( ActivePose == "Bind" ) ActivePose = "Idle";
+		if ( jumpTime >= Flight ) jumpTime = 0;
+	}
 
 	protected override void OnEnabled()
 	{
@@ -33,6 +56,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	protected override void OnDisabled()
 	{
 		if ( visual.IsValid() ) visual.Destroy();
+		Rig = null;
 		visual = null;
 		body = null;
 		outfit = null;
@@ -54,7 +78,8 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		body = visual.Components.Create<SkinnedModelRenderer>();
 		body.PlayAnimationsInEditorScene = true;
 		outfit = new CloneOutfit( body );
-		HumanAnimation.Bind( body );
+		Rig = new CloneWeaponRig( body );
+		HumanAnimation.Bind( body, HumanAnimation.CombatGraph );
 	}
 
 	protected override void OnUpdate()
@@ -70,7 +95,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		if ( applied != (Wardrobe?.Outfit ?? "") )
 			RefreshOutfit();
 
-		UpdatePose();
+		AdvancePreview( Time.Delta );
 	}
 
 	public void RefreshOutfit()
@@ -85,52 +110,51 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public void SetPose( string pose )
 	{
 		ActivePose = PoseNames.Contains( pose ) ? pose : "Idle";
-		UpdatePose();
+		if ( ActivePose == "Rifle" ) Weapon = CloneWeapon.DC15A;
+		if ( ActivePose == "Pistol" ) Weapon = CloneWeapon.DC17;
+		AdvancePreview( 0 );
 	}
 
-	void UpdatePose()
+	protected override void OnPreRender() => FinishPose( Time.Delta );
+
+	public void FinishPose( float dt )
+	{
+		Rig?.Update( dt, Datapad );
+		if ( Rig?.SupportWeight > 0 ) outfit.MergeFinalPose();
+	}
+
+	public void AdvancePreview( float dt )
 	{
 		if ( !body.IsValid() ) return;
-
+		Rig.Equip( Weapon );
 		if ( ActivePose == "Bind" )
 		{
+			visual.LocalPosition = Vector3.Zero;
+			Rig.Reset();
 			body.UseAnimGraph = false;
 			return;
 		}
-
-		if ( !body.UseAnimGraph )
-			HumanAnimation.Bind( body );
-
+		if ( !body.UseAnimGraph ) HumanAnimation.Bind( body, HumanAnimation.CombatGraph );
 		if ( !body.Animation.IsValid ) return;
+		if ( Datapad && !tablet.IsValid() )
+		{
+			tablet = GameObject.Clone( "models/items/datapad/datapad.prefab" );
+			tablet.NetworkMode = NetworkMode.Never;
+			tablet.SetParent( visual, false );
+		}
+		float speed = ActivePose switch { "Walk" => 95, "Run" => 220, _ => 0 };
+		bool ground = jumpTime >= Flight;
+		float vz = ground ? 0 : 400 * (Flight - 2 * jumpTime);
+		visual.LocalPosition = Vector3.Up * (ground ? 0 : 400 * jumpTime * (Flight - jumpTime));
 		var p = body.Animation.Parameters;
-
-		float speed = ActivePose switch
-		{
-			"Walk" => 95f,
-			"Run" => 220f,
-			_ => 0f,
-		};
-		float duck = ActivePose == "Crouch" ? 1f : 0f;
-		string hold = ActivePose switch
-		{
-			"Rifle" => "rifle",
-			"Pistol" => "pistol",
-			_ => "none",
-		};
-		int handed = ActivePose == "Pistol" ? 1 : 0;
-
-		p.TrySet( "b_grounded", true );
-		p.TrySet( "duck", duck );
-		p.TrySet( "holdtype", hold );
-		p.TrySet( "holdtype_handedness", handed );
-		p.TrySet( "move_x", speed );
-		p.TrySet( "wish_x", speed );
-		p.TrySet( "move_groundspeed", speed );
-		p.TrySet( "wish_groundspeed", speed );
-		p.TrySet( "aim_body", new Vector3( 100f, 0f, 0f ) );
-		p.TrySet( "aim_head", new Vector3( 100f, 0f, 0f ) );
-		p.TrySet( "aim_eyes", new Vector3( 100f, 0f, 0f ) );
-		p.TrySet( "aim_body_pitch", 0f );
+		var velocity = WorldRotation.Forward * speed + Vector3.Up * vz;
+		HumanAnimation.Motion( p, WorldRotation, velocity, velocity.WithZ( 0 ) );
+		HumanAnimation.Air( p, ground, jumpTime < .09f, vz, ground && jumpTime < Flight + (speed > 0 ? .16f : .33f),
+			speed > 0 ? "n" : "standing" );
+		p.Set( "duck", ActivePose == "Crouch" ? 1f : 0f );
+		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad );
+		fire = reload = false;
+		jumpTime = Math.Min( 2, jumpTime + dt );
 	}
 
 	public void EquipRandomMix()
@@ -188,6 +212,7 @@ public sealed class CloneWardrobeCamera : Component
 	public float TargetZ { get; set; } = 39f;
 
 	CameraComponent cam;
+	CloneWardrobeTester subject;
 
 	protected override void OnStart()
 	{
@@ -246,11 +271,13 @@ public sealed class CloneWardrobeCamera : Component
 		float yawRad = OrbitYaw * (MathF.PI / 180f);
 		float pitchRad = OrbitPitch * (MathF.PI / 180f);
 		float horiz = MathF.Cos( pitchRad ) * Distance;
-		var target = new Vector3( 0f, 0f, TargetZ );
+		if ( !subject.IsValid() ) subject = Scene.GetAllComponents<CloneWardrobeTester>().FirstOrDefault();
+		float focus = TargetZ + (subject?.JumpHeight ?? 0);
+		var target = new Vector3( 0f, 0f, focus );
 		var eye = new Vector3(
 			MathF.Cos( yawRad ) * horiz,
 			MathF.Sin( yawRad ) * horiz,
-			TargetZ + MathF.Sin( pitchRad ) * Distance
+			focus + MathF.Sin( pitchRad ) * Distance
 		);
 
 		WorldPosition = eye;

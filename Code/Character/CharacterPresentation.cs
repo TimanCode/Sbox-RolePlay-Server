@@ -16,11 +16,87 @@ public sealed class CharacterPresentation : Component
 	ModelPhysics ragdoll;
 	string applied;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
-	float impact, landing, landingTime;
-	bool forwardJump;
-	float recoveryDuration = 0.5f;
-	Transform[] landingPose, graphPose, blendedPose;
-	float blendProgress;
+	float impact, landing, landingTime, jumpTime;
+	string landingDirection = "standing";
+	CloneWeaponRig weapons;
+	CloneViewmodelRig viewmodel;
+	bool fire, reload;
+	[Sync( SyncFlags.FromHost )] public CloneWeapon Weapon { get; private set; }
+
+	/// <summary>Cosmetic equip point for the host's inventory.</summary>
+	public void Equip( CloneWeapon id )
+	{
+		if ( CharacterLab.Authority ) Weapon = CloneWeaponCatalog.Get( id ).Id;
+	}
+
+	[ConCmd( "clone_weapon" )]
+	static void PreviewWeapon( CloneWeapon weapon )
+	{
+		if ( !Game.IsEditor || Networking.IsActive ) return;
+		foreach ( var p in Game.ActiveScene.GetAllComponents<CharacterPresentation>() )
+			if ( p.pawn.IsValid() && p.pawn.Local ) p.Equip( weapon );
+	}
+
+	public void Fire() => RequestAction( false );
+	public void Reload() => RequestAction( true );
+
+	void RequestAction( bool isReload )
+	{
+		if ( Weapon == CloneWeapon.None ) return;
+		if ( CharacterLab.Authority ) PlayAction( isReload );
+		else if ( pawn.Local ) SubmitAction( isReload );
+	}
+
+	[Rpc.Host]
+	void SubmitAction( bool isReload )
+	{
+		if ( Rpc.Caller?.Id == GetComponent<CharacterMovement>().Driver ) PlayAction( isReload );
+	}
+
+	TimeUntil nextAction;
+	void PlayAction( bool isReload )
+	{
+		var actor = GetComponent<CharacterMovement>();
+		if ( !actor.CanReadDatapad || actor.DatapadOpen || actor.Seat != Occupancy.OnFoot ||
+			Weapon == CloneWeapon.None || nextAction > 0 ) return;
+		nextAction = CloneWeaponCatalog.Get( Weapon ).Hold switch
+		{
+			CloneHold.Throw => .82f,
+			CloneHold.Tool => 1.02f,
+			_ => isReload ? 1.5f : .28f
+		};
+		if ( Networking.IsActive ) BroadcastAction( isReload );
+		else QueueAction( isReload );
+	}
+
+	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
+	void BroadcastAction( bool isReload ) => QueueAction( isReload );
+
+	void QueueAction( bool isReload )
+	{
+		reload = isReload;
+		fire = !isReload;
+		if ( !viewmodel.IsValid() ) return;
+		if ( isReload ) viewmodel.Reload();
+		else viewmodel.Fire();
+	}
+
+	internal void PresentViewmodel( CameraComponent target, bool firstPerson )
+	{
+		if ( !firstPerson || pawn.Seat != Occupancy.OnFoot || !pawn.CanReadDatapad || pawn.DatapadOpen || Weapon == CloneWeapon.None )
+		{
+			viewmodel?.Hide();
+			return;
+		}
+		if ( !viewmodel.IsValid() )
+		{
+			var go = new GameObject( GameObject, true, "Local viewmodel" );
+			go.NetworkMode = NetworkMode.Never;
+			viewmodel = go.Components.Create<CloneViewmodelRig>();
+		}
+		viewmodel.Present( target, Weapon, pawn.Combat == Combat.Aiming, pawn.Velocity.WithZ( 0 ).Length );
+	}
+
 	Locomotion previousMode;
 	public float Stance => Math.Max( crouch, landing );
 
@@ -46,7 +122,8 @@ public sealed class CharacterPresentation : Component
 		body = visual.Components.Create<SkinnedModelRenderer>();
 		wardrobe = GetComponent<CloneWardrobe>();
 		uniform = new CloneOutfit( body );
-		HumanAnimation.Bind( body, "models/items/datapad/animations/human_datapad.ag" );
+		HumanAnimation.Bind( body, HumanAnimation.CombatGraph );
+		weapons = new CloneWeaponRig( body );
 	}
 
 	protected override void OnUpdate()
@@ -80,7 +157,9 @@ public sealed class CharacterPresentation : Component
 			ragdollUniform = null;
 		}
 		uniform.SetVisible( !pawn.Invisible && pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody) );
+		weapons.Equip( Weapon );
 		AnimateMovement();
+		fire = reload = false;
 		if ( pawn.DatapadOpen && !pad.IsValid() )
 		{
 			var tablet = GameObject.Clone( "models/items/datapad/datapad.prefab" );
@@ -94,37 +173,14 @@ public sealed class CharacterPresentation : Component
 		}
 		// Sequence playback and the locomotion graph share the renderer's clock.
 		if ( body.UseAnimGraph && body.PlaybackRate != 1 ) body.PlaybackRate = 1;
-		BlendFromLanding();
 	}
 
-	void BlendFromLanding()
+	protected override void OnPreRender()
 	{
-		if ( landingPose == null ) return;
-		if ( !body.Enabled || !body.UseAnimGraph || pawn.Mode != Locomotion.Grounded || blendProgress >= 1 )
-		{
-			body.SceneModel?.ClearBoneOverrides();
-			landingPose = null;
-			return;
-		}
-
-		float t = blendProgress;
-		float weight = t * t * (3 - 2 * t);
-		blendProgress += Time.Delta / (prone > 0 ? 0.5f : pawn.Gait == Gait.Idle ? 0.22f : 0.16f);
-		var root = body.WorldTransform;
-		// Blend relative to each parent so the limbs keep their length as the pawn moves.
-		foreach ( var bone in body.Model.Bones.AllBones )
-		{
-			int index = bone.Index;
-			int parent = bone.Parent?.Index ?? -1;
-			var sourceParent = parent < 0 ? root : graphPose[parent];
-			if ( !body.TryGetBoneTransformAnimation( bone, out var raw ) )
-				raw = sourceParent.ToWorld( landingPose[index] );
-			graphPose[index] = raw;
-			var local = sourceParent.ToLocal( raw );
-			var pose = global::Transform.Lerp( landingPose[index], local, weight, true );
-			blendedPose[index] = parent < 0 ? pose : blendedPose[parent].ToWorld( pose );
-			body.SceneModel.SetBoneOverride( index, blendedPose[index] );
-		}
+		if ( !body.IsValid() ) return;
+		if ( !pawn.CanReadDatapad || pawn.Seat != Occupancy.OnFoot ) weapons.Reset();
+		else weapons.Update( Time.Delta, pawn.DatapadOpen );
+		if ( weapons.SupportWeight > 0 ) uniform.MergeFinalPose();
 	}
 
 	void PlayClip( string name, float start = 0, bool loop = false, float rate = 1 )
@@ -138,89 +194,18 @@ public sealed class CharacterPresentation : Component
 		body.Sequence.TimeNormalized = start;
 	}
 
-	void StartLanding()
+	void UpdateLanding( float dt, bool grounded )
 	{
-		var flat = pawn.Velocity.WithZ( 0 );
-		if ( pawn.Gait == Gait.Idle || flat.Length < 30 )
+		landingTime = Math.Max( 0, landingTime - dt );
+		if ( !grounded || pawn.Duck ) landingTime = 0;
+		else if ( previousMode == Locomotion.Airborne && lastVertical < -105 )
 		{
-			PlayClip( "Land_Standing", 0.05f, rate: 0.82f );
-			landingTime = recoveryDuration;
-			return;
-		}
-
-		float forward = flat.Dot( WorldRotation.Forward );
-		float right = flat.Dot( WorldRotation.Right );
-		var clip = Math.Abs( forward ) >= Math.Abs( right )
-			? (forward >= 0 ? "Land_Standing_Movement_N" : "Land_Standing_Movement_S")
-			: (right >= 0 ? "Land_Standing_Movement_E" : "Land_Standing_Movement_W");
-		PlayClip( clip );
-		landingTime = 0.16f;
-	}
-
-	void AnimateJump( float dt, bool grounded )
-	{
-		float z = pawn.Velocity.z;
-		if ( pawn.Mode == Locomotion.Airborne )
-		{
-			// Choose once at takeoff, so releasing movement midair doesn't change the pose.
-			if ( previousMode != Locomotion.Airborne )
-			{
-				var flat = pawn.Velocity.WithZ( 0 );
-				// Resume the paused locomotion graph at a matching knee bend.
-				recoveryDuration = flat.Length > pawn.WalkSpeed + 1 ? 0.18f : flat.Length > 10 ? 0.3f : 0.5f;
-				forwardJump = previousMode == Locomotion.Grounded && z > 0 &&
-					flat.Length > 10 && flat.Dot( WorldRotation.Forward ) > flat.Length * 0.7f;
-			}
-			// Start extending the legs while the capsule is still descending.
-			if ( z < -105 && !pawn.Duck )
-			{
-				const float lead = 0.18f;
-				var end = WorldPosition + pawn.Velocity * lead - Vector3.Up * (400 * lead * lead);
-				var floor = Scene.Trace.Ray( WorldPosition, end ).IgnoreGameObjectHierarchy( GameObject ).Run();
-				if ( floor.Hit && floor.Normal.z > 0.65f )
-				{
-					if ( landingTime <= 0 ) StartLanding();
-					return;
-				}
-			}
-			landingTime = 0;
-			// Ignore small drops from steps. A real fall skips the takeoff.
-			if ( forwardJump && z > -pawn.JumpSpeed )
-				PlayClip( "Jump_Standing", 0.32f, rate: 0.38f );
-			else if ( z > pawn.JumpSpeed * 0.48f ) PlayClip( "Airborne_Up" );
-			else if ( z > -90 && lastVertical > 0 ) PlayClip( "Airborne_C", 0.38f );
-			else if ( z <= -90 )
-			{
-				float phase = body.Sequence.Name == "Airborne_C" ? body.Sequence.TimeNormalized : 0.45f;
-				PlayClip( "Falling", phase, true );
-			}
-			return;
-		}
-
-		if ( grounded && previousMode == Locomotion.Airborne && lastVertical < -105 && !pawn.Duck && landingTime <= 0 )
-			StartLanding();
-		// Count recovery from ground contact, not from the predictive trace.
-		if ( grounded && landingTime > 0 && pawn.Gait == Gait.Idle && body.Sequence.Name != "Land_Standing" )
-		{
-			PlayClip( "Land_Standing", 0.28f, rate: 0.82f );
-			landingTime = recoveryDuration;
-		}
-		landingTime -= dt;
-		if ( !grounded || pawn.Duck || landingTime <= 0 ||
-			(pawn.Gait != Gait.Idle && body.Sequence.Name == "Land_Standing") )
-		{
-			landingTime = 0;
-			if ( !body.UseAnimGraph )
-			{
-				if ( grounded && body.Enabled )
-				{
-					landingPose = body.GetBoneTransforms( false );
-					graphPose ??= new Transform[landingPose.Length];
-					blendedPose ??= new Transform[landingPose.Length];
-					blendProgress = 0;
-				}
-				body.UseAnimGraph = true;
-			}
+			var flat = pawn.Velocity.WithZ( 0 );
+			float forward = flat.Dot( WorldRotation.Forward );
+			float right = flat.Dot( WorldRotation.Right );
+			landingDirection = flat.Length < 30 ? "standing" :
+				Math.Abs( forward ) >= Math.Abs( right ) ? (forward >= 0 ? "n" : "s") : (right >= 0 ? "e" : "w");
+			landingTime = landingDirection == "standing" ? .33f : .16f;
 		}
 	}
 
@@ -256,7 +241,7 @@ public sealed class CharacterPresentation : Component
 			turnSpeed = 0;
 			return;
 		}
-		if ( previousMode == Locomotion.Ladder ) body.UseAnimGraph = true;
+		if ( !body.UseAnimGraph ) body.UseAnimGraph = true;
 		bool aiming = pawn.Combat == Combat.Aiming;
 		float blend = 1 - MathF.Exp( -22 * dt );
 		float yaw = WorldRotation.Angles().yaw;
@@ -265,7 +250,9 @@ public sealed class CharacterPresentation : Component
 		bool stationary = grounded && pawn.Gait == Gait.Idle && pawn.Velocity.WithZ( 0 ).Length < 5;
 		turnSpeed = stationary ? turnSpeed + (delta / dt - turnSpeed) * blend : 0;
 
-		AnimateJump( dt, grounded );
+		bool takeoff = previousMode == Locomotion.Grounded && pawn.Mode == Locomotion.Airborne && pawn.Velocity.z > 0;
+		jumpTime = takeoff ? .09f : Math.Max( 0, jumpTime - dt );
+		UpdateLanding( dt, grounded );
 		if ( grounded && previousMode == Locomotion.Airborne )
 			impact = Math.Clamp( -lastVertical / 850, 0, 0.4f );
 		previousMode = pawn.Mode;
@@ -285,12 +272,13 @@ public sealed class CharacterPresentation : Component
 		var parameters = body.Animation.Parameters;
 		parameters.Set( "move_rotationspeed", Math.Clamp( turnSpeed * 0.4f, -120, 120 ) );
 		parameters.Set( "duck", Stance );
-		parameters.Set( "b_grounded", grounded );
+		HumanAnimation.Air( parameters, grounded, jumpTime > 0 && !grounded, pawn.Velocity.z, landingTime > 0, landingDirection );
 		// During a pivot the desired direction can reverse before the feet stop.
 		var wish = grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish;
 		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
-		parameters.Set( "datapad_open", pawn.DatapadOpen && pawn.CanReadDatapad );
+		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
+		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f );
 	}
 
 	protected override void OnDestroy()
