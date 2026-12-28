@@ -20,7 +20,14 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		"bf2_crouch_idle", "bf2_crouch_run", "bf2_jump_sprint", "bf2_melee_strike",
 		"bf2_grenade_throw", "bf2_death_blaster", "bf2_death_electrocute", "bf2_getup",
 	];
-	public bool InBf2 => ActivePose.StartsWith( "bf2_", StringComparison.Ordinal );
+	static bool IsRifleCompatible( CloneWeapon id ) =>
+		CloneWeaponCatalog.Get( id ).Hold is CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.None;
+	static bool IsBf2Locomotion( string pose ) => pose is
+		"bf2_idle" or "bf2_walk_fwd" or "bf2_walk_bwd" or "bf2_run_fwd" or
+		"bf2_run_left" or "bf2_run_right" or "bf2_sprint_fwd" or "bf2_sprint_charge" or
+		"bf2_crouch_idle" or "bf2_crouch_run" or "bf2_jump_sprint";
+	bool inBf2;
+	public bool InBf2 => inBf2;
 	Model human, bf2Preview;
 
 	public CloneWardrobe Wardrobe { get; private set; }
@@ -45,16 +52,9 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public void Equip( CloneWeapon id )
 	{
 		Weapon = id;
-		if ( InBf2 && CloneWeaponCatalog.Get( id ).Hold is not (CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.None) )
+		if ( inBf2 && !IsRifleCompatible( id ) && IsBf2Locomotion( ActivePose ) )
 		{
-			var mapped = ActivePose switch
-			{
-				"bf2_walk_fwd" or "bf2_walk_bwd" => "Walk",
-				"bf2_run_fwd" or "bf2_run_left" or "bf2_run_right" or "bf2_sprint_fwd" or "bf2_sprint_charge" => "Run",
-				"bf2_crouch_idle" or "bf2_crouch_run" => "Crouch",
-				_ => "Idle"
-			};
-			SetPose( mapped );
+			SetPose( ActivePose );
 		}
 		else if ( ActivePose is "Bind" or "Rifle" or "Pistol" )
 		{
@@ -117,7 +117,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		body.PlayAnimationsInEditorScene = true;
 		outfit = new CloneOutfit( body );
 		human = body.Model;
-		if ( InBf2 ) ActivePose = "Idle";
+		if ( inBf2 ) { inBf2 = false; ActivePose = "Idle"; }
 		Rig = new CloneWeaponRig( body );
 		HumanAnimation.Bind( body, HumanAnimation.CombatGraph );
 	}
@@ -149,11 +149,14 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 
 	public void SetPose( string pose )
 	{
-		bool bf2 = Bf2Sequences.Contains( pose );
-		if ( bf2 || InBf2 )
+		bool isBf2Clip = Bf2Sequences.Contains( pose );
+		// Non-rifle weapons (Z-6, DC-17, Dual DC-17, RPS-6, tools) drive directional locomotion &
+		// crouch/jump through human_clone_combat.ag instead of the rifle-only wardrobe_bf2 sequence.
+		bool useBf2Model = isBf2Clip && (IsRifleCompatible( Weapon ) || !IsBf2Locomotion( pose ));
+		if ( useBf2Model || inBf2 )
 		{
-			var model = bf2 ? (bf2Preview ??= Model.Load( Bf2Model )) : human;
-			if ( model == null || model.IsError || (bf2 && !model.AnimationNames.Contains( pose )) )
+			var model = useBf2Model ? (bf2Preview ??= Model.Load( Bf2Model )) : human;
+			if ( model == null || model.IsError || (useBf2Model && !model.AnimationNames.Contains( pose )) )
 			{
 				Log.Warning( $"Cannot preview {pose}" );
 				return;
@@ -166,23 +169,25 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 			body.UseAnimGraph = false;
 			if ( body.Model != model )
 			{
-				if ( bf2 ) body.Animation.Graph = null;
+				if ( useBf2Model ) body.Animation.Graph = null;
 				body.Model = model;
 				body.BodyGroups = 0;
 				// BoneMergeTarget still points at this renderer. Keep the equipped pieces.
 			}
 			body.Sequence.Blending = false;
-			if ( bf2 )
+			if ( useBf2Model )
 			{
 				body.Sequence.Name = pose;
 				body.Sequence.Looping = true;
 				body.Sequence.PlaybackRate = 1;
 				body.Sequence.TimeNormalized = 0;
 			}
+			inBf2 = useBf2Model;
 		}
-		ActivePose = bf2 || PoseNames.Contains( pose ) ? pose : "Idle";
+		ActivePose = isBf2Clip || PoseNames.Contains( pose ) ? pose : "Idle";
 		if ( ActivePose == "Rifle" ) Weapon = CloneWeapon.DC15A;
 		if ( ActivePose == "Pistol" ) Weapon = CloneWeapon.DC17;
+		if ( !inBf2 && ActivePose == "bf2_jump_sprint" ) Jump();
 		AdvancePreview( 0 );
 	}
 
@@ -190,9 +195,10 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 
 	public void FinishPose( float dt )
 	{
-		if ( InBf2 )
+		if ( inBf2 )
 		{
 			if ( body.SceneModel == null ) return;
+			if ( !IsRifleCompatible( Weapon ) ) { Rig?.Reset(); return; }
 			Rig?.PreviewSequence( ActivePose is "bf2_walk_fwd" or "bf2_walk_bwd" or "bf2_run_fwd"
 				or "bf2_run_left" or "bf2_run_right" or "bf2_crouch_idle" or "bf2_crouch_run" );
 			return;
@@ -236,16 +242,24 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 			tablet.NetworkMode = NetworkMode.Never;
 			tablet.SetParent( visual, false );
 		}
-		float speed = ActivePose switch { "Walk" => 95, "Run" => 220, _ => 0 };
+		var horizontal = ActivePose switch
+		{
+			"Walk" or "bf2_walk_fwd" or "bf2_crouch_run" => WorldRotation.Forward * 95f,
+			"bf2_walk_bwd" => WorldRotation.Backward * 95f,
+			"Run" or "bf2_run_fwd" or "bf2_sprint_fwd" or "bf2_sprint_charge" or "bf2_jump_sprint" => WorldRotation.Forward * 220f,
+			"bf2_run_left" => WorldRotation.Left * 200f,
+			"bf2_run_right" => WorldRotation.Right * 200f,
+			_ => Vector3.Zero
+		};
 		bool ground = jumpTime >= Flight;
 		float vz = ground ? 0 : 400 * (Flight - 2 * jumpTime);
 		visual.LocalPosition = Vector3.Up * (ground ? 0 : 400 * jumpTime * (Flight - jumpTime));
 		var p = body.Animation.Parameters;
-		var velocity = WorldRotation.Forward * speed + Vector3.Up * vz;
-		HumanAnimation.Motion( p, WorldRotation, velocity, velocity.WithZ( 0 ) );
-		HumanAnimation.Air( p, ground, jumpTime < .09f, vz, ground && jumpTime < Flight + (speed > 0 ? .16f : .33f),
-			speed > 0 ? "n" : "standing" );
-		p.Set( "duck", ActivePose == "Crouch" ? 1f : 0f );
+		var velocity = horizontal + Vector3.Up * vz;
+		HumanAnimation.Motion( p, WorldRotation, velocity, horizontal );
+		HumanAnimation.Air( p, ground, jumpTime < .09f, vz, ground && jumpTime < Flight + (horizontal.Length > 0 ? .16f : .33f),
+			horizontal.Length > 0 ? "n" : "standing" );
+		p.Set( "duck", ActivePose is "Crouch" or "bf2_crouch_idle" or "bf2_crouch_run" ? 1f : 0f );
 		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad, safe: Safe );
 		fire = reload = false;
 		jumpTime = Math.Min( 2, jumpTime + dt );
