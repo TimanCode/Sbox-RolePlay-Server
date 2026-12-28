@@ -715,7 +715,7 @@ class Bf2Retargeter:
         else:
             bore_R = w["Wep_Root"][1] * R_SPACE.inv()
             if z6_combat:
-                pitch_bias = 5.0 if action in ("aim", "aim_fire") else (6.0 if action in ("walk", "run") else 7.0)
+                pitch_bias = 5.0 if action in ("aim", "aim_fire") else (12.0 if action == "run" else (6.0 if action == "walk" else 7.0))
                 bore_R = bore_R * _rot(pitch_bias, 0.0, 0.0)
             wrist_R_calib = _rot(*WRIST_CALIB[holdtype])
             hand_R_rot = bore_R * wrist_R_calib
@@ -725,7 +725,8 @@ class Bf2Retargeter:
                 p, y, rl = WRIST_CALIB[holdtype]
                 hand_L_rot = bore_L * _rot(p, -y, rl)
             elif holdtype in SUPPORT_ORIENT and not is_reload:
-                hand_L_rot = bore_R * _rot(*SUPPORT_ORIENT[holdtype])
+                sup_pyr = (10.0, -64.0, 174.0) if (z6_combat and action == "run") else SUPPORT_ORIENT[holdtype]
+                hand_L_rot = bore_R * _rot(*sup_pyr)
             else:
                 hand_L_rot = retarget_rot("LeftHand", "hand_L", 1.0)
 
@@ -737,7 +738,7 @@ class Bf2Retargeter:
                 # During Run the torso leans ~18 deg forward and right thigh drives high, so keep
                 # hand_R slightly higher & further right/forward, clear of the right belt pouch & hip.
                 if action == "run":
-                    target_R = target_R + V([4.4, -2.6, -0.6]) + r_sp2_delta.apply(V([2.4, 0.0, 0.0]))
+                    target_R = target_R + V([4.6, -1.8, -1.6]) + r_sp2_delta.apply(V([2.0, 0.0, 0.0]))
                 else:
                     sc = 0.72 if action == "walk" else (0.85 if action in ("aim", "aim_fire") else 1.0)
                     target_R = target_R + V([3.5 * sc, 1.4, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
@@ -789,7 +790,7 @@ class Bf2Retargeter:
             elif z6_combat and side == "L":
                 # Keep the left bicep & elbow strictly outside the pectoral chest edge while keeping
                 # the forearm straight into the Z-6 top handle.
-                w_elbow_vec = r_sp2_delta.apply(V([-0.35, 1.00, -0.35]))
+                w_elbow_vec = r_sp2_delta.apply(V([-0.40, 0.90, -0.55]) if action == "run" else V([-0.35, 1.00, -0.35]))
             elif z6_combat and action == "run" and side == "R":
                 # Keep the right forearm & wrist cleanly outside the right belt pouches during Run.
                 w_elbow_vec = r_sp2_delta.apply(V([-0.80, -0.65, -0.35]))
