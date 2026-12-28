@@ -810,7 +810,7 @@ def build_graph():
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
-                if name.endswith(("_walk", "_run")):
+                if name.endswith(("_walk", "_run")) and not name.endswith("_crouch_walk"):
                     masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
             sm["States"].append(state)
@@ -911,13 +911,20 @@ def build_graph():
                 holds.append((name, name, ("&", choice, slow), .16, 0))
             if not aimed:
                 jog = ("<", "move_groundspeed", 155)
+                not_duck = ("<", "duck", .25)
                 move_choice = ("&", choice, ("!", "b_safe")) if kind in BF2_HOLDTYPES else choice
                 for suffix, speed in [("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
                     state = kind + "_" + suffix
-                    holds.append((state, state, ("&", move_choice, speed), .16, 0))
+                    cond = ("&", move_choice, speed, not_duck) if kind == "heavy_hip" else ("&", move_choice, speed)
+                    holds.append((state, state, cond, .16, 0))
                     if kind in BF2_HOLDTYPES:
                         safe_state = kind + "_safe_" + suffix
-                        safes.append((safe_state, safe_state, ("&", choice, "b_safe", speed), .16, 0))
+                        safe_cond = ("&", choice, "b_safe", speed, not_duck) if kind == "heavy_hip" else ("&", choice, "b_safe", speed)
+                        safes.append((safe_state, safe_state, safe_cond, .16, 0))
+                if kind == "heavy_hip":
+                    crouch_move = ("&", ("!", slow), ("!", not_duck))
+                    holds.append((kind + "_crouch_walk", kind + "_crouch_walk", ("&", move_choice, crouch_move), .16, 0))
+                    safes.append((kind + "_safe_crouch_walk", kind + "_safe_crouch_walk", ("&", choice, "b_safe", crouch_move), .16, 0))
             name = kind + "_" + (special or ("aim_fire" if aimed else "fire"))
             trigger = "b_fire" if not special else ("!", ("&", ("!", "b_fire"), ("!", "b_reload")))
             fire_timeout = BF2_FIRE_TIMEOUTS.get(kind, {"toss": .71, "use": .91}.get(special, .18))

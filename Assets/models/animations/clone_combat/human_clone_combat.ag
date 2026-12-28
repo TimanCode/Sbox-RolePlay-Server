@@ -4566,6 +4566,100 @@
           }
         },
         {
+          "Name": "heavy_hip_crouch_walk",
+          "Type": "BlendTree",
+          "IsExitState": false,
+          "Events": [
+            {
+              "Id": "hold_heavy_hip_crouch_walk",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            }
+          ],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": true,
+          "TransitionOrder": [],
+          "Position": "420,1680",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "AnimationClipNode",
+                "Identifier": "62dd70e2-3db0-557c-8ed1-1b0a17b0e034",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "Loop": true,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "9c7c9c40-6af1-58c5-9e06-f1758cb1820c",
+                    "Path": "models/animations/clone_combat/heavy_hip_crouch_walk.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "PoseResultNode",
+                "Identifier": "bb61d86a-cadb-501e-a4fa-1a204be7bb07",
+                "Position": "400,0",
+                "HandleOffsets": {},
+                "Pose": {
+                  "Identifier": "62dd70e2-3db0-557c-8ed1-1b0a17b0e034",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoneMaskNode",
+                "Identifier": "60773de2-06a7-562b-8010-8e54af17ed52",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "BoneName": "upper_body",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "StateLayerDataNode",
+                "Identifier": "31d1c5c7-8b3a-5cbc-8775-ae840ec9a2fe",
+                "Position": "320,0",
+                "HandleOffsets": {},
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "60773de2-06a7-562b-8010-8e54af17ed52",
+                  "Output": "Mask"
+                }
+              }
+            ],
+            "Kind": "LayerData"
+          }
+        },
+        {
           "Name": "heavy_hip_aim",
           "Type": "BlendTree",
           "IsExitState": false,
@@ -4580,7 +4674,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "420,1680",
+          "Position": "840,1680",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -4662,7 +4756,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "840,1680",
+          "Position": "1260,1680",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -4756,7 +4850,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "1260,1680",
+          "Position": "0,1920",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -4850,7 +4944,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "0,1920",
+          "Position": "420,1920",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -4944,7 +5038,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "420,1920",
+          "Position": "840,1920",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5038,7 +5132,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "840,1920",
+          "Position": "1260,1920",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5132,7 +5226,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "1260,1920",
+          "Position": "0,2160",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5226,7 +5320,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "0,2160",
+          "Position": "420,2160",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5320,7 +5414,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "420,2160",
+          "Position": "840,2160",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5414,7 +5508,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "840,2160",
+          "Position": "1260,2160",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5508,7 +5602,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "1260,2160",
+          "Position": "0,2400",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5602,7 +5696,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "0,2400",
+          "Position": "420,2400",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5696,7 +5790,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "420,2400",
+          "Position": "840,2400",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5790,7 +5884,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "840,2400",
+          "Position": "1260,2400",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5884,7 +5978,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "1260,2400",
+          "Position": "0,2640",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -5978,7 +6072,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "0,2640",
+          "Position": "420,2640",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -6072,7 +6166,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "420,2640",
+          "Position": "840,2640",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -6166,7 +6260,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "840,2640",
+          "Position": "1260,2640",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -6260,7 +6354,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "1260,2640",
+          "Position": "0,2880",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -6354,7 +6448,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "0,2880",
+          "Position": "420,2880",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -6448,7 +6542,7 @@
           "TimedEvents": [],
           "UseActualElapsedTimeInStateForTimedEvents": true,
           "TransitionOrder": [],
-          "Position": "420,2880",
+          "Position": "840,2880",
           "Graph": {
             "Version": 1,
             "nodes": [
@@ -13166,9 +13260,34 @@
             ]
           },
           {
-            "_class": "AndNode",
+            "_class": "FloatParameterNode",
             "Identifier": "ac9940ad-80a3-5f68-b877-e91dfc40930e",
             "Position": "3920,5940",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
+            "ParameterName": "duck"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "2ebe3786-dfd6-5278-9392-6e1e8bec6c65",
+            "Position": "4200,5940",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "ac9940ad-80a3-5f68-b877-e91dfc40930e",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 0.25,
+            "Epsilon": 0
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "ad197958-3cc3-536f-9ae7-4dd836c57e2b",
+            "Position": "4480,5940",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13182,6 +13301,12 @@
                   "Identifier": "05aee057-ae5d-5672-affd-6e0ddf613ee8",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "2ebe3786-dfd6-5278-9392-6e1e8bec6c65",
+                  "Output": "Result"
+                }
               }
             ]
           },
@@ -13189,7 +13314,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "heavy_hip_walk",
             "Condition": {
-              "Identifier": "ac9940ad-80a3-5f68-b877-e91dfc40930e",
+              "Identifier": "ad197958-3cc3-536f-9ae7-4dd836c57e2b",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -13355,9 +13480,34 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "FloatParameterNode",
             "Identifier": "f7b995f1-d8c6-5d6c-a807-ff4e4d2c4378",
             "Position": "3080,6160",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
+            "ParameterName": "duck"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "a6fec4a2-9ebf-51c0-89cd-cd6880d7536c",
+            "Position": "3360,6160",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "f7b995f1-d8c6-5d6c-a807-ff4e4d2c4378",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 0.25,
+            "Epsilon": 0
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "18acd155-5019-5a66-80bc-8325ea4a095d",
+            "Position": "3640,6160",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13371,6 +13521,12 @@
                   "Identifier": "9dd32157-665e-5ad4-bbfc-e5e740e3c96e",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "a6fec4a2-9ebf-51c0-89cd-cd6880d7536c",
+                  "Output": "Result"
+                }
               }
             ]
           },
@@ -13378,7 +13534,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "heavy_hip_run",
             "Condition": {
-              "Identifier": "f7b995f1-d8c6-5d6c-a807-ff4e4d2c4378",
+              "Identifier": "18acd155-5019-5a66-80bc-8325ea4a095d",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -13412,7 +13568,7 @@
           },
           {
             "_class": "IDParameterNode",
-            "Identifier": "b6596de2-2742-57b8-bbcd-88ccdcce4e27",
+            "Identifier": "832186f8-22bb-5a85-a674-825f19f614a8",
             "Position": "0,6380",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
@@ -13420,8 +13576,252 @@
           },
           {
             "_class": "IDComparisonNode",
-            "Identifier": "0532365f-8b64-55a3-bf33-7d79ba2386d1",
+            "Identifier": "42a548d4-2705-5cae-bebd-71b36de6b093",
             "Position": "280,6380",
+            "HandleOffsets": {},
+            "Id": {
+              "Identifier": "832186f8-22bb-5a85-a674-825f19f614a8",
+              "Output": "Value"
+            },
+            "Comparison": "Matches",
+            "Ids": [
+              "heavy_hip"
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "6c787e76-2559-5218-be88-54f4e9efbd2d",
+            "Position": "560,6380",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
+            "ParameterName": "b_aim"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "48bdbaa1-f100-5490-b259-90d0c40c85aa",
+            "Position": "840,6380",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "6c787e76-2559-5218-be88-54f4e9efbd2d",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "9792544a-f462-539c-a616-ea6c85e929b5",
+            "Position": "1120,6380",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "42a548d4-2705-5cae-bebd-71b36de6b093",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "48bdbaa1-f100-5490-b259-90d0c40c85aa",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "1e5f0345-891c-5d0c-9e6d-9902468109db",
+            "Position": "1400,6380",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "4b38b71a-e9ef-501f-a6b8-fa05b0339482",
+            "ParameterName": "b_safe"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "b8af7c97-ff54-5558-ab38-4d99d22d83bf",
+            "Position": "1680,6380",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "1e5f0345-891c-5d0c-9e6d-9902468109db",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "89e38806-e374-5173-a689-bb1145eed79e",
+            "Position": "1960,6380",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "9792544a-f462-539c-a616-ea6c85e929b5",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "b8af7c97-ff54-5558-ab38-4d99d22d83bf",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "1070dd9f-cdc3-5fce-943c-e47c63203e8f",
+            "Position": "2240,6380",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
+            "ParameterName": "move_groundspeed"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "7da3069e-c378-5391-82ff-53635fdde8e9",
+            "Position": "2520,6380",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "1070dd9f-cdc3-5fce-943c-e47c63203e8f",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 12,
+            "Epsilon": 0
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "0a3a9afb-6902-5c57-9289-0cf7168893f5",
+            "Position": "2800,6380",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "7da3069e-c378-5391-82ff-53635fdde8e9",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "da2e07b7-8781-5829-9b55-388044f48ccb",
+            "Position": "3080,6380",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
+            "ParameterName": "duck"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "9bc821bf-8ce8-55d4-af99-41c45bd8321f",
+            "Position": "3360,6380",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "da2e07b7-8781-5829-9b55-388044f48ccb",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 0.25,
+            "Epsilon": 0
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "f2defdbe-8605-5f08-85c5-aa0f2aeef02a",
+            "Position": "3640,6380",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "9bc821bf-8ce8-55d4-af99-41c45bd8321f",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "0c167006-ca4c-516e-8351-8d00644b0af2",
+            "Position": "3920,6380",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "0a3a9afb-6902-5c57-9289-0cf7168893f5",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "f2defdbe-8605-5f08-85c5-aa0f2aeef02a",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "121cb95a-2fb0-5669-8f6b-38a21351a710",
+            "Position": "4200,6380",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "89e38806-e374-5173-a689-bb1145eed79e",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "0c167006-ca4c-516e-8351-8d00644b0af2",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "GlobalTransitionNode",
+            "StateName": "heavy_hip_crouch_walk",
+            "Condition": {
+              "Identifier": "121cb95a-2fb0-5669-8f6b-38a21351a710",
+              "Output": "Result"
+            },
+            "DurationOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TimeOffsetOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "StartBoneMask": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TargetSyncID": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TransitionName": "Transition",
+            "Duration": 0.16,
+            "TimeMatch": "None",
+            "TimeOffset": 0,
+            "BlendWeightEasing": "InOutCubic",
+            "RootMotionBlend": "Blend",
+            "ClampDurationToSource": false,
+            "CanBeForced": false,
+            "BoneMaskBlendInTimePercentage": 0.33,
+            "Identifier": "88d4763d-18c7-5a10-ba1d-1029965146a8",
+            "Position": "2650,6380",
+            "HandleOffsets": {}
+          },
+          {
+            "_class": "IDParameterNode",
+            "Identifier": "b6596de2-2742-57b8-bbcd-88ccdcce4e27",
+            "Position": "0,6600",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+            "ParameterName": "holdtype"
+          },
+          {
+            "_class": "IDComparisonNode",
+            "Identifier": "0532365f-8b64-55a3-bf33-7d79ba2386d1",
+            "Position": "280,6600",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "b6596de2-2742-57b8-bbcd-88ccdcce4e27",
@@ -13435,7 +13835,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "03589730-bf36-5398-a0c3-6abce863bbb9",
-            "Position": "560,6380",
+            "Position": "560,6600",
             "HandleOffsets": {},
             "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
             "ParameterName": "b_aim"
@@ -13443,7 +13843,7 @@
           {
             "_class": "AndNode",
             "Identifier": "c6f84e76-9b0b-57c3-babb-39d717d52591",
-            "Position": "840,6380",
+            "Position": "840,6600",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13463,7 +13863,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "ca7f50ee-11cc-52cb-b951-c2b891b18d46",
-            "Position": "1120,6380",
+            "Position": "1120,6600",
             "HandleOffsets": {},
             "ParameterIdentifier": "f05e1f07-aa02-456d-87bf-9c302e9adbee",
             "ParameterName": "b_grounded"
@@ -13471,7 +13871,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "4c0412dc-38c7-5bee-ae8c-a59ab2eaef4b",
-            "Position": "1400,6380",
+            "Position": "1400,6600",
             "HandleOffsets": {},
             "ParameterIdentifier": "7f881f05-0481-5f1d-9135-4aff53dbd9da",
             "ParameterName": "b_landing"
@@ -13479,7 +13879,7 @@
           {
             "_class": "NotNode",
             "Identifier": "6b9aa3dc-fdb8-5f50-bf37-82901e994f19",
-            "Position": "1680,6380",
+            "Position": "1680,6600",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "4c0412dc-38c7-5bee-ae8c-a59ab2eaef4b",
@@ -13489,7 +13889,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "f3eb9229-ee68-5c2c-ae1b-954595138beb",
-            "Position": "1960,6380",
+            "Position": "1960,6600",
             "HandleOffsets": {},
             "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
             "ParameterName": "duck"
@@ -13497,7 +13897,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "628275be-2337-51c7-95a1-4c05ba92ddcd",
-            "Position": "2240,6380",
+            "Position": "2240,6600",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "f3eb9229-ee68-5c2c-ae1b-954595138beb",
@@ -13514,7 +13914,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "2f6904db-3a7f-5ce5-aa87-3c9f7f33cc9c",
-            "Position": "2520,6380",
+            "Position": "2520,6600",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -13522,7 +13922,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "e1c5c2a2-742e-55d1-a27c-05650d01301c",
-            "Position": "2800,6380",
+            "Position": "2800,6600",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "2f6904db-3a7f-5ce5-aa87-3c9f7f33cc9c",
@@ -13539,7 +13939,7 @@
           {
             "_class": "AndNode",
             "Identifier": "10254494-9f32-5d4e-a477-32e040020fc7",
-            "Position": "3080,6380",
+            "Position": "3080,6600",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13571,7 +13971,7 @@
           {
             "_class": "AndNode",
             "Identifier": "37935f10-8ab4-506c-87a8-c63179c6b884",
-            "Position": "3360,6380",
+            "Position": "3360,6600",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13621,13 +14021,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "7698e1b9-35f1-5fc2-9b94-79f3c16373ee",
-            "Position": "2650,6380",
+            "Position": "2650,6600",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "fc49a7d2-e7b4-5be9-b84d-10484351dddc",
-            "Position": "0,6600",
+            "Position": "0,6820",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -13635,7 +14035,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "c41de8b4-98ad-5741-93e3-c1db6e7fedfa",
-            "Position": "280,6600",
+            "Position": "280,6820",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "fc49a7d2-e7b4-5be9-b84d-10484351dddc",
@@ -13649,7 +14049,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "8c8c7658-cdc8-5f4c-82b1-534d2bc85550",
-            "Position": "560,6600",
+            "Position": "560,6820",
             "HandleOffsets": {},
             "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
             "ParameterName": "b_aim"
@@ -13657,7 +14057,7 @@
           {
             "_class": "AndNode",
             "Identifier": "c53a17a0-c6b3-5388-a0f8-78b839bbef3b",
-            "Position": "840,6600",
+            "Position": "840,6820",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13677,7 +14077,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "191a485a-22cb-5fd8-a05a-6b1c56806ee2",
-            "Position": "1120,6600",
+            "Position": "1120,6820",
             "HandleOffsets": {},
             "ParameterIdentifier": "f05e1f07-aa02-456d-87bf-9c302e9adbee",
             "ParameterName": "b_grounded"
@@ -13685,7 +14085,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "7ae5ae82-859d-5f27-ad49-fee9cf6efa69",
-            "Position": "1400,6600",
+            "Position": "1400,6820",
             "HandleOffsets": {},
             "ParameterIdentifier": "7f881f05-0481-5f1d-9135-4aff53dbd9da",
             "ParameterName": "b_landing"
@@ -13693,7 +14093,7 @@
           {
             "_class": "NotNode",
             "Identifier": "ea1633f2-882f-594b-889b-551d17b40db8",
-            "Position": "1680,6600",
+            "Position": "1680,6820",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "7ae5ae82-859d-5f27-ad49-fee9cf6efa69",
@@ -13703,7 +14103,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "770896af-cf19-5b14-a1a7-8535e4e6301f",
-            "Position": "1960,6600",
+            "Position": "1960,6820",
             "HandleOffsets": {},
             "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
             "ParameterName": "duck"
@@ -13711,7 +14111,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "8a566f3e-50c3-5281-93b5-cfac1fb48ddd",
-            "Position": "2240,6600",
+            "Position": "2240,6820",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "770896af-cf19-5b14-a1a7-8535e4e6301f",
@@ -13728,7 +14128,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "5c2f201f-7950-59ea-8dc3-65eaa2671c65",
-            "Position": "2520,6600",
+            "Position": "2520,6820",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -13736,7 +14136,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "c7c2e8c5-7ff0-54c2-ae00-e48d29858441",
-            "Position": "2800,6600",
+            "Position": "2800,6820",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "5c2f201f-7950-59ea-8dc3-65eaa2671c65",
@@ -13753,7 +14153,7 @@
           {
             "_class": "AndNode",
             "Identifier": "c5bca4b2-75b4-5d59-b043-3a624d0fe776",
-            "Position": "3080,6600",
+            "Position": "3080,6820",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13785,7 +14185,7 @@
           {
             "_class": "NotNode",
             "Identifier": "9052268b-ba46-59d1-b1f6-42d870764945",
-            "Position": "3360,6600",
+            "Position": "3360,6820",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "c5bca4b2-75b4-5d59-b043-3a624d0fe776",
@@ -13795,7 +14195,7 @@
           {
             "_class": "AndNode",
             "Identifier": "60f2207b-a0e0-5e41-a7b9-e84f284a92ab",
-            "Position": "3640,6600",
+            "Position": "3640,6820",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13845,13 +14245,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "a7ab1df8-1d73-5744-830c-678db4d6edec",
-            "Position": "2650,6600",
+            "Position": "2650,6820",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "c54c305f-0149-5a20-990e-bb4a5921442f",
-            "Position": "0,6820",
+            "Position": "0,7040",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -13859,7 +14259,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "35b3b964-bbd0-5f75-ba78-507913bfd7f7",
-            "Position": "280,6820",
+            "Position": "280,7040",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "c54c305f-0149-5a20-990e-bb4a5921442f",
@@ -13873,7 +14273,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "c549e728-92bf-55b3-a3fd-626fa06403c5",
-            "Position": "560,6820",
+            "Position": "560,7040",
             "HandleOffsets": {},
             "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
             "ParameterName": "b_aim"
@@ -13881,7 +14281,7 @@
           {
             "_class": "NotNode",
             "Identifier": "406dab1e-ccca-565a-971c-2a2fe9096bc1",
-            "Position": "840,6820",
+            "Position": "840,7040",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "c549e728-92bf-55b3-a3fd-626fa06403c5",
@@ -13891,7 +14291,7 @@
           {
             "_class": "AndNode",
             "Identifier": "72befca5-3ea9-5cec-a339-19a33ef840cf",
-            "Position": "1120,6820",
+            "Position": "1120,7040",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13911,7 +14311,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "713d3a79-43ab-5d17-b409-a947420a90bf",
-            "Position": "1400,6820",
+            "Position": "1400,7040",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -13919,7 +14319,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "977ca65e-40d4-5489-9b6b-3a869ac5d0e8",
-            "Position": "1680,6820",
+            "Position": "1680,7040",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "713d3a79-43ab-5d17-b409-a947420a90bf",
@@ -13936,7 +14336,7 @@
           {
             "_class": "AndNode",
             "Identifier": "50e90701-3bcf-5455-a70d-a29373a33b6b",
-            "Position": "1960,6820",
+            "Position": "1960,7040",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -13986,13 +14386,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "2eacfd2f-3105-5a42-bdc9-838fbd329f78",
-            "Position": "2650,6820",
+            "Position": "2650,7040",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "b0994495-3a26-56e8-a6d9-5ea44eef1af8",
-            "Position": "0,7040",
+            "Position": "0,7260",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14000,7 +14400,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "5aa3ff14-8675-56dc-ab31-615ce254ea4b",
-            "Position": "280,7040",
+            "Position": "280,7260",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "b0994495-3a26-56e8-a6d9-5ea44eef1af8",
@@ -14014,7 +14414,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "8c370442-8f36-55a5-8cf7-519bf09a185f",
-            "Position": "560,7040",
+            "Position": "560,7260",
             "HandleOffsets": {},
             "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
             "ParameterName": "b_aim"
@@ -14022,7 +14422,7 @@
           {
             "_class": "NotNode",
             "Identifier": "33a5d8f5-4ebd-501e-9acc-9bab3c462189",
-            "Position": "840,7040",
+            "Position": "840,7260",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "8c370442-8f36-55a5-8cf7-519bf09a185f",
@@ -14032,7 +14432,7 @@
           {
             "_class": "AndNode",
             "Identifier": "8c777423-edb6-5261-90d9-0fc2cc600d42",
-            "Position": "1120,7040",
+            "Position": "1120,7260",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14052,7 +14452,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "fe1f51fb-c203-57fb-bc28-c16b46425b29",
-            "Position": "1400,7040",
+            "Position": "1400,7260",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14060,7 +14460,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "b56d0c09-2839-5b0c-9da8-e766c8a28b30",
-            "Position": "1680,7040",
+            "Position": "1680,7260",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "fe1f51fb-c203-57fb-bc28-c16b46425b29",
@@ -14077,7 +14477,7 @@
           {
             "_class": "NotNode",
             "Identifier": "654d9de9-7c21-5eb7-a936-c4531bdc45ca",
-            "Position": "1960,7040",
+            "Position": "1960,7260",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "b56d0c09-2839-5b0c-9da8-e766c8a28b30",
@@ -14087,7 +14487,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "a4f42908-fb22-5889-9a3d-a05f105865c7",
-            "Position": "2240,7040",
+            "Position": "2240,7260",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14095,7 +14495,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "7a3dbdd0-853e-5503-99ea-7ef0f7c1bbef",
-            "Position": "2520,7040",
+            "Position": "2520,7260",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "a4f42908-fb22-5889-9a3d-a05f105865c7",
@@ -14112,7 +14512,7 @@
           {
             "_class": "AndNode",
             "Identifier": "fcccd208-3a76-54ad-b12a-27a0966318e6",
-            "Position": "2800,7040",
+            "Position": "2800,7260",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14132,7 +14532,7 @@
           {
             "_class": "AndNode",
             "Identifier": "e7947d17-f519-5ebe-b96d-c105af467cef",
-            "Position": "3080,7040",
+            "Position": "3080,7260",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14182,13 +14582,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "809ac2f8-2385-56f3-b6d6-e54908af9fa2",
-            "Position": "2650,7040",
+            "Position": "2650,7260",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "e6361f30-816c-5eda-9e5f-091eb385eafd",
-            "Position": "0,7260",
+            "Position": "0,7480",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14196,7 +14596,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "fb6d7ed5-8fba-519e-8177-7bf01b58ec54",
-            "Position": "280,7260",
+            "Position": "280,7480",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "e6361f30-816c-5eda-9e5f-091eb385eafd",
@@ -14210,7 +14610,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "bf5e645f-1eaa-5c98-89a5-1793d2d93803",
-            "Position": "560,7260",
+            "Position": "560,7480",
             "HandleOffsets": {},
             "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
             "ParameterName": "b_aim"
@@ -14218,7 +14618,7 @@
           {
             "_class": "NotNode",
             "Identifier": "71a7ea08-3657-5f34-b0da-a78ec8a9d01e",
-            "Position": "840,7260",
+            "Position": "840,7480",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "bf5e645f-1eaa-5c98-89a5-1793d2d93803",
@@ -14228,7 +14628,7 @@
           {
             "_class": "AndNode",
             "Identifier": "5f720158-2331-5791-a3bc-6568bae63004",
-            "Position": "1120,7260",
+            "Position": "1120,7480",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14248,7 +14648,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "9bfc52c3-3880-5cb5-82ee-6c20b76e30cc",
-            "Position": "1400,7260",
+            "Position": "1400,7480",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14256,7 +14656,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "749ef24d-5d37-53fb-a7d8-74d0de4cdb97",
-            "Position": "1680,7260",
+            "Position": "1680,7480",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "9bfc52c3-3880-5cb5-82ee-6c20b76e30cc",
@@ -14273,7 +14673,7 @@
           {
             "_class": "NotNode",
             "Identifier": "d3245d20-f5d1-524c-aa24-12b74469f3e2",
-            "Position": "1960,7260",
+            "Position": "1960,7480",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "749ef24d-5d37-53fb-a7d8-74d0de4cdb97",
@@ -14283,7 +14683,7 @@
           {
             "_class": "AndNode",
             "Identifier": "bbba0b80-33cd-57cf-8837-f2d2b6901b5a",
-            "Position": "2240,7260",
+            "Position": "2240,7480",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14333,13 +14733,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "a09afc3a-1b85-5b35-96e6-ce872848d2b6",
-            "Position": "2650,7260",
+            "Position": "2650,7480",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "aaccfa3e-4338-5484-8783-16437e998a38",
-            "Position": "0,7480",
+            "Position": "0,7700",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14347,7 +14747,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "f33cab9e-8c7d-5ee0-b827-f55233b6a2d6",
-            "Position": "280,7480",
+            "Position": "280,7700",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "aaccfa3e-4338-5484-8783-16437e998a38",
@@ -14361,7 +14761,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "1371dd63-08b0-5a5b-bdc4-c7ed65cfb6d3",
-            "Position": "560,7480",
+            "Position": "560,7700",
             "HandleOffsets": {},
             "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
             "ParameterName": "b_aim"
@@ -14369,7 +14769,7 @@
           {
             "_class": "AndNode",
             "Identifier": "15002593-1a05-5199-8aa6-58775c03d66c",
-            "Position": "840,7480",
+            "Position": "840,7700",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14419,13 +14819,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "7796411b-af9e-51c0-8fed-9490cfa8bf1a",
-            "Position": "2650,7480",
+            "Position": "2650,7700",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "a376af1b-8a1b-5039-92cc-ce96bc9ced68",
-            "Position": "0,7700",
+            "Position": "0,7920",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14433,7 +14833,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "8f39d4bd-4b1b-5418-8da7-b108c8553616",
-            "Position": "280,7700",
+            "Position": "280,7920",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "a376af1b-8a1b-5039-92cc-ce96bc9ced68",
@@ -14447,7 +14847,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "e50b0dad-2e1a-5863-a181-3a6a8e189bb5",
-            "Position": "560,7700",
+            "Position": "560,7920",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14455,7 +14855,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "b962e12a-9f1f-5f29-86ba-71b1793933c8",
-            "Position": "840,7700",
+            "Position": "840,7920",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "e50b0dad-2e1a-5863-a181-3a6a8e189bb5",
@@ -14472,7 +14872,7 @@
           {
             "_class": "AndNode",
             "Identifier": "1e21456d-8146-5bb3-abd6-9bbc68a12f25",
-            "Position": "1120,7700",
+            "Position": "1120,7920",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14522,13 +14922,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "eeec8f51-9d03-5a14-8074-d2a81d28e4c5",
-            "Position": "2650,7700",
+            "Position": "2650,7920",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "fe709d36-0f57-51e2-bff2-c9855f73c977",
-            "Position": "0,7920",
+            "Position": "0,8140",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14536,7 +14936,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "cd6e035a-3c2d-55ff-9842-f5a5c92b8e72",
-            "Position": "280,7920",
+            "Position": "280,8140",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "fe709d36-0f57-51e2-bff2-c9855f73c977",
@@ -14550,7 +14950,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "529177ef-f492-5f04-8c88-bd241f6952f5",
-            "Position": "560,7920",
+            "Position": "560,8140",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14558,7 +14958,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "e55b1dc0-9374-515c-a5ed-d5305f36e5ef",
-            "Position": "840,7920",
+            "Position": "840,8140",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "529177ef-f492-5f04-8c88-bd241f6952f5",
@@ -14575,7 +14975,7 @@
           {
             "_class": "NotNode",
             "Identifier": "1ed32b07-16ea-5f97-9792-37fe6b7d8b89",
-            "Position": "1120,7920",
+            "Position": "1120,8140",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "e55b1dc0-9374-515c-a5ed-d5305f36e5ef",
@@ -14585,7 +14985,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "8f99f6bc-2806-5af5-8b1a-743592b3f61d",
-            "Position": "1400,7920",
+            "Position": "1400,8140",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14593,7 +14993,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "3fb82eee-bcf8-58de-b88c-04d24773ed89",
-            "Position": "1680,7920",
+            "Position": "1680,8140",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "8f99f6bc-2806-5af5-8b1a-743592b3f61d",
@@ -14610,7 +15010,7 @@
           {
             "_class": "AndNode",
             "Identifier": "cafc539e-557f-5730-bdf3-947703ca1661",
-            "Position": "1960,7920",
+            "Position": "1960,8140",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14630,7 +15030,7 @@
           {
             "_class": "AndNode",
             "Identifier": "96012118-de50-58b6-b4a0-8b841ba26f7e",
-            "Position": "2240,7920",
+            "Position": "2240,8140",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14680,13 +15080,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "6bfdca6f-3d6c-58dd-9833-638ee8d36d66",
-            "Position": "2650,7920",
+            "Position": "2650,8140",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "949d8038-2704-55db-925e-1bdefd429e9d",
-            "Position": "0,8140",
+            "Position": "0,8360",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14694,7 +15094,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "d16c002b-668b-5502-930a-0a8a50a38c04",
-            "Position": "280,8140",
+            "Position": "280,8360",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "949d8038-2704-55db-925e-1bdefd429e9d",
@@ -14708,7 +15108,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "ff6146e9-1a62-5687-b5e3-b82fe7eba478",
-            "Position": "560,8140",
+            "Position": "560,8360",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14716,7 +15116,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "22dbd7a3-7be3-57a7-8d4c-aa50b96e73af",
-            "Position": "840,8140",
+            "Position": "840,8360",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "ff6146e9-1a62-5687-b5e3-b82fe7eba478",
@@ -14733,7 +15133,7 @@
           {
             "_class": "NotNode",
             "Identifier": "3f94b4a2-959d-5980-939a-31927621cdba",
-            "Position": "1120,8140",
+            "Position": "1120,8360",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "22dbd7a3-7be3-57a7-8d4c-aa50b96e73af",
@@ -14743,7 +15143,7 @@
           {
             "_class": "AndNode",
             "Identifier": "fc80894e-e508-5475-96ce-b2275a7ff554",
-            "Position": "1400,8140",
+            "Position": "1400,8360",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14793,13 +15193,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "dea9bb31-aee0-5467-8edf-cebd83fd7409",
-            "Position": "2650,8140",
+            "Position": "2650,8360",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "29475adc-c1b8-5ca7-aeb7-34df332710fb",
-            "Position": "0,8360",
+            "Position": "0,8580",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14807,7 +15207,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "8e6efc44-532d-5924-a1c8-0a7647ce72d1",
-            "Position": "280,8360",
+            "Position": "280,8580",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "29475adc-c1b8-5ca7-aeb7-34df332710fb",
@@ -14821,7 +15221,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "99eb8349-8d5d-55c1-be6a-98a87eccce66",
-            "Position": "560,8360",
+            "Position": "560,8580",
             "HandleOffsets": {},
             "ParameterIdentifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
             "ParameterName": "b_spray"
@@ -14829,7 +15229,7 @@
           {
             "_class": "NotNode",
             "Identifier": "bdb33c1c-7275-5001-a86f-0604b84be54c",
-            "Position": "840,8360",
+            "Position": "840,8580",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "99eb8349-8d5d-55c1-be6a-98a87eccce66",
@@ -14839,7 +15239,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "a7e6529d-9a3e-515b-b80d-bd4f551a002e",
-            "Position": "1120,8360",
+            "Position": "1120,8580",
             "HandleOffsets": {},
             "ParameterIdentifier": "5f4ad9ab-7746-53ac-8dcd-27bc4b87204f",
             "ParameterName": "b_bandage"
@@ -14847,7 +15247,7 @@
           {
             "_class": "NotNode",
             "Identifier": "442b702b-ed72-5b37-833f-c0a0dc09d39b",
-            "Position": "1400,8360",
+            "Position": "1400,8580",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "a7e6529d-9a3e-515b-b80d-bd4f551a002e",
@@ -14857,7 +15257,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "f118af45-bf99-5c06-8bb9-a5e37bc9a304",
-            "Position": "1680,8360",
+            "Position": "1680,8580",
             "HandleOffsets": {},
             "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
             "ParameterName": "b_injector"
@@ -14865,7 +15265,7 @@
           {
             "_class": "NotNode",
             "Identifier": "8690b0e6-0865-54c5-9094-3699169e749b",
-            "Position": "1960,8360",
+            "Position": "1960,8580",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "f118af45-bf99-5c06-8bb9-a5e37bc9a304",
@@ -14875,7 +15275,7 @@
           {
             "_class": "AndNode",
             "Identifier": "9c277f77-ea90-5b9f-b38b-600496095aca",
-            "Position": "2240,8360",
+            "Position": "2240,8580",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14907,7 +15307,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "4c82cc08-8eb5-5e1e-ae91-89e03bb63cfb",
-            "Position": "2520,8360",
+            "Position": "2520,8580",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -14915,7 +15315,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "7a83768c-a9bf-5b58-9a1c-f74b70e725e3",
-            "Position": "2800,8360",
+            "Position": "2800,8580",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "4c82cc08-8eb5-5e1e-ae91-89e03bb63cfb",
@@ -14932,7 +15332,7 @@
           {
             "_class": "AndNode",
             "Identifier": "233ad3cc-df6d-53a6-affb-1dc915cee6b6",
-            "Position": "3080,8360",
+            "Position": "3080,8580",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -14982,13 +15382,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "24861292-cb27-5a2f-bdd9-8341399f4aff",
-            "Position": "2650,8360",
+            "Position": "2650,8580",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "8b7fac88-1e4f-534b-bb38-ddcc485ed6a4",
-            "Position": "0,8580",
+            "Position": "0,8800",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -14996,7 +15396,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "ab964c0c-8332-58ed-86f7-e827d3d43d7e",
-            "Position": "280,8580",
+            "Position": "280,8800",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "8b7fac88-1e4f-534b-bb38-ddcc485ed6a4",
@@ -15010,7 +15410,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "a049cc3c-8103-50ca-a552-204e33c4a584",
-            "Position": "560,8580",
+            "Position": "560,8800",
             "HandleOffsets": {},
             "ParameterIdentifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
             "ParameterName": "b_spray"
@@ -15018,7 +15418,7 @@
           {
             "_class": "NotNode",
             "Identifier": "7bd623ea-13e2-5c45-8141-14142ea5fc3c",
-            "Position": "840,8580",
+            "Position": "840,8800",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "a049cc3c-8103-50ca-a552-204e33c4a584",
@@ -15028,7 +15428,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "98e6f9b9-3c65-5175-9046-e729262e8e68",
-            "Position": "1120,8580",
+            "Position": "1120,8800",
             "HandleOffsets": {},
             "ParameterIdentifier": "5f4ad9ab-7746-53ac-8dcd-27bc4b87204f",
             "ParameterName": "b_bandage"
@@ -15036,7 +15436,7 @@
           {
             "_class": "NotNode",
             "Identifier": "8686f7ec-abfd-5dc8-85cb-9f78358fddb6",
-            "Position": "1400,8580",
+            "Position": "1400,8800",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "98e6f9b9-3c65-5175-9046-e729262e8e68",
@@ -15046,7 +15446,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "4d886f2d-a103-56ab-8a0e-2e0c148a83ed",
-            "Position": "1680,8580",
+            "Position": "1680,8800",
             "HandleOffsets": {},
             "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
             "ParameterName": "b_injector"
@@ -15054,7 +15454,7 @@
           {
             "_class": "NotNode",
             "Identifier": "ca4572bd-8588-5d5b-be00-4dcb599f7bc6",
-            "Position": "1960,8580",
+            "Position": "1960,8800",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "4d886f2d-a103-56ab-8a0e-2e0c148a83ed",
@@ -15064,7 +15464,7 @@
           {
             "_class": "AndNode",
             "Identifier": "4cd867c6-3407-502c-b374-d2af6396d029",
-            "Position": "2240,8580",
+            "Position": "2240,8800",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15096,7 +15496,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "4cc20371-bfcf-59f8-9ba9-4ee4bea64563",
-            "Position": "2520,8580",
+            "Position": "2520,8800",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15104,7 +15504,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "e2f14762-ddfa-5512-95f8-7dd0fab2bb9d",
-            "Position": "2800,8580",
+            "Position": "2800,8800",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "4cc20371-bfcf-59f8-9ba9-4ee4bea64563",
@@ -15121,7 +15521,7 @@
           {
             "_class": "NotNode",
             "Identifier": "5322d6c0-a8c9-59e9-a460-d7e587290245",
-            "Position": "3080,8580",
+            "Position": "3080,8800",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "e2f14762-ddfa-5512-95f8-7dd0fab2bb9d",
@@ -15131,7 +15531,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "1b906d50-1b77-591a-a799-780dea7dd625",
-            "Position": "3360,8580",
+            "Position": "3360,8800",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15139,7 +15539,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "ad8983a6-54a6-5242-80a0-c23702b864b7",
-            "Position": "3640,8580",
+            "Position": "3640,8800",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "1b906d50-1b77-591a-a799-780dea7dd625",
@@ -15156,7 +15556,7 @@
           {
             "_class": "AndNode",
             "Identifier": "cb9246a4-7999-5b68-bd43-937fcf670530",
-            "Position": "3920,8580",
+            "Position": "3920,8800",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15176,7 +15576,7 @@
           {
             "_class": "AndNode",
             "Identifier": "15a23e92-b778-5d53-9aca-f9161a602f18",
-            "Position": "4200,8580",
+            "Position": "4200,8800",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15226,13 +15626,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "aca213c8-f5e5-5dab-9033-d64b9d3160e6",
-            "Position": "2650,8580",
+            "Position": "2650,8800",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "8e48f4fa-fd78-5293-93cb-4bd78bdf1161",
-            "Position": "0,8800",
+            "Position": "0,9020",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -15240,7 +15640,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "a03efd4c-9f8b-5c83-b4ab-6bd3aceca4f0",
-            "Position": "280,8800",
+            "Position": "280,9020",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "8e48f4fa-fd78-5293-93cb-4bd78bdf1161",
@@ -15254,7 +15654,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "dba23359-bdf5-5096-9634-997e387cd53f",
-            "Position": "560,8800",
+            "Position": "560,9020",
             "HandleOffsets": {},
             "ParameterIdentifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
             "ParameterName": "b_spray"
@@ -15262,7 +15662,7 @@
           {
             "_class": "NotNode",
             "Identifier": "8d708c0f-85ba-5d8e-a506-c8d962f41c1e",
-            "Position": "840,8800",
+            "Position": "840,9020",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "dba23359-bdf5-5096-9634-997e387cd53f",
@@ -15272,7 +15672,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "ca7cb638-2d9e-5740-8fa2-a4905ca69b58",
-            "Position": "1120,8800",
+            "Position": "1120,9020",
             "HandleOffsets": {},
             "ParameterIdentifier": "5f4ad9ab-7746-53ac-8dcd-27bc4b87204f",
             "ParameterName": "b_bandage"
@@ -15280,7 +15680,7 @@
           {
             "_class": "NotNode",
             "Identifier": "8c9ad29d-5957-59ca-a5b2-0d7604a3b08a",
-            "Position": "1400,8800",
+            "Position": "1400,9020",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "ca7cb638-2d9e-5740-8fa2-a4905ca69b58",
@@ -15290,7 +15690,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "19181dde-2206-55dc-bebd-5ca7eb094ab0",
-            "Position": "1680,8800",
+            "Position": "1680,9020",
             "HandleOffsets": {},
             "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
             "ParameterName": "b_injector"
@@ -15298,7 +15698,7 @@
           {
             "_class": "NotNode",
             "Identifier": "4159eaf5-4eb1-50c4-ac2c-884d1b9d0cd5",
-            "Position": "1960,8800",
+            "Position": "1960,9020",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "19181dde-2206-55dc-bebd-5ca7eb094ab0",
@@ -15308,7 +15708,7 @@
           {
             "_class": "AndNode",
             "Identifier": "36661e5e-7883-5a03-8f33-10dc94e57c73",
-            "Position": "2240,8800",
+            "Position": "2240,9020",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15340,7 +15740,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "ae525aba-4baf-5d8d-8ba5-e73175a5ab81",
-            "Position": "2520,8800",
+            "Position": "2520,9020",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15348,7 +15748,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "5421cdff-c08b-5152-8b0e-2a0a70434080",
-            "Position": "2800,8800",
+            "Position": "2800,9020",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "ae525aba-4baf-5d8d-8ba5-e73175a5ab81",
@@ -15365,7 +15765,7 @@
           {
             "_class": "NotNode",
             "Identifier": "5d42389e-eb5e-5945-ae75-17a88725796f",
-            "Position": "3080,8800",
+            "Position": "3080,9020",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "5421cdff-c08b-5152-8b0e-2a0a70434080",
@@ -15375,7 +15775,7 @@
           {
             "_class": "AndNode",
             "Identifier": "6746b1f5-2f41-5625-9938-ac0a8bc60b0d",
-            "Position": "3360,8800",
+            "Position": "3360,9020",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15425,13 +15825,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "b2e7145f-e314-5d5f-b40f-60c498a89c5c",
-            "Position": "2650,8800",
+            "Position": "2650,9020",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "08a98d36-cb76-5663-93e1-5d6e0bb5a1d3",
-            "Position": "0,9020",
+            "Position": "0,9240",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -15439,7 +15839,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "bd74f7f5-7ee8-5a20-9a0d-2bdc27194b26",
-            "Position": "280,9020",
+            "Position": "280,9240",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "08a98d36-cb76-5663-93e1-5d6e0bb5a1d3",
@@ -15453,7 +15853,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "7e707121-eb87-58a3-8ff6-b453c1f6bfba",
-            "Position": "560,9020",
+            "Position": "560,9240",
             "HandleOffsets": {},
             "ParameterIdentifier": "5f4ad9ab-7746-53ac-8dcd-27bc4b87204f",
             "ParameterName": "b_bandage"
@@ -15461,7 +15861,7 @@
           {
             "_class": "AndNode",
             "Identifier": "3d51f2ad-ce85-55d3-8630-6378fc66c6f3",
-            "Position": "840,9020",
+            "Position": "840,9240",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15481,7 +15881,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "f5553364-aca7-584e-8d32-c4986f731e7a",
-            "Position": "1120,9020",
+            "Position": "1120,9240",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15489,7 +15889,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "102ee1d5-51aa-5a6b-806f-0ab1c3488175",
-            "Position": "1400,9020",
+            "Position": "1400,9240",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "f5553364-aca7-584e-8d32-c4986f731e7a",
@@ -15506,7 +15906,7 @@
           {
             "_class": "AndNode",
             "Identifier": "11c13394-ccae-5c5b-b162-3c0395f20a3e",
-            "Position": "1680,9020",
+            "Position": "1680,9240",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15556,13 +15956,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "46f6ddfd-68c6-5fff-9e3d-966c7474e322",
-            "Position": "2650,9020",
+            "Position": "2650,9240",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "f3627613-e300-5445-83e6-91dd48bea603",
-            "Position": "0,9240",
+            "Position": "0,9460",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -15570,7 +15970,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "27d0268a-fce5-5830-bc54-2d236f584a21",
-            "Position": "280,9240",
+            "Position": "280,9460",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "f3627613-e300-5445-83e6-91dd48bea603",
@@ -15584,7 +15984,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "83f77633-20b7-5dbb-9982-48f32ea8881a",
-            "Position": "560,9240",
+            "Position": "560,9460",
             "HandleOffsets": {},
             "ParameterIdentifier": "5f4ad9ab-7746-53ac-8dcd-27bc4b87204f",
             "ParameterName": "b_bandage"
@@ -15592,7 +15992,7 @@
           {
             "_class": "AndNode",
             "Identifier": "1736dea9-8b62-5ab5-80a9-b9b9ab4987c5",
-            "Position": "840,9240",
+            "Position": "840,9460",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15612,7 +16012,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "f998b5fd-3111-54f6-bce9-014b807317a2",
-            "Position": "1120,9240",
+            "Position": "1120,9460",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15620,7 +16020,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "e2f36042-e038-565c-9c0e-0370b9b56a40",
-            "Position": "1400,9240",
+            "Position": "1400,9460",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "f998b5fd-3111-54f6-bce9-014b807317a2",
@@ -15637,7 +16037,7 @@
           {
             "_class": "NotNode",
             "Identifier": "816695ec-ecb8-51ec-a5cd-dcba48105f8c",
-            "Position": "1680,9240",
+            "Position": "1680,9460",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "e2f36042-e038-565c-9c0e-0370b9b56a40",
@@ -15647,7 +16047,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "5f08fb93-0a6a-5d72-be53-3aed22fb7958",
-            "Position": "1960,9240",
+            "Position": "1960,9460",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15655,7 +16055,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "724d692d-bdf2-5642-a342-be6cde504058",
-            "Position": "2240,9240",
+            "Position": "2240,9460",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "5f08fb93-0a6a-5d72-be53-3aed22fb7958",
@@ -15672,7 +16072,7 @@
           {
             "_class": "AndNode",
             "Identifier": "62871a67-5a04-586b-bc8e-da5e4d87a12d",
-            "Position": "2520,9240",
+            "Position": "2520,9460",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15692,7 +16092,7 @@
           {
             "_class": "AndNode",
             "Identifier": "8f4d1f69-b608-5d4c-93d4-43ccebd4b597",
-            "Position": "2800,9240",
+            "Position": "2800,9460",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15742,13 +16142,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "d584ad1f-7fed-5ab2-8584-1937e43ff64c",
-            "Position": "2650,9240",
+            "Position": "2650,9460",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "ea94e671-dac0-59e7-9dd4-7f7c62f57f13",
-            "Position": "0,9460",
+            "Position": "0,9680",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -15756,7 +16156,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "37df0e0c-addb-543a-852d-eefa6155f6d2",
-            "Position": "280,9460",
+            "Position": "280,9680",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "ea94e671-dac0-59e7-9dd4-7f7c62f57f13",
@@ -15770,7 +16170,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "1aa40086-933c-5fcc-9be3-a755ad20d6d2",
-            "Position": "560,9460",
+            "Position": "560,9680",
             "HandleOffsets": {},
             "ParameterIdentifier": "5f4ad9ab-7746-53ac-8dcd-27bc4b87204f",
             "ParameterName": "b_bandage"
@@ -15778,7 +16178,7 @@
           {
             "_class": "AndNode",
             "Identifier": "fdc3e9f1-7e00-51b0-b71e-256c3f946d70",
-            "Position": "840,9460",
+            "Position": "840,9680",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15798,7 +16198,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "8d9e770d-dd12-5895-be4e-08aeb60dd4d7",
-            "Position": "1120,9460",
+            "Position": "1120,9680",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15806,7 +16206,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "a015fa9f-a345-5b98-beff-f9155762fe02",
-            "Position": "1400,9460",
+            "Position": "1400,9680",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "8d9e770d-dd12-5895-be4e-08aeb60dd4d7",
@@ -15823,7 +16223,7 @@
           {
             "_class": "NotNode",
             "Identifier": "6c63fdba-e2b6-53da-b294-ee9f311a7bed",
-            "Position": "1680,9460",
+            "Position": "1680,9680",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "a015fa9f-a345-5b98-beff-f9155762fe02",
@@ -15833,7 +16233,7 @@
           {
             "_class": "AndNode",
             "Identifier": "968f8db3-7b91-5010-9ab7-aa85bb102249",
-            "Position": "1960,9460",
+            "Position": "1960,9680",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15883,13 +16283,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "a9584336-4104-5520-9950-79c7919a1a65",
-            "Position": "2650,9460",
+            "Position": "2650,9680",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "2dd638f0-5d63-5963-adfd-72f2c2afdb56",
-            "Position": "0,9680",
+            "Position": "0,9900",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -15897,7 +16297,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "d844c2b6-7fac-5cad-9ea2-96415c8a99e2",
-            "Position": "280,9680",
+            "Position": "280,9900",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "2dd638f0-5d63-5963-adfd-72f2c2afdb56",
@@ -15911,7 +16311,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "ad97dba8-4a1d-5a3a-976d-b5e9a0e5a057",
-            "Position": "560,9680",
+            "Position": "560,9900",
             "HandleOffsets": {},
             "ParameterIdentifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
             "ParameterName": "b_spray"
@@ -15919,7 +16319,7 @@
           {
             "_class": "AndNode",
             "Identifier": "019a716b-9977-5514-bcb6-d44b2f54afa7",
-            "Position": "840,9680",
+            "Position": "840,9900",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -15939,7 +16339,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "541ae924-b0d9-52b0-8f05-b77aef86fba1",
-            "Position": "1120,9680",
+            "Position": "1120,9900",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -15947,7 +16347,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "506ea9cb-cfaf-5484-b6cf-265d35526534",
-            "Position": "1400,9680",
+            "Position": "1400,9900",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "541ae924-b0d9-52b0-8f05-b77aef86fba1",
@@ -15964,7 +16364,7 @@
           {
             "_class": "AndNode",
             "Identifier": "dfc20e18-012c-5c1a-8758-2e2ec773b7af",
-            "Position": "1680,9680",
+            "Position": "1680,9900",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16014,13 +16414,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "27c635ac-0230-5725-98f5-004265aec39a",
-            "Position": "2650,9680",
+            "Position": "2650,9900",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "ea8f58e8-4947-5bd4-a12a-fdc379a43085",
-            "Position": "0,9900",
+            "Position": "0,10120",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -16028,7 +16428,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "cb92b1e0-9798-5bea-8f10-35c412318241",
-            "Position": "280,9900",
+            "Position": "280,10120",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "ea8f58e8-4947-5bd4-a12a-fdc379a43085",
@@ -16042,7 +16442,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "7df0f75a-05d6-512c-baf9-18241a40b8c5",
-            "Position": "560,9900",
+            "Position": "560,10120",
             "HandleOffsets": {},
             "ParameterIdentifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
             "ParameterName": "b_spray"
@@ -16050,7 +16450,7 @@
           {
             "_class": "AndNode",
             "Identifier": "d39febf0-1c20-57fe-b8af-02a35bd8b700",
-            "Position": "840,9900",
+            "Position": "840,10120",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16070,7 +16470,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "85f4249b-4836-51ae-abd7-e28d5345a8f3",
-            "Position": "1120,9900",
+            "Position": "1120,10120",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16078,7 +16478,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "438f4160-d77d-5f5e-9c22-b305cbf8fd47",
-            "Position": "1400,9900",
+            "Position": "1400,10120",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "85f4249b-4836-51ae-abd7-e28d5345a8f3",
@@ -16095,7 +16495,7 @@
           {
             "_class": "NotNode",
             "Identifier": "e5e4fcf0-8bb4-55c2-ab75-f67ab24cdbd8",
-            "Position": "1680,9900",
+            "Position": "1680,10120",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "438f4160-d77d-5f5e-9c22-b305cbf8fd47",
@@ -16105,7 +16505,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "d6f0b3e6-df32-56ac-b2fb-55ebfeadc3ea",
-            "Position": "1960,9900",
+            "Position": "1960,10120",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16113,7 +16513,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "cf4a96ac-c3d9-589d-bc34-82823f7c548f",
-            "Position": "2240,9900",
+            "Position": "2240,10120",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "d6f0b3e6-df32-56ac-b2fb-55ebfeadc3ea",
@@ -16130,7 +16530,7 @@
           {
             "_class": "AndNode",
             "Identifier": "94dd465e-b813-5bcc-8f31-907551a23532",
-            "Position": "2520,9900",
+            "Position": "2520,10120",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16150,7 +16550,7 @@
           {
             "_class": "AndNode",
             "Identifier": "362c37f4-528d-5310-bcde-e22a5ead653e",
-            "Position": "2800,9900",
+            "Position": "2800,10120",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16200,13 +16600,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "545be412-39d0-535c-b39e-a16719444f85",
-            "Position": "2650,9900",
+            "Position": "2650,10120",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "89a7b7bb-f043-5605-b9aa-500c591be07e",
-            "Position": "0,10120",
+            "Position": "0,10340",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -16214,7 +16614,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "4843067e-3fd9-548c-a362-375d156650ba",
-            "Position": "280,10120",
+            "Position": "280,10340",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "89a7b7bb-f043-5605-b9aa-500c591be07e",
@@ -16228,7 +16628,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "0eaf720f-1e51-5675-bd88-45f873201f89",
-            "Position": "560,10120",
+            "Position": "560,10340",
             "HandleOffsets": {},
             "ParameterIdentifier": "e6b2d128-0e93-58db-9b32-5d56d9fb28d4",
             "ParameterName": "b_spray"
@@ -16236,7 +16636,7 @@
           {
             "_class": "AndNode",
             "Identifier": "5fff3806-96b4-562b-a223-4ab0d101d4a3",
-            "Position": "840,10120",
+            "Position": "840,10340",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16256,7 +16656,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "78cf028c-51a2-515b-aba6-d656b7e419b0",
-            "Position": "1120,10120",
+            "Position": "1120,10340",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16264,7 +16664,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "ee125877-1f2a-5bb0-a6c7-f77ae08323e0",
-            "Position": "1400,10120",
+            "Position": "1400,10340",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "78cf028c-51a2-515b-aba6-d656b7e419b0",
@@ -16281,7 +16681,7 @@
           {
             "_class": "NotNode",
             "Identifier": "6d44a5f4-072a-5c20-bb2f-e44d2b39a34a",
-            "Position": "1680,10120",
+            "Position": "1680,10340",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "ee125877-1f2a-5bb0-a6c7-f77ae08323e0",
@@ -16291,7 +16691,7 @@
           {
             "_class": "AndNode",
             "Identifier": "999a75a9-e052-5369-b042-8cae9a3b813d",
-            "Position": "1960,10120",
+            "Position": "1960,10340",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16341,13 +16741,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "a5cebc1e-455a-5856-9953-1ac4894232b1",
-            "Position": "2650,10120",
+            "Position": "2650,10340",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "5b2fc7ce-349f-5579-86f3-bc447f5a1172",
-            "Position": "0,10340",
+            "Position": "0,10560",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -16355,7 +16755,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "741453c9-c21d-55a1-9a4a-acf496d3b167",
-            "Position": "280,10340",
+            "Position": "280,10560",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "5b2fc7ce-349f-5579-86f3-bc447f5a1172",
@@ -16369,7 +16769,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "b398630f-bd12-575c-b4b9-daa72c64d84c",
-            "Position": "560,10340",
+            "Position": "560,10560",
             "HandleOffsets": {},
             "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
             "ParameterName": "b_injector"
@@ -16377,7 +16777,7 @@
           {
             "_class": "AndNode",
             "Identifier": "1c55d4d8-2080-5a0c-bdd6-5413fd12e8a4",
-            "Position": "840,10340",
+            "Position": "840,10560",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16397,7 +16797,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "e0a825f6-3df0-51af-b5c7-ccca8ca7e373",
-            "Position": "1120,10340",
+            "Position": "1120,10560",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16405,7 +16805,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "ae98459e-934b-5b8c-81b5-a9fa198ad2c7",
-            "Position": "1400,10340",
+            "Position": "1400,10560",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "e0a825f6-3df0-51af-b5c7-ccca8ca7e373",
@@ -16422,7 +16822,7 @@
           {
             "_class": "AndNode",
             "Identifier": "88a28854-1d80-5ffc-a51b-85ce1e0d7222",
-            "Position": "1680,10340",
+            "Position": "1680,10560",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16472,13 +16872,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "80fd6ea5-7696-5cde-be0b-6d5b9a4da129",
-            "Position": "2650,10340",
+            "Position": "2650,10560",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "cf2af177-b756-50af-816a-7a804d209080",
-            "Position": "0,10560",
+            "Position": "0,10780",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -16486,7 +16886,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "1c3ea3c6-5812-550c-add5-a3fe5c43c69c",
-            "Position": "280,10560",
+            "Position": "280,10780",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "cf2af177-b756-50af-816a-7a804d209080",
@@ -16500,7 +16900,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "5bb2c751-375e-56cc-abe1-8c9e43f0d748",
-            "Position": "560,10560",
+            "Position": "560,10780",
             "HandleOffsets": {},
             "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
             "ParameterName": "b_injector"
@@ -16508,7 +16908,7 @@
           {
             "_class": "AndNode",
             "Identifier": "26655bfb-0a39-5d66-bd33-0bf7aebd51d4",
-            "Position": "840,10560",
+            "Position": "840,10780",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16528,7 +16928,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "a08e5716-c00a-572a-8e65-d04ae93e3cdb",
-            "Position": "1120,10560",
+            "Position": "1120,10780",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16536,7 +16936,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "7e889e1e-cf73-5445-89a1-03920766e827",
-            "Position": "1400,10560",
+            "Position": "1400,10780",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "a08e5716-c00a-572a-8e65-d04ae93e3cdb",
@@ -16553,7 +16953,7 @@
           {
             "_class": "NotNode",
             "Identifier": "f34b570c-3e74-5200-a3dd-997968b328d3",
-            "Position": "1680,10560",
+            "Position": "1680,10780",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "7e889e1e-cf73-5445-89a1-03920766e827",
@@ -16563,7 +16963,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "916bc262-6916-5410-aa36-1a2d31f3d6fd",
-            "Position": "1960,10560",
+            "Position": "1960,10780",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16571,7 +16971,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "76fbe5bc-267b-58b7-b86d-53fecb01fee0",
-            "Position": "2240,10560",
+            "Position": "2240,10780",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "916bc262-6916-5410-aa36-1a2d31f3d6fd",
@@ -16588,7 +16988,7 @@
           {
             "_class": "AndNode",
             "Identifier": "71be8b3c-d4d4-55c2-8777-35cd5f46b536",
-            "Position": "2520,10560",
+            "Position": "2520,10780",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16608,7 +17008,7 @@
           {
             "_class": "AndNode",
             "Identifier": "6894539d-a4e9-56bf-be5a-9e1b85f95df5",
-            "Position": "2800,10560",
+            "Position": "2800,10780",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16658,13 +17058,13 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "47a2152b-b020-5a26-86d6-4b511ec16223",
-            "Position": "2650,10560",
+            "Position": "2650,10780",
             "HandleOffsets": {}
           },
           {
             "_class": "IDParameterNode",
             "Identifier": "3bba9166-ad5b-57fb-9d7f-82ab81a35b8c",
-            "Position": "0,10780",
+            "Position": "0,11000",
             "HandleOffsets": {},
             "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
             "ParameterName": "holdtype"
@@ -16672,7 +17072,7 @@
           {
             "_class": "IDComparisonNode",
             "Identifier": "d2db175b-2150-577d-a985-822db7aa38c6",
-            "Position": "280,10780",
+            "Position": "280,11000",
             "HandleOffsets": {},
             "Id": {
               "Identifier": "3bba9166-ad5b-57fb-9d7f-82ab81a35b8c",
@@ -16686,7 +17086,7 @@
           {
             "_class": "BoolParameterNode",
             "Identifier": "4a94bab5-5e88-54d9-a4e1-2c404d602dc3",
-            "Position": "560,10780",
+            "Position": "560,11000",
             "HandleOffsets": {},
             "ParameterIdentifier": "7a7e6403-ba47-5b43-932f-1199ef52f378",
             "ParameterName": "b_injector"
@@ -16694,7 +17094,7 @@
           {
             "_class": "AndNode",
             "Identifier": "177e1426-68be-5273-af09-600dbddb33b7",
-            "Position": "840,10780",
+            "Position": "840,11000",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16714,7 +17114,7 @@
           {
             "_class": "FloatParameterNode",
             "Identifier": "e3cd9ec5-ceb9-524e-8c82-9a2e82441c09",
-            "Position": "1120,10780",
+            "Position": "1120,11000",
             "HandleOffsets": {},
             "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
             "ParameterName": "move_groundspeed"
@@ -16722,7 +17122,7 @@
           {
             "_class": "FloatComparisonNode",
             "Identifier": "7dacf965-965b-5414-b405-5889281a34d1",
-            "Position": "1400,10780",
+            "Position": "1400,11000",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "e3cd9ec5-ceb9-524e-8c82-9a2e82441c09",
@@ -16739,7 +17139,7 @@
           {
             "_class": "NotNode",
             "Identifier": "7a8b7673-38dc-52a9-865d-5687e79eb10d",
-            "Position": "1680,10780",
+            "Position": "1680,11000",
             "HandleOffsets": {},
             "Value": {
               "Identifier": "7dacf965-965b-5414-b405-5889281a34d1",
@@ -16749,7 +17149,7 @@
           {
             "_class": "AndNode",
             "Identifier": "f2eee147-f614-5c11-a6b2-bc36c9578f60",
-            "Position": "1960,10780",
+            "Position": "1960,11000",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -16799,7 +17199,7 @@
             "CanBeForced": false,
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "a9b2e774-a712-5392-aed9-1852b1b0c235",
-            "Position": "2650,10780",
+            "Position": "2650,11000",
             "HandleOffsets": {}
           }
         ],
@@ -16843,6 +17243,7 @@
               "heavy_hip_idle_upper",
               "heavy_hip_walk",
               "heavy_hip_run",
+              "heavy_hip_crouch_walk",
               "heavy_hip_aim",
               "heavy_hip_aim_upper",
               "launcher_idle",
@@ -16866,6 +17267,10 @@
               "injector_run"
             ],
             "Conditions": [
+              {
+                "Identifier": null,
+                "Output": null
+              },
               {
                 "Identifier": null,
                 "Output": null
@@ -19049,6 +19454,100 @@
                 },
                 "BoneMask": {
                   "Identifier": "62cef528-3b0c-5b02-ae50-21949a47c302",
+                  "Output": "Mask"
+                }
+              }
+            ],
+            "Kind": "LayerData"
+          }
+        },
+        {
+          "Name": "heavy_hip_safe_crouch_walk",
+          "Type": "BlendTree",
+          "IsExitState": false,
+          "Events": [
+            {
+              "Id": "hold_heavy_hip_safe_crouch_walk",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            }
+          ],
+          "TimedEvents": [],
+          "UseActualElapsedTimeInStateForTimedEvents": true,
+          "TransitionOrder": [],
+          "Position": "840,1200",
+          "Graph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "AnimationClipNode",
+                "Identifier": "63198923-cef7-52fa-be24-835896d2c388",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "Loop": true,
+                "SampleRootMotion": false,
+                "GraphEvents": [],
+                "PlayInReverse": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "ResetTime": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "DefaultVariationData": {
+                  "AnimationName": {
+                    "Id": "9d9cee39-e317-5f28-a9e8-c1b5a9e33d27",
+                    "Path": "models/animations/clone_combat/heavy_hip_safe_crouch_walk.anim"
+                  },
+                  "SpeedMultiplier": 1,
+                  "StartSyncEventOffset": 0
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "PoseResultNode",
+                "Identifier": "5e61536f-2ca9-5f22-a196-68cb86133d08",
+                "Position": "400,0",
+                "HandleOffsets": {},
+                "Pose": {
+                  "Identifier": "63198923-cef7-52fa-be24-835896d2c388",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          "LayerGraph": {
+            "Version": 1,
+            "nodes": [
+              {
+                "_class": "BoneMaskNode",
+                "Identifier": "08afce8b-34bb-50a5-af11-a857706f3428",
+                "Position": "0,0",
+                "HandleOffsets": {},
+                "BoneName": "upper_body",
+                "DefaultWeight": 1,
+                "DefaultVariationData": {
+                  "MaskOverride": ""
+                },
+                "Overrides": []
+              },
+              {
+                "_class": "StateLayerDataNode",
+                "Identifier": "44312faa-577a-5256-bdf3-272b51ba0f5b",
+                "Position": "320,0",
+                "HandleOffsets": {},
+                "LayerWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "RootMotionWeight": {
+                  "Identifier": null,
+                  "Output": null
+                },
+                "BoneMask": {
+                  "Identifier": "08afce8b-34bb-50a5-af11-a857706f3428",
                   "Output": "Mask"
                 }
               }
@@ -23925,9 +24424,34 @@
             ]
           },
           {
-            "_class": "AndNode",
+            "_class": "FloatParameterNode",
             "Identifier": "a641de3f-2252-5c99-8c0d-dd1435d65238",
             "Position": "3360,4400",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
+            "ParameterName": "duck"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "62b04f20-a248-531f-88b1-0967b34551ac",
+            "Position": "3640,4400",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "a641de3f-2252-5c99-8c0d-dd1435d65238",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 0.25,
+            "Epsilon": 0
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "e7dfd67e-4b33-5b30-92d2-6181007093f1",
+            "Position": "3920,4400",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -23947,6 +24471,12 @@
                   "Identifier": "1aa5402b-a08c-5ee2-80a3-f10db551fcc8",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "62b04f20-a248-531f-88b1-0967b34551ac",
+                  "Output": "Result"
+                }
               }
             ]
           },
@@ -23954,7 +24484,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "heavy_hip_safe_walk",
             "Condition": {
-              "Identifier": "a641de3f-2252-5c99-8c0d-dd1435d65238",
+              "Identifier": "e7dfd67e-4b33-5b30-92d2-6181007093f1",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -24090,9 +24620,34 @@
             }
           },
           {
-            "_class": "AndNode",
+            "_class": "FloatParameterNode",
             "Identifier": "308bb156-4de9-5bf4-9037-01df77cd9b8b",
             "Position": "2520,4620",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
+            "ParameterName": "duck"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "b8594c2d-5438-5b3b-96be-c56b58ef3806",
+            "Position": "2800,4620",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "308bb156-4de9-5bf4-9037-01df77cd9b8b",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 0.25,
+            "Epsilon": 0
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "999192ae-9908-5b2e-8239-cfdc5eb158e7",
+            "Position": "3080,4620",
             "HandleOffsets": {},
             "Conditions": [
               {
@@ -24112,6 +24667,12 @@
                   "Identifier": "099f38b6-b2d3-540f-948d-e639b3be75c4",
                   "Output": "Result"
                 }
+              },
+              {
+                "Input": {
+                  "Identifier": "b8594c2d-5438-5b3b-96be-c56b58ef3806",
+                  "Output": "Result"
+                }
               }
             ]
           },
@@ -24119,7 +24680,7 @@
             "_class": "GlobalTransitionNode",
             "StateName": "heavy_hip_safe_run",
             "Condition": {
-              "Identifier": "308bb156-4de9-5bf4-9037-01df77cd9b8b",
+              "Identifier": "999192ae-9908-5b2e-8239-cfdc5eb158e7",
               "Output": "Result"
             },
             "DurationOverride": {
@@ -24149,6 +24710,226 @@
             "BoneMaskBlendInTimePercentage": 0.33,
             "Identifier": "ea3950e9-bd8a-5035-9a34-1b115aa1ba6e",
             "Position": "2650,4620",
+            "HandleOffsets": {}
+          },
+          {
+            "_class": "IDParameterNode",
+            "Identifier": "86adf6f0-fd74-57c1-b8d2-4cdddadf3204",
+            "Position": "0,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "ea74f972-e578-4577-81e5-bd2d25843999",
+            "ParameterName": "holdtype"
+          },
+          {
+            "_class": "IDComparisonNode",
+            "Identifier": "2a9043d4-5040-5c54-9f6c-376ca72441c2",
+            "Position": "280,4840",
+            "HandleOffsets": {},
+            "Id": {
+              "Identifier": "86adf6f0-fd74-57c1-b8d2-4cdddadf3204",
+              "Output": "Value"
+            },
+            "Comparison": "Matches",
+            "Ids": [
+              "heavy_hip"
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "e78f4109-a2b8-5b1c-96b9-7074959be504",
+            "Position": "560,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "adb119db-fbc4-5b77-b135-40edec4997ad",
+            "ParameterName": "b_aim"
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "56728ef7-0064-50c2-b7d3-05d84839db76",
+            "Position": "840,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "e78f4109-a2b8-5b1c-96b9-7074959be504",
+              "Output": "Value"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "b51d8073-1805-521f-923c-0bc2dea48084",
+            "Position": "1120,4840",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "2a9043d4-5040-5c54-9f6c-376ca72441c2",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "56728ef7-0064-50c2-b7d3-05d84839db76",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "BoolParameterNode",
+            "Identifier": "91c530b6-3b38-5307-bb8d-f34209b98228",
+            "Position": "1400,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "4b38b71a-e9ef-501f-a6b8-fa05b0339482",
+            "ParameterName": "b_safe"
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "53317b66-4889-5c85-b109-6bcd826a383f",
+            "Position": "1680,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d4249096-a332-5ce5-858f-cfd7d1e23929",
+            "ParameterName": "move_groundspeed"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "4d055b21-3251-50b2-9c18-839c2fe97090",
+            "Position": "1960,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "53317b66-4889-5c85-b109-6bcd826a383f",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 12,
+            "Epsilon": 0
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "5d34b8ae-a27b-59d0-815e-1a8378fa567f",
+            "Position": "2240,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "4d055b21-3251-50b2-9c18-839c2fe97090",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "FloatParameterNode",
+            "Identifier": "0a5c6d08-bca0-5f18-85f8-080b879edad3",
+            "Position": "2520,4840",
+            "HandleOffsets": {},
+            "ParameterIdentifier": "d15e8b5b-1e58-4756-8842-caa396235a10",
+            "ParameterName": "duck"
+          },
+          {
+            "_class": "FloatComparisonNode",
+            "Identifier": "41cc9e1e-a237-542c-8862-c56a6856a24f",
+            "Position": "2800,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "0a5c6d08-bca0-5f18-85f8-080b879edad3",
+              "Output": "Value"
+            },
+            "Comparand": {
+              "Identifier": null,
+              "Output": null
+            },
+            "Comparison": "LessThan",
+            "ComparisonValue": 0.25,
+            "Epsilon": 0
+          },
+          {
+            "_class": "NotNode",
+            "Identifier": "c0db9395-7bca-596c-b344-9ee064c8b2f8",
+            "Position": "3080,4840",
+            "HandleOffsets": {},
+            "Value": {
+              "Identifier": "41cc9e1e-a237-542c-8862-c56a6856a24f",
+              "Output": "Result"
+            }
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "44492c47-3459-543f-b4b2-027b7ce7b91e",
+            "Position": "3360,4840",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "5d34b8ae-a27b-59d0-815e-1a8378fa567f",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "c0db9395-7bca-596c-b344-9ee064c8b2f8",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "AndNode",
+            "Identifier": "da4a7b8c-a199-51b3-914f-ef060cae984d",
+            "Position": "3640,4840",
+            "HandleOffsets": {},
+            "Conditions": [
+              {
+                "Input": {
+                  "Identifier": "b51d8073-1805-521f-923c-0bc2dea48084",
+                  "Output": "Result"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "91c530b6-3b38-5307-bb8d-f34209b98228",
+                  "Output": "Value"
+                }
+              },
+              {
+                "Input": {
+                  "Identifier": "44492c47-3459-543f-b4b2-027b7ce7b91e",
+                  "Output": "Result"
+                }
+              }
+            ]
+          },
+          {
+            "_class": "GlobalTransitionNode",
+            "StateName": "heavy_hip_safe_crouch_walk",
+            "Condition": {
+              "Identifier": "da4a7b8c-a199-51b3-914f-ef060cae984d",
+              "Output": "Result"
+            },
+            "DurationOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TimeOffsetOverride": {
+              "Identifier": null,
+              "Output": null
+            },
+            "StartBoneMask": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TargetSyncID": {
+              "Identifier": null,
+              "Output": null
+            },
+            "TransitionName": "Transition",
+            "Duration": 0.16,
+            "TimeMatch": "None",
+            "TimeOffset": 0,
+            "BlendWeightEasing": "InOutCubic",
+            "RootMotionBlend": "Blend",
+            "ClampDurationToSource": false,
+            "CanBeForced": false,
+            "BoneMaskBlendInTimePercentage": 0.33,
+            "Identifier": "bc80df68-11e9-5ef1-87b5-10928a6cf578",
+            "Position": "2650,4840",
             "HandleOffsets": {}
           }
         ],
@@ -24184,9 +24965,14 @@
               "heavy_hip_safe",
               "heavy_hip_safe_upper",
               "heavy_hip_safe_walk",
-              "heavy_hip_safe_run"
+              "heavy_hip_safe_run",
+              "heavy_hip_safe_crouch_walk"
             ],
             "Conditions": [
+              {
+                "Identifier": null,
+                "Output": null
+              },
               {
                 "Identifier": null,
                 "Output": null

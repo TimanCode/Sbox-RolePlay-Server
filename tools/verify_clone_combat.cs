@@ -60,6 +60,7 @@ try
 			_ => ["idle", "aim", "fire", "aim_fire", "reload"]
 		};
 		if ( Blaster( kind ) ) actions = actions.Concat( new[] { "safe", "safe_walk", "safe_run" } )
+			.Concat( kind == "heavy_hip" ? new[] { "crouch_walk", "safe_crouch_walk" } : Array.Empty<string>() )
 			.Concat( actions.Concat( new[] { "safe" } ).Select( a => a + "_upper" ) ).ToArray();
 		foreach ( var action in actions.Concat( new[] { "walk", "run" } ) )
 		{
@@ -104,7 +105,7 @@ try
 					Check( offset.Length < .01f, $"{clip.Name} scale {bone.Name}" );
 				if ( bindLeg )
 					Check( MathF.Abs( (start.Rotation.Inverse * bone.LocalTransform.Rotation).w ) > .99999f, $"{clip.Name} lower mask {bone.Name}" );
-				if ( action is "idle" or "aim" or "safe" or "walk" or "run" or "safe_walk" or "safe_run" or "idle_upper" or "aim_upper" or "safe_upper" )
+				if ( action is "idle" or "aim" or "safe" or "walk" or "run" or "safe_walk" or "safe_run" or "crouch_walk" or "safe_crouch_walk" or "idle_upper" or "aim_upper" or "safe_upper" )
 					Check( MathF.Abs( (start.Rotation.Inverse * end.Rotation).w ) > .9999f, $"{clip.Name} loop {bone.Name}" );
 			}
 			++clips;
