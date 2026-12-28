@@ -511,17 +511,21 @@ CLIP_SPECS = {
     ("heavy_hip", "crouch_walk"): dict(
         base="03_z6_rotary_sentry/P_HM_Sentry_StandIdle_01.json",
         base_frame=0,
-        frames=18,
+        add="03_z6_rotary_sentry/Add_HM_Sentry_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.35,
+        frames=36,
         loop=True,
-        z6_crouch_stride=True,
     ),
     ("heavy_hip", "safe_crouch_walk"): dict(
         base="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
         base_frame=0,
+        add="03_z6_rotary_sentry/Add_HM_Sentry_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.35,
         z6_safe_carry=True,
-        frames=18,
+        frames=36,
         loop=True,
-        z6_crouch_stride=True,
     ),
 }
 
@@ -718,11 +722,6 @@ class Bf2Retargeter:
 
         z6_combat = holdtype == "heavy_hip" and not is_reload and not z6_safe_carry
         z6_crouch_move = holdtype == "heavy_hip" and action in ("crouch_walk", "safe_crouch_walk")
-        cs1 = cc1 = cs2 = cc2 = 0.0
-        if z6_crouch_move and z6_crouch_u is not None:
-            ang1 = 2.0 * np.pi * float(z6_crouch_u)
-            cs1, cc1 = float(np.sin(ang1)), float(np.cos(ang1))
-            cs2, cc2 = float(np.sin(2.0 * ang1)), float(np.cos(2.0 * ang1))
         if z6_safe_carry:
             z6_torso_yaw = -16.0
         elif z6_cool:
@@ -741,7 +740,7 @@ class Bf2Retargeter:
             ("Head", "head", 1.00, 0.00, 0.00, 10.5),
         ]:
             rot = retarget_rot(wn, hn, damp)
-            if z6_torso_yaw or z6_crouch_move or (z6_cool and (lean_f or head_p)):
+            if z6_torso_yaw or (z6_cool and (lean_f or head_p)):
                 if z6_cool:
                     # Spine drops visibly into the plunge, sways with vent shakes, and counter-leans back on lift.
                     spine_pitch = (13.0 * z6_cool_eff + 3.0 * z6_catch - 5.5 * z6_lift_brace) * lean_f
@@ -749,12 +748,6 @@ class Bf2Retargeter:
                     pitch_add = spine_pitch + head_pitch
                     yaw_add = (6.0 * z6_cool_dip - 4.5 * z6_vent) if head_p else z6_torso_yaw * ty_frac
                     roll_add = (3.2 * z6_vent + 2.0 * z6_sway - 2.2 * z6_lift_brace) * lean_f + (2.5 * z6_vent if head_p else 0.0)
-                elif z6_crouch_move:
-                    # Counter Citizen's crouched pelvis pitch (+13.5 deg) & yaw (-21.5 deg) while adding
-                    # active 18-frame crouch-stride twist, roll weight-transfer, and vertical pitch bob.
-                    pitch_add = (-12.0 + 4.5 * cs2) * lean_f + ((5.0 - 2.5 * cs2) if head_p else 0.0)
-                    yaw_add = (-5.5 * cs1 if head_p else ((z6_torso_yaw + 14.0 + 7.5 * cs1) * ty_frac))
-                    roll_add = (5.0 * cc1) * lean_f + (-2.2 * cc1 if head_p else 0.0)
                 else:
                     pitch_add, yaw_add, roll_add = 0.0, z6_torso_yaw * ty_frac, 0.0
                 rot = _rot(pitch_add, yaw_add, roll_add) * rot
@@ -775,10 +768,18 @@ class Bf2Retargeter:
             bob_pos = z6_move_bob[0] if z6_move_bob is not None else np.zeros(3)
             bob_pyr = z6_move_bob[1] if z6_move_bob is not None else (0.0, 0.0, 0.0)
             r_gun_base = _rot(0.0, -z6_torso_yaw, 0.0) * r_sp2_delta
-            bore_R = r_gun_base * _rot(28.0 + bob_pyr[0], 42.0 + bob_pyr[1], -2.0 + bob_pyr[2])
-            hand_R_rot = bore_R * _rot(*WRIST_CALIB[holdtype])
-            hand_L_rot = bore_R * _rot(20.0, -28.0, 178.0)
-            target_R = h_sp2_pos + r_gun_base.apply(V([4.0, -8.8, -13.0]) + bob_pos)
+            if action == "safe_crouch_walk":
+                # Compensate Citizen Crouch_Walk spine_2 (+37 deg forward lean) under weapon_move mask
+                # so the Z-6 rides cleanly above & clear of the raised knees while Citizen drives torso & head.
+                bore_R = r_gun_base * _rot(-18.0, 26.0, -4.0)
+                hand_R_rot = bore_R * _rot(*WRIST_CALIB[holdtype])
+                hand_L_rot = bore_R * _rot(20.0, -28.0, 178.0)
+                target_R = h_sp2_pos + r_gun_base.apply(V([11.0, -7.8, -2.5]))
+            else:
+                bore_R = r_gun_base * _rot(28.0 + bob_pyr[0], 42.0 + bob_pyr[1], -2.0 + bob_pyr[2])
+                hand_R_rot = bore_R * _rot(*WRIST_CALIB[holdtype])
+                hand_L_rot = bore_R * _rot(20.0, -28.0, 178.0)
+                target_R = h_sp2_pos + r_gun_base.apply(V([4.0, -8.8, -13.0]) + bob_pos)
             grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
@@ -796,7 +797,10 @@ class Bf2Retargeter:
                 )
             elif z6_combat:
                 if action == "crouch_walk":
-                    bore_R = bore_R * _rot(-4.0 + 3.8 * cs2, 4.5 * cs1, 4.5 * cc1)
+                    # Under weapon_move mask, Citizen's Crouch_Walk drives pelvis..head naturally (keeping
+                    # the head rock-steady and torso moving in lockstep) with spine_2 pitched ~37 deg forward.
+                    # Pitch bore_R up relative to spine_2 so the Z-6 rides level & cleanly above both knees!
+                    bore_R = bore_R * _rot(-34.0, 2.0, 0.0)
                 else:
                     pitch_bias = (
                         -1.0 if action == "crouch_idle"
@@ -846,11 +850,9 @@ class Bf2Retargeter:
                 # During Run/Crouch-Walk the thighs drive high, so lift & hold hand_R higher and
                 # forward cleanly above the raised knees & thighs.
                 if action == "crouch_walk":
-                    target_R = (
-                        target_R
-                        + V([5.2 + 0.85 * cc2, 0.2 + 1.15 * cs1, 3.0 + 1.15 * cc2])
-                        + r_sp2_delta.apply(V([2.4, 0.0, 0.0]))
-                    )
+                    # Compensate for Citizen Crouch_Walk's +37 deg forward spine_2 pitch under weapon_move mask
+                    # and hold the heavy Z-6 cleanly above & clear of the raised knees on every stride.
+                    target_R = target_R + V([10.5, -1.6, 5.8]) + r_sp2_delta.apply(V([3.2, 0.0, 0.0]))
                 elif action == "crouch_idle":
                     target_R = target_R + V([4.4, 1.4, -0.6]) + r_sp2_delta.apply(V([3.0, 0.0, 0.0]))
                 elif action == "run":
@@ -878,18 +880,14 @@ class Bf2Retargeter:
             clav = bone("clavicle")
             if z6_safe_carry:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
-                c_shrug = (3.0 * cs2 + sign * 2.5 * cs1) if z6_crouch_move else 0.0
-                c_yaw_s = (2.0 * cs1) if z6_crouch_move else 0.0
-                solve(clav, r_sp2_delta * _rot(0.0, -sign * 4.5 + c_yaw_s, -sign * (4.0 + c_shrug)) * self.h_rest_name[clav][1])
+                solve(clav, r_sp2_delta * _rot(0.0, -sign * 4.5, -sign * 4.0) * self.h_rest_name[clav][1])
             elif z6_combat:
                 # Protract clavicles cleanly forward into the Clone chestplate shoulder sockets
                 # (matching none_idle/heavy_rifle) so the shoulder bell sits flush with zero gap.
-                clav_yaw = (-7.5 if action == "run" else (-6.5 - (1.2 * z6_cool_eff if z6_cool else 0.0) + (2.2 * cs1 if z6_crouch_move else 0.0))) if side == "L" else (4.5 + (1.2 * z6_lift_brace if z6_cool else 0.0) + (2.2 * cs1 if z6_crouch_move else 0.0))
+                clav_yaw = (-7.5 if action == "run" else (-6.5 - (1.2 * z6_cool_eff if z6_cool else 0.0))) if side == "L" else (4.5 + (1.2 * z6_lift_brace if z6_cool else 0.0))
                 if z6_cool:
                     shrug = (3.5 * z6_cool_eff + 1.8 * z6_catch - 2.6 * z6_lift_brace + 1.0 * z6_vent) if side == "L" else (2.2 * z6_cool_eff + 1.5 * z6_catch - 2.4 * z6_lift_brace - 0.8 * z6_vent)
                     clav_roll = -sign * (4.0 + shrug)
-                elif z6_crouch_move:
-                    clav_roll = -sign * (4.0 + 3.2 * cs2 + sign * 2.5 * cs1)
                 else:
                     clav_roll = -sign * 4.0
                 solve(clav, r_sp2_delta * _rot(0.0, clav_yaw, clav_roll) * self.h_rest_name[clav][1])
@@ -915,16 +913,12 @@ class Bf2Retargeter:
                 # arm_upper_L (which rolls the Clone shoulder bell backward off the front socket).
                 if z6_cool:
                     w_elbow_vec = r_sp2_delta.apply(V([-0.62 + 0.10 * z6_vent, 0.76 + 0.14 * z6_catch + 0.12 * z6_lift_brace, -0.46 - 0.12 * z6_catch]))
-                elif z6_crouch_move:
-                    w_elbow_vec = r_sp2_delta.apply(V([-0.62 + 0.10 * cs1, 0.76 + 0.14 * cs2, -0.46 - 0.10 * cc2]))
                 else:
                     w_elbow_vec = r_sp2_delta.apply(V([-0.62, 0.72, -0.55]) if action == "run" else V([-0.62, 0.76, -0.46]))
             elif z6_combat and (action in ("run", "crouch_walk", "crouch_idle") or z6_cool) and side == "R":
                 # Keep the right forearm & wrist cleanly outside the right belt pouches during Run/Reload.
                 if z6_cool:
                     w_elbow_vec = r_sp2_delta.apply(V([-0.80, -0.65 - 0.18 * z6_catch - 0.16 * z6_lift_brace, -0.35 + 0.14 * z6_vent]))
-                elif z6_crouch_move:
-                    w_elbow_vec = r_sp2_delta.apply(V([-0.80 + 0.10 * cs1, -0.65 - 0.14 * cs2, -0.35 + 0.12 * cc2]))
                 else:
                     w_elbow_vec = r_sp2_delta.apply(V([-0.80, -0.65, -0.35]))
             else:

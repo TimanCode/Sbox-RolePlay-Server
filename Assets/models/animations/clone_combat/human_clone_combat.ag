@@ -4630,7 +4630,7 @@
                 "Identifier": "60773de2-06a7-562b-8010-8e54af17ed52",
                 "Position": "0,0",
                 "HandleOffsets": {},
-                "BoneName": "upper_body",
+                "BoneName": "weapon_move",
                 "DefaultWeight": 1,
                 "DefaultVariationData": {
                   "MaskOverride": ""
@@ -19526,7 +19526,7 @@
                 "Identifier": "08afce8b-34bb-50a5-af11-a857706f3428",
                 "Position": "0,0",
                 "HandleOffsets": {},
-                "BoneName": "upper_body",
+                "BoneName": "weapon_move",
                 "DefaultWeight": 1,
                 "DefaultVariationData": {
                   "MaskOverride": ""

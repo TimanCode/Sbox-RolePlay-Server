@@ -810,7 +810,7 @@ def build_graph():
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
-                if name.endswith(("_walk", "_run")) and not name.endswith("_crouch_walk"):
+                if name.endswith(("_walk", "_run")):
                     masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
             sm["States"].append(state)
