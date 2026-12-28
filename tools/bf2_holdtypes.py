@@ -741,7 +741,7 @@ class Bf2Retargeter:
                     target_R = target_R + V([4.6, -1.8, -1.6]) + r_sp2_delta.apply(V([2.0, 0.0, 0.0]))
                 else:
                     sc = 0.72 if action == "walk" else (0.85 if action in ("aim", "aim_fire") else 1.0)
-                    target_R = target_R + V([3.6 * sc, 1.8, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
+                    target_R = target_R + V([3.6 * sc, 1.8, -3.8 * sc]) + r_sp2_delta.apply(V([3.2 * sc, 0.0, 0.0]))
                 grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
                 target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             else:
@@ -762,11 +762,12 @@ class Bf2Retargeter:
             clav = bone("clavicle")
             if z6_safe_carry:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
-                solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 4.0) * self.h_rest_name[clav][1])
+                solve(clav, r_sp2_delta * _rot(0.0, -sign * 4.5, -sign * 4.0) * self.h_rest_name[clav][1])
             elif z6_combat:
-                # Keep both clavicles centered cleanly in the armor shoulder sockets (zero dislocation
-                # gap at the front/back of the shoulder bell) instead of over-retracting clavicle_L.
-                solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 2.0) * self.h_rest_name[clav][1])
+                # Protract clavicles cleanly forward into the Clone chestplate shoulder sockets
+                # (matching none_idle/heavy_rifle) so the shoulder bell sits flush with zero gap.
+                clav_yaw = (-7.5 if action == "run" else -6.5) if side == "L" else 4.5
+                solve(clav, r_sp2_delta * _rot(0.0, clav_yaw, -sign * 4.0) * self.h_rest_name[clav][1])
             else:
                 solve(clav, retarget_rot(w_clav, clav, 0.85))
 
@@ -785,9 +786,9 @@ class Bf2Retargeter:
                 # down-outward clear of the chest/ribcage.
                 w_elbow_vec = V([-0.92, -0.22, -0.20]) if side == "R" else V([-0.65, 0.65, -0.35])
             elif z6_combat and side == "L":
-                # Keep the left bicep & elbow strictly outside the pectoral chest edge while keeping
-                # the forearm straight into the Z-6 top handle.
-                w_elbow_vec = r_sp2_delta.apply(V([-0.40, 0.90, -0.55]) if action == "run" else V([-0.35, 1.00, -0.35]))
+                # Keep the left bicep & elbow clear of the pectoral edge without over-twisting
+                # arm_upper_L (which rolls the Clone shoulder bell backward off the front socket).
+                w_elbow_vec = r_sp2_delta.apply(V([-0.62, 0.72, -0.55]) if action == "run" else V([-0.62, 0.76, -0.46]))
             elif z6_combat and action == "run" and side == "R":
                 # Keep the right forearm & wrist cleanly outside the right belt pouches during Run.
                 w_elbow_vec = r_sp2_delta.apply(V([-0.80, -0.65, -0.35]))
