@@ -16,6 +16,7 @@
           { from = "armor_dark.vmat" to = "models/clone_attachments/arc_pauldron/armor_dark.vmat" },
           { from = "armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white.vmat" },
           { from = "metal_gunmetal.vmat" to = "models/clone_attachments/arc_pauldron/metal_gunmetal.vmat" },
+          { from = "arc_underside.vmat" to = "models/clone_attachments/arc_pauldron/arc_underside.vmat" },
             ]
             use_global_default = false
           },
