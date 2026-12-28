@@ -548,12 +548,93 @@ def pose(kind, action, t):
     return out
 
 
+def unarmed_idle_pose(t):
+    """Relaxed military Clone Trooper standing upper body with shoulders seated in armor sockets."""
+    idx = {b[0]: i for i, b in enumerate(BONES)}
+    rest = {}
+    for i, (name, parent, off, q) in enumerate(BONES):
+        p0, r0 = rest[parent] if parent >= 0 else (np.zeros(3), R.identity())
+        rest[i] = (p0 + r0.apply(off), r0 * R.from_quat(q))
+    rest_name = {BONES[i][0]: rest[i] for i in range(len(BONES))}
+
+    out, world = {}, {}
+    def solve(name, orientation=None, local=None):
+        i = idx[name]
+        _, parent, offset, q_bind = BONES[i]
+        p, r = world.get(parent, (np.zeros(3), R.identity()))
+        if orientation is None:
+            orientation = r * (local if local is not None else R.from_quat(q_bind))
+        world[i] = (p + r.apply(offset), orientation)
+        out[name] = (r.inv() * orientation).as_quat()
+        return world[i][0]
+
+    breath = sin(2 * pi * t)
+    sway = sin(2 * pi * t - 0.7)
+    solve("pelvis")
+    for name, pitch, yaw, roll in [
+        ("spine_0", 0.5 + 0.15 * breath, 0.2 * sway, 0.15 * sway),
+        ("spine_1", 0.5 + 0.25 * breath, 0.2 * sway, 0.15 * sway),
+        ("spine_2", 0.4 + 0.40 * breath, 0.2 * sway, 0.10 * sway),
+        ("neck_0", -0.6 - 0.30 * breath, -0.3 * sway, -0.15 * sway),
+        ("head", -0.6 - 0.35 * breath, -0.3 * sway, -0.15 * sway),
+    ]:
+        solve(name, rot(pitch, yaw, roll) * rest_name[name][1])
+
+    sp2_p, sp2_r = world[idx["spine_2"]]
+    r_sp2_delta = sp2_r * rest_name["spine_2"][1].inv()
+    for side, sign in [("R", -1), ("L", 1)]:
+        def bone(base, side=side):
+            return base + "_" + side
+        clav = bone("clavicle")
+        # Keep shoulder bells centered in the Clone chest armor cutouts (zero rear/front gap).
+        solve(clav, r_sp2_delta * rot(0.0, -sign * 4.5, -sign * (2.5 + 0.35 * breath)) * rest_name[clav][1])
+        upper, lower = bone("arm_upper"), bone("arm_lower")
+        sh = solve(upper)
+        u, v = [np.linalg.norm(BONES[idx[k]][2]) for k in (lower, bone("hand"))]
+        target = sp2_p + r_sp2_delta.apply(V([1.2, sign * (9.2 + 0.12 * breath), -14.8 + 0.15 * breath]))
+        d = float(np.clip(np.linalg.norm(target - sh), 6.2, u + v - 0.18))
+        axis = unit(target - sh)
+        pole = unit(V([-0.90, sign * 0.28, -0.35]) - axis * np.dot(V([-0.90, sign * 0.28, -0.35]), axis))
+        along = (u * u - v * v + d * d) / (2 * d)
+        el = sh + axis * along + pole * np.sqrt(max(1e-6, u * u - along * along))
+        arm = frame(el - sh, axis)
+        fore = frame(sh + axis * d - el, sh - el)
+        solve(upper, arm)
+        solve(lower, fore)
+        # Straight natural wrist with palm facing gently inward/slightly back toward the thigh.
+        hand_rot = fore * rot(0.0, 0.0, sign * 12.0)
+        solve(bone("hand"), hand_rot)
+        for segment, relative, factors in [
+            (upper, world[idx[clav]][1].inv() * arm, (-0.36, -0.16)),
+            (lower, fore.inv() * hand_rot, (0.0, 0.54)),
+        ]:
+            x, _, _, qw = relative.as_quat()
+            twist = (np.rad2deg(2 * np.arctan2(x, qw)) + 180) % 360 - 180
+            for j, amount in enumerate(factors):
+                solve(segment + "_twist" + str(j), local=rot(0, 0, twist * amount))
+        for digit, bends, spread, twist in [
+            ("index", (16, 20, 12), -3, 2),
+            ("middle", (19, 24, 15), 1, -2),
+            ("ring", (22, 27, 17), 5, -6),
+            ("pinky", (16, 28, 18), 9, -9),
+            ("thumb", (16, 10, 8), 16, -86),
+        ]:
+            base = "finger_" + digit + "_"
+            if digit != "thumb":
+                solve(bone(base + "meta"))
+            for j, value in enumerate(bends):
+                solve(bone(base + str(j)), local=rot(-sign * value, spread if j == 0 else 0, -sign * twist if j == 0 else 0))
+    return out
+
+
 PROCEDURAL_HOLDS = ("launcher", "throw", "tool")
 ALL_HOLDTYPES = (*BF2_HOLDTYPES, *PROCEDURAL_HOLDS)
 
 
 def clips(bf2_only=False):
     OUT.mkdir(parents=True, exist_ok=True)
+    export("none_idle", [unarmed_idle_pose(i / 90) for i in range(91)])
+    print("none_idle", flush=True)
     if not bf2_only:
         for kind in (*PROCEDURAL_HOLDS, "bandage", "spray", "injector"):
             actions = {"idle": 90, "aim": 90, "fire": 8, "aim_fire": 8, "reload": 45}
@@ -794,9 +875,13 @@ def build_graph():
     layer("air", motion, False, 250)
     none = ("=", "holdtype", "none")
     safe_active = ("&", ("=", "holdtype", *BF2_HOLDTYPES), "b_safe", ("!", "b_aim"))
-    # Keep each state machine well below s&box's 64-state limit by separating safety-on holds.
+    none_idle_active = ("&", none, planted)
+    # Keep each state machine well below s&box's 64-state limit by separating safety-on & unarmed idle holds.
     holds = [("Off", None, ("!", ("&", ("!", none), ("!", safe_active))), 0.16, 0)]
-    safes = [("Off", None, ("!", safe_active), 0.16, 0)]
+    safes = [
+        ("Off", None, ("&", ("!", safe_active), ("!", none_idle_active)), 0.16, 0),
+        ("none_idle", "none_idle", none_idle_active, 0.18, 0),
+    ]
     actions = [("Off", None, none, 0.07, 0)]
     for kind in [*ALL_HOLDTYPES, "bandage", "spray", "injector"]:
         selected = ("=", "holdtype", kind)
