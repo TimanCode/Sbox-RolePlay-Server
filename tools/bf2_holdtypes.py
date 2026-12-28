@@ -55,7 +55,7 @@ WRIST_CALIB = {
 SUPPORT_ORIENT = {
     "rifle": (-6.0, -72.0, 4.0),
     "heavy_rifle": (-6.0, -72.0, 4.0),
-    "heavy_hip": (6.0, -48.0, 176.0),
+    "heavy_hip": (28.0, -40.0, 174.0),
 }
 
 CLIP_SPECS = {
@@ -648,6 +648,7 @@ class Bf2Retargeter:
         aim_offset_L=None,
         z6_safe_carry=False,
         z6_move_bob=None,
+        action="idle",
     ):
         out, world = {}, {}
         idx = self.h_idx
@@ -670,7 +671,15 @@ class Bf2Retargeter:
 
         solve("pelvis")
 
-        z6_torso_yaw = -16.0 if z6_safe_carry else 0.0
+        z6_combat = holdtype == "heavy_hip" and not is_reload and not z6_safe_carry
+        if z6_safe_carry:
+            z6_torso_yaw = -16.0
+        elif z6_combat:
+            # Slightly un-blade the Sentry torso (head stays straight forward) so both arms reach
+            # the heavy Z-6 naturally with a much straighter left elbow (~30-42 deg vs 95 deg).
+            z6_torso_yaw = 14.0 if action in ("aim", "aim_fire") else (10.0 if action in ("walk", "run") else 18.0)
+        else:
+            z6_torso_yaw = 0.0
         for wn, hn, damp, ty_frac in [
             ("Spine", "spine_0", 0.90, 0.30),
             ("Spine1", "spine_1", 0.95, 0.65),
@@ -705,6 +714,9 @@ class Bf2Retargeter:
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
             bore_R = w["Wep_Root"][1] * R_SPACE.inv()
+            if z6_combat:
+                pitch_bias = 5.0 if action in ("aim", "aim_fire") else (6.0 if action in ("walk", "run") else 7.0)
+                bore_R = bore_R * _rot(pitch_bias, 0.0, 0.0)
             wrist_R_calib = _rot(*WRIST_CALIB[holdtype])
             hand_R_rot = bore_R * wrist_R_calib
 
@@ -719,10 +731,11 @@ class Bf2Retargeter:
 
             chest_shift = r_sp2_delta.apply(self.chest_offset)
             target_R = h_sp2_pos + chest_shift + self.arm_scale * (w["RightHand"][0] - w_sp2_pos)
-            if holdtype == "heavy_hip" and not is_reload:
-                # Hold the Z-6 clear in front of the chest armor across Idle/Aim/Walk/Run/Fire so
-                # the left forearm never clips the breastplate and enters grip_L at a natural angle.
-                target_R = target_R + V([4.0, 0.0, -1.0]) + r_sp2_delta.apply(V([2.8, 0.0, 0.0]))
+            if z6_combat:
+                # Lower and clear the heavy Z-6 in front of the torso so the left elbow hangs much
+                # straighter (~30-42 deg bend) with a straight wrist (~15 deg) and zero chest clip.
+                sc = 0.72 if action in ("walk", "run") else (0.85 if action in ("aim", "aim_fire") else 1.0)
+                target_R = target_R + V([3.0 * sc, -1.5, -3.8 * sc]) + r_sp2_delta.apply(V([2.2 * sc, 0.0, 0.0]))
                 grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
                 target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             else:
@@ -744,6 +757,8 @@ class Bf2Retargeter:
             if z6_safe_carry:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
                 solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 4.0) * self.h_rest_name[clav][1])
+            elif z6_combat:
+                solve(clav, _rot(0.0, z6_torso_yaw, 0.0) * retarget_rot(w_clav, clav, 0.85))
             else:
                 solve(clav, retarget_rot(w_clav, clav, 0.85))
 
@@ -761,10 +776,10 @@ class Bf2Retargeter:
                 # Right elbow hangs naturally back-down along right flank; left elbow hangs naturally
                 # down-outward clear of the chest/ribcage.
                 w_elbow_vec = V([-0.92, -0.22, -0.20]) if side == "R" else V([-0.65, 0.65, -0.35])
-            elif holdtype == "heavy_hip" and not is_reload and side == "L":
-                # Keep the left elbow outside the bladed torso so the forearm clears the chest plate
-                # and approaches the Z-6 top handle smoothly without a sharp wrist bend.
-                w_elbow_vec = r_sp2_delta.apply(V([-0.38, 0.85, -0.45]))
+            elif z6_combat and side == "L":
+                # Keep the left elbow relaxed down-back outside the torso so the forearm stays straight
+                # and enters the Z-6 top handle cleanly with minimal elbow/wrist bend.
+                w_elbow_vec = r_sp2_delta.apply(V([-0.55, 0.55, -0.75]))
             else:
                 w_elbow_vec = w[w_fore][0] - w[w_arm][0]
             pole_proj = w_elbow_vec - axis * np.dot(w_elbow_vec, axis)
@@ -1045,6 +1060,7 @@ class Bf2Retargeter:
                     aim_offset_L=aim_L,
                     z6_safe_carry=spec.get("z6_safe_carry", False),
                     z6_move_bob=z6_bob,
+                    action=action,
                 )
             )
 
