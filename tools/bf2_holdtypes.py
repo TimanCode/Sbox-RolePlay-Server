@@ -741,7 +741,7 @@ class Bf2Retargeter:
                     target_R = target_R + V([4.6, -1.8, -1.6]) + r_sp2_delta.apply(V([2.0, 0.0, 0.0]))
                 else:
                     sc = 0.72 if action == "walk" else (0.85 if action in ("aim", "aim_fire") else 1.0)
-                    target_R = target_R + V([3.5 * sc, 1.4, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
+                    target_R = target_R + V([3.6 * sc, 1.8, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
                 grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
                 target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             else:
@@ -764,12 +764,9 @@ class Bf2Retargeter:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
                 solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 4.0) * self.h_rest_name[clav][1])
             elif z6_combat:
-                clav_rot = _rot(0.0, z6_torso_yaw, 0.0) * retarget_rot(w_clav, clav, 0.85)
-                if side == "L":
-                    # Pull left clavicle slightly back/out of the pectoral cutout so the upper bicep
-                    # armor keeps a clean undersuit gap from the chest plate edge.
-                    clav_rot = r_sp2_delta * _rot(0.0, -12.0, -7.0) * r_sp2_delta.inv() * clav_rot
-                solve(clav, clav_rot)
+                # Keep both clavicles centered cleanly in the armor shoulder sockets (zero dislocation
+                # gap at the front/back of the shoulder bell) instead of over-retracting clavicle_L.
+                solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 2.0) * self.h_rest_name[clav][1])
             else:
                 solve(clav, retarget_rot(w_clav, clav, 0.85))
 
