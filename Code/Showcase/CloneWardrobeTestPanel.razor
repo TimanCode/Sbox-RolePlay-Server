@@ -134,18 +134,6 @@
 				<button class="btn accent" onclick="@(() => Tester.SetPose("Idle"))">Вернуть обычные анимации</button>
 			}
 
-			<div class="section-label">BF2 HoldTypes · Human AnimGraph</div>
-			<div class="pills">
-				<button class="pill @(Tester?.UseBf2HoldTypes == true ? "active" : "")" onclick="@ToggleBf2HoldTypes">
-					@(Tester?.UseBf2HoldTypes == true ? "Режим BF2: ВКЛ" : "Режим BF2: ВЫКЛ")
-				</button>
-				<button class="pill @(IsBf2HoldActive("bf2_rifle") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_rifle"))">BF2 Rifle</button>
-				<button class="pill @(IsBf2HoldActive("bf2_heavy") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_heavy"))">BF2 Heavy</button>
-				<button class="pill @(IsBf2HoldActive("bf2_pistol") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_pistol"))">BF2 Pistol</button>
-				<button class="pill @(IsBf2HoldActive("bf2_dual_pistol") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_dual_pistol"))">BF2 Dual</button>
-				<button class="pill @(IsBf2HoldActive("bf2_z6") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_z6"))">BF2 Z-6</button>
-			</div>
-
 			<div class="section-label">CloneWeapon</div>
 			<div class="pills">
 				@foreach ( var weapon in CloneWeaponCatalog.All )
@@ -358,24 +346,13 @@
 		if ( Tester.IsValid() ) Tester.AutoRotate = !Tester.AutoRotate;
 	}
 
-	void ToggleBf2HoldTypes()
-	{
-		if ( !Tester.IsValid() ) return;
-		Tester.UseBf2HoldTypes = !Tester.UseBf2HoldTypes;
-		if ( Tester.UseBf2HoldTypes && Tester.InBf2 ) Tester.SetPose( "Idle" );
-	}
-
-	bool IsBf2HoldActive( string holdtype ) =>
-		Tester.IsValid() && !Tester.InBf2 && Tester.UseBf2HoldTypes &&
-		CloneWeaponCatalog.Get( Tester.Weapon ).Bf2HoldType == holdtype;
-
 	protected override int BuildHash() => HashCode.Combine(
 		hidden,
 		search,
 		selectedSlot,
 		selectedLegion,
 		Tester?.Wardrobe?.Outfit,
-		HashCode.Combine( Tester?.ActivePose, Tester?.Weapon, Tester?.Aiming, Tester?.Datapad, Tester?.UseBf2HoldTypes ),
+		HashCode.Combine( Tester?.ActivePose, Tester?.Weapon, Tester?.Aiming, Tester?.Datapad ),
 		Tester?.AutoRotate,
 		Catalog.Count
 	);

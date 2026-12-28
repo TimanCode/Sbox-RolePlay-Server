@@ -5,9 +5,9 @@ namespace Roleplay;
 // One local rig per animated body. Clothing inherits the finished bones by bone merge.
 public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 {
-	ModelRenderer main, second, cell;
+	ModelRenderer main, second;
 	CloneWeaponCatalog.Entry item;
-	float releaseTime, heavyTime;
+	float releaseTime;
 	public float SupportWeight { get; private set; }
 	public Vector3 SupportTarget { get; private set; }
 	public ModelRenderer Weapon => main;
@@ -32,13 +32,10 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		Reset();
 		if ( main.IsValid() ) main.GameObject.Destroy();
 		if ( second.IsValid() ) second.GameObject.Destroy();
-		if ( cell.IsValid() ) cell.GameObject.Destroy();
-		main = second = cell = null;
+		main = second = null;
 		item = CloneWeaponCatalog.Get( id );
 		if ( item.Id == CloneWeapon.None ) return;
 		main = Prop( body.GameObject, "Weapon R", Model.Load( item.Path ) );
-		if ( id == CloneWeapon.Z6 )
-			cell = Prop( body.GameObject, "Z-6 power cell", Model.Load( "models/weapons/attachments/mag_standard_cell/mag_standard_cell.vmdl" ) );
 		if ( item.Dual ) second = Prop( body.GameObject, "Weapon L", main.Model );
 	}
 
@@ -46,8 +43,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 	{
 		if ( main.IsValid() ) main.Enabled = false;
 		if ( second.IsValid() ) second.Enabled = false;
-		if ( cell.IsValid() ) cell.Enabled = false;
-		SupportWeight = releaseTime = heavyTime = 0;
+		SupportWeight = releaseTime = 0;
 	}
 
 	Transform Grip( Transform wrist, bool left )
@@ -113,18 +109,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		if ( main.Enabled && !item.Support ) RestorePinky( "L" );
 		if ( !item.Support ) return;
 
-		bool stdReload = anim.IsTagActive( item.ReleaseTag );
-		bool bf2Reload = item.Bf2ReleaseTag != item.ReleaseTag && anim.IsTagActive( item.Bf2ReleaseTag );
-		bool reload = stdReload || bf2Reload;
-		if ( cell.IsValid() )
-		{
-			heavyTime = stdReload ? heavyTime + dt : 0;
-			// Keep both contacts through the descent. Release only on the ground.
-			if ( stdReload ) reload = heavyTime is >= 1.36f and < 3.32f;
-			cell.Enabled = !pad && (heavyTime is >= 1.65f and < 2.2f or >= 2.39f and < 3.04f);
-			if ( cell.Enabled && body.TryGetBoneTransformAnimation( "hand_L", out var swap ) )
-				cell.WorldTransform = swap.ToWorld( new Transform( new Vector3( 4, 0, 1.6f ), Rotation.FromPitch( 90 ), .73f ) );
-		}
+		bool reload = anim.IsTagActive( item.ReleaseTag );
 		releaseTime = Math.Clamp( releaseTime + dt * (pad || reload ? -12 : 7), 0, 1 );
 		SupportWeight = releaseTime * releaseTime * (3 - 2 * releaseTime);
 		if ( SupportWeight <= 0 ) return;

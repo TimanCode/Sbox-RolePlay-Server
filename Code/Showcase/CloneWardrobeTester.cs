@@ -37,7 +37,6 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public float JumpHeight => !InBf2 && visual.IsValid() ? visual.LocalPosition.z : 0;
 	public bool Aiming { get; set; }
 	public bool Datapad { get; set; }
-	public bool UseBf2HoldTypes { get; set; }
 	bool fire, reload;
 	float jumpTime = 2;
 	const float Flight = .72f;
@@ -49,27 +48,8 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		fire = reload = false;
 	}
 
-	public void SelectBf2HoldType( string holdtype )
-	{
-		UseBf2HoldTypes = true;
-		Weapon = holdtype switch
-		{
-			"bf2_rifle" => CloneWeapon.DC15S,
-			"bf2_heavy" => CloneWeapon.DC15A,
-			"bf2_pistol" => CloneWeapon.DC17,
-			"bf2_dual_pistol" => CloneWeapon.DualDC17,
-			"bf2_z6" => CloneWeapon.Z6,
-			_ => Weapon
-		};
-		if ( InBf2 || ActivePose is "Bind" or "Rifle" or "Pistol" ) SetPose( "Idle" );
-		fire = reload = false;
-	}
-
-	bool GroundReload => Weapon == CloneWeapon.Z6 && body.IsValid() && body.Animation.IsValid &&
-		body.Animation.IsTagActive( "action_heavy_hip_reload" );
-
-	public void Fire() => fire = !Datapad && !GroundReload;
-	public void Reload() => reload = !Datapad && !GroundReload;
+	public void Fire() => fire = !Datapad;
+	public void Reload() => reload = !Datapad;
 	public void Jump()
 	{
 		if ( ActivePose == "Bind" ) ActivePose = "Idle";
@@ -239,7 +219,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		HumanAnimation.Air( p, ground, jumpTime < .09f, vz, ground && jumpTime < Flight + (speed > 0 ? .16f : .33f),
 			speed > 0 ? "n" : "standing" );
 		p.Set( "duck", ActivePose == "Crouch" ? 1f : 0f );
-		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad, bf2HoldType: UseBf2HoldTypes );
+		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad );
 		fire = reload = false;
 		jumpTime = Math.Min( 2, jumpTime + dt );
 	}

@@ -545,20 +545,20 @@ def pose(kind, action, t):
     return out
 
 
+PROCEDURAL_HOLDS = ("launcher", "throw", "tool")
+ALL_HOLDTYPES = (*BF2_HOLDTYPES, *PROCEDURAL_HOLDS)
+
+
 def clips(bf2_only=False):
     OUT.mkdir(parents=True, exist_ok=True)
     if not bf2_only:
-        for kind in [*STANCES, "bandage", "spray", "injector"]:
+        for kind in (*PROCEDURAL_HOLDS, "bandage", "spray", "injector"):
             actions = {"idle": 90, "aim": 90, "fire": 8, "aim_fire": 8, "reload": 45}
             if kind == "throw":
                 actions = {"idle": 90, "toss": 24}
             if kind in ("tool", "bandage", "spray", "injector"):
                 actions = {"idle": 90, "use": 30}
             actions.update(walk=18, run=22)
-            if kind == "heavy_hip":
-                actions["reload"] = 138
-            if kind == "rifle":
-                actions.update(aim_wide=90, aim_wide_fire=8, aim_carbine=90, aim_carbine_fire=8)
             for action, count in actions.items():
                 name = kind + "_" + action
                 export(name, [pose(kind, action, i / count) for i in range(count + 1)])
@@ -573,7 +573,7 @@ def build_graph():
     graph = json.loads((PAD / "human_datapad.ag").read_text())
     base, pad, pad_layer, blend, result = graph["nodes"]
     params = {p["Name"]: p for p in graph["parameters"]}
-    names = ["none", *STANCES, *BF2_HOLDTYPES]
+    names = ["none", *ALL_HOLDTYPES]
     params["holdtype"].update(ExpectedValues=names, ResolvedOptions=names)
     for name, template in [
         ("airborne_vel_z", "move_z"),
@@ -585,8 +585,6 @@ def build_graph():
         ("b_bandage", "datapad_open"),
         ("b_spray", "datapad_open"),
         ("b_injector", "datapad_open"),
-        ("b_carbine", "datapad_open"),
-        ("b_wide_stock", "datapad_open"),
         ("move_groundspeed", "wish_groundspeed"),
     ]:
         p = deepcopy(params[template])
@@ -694,7 +692,7 @@ def build_graph():
                     path = (OUT / (clip + ".anim")).relative_to(ASSETS).as_posix()
                     resource = guid(clip + ".anim")
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
-            if clip == "heavy_hip_reload" or not masked:
+            if not masked:
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
@@ -721,7 +719,7 @@ def build_graph():
                 tr = conduit["Graph"]["nodes"][-1]
                 nodes = []
                 kind = next(
-                    k for k in [*BF2_HOLDTYPES, *STANCES, "bandage", "spray", "injector"] if clip.startswith(k + "_")
+                    k for k in [*ALL_HOLDTYPES, "bandage", "spray", "injector"] if clip.startswith(k + "_")
                 )
                 if kind in ("bandage", "spray", "injector"):
                     kind = "tool"
@@ -766,7 +764,7 @@ def build_graph():
     none = ("=", "holdtype", "none")
     holds = [("Off", None, none, 0.16, 0)]
     actions = [("Off", None, none, 0.07, 0)]
-    for kind in [*STANCES, "bandage", "spray", "injector", *BF2_HOLDTYPES]:
+    for kind in [*ALL_HOLDTYPES, "bandage", "spray", "injector"]:
         selected = ("=", "holdtype", kind)
         special = {"throw": "toss", "tool": "use", "spray": "use", "bandage": "use", "injector": "use"}.get(kind)
         if kind == "tool":
@@ -776,14 +774,6 @@ def build_graph():
         for aimed in [False] if special else [False, True]:
             choice = selected if special else ("&", selected, "b_aim" if aimed else ("!", "b_aim"))
             name = kind + ("_aim" if aimed else "_idle")
-            if aimed and kind == "rifle":
-                short = ("&", choice, "b_carbine")
-                holds.append(("rifle_aim_carbine", "rifle_aim_carbine", short, .16, 0))
-                actions.append(("rifle_aim_carbine_fire", "rifle_aim_carbine_fire", ("&", short, "b_fire"), .024, .18))
-                wide = ("&", choice, "b_wide_stock")
-                holds.append(("rifle_aim_wide", "rifle_aim_wide", wide, .16, 0))
-                actions.append(("rifle_aim_wide_fire", "rifle_aim_wide_fire", ("&", wide, "b_fire"), .024, .18))
-                choice = ("&", choice, ("!", "b_wide_stock"), ("!", "b_carbine"))
             if aimed:
                 holds.append((name, name, choice, .16, 0))
             else:
@@ -798,7 +788,7 @@ def build_graph():
             actions.append((name, name, ("&", choice, trigger), 0.024, fire_timeout))
         if not special:
             name = kind + "_reload"
-            reload_timeout = BF2_RELOAD_TIMEOUTS.get(kind, 4.50 if kind == "heavy_hip" else 1.39)
+            reload_timeout = BF2_RELOAD_TIMEOUTS.get(kind, 1.39)
             actions.append((name, name, ("&", selected, "b_reload"), 0.095, reload_timeout))
     layer("hold", holds, True, 520)
     layer("action", actions, True, 790)

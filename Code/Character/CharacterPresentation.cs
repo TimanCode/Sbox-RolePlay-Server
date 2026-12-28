@@ -23,17 +23,11 @@ public sealed class CharacterPresentation : Component
 	CloneViewmodelRig viewmodel;
 	bool fire, reload;
 	[Sync( SyncFlags.FromHost )] public CloneWeapon Weapon { get; private set; }
-	[Sync( SyncFlags.FromHost )] public bool UseBf2HoldTypes { get; private set; }
 
 	/// <summary>Cosmetic equip point for the host's inventory.</summary>
 	public void Equip( CloneWeapon id )
 	{
 		if ( CharacterLab.Authority ) Weapon = CloneWeaponCatalog.Get( id ).Id;
-	}
-
-	public void SetBf2HoldTypes( bool enabled )
-	{
-		if ( CharacterLab.Authority ) UseBf2HoldTypes = enabled;
 	}
 
 	[ConCmd( "clone_weapon" )]
@@ -42,14 +36,6 @@ public sealed class CharacterPresentation : Component
 		if ( !Game.IsEditor || Networking.IsActive ) return;
 		foreach ( var p in Game.ActiveScene.GetAllComponents<CharacterPresentation>() )
 			if ( p.pawn.IsValid() && p.pawn.Local ) p.Equip( weapon );
-	}
-
-	[ConCmd( "clone_bf2_holdtypes" )]
-	static void PreviewBf2HoldTypes( bool enabled )
-	{
-		if ( !Game.IsEditor || Networking.IsActive ) return;
-		foreach ( var p in Game.ActiveScene.GetAllComponents<CharacterPresentation>() )
-			if ( p.pawn.IsValid() && p.pawn.Local ) p.SetBf2HoldTypes( enabled );
 	}
 
 	public void Fire() => RequestAction( false );
@@ -74,16 +60,14 @@ public sealed class CharacterPresentation : Component
 		var actor = GetComponent<CharacterMovement>();
 		if ( !actor.CanReadDatapad || actor.DatapadOpen || actor.Seat != Occupancy.OnFoot ||
 			Weapon == CloneWeapon.None || nextAction > 0 ) return;
-		var entry = CloneWeaponCatalog.Get( Weapon );
-		nextAction = (entry.Hold, UseBf2HoldTypes && entry.HasBf2HoldType) switch
+		nextAction = CloneWeaponCatalog.Get( Weapon ).Hold switch
 		{
-			(CloneHold.Throw, _) => .82f,
-			(CloneHold.HeavyHip, false) when isReload => 4.6f,
-			(CloneHold.HeavyHip, true) when isReload => 2.7f,
-			(CloneHold.Tool, _) => 1.02f,
-			(_, true) when isReload => 2.4f,
-			(_, true) => .44f,
-			_ => isReload ? 1.5f : .28f
+			CloneHold.Throw => .82f,
+			CloneHold.HeavyHip when isReload => 2.7f,
+			CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.Pistol or CloneHold.DualPistol when isReload => 2.4f,
+			CloneHold.Launcher when isReload => 1.5f,
+			CloneHold.Tool => 1.02f,
+			_ => .38f
 		};
 		if ( Networking.IsActive ) BroadcastAction( isReload );
 		else QueueAction( isReload );
@@ -308,8 +292,7 @@ public sealed class CharacterPresentation : Component
 		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
-		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad,
-			body.Animation.IsTagActive( "action_heavy_hip_reload" ) ? 0 : aimWeight / .65f, UseBf2HoldTypes );
+		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f );
 	}
 
 	protected override void OnDestroy()
