@@ -735,7 +735,7 @@ class Bf2Retargeter:
                 # Lower and clear the heavy Z-6 in front of the torso so the left elbow hangs much
                 # straighter (~32-42 deg bend) with a straight wrist (~15 deg) and zero chest/bicep clip.
                 sc = 0.72 if action in ("walk", "run") else (0.85 if action in ("aim", "aim_fire") else 1.0)
-                target_R = target_R + V([3.3 * sc, -0.4, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
+                target_R = target_R + V([3.5 * sc, 1.4, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
                 grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
                 target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             else:
@@ -758,7 +758,12 @@ class Bf2Retargeter:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
                 solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 4.0) * self.h_rest_name[clav][1])
             elif z6_combat:
-                solve(clav, _rot(0.0, z6_torso_yaw, 0.0) * retarget_rot(w_clav, clav, 0.85))
+                clav_rot = _rot(0.0, z6_torso_yaw, 0.0) * retarget_rot(w_clav, clav, 0.85)
+                if side == "L":
+                    # Pull left clavicle slightly back/out of the pectoral cutout so the upper bicep
+                    # armor keeps a clean undersuit gap from the chest plate edge.
+                    clav_rot = r_sp2_delta * _rot(0.0, -12.0, -7.0) * r_sp2_delta.inv() * clav_rot
+                solve(clav, clav_rot)
             else:
                 solve(clav, retarget_rot(w_clav, clav, 0.85))
 
@@ -779,7 +784,7 @@ class Bf2Retargeter:
             elif z6_combat and side == "L":
                 # Keep the left bicep & elbow strictly outside the pectoral chest edge while keeping
                 # the forearm straight into the Z-6 top handle.
-                w_elbow_vec = r_sp2_delta.apply(V([-0.25, 0.95, -0.50]))
+                w_elbow_vec = r_sp2_delta.apply(V([-0.35, 1.00, -0.35]))
             else:
                 w_elbow_vec = w[w_fore][0] - w[w_arm][0]
             pole_proj = w_elbow_vec - axis * np.dot(w_elbow_vec, axis)
