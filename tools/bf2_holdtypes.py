@@ -55,7 +55,7 @@ WRIST_CALIB = {
 SUPPORT_ORIENT = {
     "rifle": (-6.0, -72.0, 4.0),
     "heavy_rifle": (-6.0, -72.0, 4.0),
-    "heavy_hip": (4.0, -15.0, 178.0),
+    "heavy_hip": (6.0, -48.0, 176.0),
 }
 
 CLIP_SPECS = {
@@ -719,7 +719,14 @@ class Bf2Retargeter:
 
             chest_shift = r_sp2_delta.apply(self.chest_offset)
             target_R = h_sp2_pos + chest_shift + self.arm_scale * (w["RightHand"][0] - w_sp2_pos)
-            target_L = h_sp2_pos + chest_shift + self.arm_scale * (w["LeftHand"][0] - w_sp2_pos)
+            if holdtype == "heavy_hip" and not is_reload:
+                # Hold the Z-6 clear in front of the chest armor across Idle/Aim/Walk/Run/Fire so
+                # the left forearm never clips the breastplate and enters grip_L at a natural angle.
+                target_R = target_R + V([4.0, 0.0, -1.0]) + r_sp2_delta.apply(V([2.8, 0.0, 0.0]))
+                grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
+                target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
+            else:
+                target_L = h_sp2_pos + chest_shift + self.arm_scale * (w["LeftHand"][0] - w_sp2_pos)
 
         if aim_offset_R is not None:
             target_R = target_R + aim_offset_R
@@ -754,6 +761,10 @@ class Bf2Retargeter:
                 # Right elbow hangs naturally back-down along right flank; left elbow hangs naturally
                 # down-outward clear of the chest/ribcage.
                 w_elbow_vec = V([-0.92, -0.22, -0.20]) if side == "R" else V([-0.65, 0.65, -0.35])
+            elif holdtype == "heavy_hip" and not is_reload and side == "L":
+                # Keep the left elbow outside the bladed torso so the forearm clears the chest plate
+                # and approaches the Z-6 top handle smoothly without a sharp wrist bend.
+                w_elbow_vec = r_sp2_delta.apply(V([-0.38, 0.85, -0.45]))
             else:
                 w_elbow_vec = w[w_fore][0] - w[w_arm][0]
             pole_proj = w_elbow_vec - axis * np.dot(w_elbow_vec, axis)
