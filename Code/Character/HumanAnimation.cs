@@ -9,10 +9,11 @@ internal static class HumanAnimation
 	internal static void HoldType( GraphParameters p, string holdtype ) =>
 		p.Set( "holdtype", string.IsNullOrEmpty( holdtype ) ? "none" : holdtype );
 
-	internal static void Weapon( GraphParameters p, CloneWeapon weapon, bool aim, bool fire, bool reload, bool pad, float lookWeight = 0 )
+	internal static void Weapon( GraphParameters p, CloneWeapon weapon, bool aim, bool fire, bool reload, bool pad, float lookWeight = 0, bool safe = false )
 	{
 		p.Set( "holdtype", CloneWeaponCatalog.Get( weapon ).HoldType );
 		p.Set( "b_aim", aim );
+		p.Set( "b_safe", safe && !aim && !fire && !reload && !pad );
 		p.Set( "b_bandage", weapon == CloneWeapon.BactaBandage );
 		p.Set( "b_spray", weapon == CloneWeapon.BactaSpray );
 		p.Set( "b_injector", weapon == CloneWeapon.BactaInjector );

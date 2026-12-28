@@ -59,10 +59,10 @@ try
 			"throw" => ["idle", "toss"],
 			_ => ["idle", "aim", "fire", "aim_fire", "reload"]
 		};
-		if ( Blaster( kind ) ) actions = actions.Concat( actions.Select( a => a + "_upper" ) ).ToArray();
+		if ( Blaster( kind ) ) actions = actions.Concat( new[] { "safe" } ).Concat( actions.Concat( new[] { "safe" } ).Select( a => a + "_upper" ) ).ToArray();
 		foreach ( var action in actions.Concat( new[] { "walk", "run" } ) )
 		{
-			bool standing = Blaster( kind ) && action is "idle" or "aim";
+			bool standing = Blaster( kind ) && action is "idle" or "aim" or "safe";
 			var clip = Sandbox.Animation.Clip.Load( folder + kind + "_" + action + ".anim" );
 			Check( !clip.IsError && clip.SkeletonName == skeleton && MathF.Abs( clip.FrameRate - 30 ) < .001f && clip.FrameCount > 2, clip.Name );
 			foreach ( var bone in clip.Skeleton.Bones )
@@ -86,8 +86,13 @@ try
 				}
 				var offset = start.Position - bone.LocalTransform.Position;
 				if ( standing && bone.Name == "pelvis" )
-					Check( MathF.Abs( offset.z + Stance( kind, action == "aim" ).drop ) < .01f &&
-						(start.Position - end.Position).Length < .01f, $"{clip.Name} hip_position" );
+				{
+					if ( action != "safe" )
+						Check( MathF.Abs( offset.z + Stance( kind, action == "aim" ).drop ) < .01f &&
+							(start.Position - end.Position).Length < .01f, $"{clip.Name} hip_position" );
+					else
+						Check( MathF.Abs( offset.z ) < 1.5f && (start.Position - end.Position).Length < .01f, $"{clip.Name} safe hip_position" );
+				}
 				else if ( standing && bone.Name is "foot_L_IK_target" or "foot_R_IK_target" )
 					Check( MathF.Abs( start.Position.z - 3.543f ) < .001f && (start.Position - end.Position).Length < .001f,
 						$"{clip.Name} planted target {bone.Name}" );
@@ -98,7 +103,7 @@ try
 					Check( offset.Length < .01f, $"{clip.Name} scale {bone.Name}" );
 				if ( bindLeg )
 					Check( MathF.Abs( (start.Rotation.Inverse * bone.LocalTransform.Rotation).w ) > .99999f, $"{clip.Name} lower mask {bone.Name}" );
-				if ( action is "idle" or "aim" or "walk" or "run" or "idle_upper" or "aim_upper" )
+				if ( action is "idle" or "aim" or "safe" or "walk" or "run" or "idle_upper" or "aim_upper" or "safe_upper" )
 					Check( MathF.Abs( (start.Rotation.Inverse * end.Rotation).w ) > .9999f, $"{clip.Name} loop {bone.Name}" );
 			}
 			++clips;
@@ -179,7 +184,25 @@ try
 		bool bf2 = Blaster( group );
 		bool sample = bf2 && tested.Add( group );
 		if ( sample )
+		{
 			for ( int i = 0; i < 91; i++ ) { Step( 1 ); Planted( group, false ); }
+			// Verify safety-on ("на предохранителе") full-body standing & upper-body walk/crouch.
+			tester.Safe = true;
+			Step( 20 );
+			Check( Tag( "hold_" + group + "_safe" ) && !Tag( "hold_" + group + "_idle" ), "safe idle" );
+			Floor();
+			Grip();
+			foreach ( var sp in new[] { "Walk", "Crouch" } )
+			{
+				tester.SetPose( sp );
+				Step( 20 );
+				Check( Tag( "hold_" + group + "_safe_upper" ), "safe " + sp );
+				Grip();
+			}
+			tester.Safe = false;
+			tester.SetPose( "Idle" );
+			Step( 20 );
+		}
 		Check( body.UseAnimGraph && (unarmed ? !rig.Weapon.IsValid() : Tag( hold ) &&
 			rig.Weapon.Enabled && !rig.Weapon.Model.IsError), "idle / mounted model" );
 		if ( !unarmed )

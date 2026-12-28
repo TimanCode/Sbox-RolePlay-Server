@@ -122,6 +122,17 @@ CLIP_SPECS = {
         loop=False,
         is_reload=True,
     ),
+    ("rifle", "safe"): dict(
+        base="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        base_frame=0,
+        add="05_additive_ads_recoil_sway/Add_HM_Rifle_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.50,
+        stance_clip="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        aim_brace_offset=V([0.6, 0.2, 0.4]),
+        frames=90,
+        loop=True,
+    ),
     # ------------------------------------------------------------------
     # 2. heavy_rifle (DC-15A Long / Heavy Blaster LMG)
     # ------------------------------------------------------------------
@@ -185,6 +196,17 @@ CLIP_SPECS = {
         loop=False,
         is_reload=True,
     ),
+    ("heavy_rifle", "safe"): dict(
+        base="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        base_frame=0,
+        add="05_additive_ads_recoil_sway/Add_HM_Rifle_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.45,
+        stance_clip="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        aim_brace_offset=V([2.0, -0.4, 0.8]),
+        frames=90,
+        loop=True,
+    ),
     # ------------------------------------------------------------------
     # 3. pistol (Officer DC-17 Blaster Pistol)
     # ------------------------------------------------------------------
@@ -241,6 +263,17 @@ CLIP_SPECS = {
         frames=63,
         loop=False,
         is_reload=True,
+    ),
+    ("pistol", "safe"): dict(
+        base="02_dc17_pistol_and_dual/P_HM_Pistol_Relaxed_01.json",
+        base_frame=0,
+        add="05_additive_ads_recoil_sway/ADD_HM_Pistol_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.50,
+        stance_clip="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        aim_brace_offset=V([-3.2, -1.2, -4.0]),
+        frames=90,
+        loop=True,
     ),
     # ------------------------------------------------------------------
     # 4. dual_pistol (ARC Trooper Dual DC-17)
@@ -301,6 +334,18 @@ CLIP_SPECS = {
         loop=False,
         is_reload=True,
     ),
+    ("dual_pistol", "safe"): dict(
+        base="02_dc17_pistol_and_dual/P_ARC_DualPistol_Relaxed_01.json",
+        base_frame=0,
+        add="05_additive_ads_recoil_sway/Add_HM_DualPistol_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.50,
+        stance_clip="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        aim_brace_offset=V([1.2, 4.2, -3.5]),
+        aim_brace_offset_L=V([-4.2, -0.6, -2.8]),
+        frames=90,
+        loop=True,
+    ),
     # ------------------------------------------------------------------
     # 5. heavy_hip (Heavy Sentry / Z-6 Rotary Blaster Cannon)
     # ------------------------------------------------------------------
@@ -355,6 +400,17 @@ CLIP_SPECS = {
         frames=80,
         loop=False,
         is_reload=True,
+    ),
+    ("heavy_hip", "safe"): dict(
+        base="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        base_frame=0,
+        add="03_z6_rotary_sentry/Add_HM_Sentry_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.45,
+        stance_clip="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
+        z6_safe_carry=True,
+        frames=90,
+        loop=True,
     ),
 }
 
@@ -491,7 +547,7 @@ class Bf2Retargeter:
             return f, taper
         return min(i, n - 1), 1.0
 
-    def _pose_from_walrus(self, w, holdtype, is_reload=False, aim_offset_R=None, aim_offset_L=None):
+    def _pose_from_walrus(self, w, holdtype, is_reload=False, aim_offset_R=None, aim_offset_L=None, z6_safe_carry=False):
         out, world = {}, {}
         idx = self.h_idx
 
@@ -526,22 +582,32 @@ class Bf2Retargeter:
         h_sp2_pos = world[idx["spine_2"]][0]
         w_sp2_pos = w["Spine2"][0]
 
-        bore_R = w["Wep_Root"][1] * R_SPACE.inv()
-        wrist_R_calib = _rot(*WRIST_CALIB[holdtype])
-        hand_R_rot = bore_R * wrist_R_calib
-
-        if holdtype == "dual_pistol":
-            bore_L = w["LeftHandAttach"][1] * R_SPACE.inv()
-            p, y, rl = WRIST_CALIB[holdtype]
-            hand_L_rot = bore_L * _rot(p, -y, rl)
-        elif holdtype in SUPPORT_ORIENT and not is_reload:
+        if z6_safe_carry:
+            # Diagonal low-chest safety carry for Z-6: muzzle safely angled down-left across front,
+            # rear grip cradled near right hip/waist and left hand holding top carry handle.
+            bore_R = r_sp2_delta * _rot(18.0, 36.0, 12.0)
+            hand_R_rot = bore_R * _rot(*WRIST_CALIB[holdtype])
             hand_L_rot = bore_R * _rot(*SUPPORT_ORIENT[holdtype])
+            target_R = h_sp2_pos + r_sp2_delta.apply(V([1.2, -9.8, -10.2]))
+            grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
+            target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
-            hand_L_rot = retarget_rot("LeftHand", "hand_L", 1.0)
+            bore_R = w["Wep_Root"][1] * R_SPACE.inv()
+            wrist_R_calib = _rot(*WRIST_CALIB[holdtype])
+            hand_R_rot = bore_R * wrist_R_calib
 
-        chest_shift = r_sp2_delta.apply(self.chest_offset)
-        target_R = h_sp2_pos + chest_shift + self.arm_scale * (w["RightHand"][0] - w_sp2_pos)
-        target_L = h_sp2_pos + chest_shift + self.arm_scale * (w["LeftHand"][0] - w_sp2_pos)
+            if holdtype == "dual_pistol":
+                bore_L = w["LeftHandAttach"][1] * R_SPACE.inv()
+                p, y, rl = WRIST_CALIB[holdtype]
+                hand_L_rot = bore_L * _rot(p, -y, rl)
+            elif holdtype in SUPPORT_ORIENT and not is_reload:
+                hand_L_rot = bore_R * _rot(*SUPPORT_ORIENT[holdtype])
+            else:
+                hand_L_rot = retarget_rot("LeftHand", "hand_L", 1.0)
+
+            chest_shift = r_sp2_delta.apply(self.chest_offset)
+            target_R = h_sp2_pos + chest_shift + self.arm_scale * (w["RightHand"][0] - w_sp2_pos)
+            target_L = h_sp2_pos + chest_shift + self.arm_scale * (w["LeftHand"][0] - w_sp2_pos)
 
         if aim_offset_R is not None:
             target_R = target_R + aim_offset_R
@@ -645,9 +711,14 @@ class Bf2Retargeter:
                     )
         return out
 
-    def _stance(self, holdtype, aimed):
-        spec = CLIP_SPECS[holdtype, "aim" if aimed else "idle"]
-        w = self._walrus_fk(self._load_clip(spec["base"]))
+    def _stance(self, holdtype, action):
+        if action == "safe":
+            spec = CLIP_SPECS[holdtype, "safe"]
+            clip_rel = spec.get("stance_clip", spec["base"])
+        else:
+            spec = CLIP_SPECS[holdtype, "aim" if action in ("aim", "aim_fire") else "idle"]
+            clip_rel = spec["base"]
+        w = self._walrus_fk(self._load_clip(clip_rel))
         midpoint = (w["LeftFoot"][0] + w["RightFoot"][0]) * .5
         hip = w["Hips"][0] - midpoint
         hip[2] = self.h_rest_name["pelvis"][0][2] + w["Hips"][0][2] - self.w_rest["Hips"][0][2]
@@ -754,14 +825,23 @@ class Bf2Retargeter:
                 additives.append((add2_clip, af2, spec.get("add2_scale", 1.0) * taper2))
 
             w = self._walrus_fk(base_clip, bf, additives)
-            if action in ("idle", "aim"):
+            if action in ("idle", "aim", "safe"):
                 shift = np.zeros(3)
                 for clip, frame, scale in additives:
                     positions = clip["pos"].get("Hips")
                     if positions:
                         shift += R_SPACE.apply(positions[min(frame, len(positions) - 1)]) * INCH_PER_M * scale
                 sway.append(shift)
-            raw_frames.append(self._pose_from_walrus(w, holdtype, is_reload=is_reload, aim_offset_R=aim_R, aim_offset_L=aim_L))
+            raw_frames.append(
+                self._pose_from_walrus(
+                    w,
+                    holdtype,
+                    is_reload=is_reload,
+                    aim_offset_R=aim_R,
+                    aim_offset_L=aim_L,
+                    z6_safe_carry=spec.get("z6_safe_carry", False),
+                )
+            )
 
         if loop and len(raw_frames) > 8:
             blend_len = min(14, len(raw_frames) // 4)
@@ -793,7 +873,7 @@ class Bf2Retargeter:
         if upper_frames is not None:
             upper_frames.extend(f.copy() for f in raw_frames)
         if action not in ("walk", "run"):
-            stance = self._stance(holdtype, action in ("aim", "aim_fire"))
+            stance = self._stance(holdtype, action)
             # Rebase spine_0 so that the weapon, hands and head retain their world rotations.
             correction = stance[3].inv() * self.h_rest_name["pelvis"][1]
             for f in raw_frames:
@@ -804,10 +884,10 @@ class Bf2Retargeter:
 
 
 def export_all_bf2(human_bones, export_fn, raw_dir=RAW_DEFAULT):
-    """Bake standing and locomotion-compatible clips for the primary blasters."""
+    """Bake standing, safe-carry, and locomotion-compatible clips for the primary blasters."""
     retargeter = Bf2Retargeter(human_bones, raw_dir=raw_dir)
     for holdtype in BF2_HOLDTYPES:
-        for action in ("idle", "walk", "run", "aim", "fire", "aim_fire", "reload"):
+        for action in ("idle", "safe", "walk", "run", "aim", "fire", "aim_fire", "reload"):
             name = f"{holdtype}_{action}"
             upper = [] if action not in ("walk", "run") else None
             frames = retargeter.build_clip(holdtype, action, upper)

@@ -585,6 +585,7 @@ def build_graph():
         ("b_landing", "datapad_open"),
         ("b_fire", "datapad_open"),
         ("b_aim", "datapad_open"),
+        ("b_safe", "datapad_open"),
         ("b_bandage", "datapad_open"),
         ("b_spray", "datapad_open"),
         ("b_injector", "datapad_open"),
@@ -657,7 +658,7 @@ def build_graph():
     blend["Layers"] = []
     slow = ("<", "move_groundspeed", 12)
     planted = ("&", "b_grounded", ("!", "b_landing"), ("<", "duck", .25), slow)
-    standing = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("idle", "aim")}
+    standing = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("idle", "aim", "safe")}
     bf2_actions = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("fire", "aim_fire", "reload")}
 
     def action_blend(key, clip, anim, output):
@@ -727,7 +728,7 @@ def build_graph():
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
-                if name.endswith(("_walk", "_run")):
+                if name.endswith(("_walk", "_run")) and not name.startswith("heavy_hip_"):
                     masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
             sm["States"].append(state)
@@ -804,19 +805,27 @@ def build_graph():
             choice = selected if special else ("&", selected, "b_aim" if aimed else ("!", "b_aim"))
             name = kind + ("_aim" if aimed else "_idle")
             if kind in BF2_HOLDTYPES:
-                idle_or_aim = choice if aimed else ("&", choice, slow)
-                holds.append((name, name, ("&", choice, planted), .16, 0))
-                upper = name + "_upper"
-                holds.append((upper, upper, ("&", idle_or_aim, ("!", planted)), .16, 0))
+                if aimed:
+                    holds.append((name, name, ("&", choice, planted), .16, 0))
+                    upper = name + "_upper"
+                    holds.append((upper, upper, ("&", choice, ("!", planted)), .16, 0))
+                else:
+                    combat = ("&", choice, ("!", "b_safe"))
+                    safe = ("&", choice, "b_safe")
+                    holds.append((name, name, ("&", combat, planted), .16, 0))
+                    holds.append((name + "_upper", name + "_upper", ("&", combat, slow, ("!", planted)), .16, 0))
+                    holds.append((kind + "_safe", kind + "_safe", ("&", safe, planted), .16, 0))
+                    holds.append((kind + "_safe_upper", kind + "_safe_upper", ("&", safe, ("!", planted)), .16, 0))
             elif aimed:
                 holds.append((name, name, choice, .16, 0))
             else:
                 holds.append((name, name, ("&", choice, slow), .16, 0))
             if not aimed:
                 jog = ("<", "move_groundspeed", 155)
+                move_choice = ("&", choice, ("!", "b_safe")) if kind in BF2_HOLDTYPES else choice
                 for suffix, speed in [("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
                     state = kind + "_" + suffix
-                    holds.append((state, state, ("&", choice, speed), .16, 0))
+                    holds.append((state, state, ("&", move_choice, speed), .16, 0))
             name = kind + "_" + (special or ("aim_fire" if aimed else "fire"))
             trigger = "b_fire" if not special else ("!", ("&", ("!", "b_fire"), ("!", "b_reload")))
             fire_timeout = BF2_FIRE_TIMEOUTS.get(kind, {"toss": .71, "use": .91}.get(special, .18))

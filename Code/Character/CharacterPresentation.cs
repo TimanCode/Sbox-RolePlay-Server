@@ -23,11 +23,17 @@ public sealed class CharacterPresentation : Component
 	CloneViewmodelRig viewmodel;
 	bool fire, reload;
 	[Sync( SyncFlags.FromHost )] public CloneWeapon Weapon { get; private set; }
+	[Sync( SyncFlags.FromHost )] public bool WeaponSafe { get; private set; }
 
 	/// <summary>Cosmetic equip point for the host's inventory.</summary>
 	public void Equip( CloneWeapon id )
 	{
 		if ( CharacterLab.Authority ) Weapon = CloneWeaponCatalog.Get( id ).Id;
+	}
+
+	public void SetWeaponSafe( bool safe )
+	{
+		if ( CharacterLab.Authority ) WeaponSafe = safe;
 	}
 
 	[ConCmd( "clone_weapon" )]
@@ -36,6 +42,14 @@ public sealed class CharacterPresentation : Component
 		if ( !Game.IsEditor || Networking.IsActive ) return;
 		foreach ( var p in Game.ActiveScene.GetAllComponents<CharacterPresentation>() )
 			if ( p.pawn.IsValid() && p.pawn.Local ) p.Equip( weapon );
+	}
+
+	[ConCmd( "clone_safe" )]
+	static void PreviewSafe( bool safe )
+	{
+		if ( !Game.IsEditor || Networking.IsActive ) return;
+		foreach ( var p in Game.ActiveScene.GetAllComponents<CharacterPresentation>() )
+			if ( p.pawn.IsValid() && p.pawn.Local ) p.SetWeaponSafe( safe );
 	}
 
 	public void Fire() => RequestAction( false );
@@ -292,7 +306,7 @@ public sealed class CharacterPresentation : Component
 		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
-		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f );
+		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f, WeaponSafe );
 	}
 
 	protected override void OnDestroy()

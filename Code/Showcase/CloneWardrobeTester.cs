@@ -36,6 +36,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public CloneWeaponRig Rig { get; private set; }
 	public float JumpHeight => !InBf2 && visual.IsValid() ? visual.LocalPosition.z : 0;
 	public bool Aiming { get; set; }
+	public bool Safe { get; set; }
 	public bool Datapad { get; set; }
 	bool fire, reload;
 	float jumpTime = 2;
@@ -44,8 +45,34 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public void Equip( CloneWeapon id )
 	{
 		Weapon = id;
-		if ( ActivePose is "Bind" or "Rifle" or "Pistol" ) ActivePose = "Idle";
+		if ( InBf2 && CloneWeaponCatalog.Get( id ).Hold is not (CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.None) )
+		{
+			var mapped = ActivePose switch
+			{
+				"bf2_walk_fwd" or "bf2_walk_bwd" => "Walk",
+				"bf2_run_fwd" or "bf2_run_left" or "bf2_run_right" or "bf2_sprint_fwd" or "bf2_sprint_charge" => "Run",
+				"bf2_crouch_idle" or "bf2_crouch_run" => "Crouch",
+				_ => "Idle"
+			};
+			SetPose( mapped );
+		}
+		else if ( ActivePose is "Bind" or "Rifle" or "Pistol" )
+		{
+			ActivePose = "Idle";
+		}
 		fire = reload = false;
+	}
+
+	public void ToggleAim()
+	{
+		Aiming = !Aiming;
+		if ( Aiming ) Safe = false;
+	}
+
+	public void ToggleSafe()
+	{
+		Safe = !Safe;
+		if ( Safe ) Aiming = false;
 	}
 
 	public void Fire() => fire = !Datapad;
@@ -219,7 +246,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		HumanAnimation.Air( p, ground, jumpTime < .09f, vz, ground && jumpTime < Flight + (speed > 0 ? .16f : .33f),
 			speed > 0 ? "n" : "standing" );
 		p.Set( "duck", ActivePose == "Crouch" ? 1f : 0f );
-		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad );
+		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad, safe: Safe );
 		fire = reload = false;
 		jumpTime = Math.Min( 2, jumpTime + dt );
 	}
