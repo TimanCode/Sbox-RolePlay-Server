@@ -275,11 +275,13 @@ try
 			Check( body.UseAnimGraph && (unarmed || Tag( hold ) || (bf2 && Tag( hold + "_upper" ))), $"lost hold at {i}" );
 			if ( bf2 && i == 10 ) Check( Tag( hold + "_upper" ) && !Tag( hold ), "jump ADS mask" );
 			if ( i == 3 && !unarmed ) Check( Tag( action ), action );
-			if ( i == 19 && entry.Support && !special ) Check( rig.SupportWeight is > 0 and < 1, "IK release" );
+			bool releases = !string.IsNullOrEmpty( entry.ReleaseTag );
+			if ( i == 19 && entry.Support && !special && releases ) Check( rig.SupportWeight is > 0 and < 1, "IK release" );
 			if ( i == 25 && !special && !unarmed )
 			{
 				Check( Tag( "action_" + entry.HoldType + "_reload" ), "airborne reload" );
-				Check( rig.SupportWeight == 0, "reload IK" );
+				if ( releases ) Check( rig.SupportWeight == 0, "reload IK" );
+				else Grip();
 			}
 			if ( i == 18 && entry.HoldType == "throw" ) Check( !rig.Weapon.Enabled, "grenade release" );
 		}

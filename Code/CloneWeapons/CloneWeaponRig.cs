@@ -109,7 +109,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		if ( main.Enabled && !item.Support ) RestorePinky( "L" );
 		if ( !item.Support ) return;
 
-		bool reload = anim.IsTagActive( item.ReleaseTag );
+		bool reload = !string.IsNullOrEmpty( item.ReleaseTag ) && anim.IsTagActive( item.ReleaseTag );
 		releaseTime = Math.Clamp( releaseTime + dt * (pad || reload ? -12 : 7), 0, 1 );
 		SupportWeight = releaseTime * releaseTime * (3 - 2 * releaseTime);
 		if ( SupportWeight <= 0 ) return;

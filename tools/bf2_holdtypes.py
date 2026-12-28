@@ -470,10 +470,14 @@ CLIP_SPECS = {
         loop=False,
     ),
     ("heavy_hip", "reload"): dict(
-        base="03_z6_rotary_sentry/A_Gunner_Stand_Vent_Fail_01.json",
+        base="03_z6_rotary_sentry/P_HM_Sentry_StandIdle_01.json",
+        base_frame=0,
+        add="03_z6_rotary_sentry/Add_HM_Sentry_StandIdleLoop_01.json",
+        add_mode="loop_slice",
+        add_scale=0.35,
         frames=80,
         loop=False,
-        is_reload=True,
+        z6_cool_reload=True,
     ),
     ("heavy_hip", "safe"): dict(
         base="01_dc15a_dc15s_rifle/T_RelaxedToReady.json",
@@ -648,6 +652,7 @@ class Bf2Retargeter:
         aim_offset_L=None,
         z6_safe_carry=False,
         z6_move_bob=None,
+        z6_cool_u=None,
         action="idle",
     ):
         out, world = {}, {}
@@ -671,25 +676,43 @@ class Bf2Retargeter:
 
         solve("pelvis")
 
+        z6_cool = z6_cool_u is not None
+        z6_cool_dip = z6_cool_eff = 0.0
+        if z6_cool:
+            u = float(z6_cool_u)
+            def _ss(a, b, x):
+                t = float(np.clip((x - a) / (b - a), 0.0, 1.0))
+                return t * t * (3.0 - 2.0 * t)
+            # Lower barrel smoothly (0..28%), hold & vent heat (28..60%), slowly lift back (60..100%).
+            z6_cool_dip = _ss(0.00, 0.28, u) * (1.0 - _ss(0.60, 1.00, u))
+            settle = float(np.sin(np.pi * np.clip((u - 0.24) / 0.18, 0.0, 1.0)) * 0.07) if 0.24 <= u <= 0.42 else 0.0
+            vent = float(np.sin(2.0 * np.pi * np.clip((u - 0.34) / 0.26, 0.0, 1.0)) * 0.035) if 0.34 <= u <= 0.60 else 0.0
+            heave = float(np.sin(np.pi * np.clip((u - 0.56) / 0.12, 0.0, 1.0)) * 0.06) if 0.56 <= u <= 0.68 else 0.0
+            z6_cool_eff = float(np.clip(z6_cool_dip + settle + vent + heave, 0.0, 1.12))
+
         z6_combat = holdtype == "heavy_hip" and not is_reload and not z6_safe_carry
         if z6_safe_carry:
             z6_torso_yaw = -16.0
+        elif z6_cool:
+            z6_torso_yaw = 18.0 - 8.0 * z6_cool_eff
         elif z6_combat:
             # Slightly un-blade the Sentry torso (head stays straight forward) so both arms reach
             # the heavy Z-6 naturally with a much straighter left elbow (~30-42 deg vs 95 deg).
             z6_torso_yaw = 14.0 if action in ("aim", "aim_fire") else (10.0 if action in ("walk", "run") else 18.0)
         else:
             z6_torso_yaw = 0.0
-        for wn, hn, damp, ty_frac in [
-            ("Spine", "spine_0", 0.90, 0.30),
-            ("Spine1", "spine_1", 0.95, 0.65),
-            ("Spine2", "spine_2", 1.00, 1.00),
-            ("Neck", "neck_0", 0.95, 0.35),
-            ("Head", "head", 1.00, 0.00),
+        for wn, hn, damp, ty_frac, lean_f, head_p in [
+            ("Spine", "spine_0", 0.90, 0.30, 0.25, 0.0),
+            ("Spine1", "spine_1", 0.95, 0.65, 0.35, 0.0),
+            ("Spine2", "spine_2", 1.00, 1.00, 0.40, 0.0),
+            ("Neck", "neck_0", 0.95, 0.35, 0.00, 4.0),
+            ("Head", "head", 1.00, 0.00, 0.00, 8.0),
         ]:
             rot = retarget_rot(wn, hn, damp)
-            if z6_torso_yaw:
-                rot = _rot(0.0, z6_torso_yaw * ty_frac, 0.0) * rot
+            if z6_torso_yaw or (z6_cool and (lean_f or head_p)):
+                pitch_add = (9.0 * lean_f + head_p) * z6_cool_eff if z6_cool else 0.0
+                yaw_add = (4.0 * z6_cool_eff if (z6_cool and head_p) else z6_torso_yaw * ty_frac)
+                rot = _rot(pitch_add, yaw_add, 0.0) * rot
             solve(hn, rot)
 
         r_sp2_delta = world[idx["spine_2"]][1] * self.h_rest_name["spine_2"][1].inv()
@@ -714,7 +737,11 @@ class Bf2Retargeter:
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
             bore_R = w["Wep_Root"][1] * R_SPACE.inv()
-            if z6_combat:
+            if z6_cool:
+                # Two-handed barrel-dip cooling cycle: lower front rotary barrel cleanly toward
+                # the floor to vent heat, hold with subtle vent tilt, then slowly heave back up.
+                bore_R = bore_R * _rot(7.0 + 28.0 * z6_cool_eff, 22.0 * z6_cool_eff, 10.0 * z6_cool_dip)
+            elif z6_combat:
                 pitch_bias = 5.0 if action in ("aim", "aim_fire") else (12.0 if action == "run" else (6.0 if action == "walk" else 7.0))
                 bore_R = bore_R * _rot(pitch_bias, 0.0, 0.0)
             wrist_R_calib = _rot(*WRIST_CALIB[holdtype])
@@ -732,7 +759,15 @@ class Bf2Retargeter:
 
             chest_shift = r_sp2_delta.apply(self.chest_offset)
             target_R = h_sp2_pos + chest_shift + self.arm_scale * (w["RightHand"][0] - w_sp2_pos)
-            if z6_combat:
+            if z6_cool:
+                target_R = (
+                    target_R
+                    + V([3.6 - 1.4 * z6_cool_eff, 1.8 + 1.2 * z6_cool_eff, -3.8 + 3.2 * z6_cool_eff])
+                    + r_sp2_delta.apply(V([3.2 - 1.0 * z6_cool_eff, 0.0, 0.0]))
+                )
+                grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
+                target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
+            elif z6_combat:
                 # Lower and clear the heavy Z-6 in front of the torso so the left elbow hangs much
                 # straighter (~32-42 deg bend) with a straight wrist (~15 deg) and zero chest/bicep clip.
                 # During Run the torso leans ~18 deg forward and right thigh drives high, so keep
@@ -766,8 +801,9 @@ class Bf2Retargeter:
             elif z6_combat:
                 # Protract clavicles cleanly forward into the Clone chestplate shoulder sockets
                 # (matching none_idle/heavy_rifle) so the shoulder bell sits flush with zero gap.
-                clav_yaw = (-7.5 if action == "run" else -6.5) if side == "L" else 4.5
-                solve(clav, r_sp2_delta * _rot(0.0, clav_yaw, -sign * 4.0) * self.h_rest_name[clav][1])
+                clav_yaw = (-7.5 if action == "run" else (-6.5 - (1.0 * z6_cool_eff if z6_cool else 0.0))) if side == "L" else 4.5
+                clav_roll = -sign * (4.0 + (2.0 * z6_cool_eff if (z6_cool and side == "L") else 0.0))
+                solve(clav, r_sp2_delta * _rot(0.0, clav_yaw, clav_roll) * self.h_rest_name[clav][1])
             else:
                 solve(clav, retarget_rot(w_clav, clav, 0.85))
 
@@ -789,8 +825,8 @@ class Bf2Retargeter:
                 # Keep the left bicep & elbow clear of the pectoral edge without over-twisting
                 # arm_upper_L (which rolls the Clone shoulder bell backward off the front socket).
                 w_elbow_vec = r_sp2_delta.apply(V([-0.62, 0.72, -0.55]) if action == "run" else V([-0.62, 0.76, -0.46]))
-            elif z6_combat and action == "run" and side == "R":
-                # Keep the right forearm & wrist cleanly outside the right belt pouches during Run.
+            elif z6_combat and (action == "run" or z6_cool) and side == "R":
+                # Keep the right forearm & wrist cleanly outside the right belt pouches during Run/Reload.
                 w_elbow_vec = r_sp2_delta.apply(V([-0.80, -0.65, -0.35]))
             else:
                 w_elbow_vec = w[w_fore][0] - w[w_arm][0]
@@ -1072,6 +1108,7 @@ class Bf2Retargeter:
                     aim_offset_L=aim_L,
                     z6_safe_carry=spec.get("z6_safe_carry", False),
                     z6_move_bob=z6_bob,
+                    z6_cool_u=(i / float(max(1, n_steps))) if spec.get("z6_cool_reload", False) else None,
                     action=action,
                 )
             )

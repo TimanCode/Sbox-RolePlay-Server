@@ -23,7 +23,7 @@ public static class CloneWeaponCatalog
 			CloneHold.Rifle => "action_rifle_reload",
 			CloneHold.HeavyRifle => "action_heavy_rifle_reload",
 			CloneHold.Launcher => "action_launcher_reload",
-			CloneHold.HeavyHip => "action_heavy_hip_reload",
+			CloneHold.HeavyHip => "", // Z-6 cooling reload stays two-handed on both handles
 			_ => "action_tool_use"
 		};
 		public bool Dual => Hold == CloneHold.DualPistol;
