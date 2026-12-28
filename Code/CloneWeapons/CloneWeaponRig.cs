@@ -117,7 +117,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		SupportTarget = item.SocketWorld( main.Model, main.WorldTransform, "grip_L" );
 		var orientation = anchor.Rotation * (item.Id switch
 		{
-			CloneWeapon.Z6 => Rotation.From( 4, -15, 178 ),
+			CloneWeapon.Z6 => anim.Parameters.GetBool( "b_safe" ) ? Rotation.From( 20, -28, 178 ) : Rotation.From( 4, -15, 178 ),
 			CloneWeapon.BactaBandage => Rotation.From( 0, -90, 0 ),
 			CloneWeapon.Defibrillator => Rotation.From( -5, -24, 87 ),
 			_ => Rotation.From( -6, -72, 4 )
