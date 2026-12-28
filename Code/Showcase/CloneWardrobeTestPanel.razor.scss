@@ -135,6 +135,11 @@ CloneWardrobeTestPanel {
 		min-height: 120px;
 	}
 
+	.catalog .item {
+		width: 100%;
+		height: 56px;
+	}
+
 	.item {
 		flex-direction: column;
 		align-items: stretch;

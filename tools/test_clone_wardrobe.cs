@@ -111,6 +111,24 @@ try
 				$"Panel rig on {c.ResourceName}" );
 		}
 	}
+	var preview = new GameObject( true, "Wardrobe animation preview" );
+	var tester = preview.Components.Create<Roleplay.CloneWardrobeTester>();
+	var body = preview.GetComponentsInChildren<SkinnedModelRenderer>( true )
+		.Single( x => x.Model.ResourceName == "human" );
+	tester.Equip( Roleplay.CloneWeapon.DC15A );
+	foreach ( var clip in Roleplay.CloneWardrobeTester.Bf2Sequences )
+	{
+		tester.SetPose( clip );
+		body.SceneModel.Update( 1f / 30 );
+		tester.FinishPose( 1f / 30 );
+		Check( body.Sequence.Name == clip && body.Sequence.TimeNormalized > 0 &&
+			body.Sequence.Looping && tester.Rig.Weapon.Enabled, clip );
+		var pelvis = body.SceneModel.GetBoneWorldTransform( body.Model.Bones.GetBone( "pelvis" ).Index );
+		Check( pelvis.Position.z is > 0 and < 55, $"Wardrobe scale for {clip}" );
+	}
+	tester.SetPose( "Walk" );
+	Check( body.Model.ResourceName == "human" && body.UseAnimGraph && body.Animation.IsValid,
+		"Return from BF2 preview to Human locomotion" );
 	return new { checks, registered = all.Length };
 }
 finally

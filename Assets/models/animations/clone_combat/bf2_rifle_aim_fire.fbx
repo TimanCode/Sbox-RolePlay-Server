@@ -1,0 +1,3622 @@
+; FBX 7.4.0 project file
+FBXHeaderExtension:  {
+ FBXHeaderVersion: 1003
+ FBXVersion: 7400
+}
+GlobalSettings:  {
+ Version: 1000
+ Properties70:  {
+  P: "UpAxis", "int", "Integer", "",2
+  P: "UpAxisSign", "int", "Integer", "",1
+  P: "FrontAxis", "int", "Integer", "",1
+  P: "FrontAxisSign", "int", "Integer", "",-1
+  P: "CoordAxis", "int", "Integer", "",0
+  P: "CoordAxisSign", "int", "Integer", "",1
+  P: "UnitScaleFactor", "double", "Number", "",1
+  P: "TimeMode", "enum", "", "",6
+  P: "TimeSpanStart", "KTime", "Time", "",0
+  P: "TimeSpanStop", "KTime", "Time", "",18474463200
+ }
+}
+Objects:  {
+ AnimationStack: 1, "AnimStack::Combat", "" {
+  Properties70: {
+   P: "LocalStart", "KTime", "Time", "",0
+   P: "LocalStop", "KTime", "Time", "",18474463200
+   P: "ReferenceStop", "KTime", "Time", "",18474463200
+  }
+ }
+ AnimationLayer: 2, "AnimLayer::Base", "" { }
+
+ Model: 100, "Model::root_IK", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",1.7116074e-05,-0.49999923,0
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.415097e-06,-2.7320753e-05,-90.00001
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 200, "NodeAttribute::root_IK", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 101, "Model::aim_matrix_01", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",14.499968,5.5187449e-06,29.99994
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.0901052e-06,6.3292921e-05,1.1099059e-05
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 201, "NodeAttribute::aim_matrix_01", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 102, "Model::aim_matrix_02a", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",14.499971,5.220719e-06,24.999953
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.0901052e-06,6.3292921e-05,1.1099059e-05
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 202, "NodeAttribute::aim_matrix_02a", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 103, "Model::aim_matrix_02b", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",9.999977,-1.2272655e-06,7.2669984e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.6284438e-12,-7.6333312e-14,-2.0355548e-13
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 203, "NodeAttribute::aim_matrix_02b", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 104, "Model::foot_R_IK_target", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-5.3921315,-18.878333,9.1684053
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",89.999951,37.632839,-11.005722
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 204, "NodeAttribute::foot_R_IK_target", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 105, "Model::foot_L_IK_target", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-5.3944606,18.878194,9.1685897
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",90.015156,37.618401,11.012994
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 205, "NodeAttribute::foot_L_IK_target", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 106, "Model::hand_R_IK_attach", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.270937e-07,-2.9801657e-08,1.8047786e-13
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.0901052e-06,6.3292921e-05,1.1099059e-05
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 206, "NodeAttribute::hand_R_IK_attach", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 107, "Model::hand_R_IK_target", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.4454171,-51.226903,98.59838
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",21.721359,42.698292,-64.199628
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 207, "NodeAttribute::hand_R_IK_target", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 108, "Model::hand_L_IK_attach", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.270937e-07,-2.9801657e-08,1.8047786e-13
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.0901052e-06,6.3292921e-05,1.1099059e-05
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 208, "NodeAttribute::hand_L_IK_attach", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 109, "Model::hand_L_IK_target", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.4454213,51.226801,98.598322
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",158.2785,42.69822,64.199537
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 209, "NodeAttribute::hand_L_IK_target", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 110, "Model::pelvis", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",1.7116074e-05,-0.49999923,92.999814
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.2189609,-89.999973,178.78121
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 210, "NodeAttribute::pelvis", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1040, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",1.2189609143083269
+   P: "d|Y", "Number", "", "A",-89.99997306488729
+   P: "d|Z", "Number", "", "A",178.78121040008352
+  }
+ }
+ AnimationCurve: 1041, "AnimCurve::", "" {
+  Default: 1.2189609143083269
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609,1.2189609 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1042, "AnimCurve::", "" {
+  Default: -89.99997306488729
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973,-89.999973 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1043, "AnimCurve::", "" {
+  Default: 178.78121040008352
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121,178.78121 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 111, "Model::spine_0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",7.9999187,0.74999781,1.9378662e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-42.775652,2.4764589,10.635491
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 211, "NodeAttribute::spine_0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1044, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-42.77565212677214
+   P: "d|Y", "Number", "", "A",2.4764589355145636
+   P: "d|Z", "Number", "", "A",10.635490793068705
+  }
+ }
+ AnimationCurve: 1045, "AnimCurve::", "" {
+  Default: -42.77565212677214
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -42.775652,-42.080193,-41.993925,-42.585678,-42.627535,-42.785324,-42.536013,-42.352136,-42.551142,-42.792381,-42.72608,-42.698887,-42.77354 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1046, "AnimCurve::", "" {
+  Default: 2.4764589355145636
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 2.4764589,2.4890629,2.3140522,2.1809634,2.2412789,2.3308588,2.2745162,2.154359,2.4110693,2.5906847,2.3650696,2.3271204,2.4899455 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1047, "AnimCurve::", "" {
+  Default: 10.635490793068705
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 10.635491,10.740871,10.70454,10.436346,10.58421,10.601602,10.571453,10.610023,10.724418,10.720597,10.594221,10.566457,10.61155 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 112, "Model::spine_1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",11.25004,-1.9378662e-05,-9.6893311e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-8.5693354,-2.3643568,8.5168911
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 212, "NodeAttribute::spine_1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1048, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-8.569335413931343
+   P: "d|Y", "Number", "", "A",-2.3643567921201876
+   P: "d|Z", "Number", "", "A",8.516891074411706
+  }
+ }
+ AnimationCurve: 1049, "AnimCurve::", "" {
+  Default: -8.569335413931343
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -8.5693354,-8.3737232,-8.8090235,-9.0612384,-8.4907143,-8.3234976,-8.6478491,-8.8412059,-8.4462786,-8.2357814,-8.5237063,-8.6911401,-8.5752335 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1050, "AnimCurve::", "" {
+  Default: -2.3643567921201876
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -2.3643568,-2.4446821,-2.4196023,-2.3779331,-2.457263,-2.4858463,-2.4195672,-2.3745511,-2.4400449,-2.4911003,-2.4250098,-2.3668972,-2.353053 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1051, "AnimCurve::", "" {
+  Default: 8.516891074411706
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 8.5168911,8.5190057,8.4876638,8.4561183,8.4889155,8.5234109,8.5368406,8.5458994,8.5603105,8.5406632,8.5165391,8.5000623,8.5055908 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 113, "Model::spine_2", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",11.250108,-9.6893311e-06,-9.6893311e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.8757494,-1.3417316,6.4516247
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 213, "NodeAttribute::spine_2", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1052, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-2.875749430615398
+   P: "d|Y", "Number", "", "A",-1.341731600626511
+   P: "d|Z", "Number", "", "A",6.451624693042933
+  }
+ }
+ AnimationCurve: 1053, "AnimCurve::", "" {
+  Default: -2.875749430615398
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -2.8757494,-2.8330241,-2.8518604,-2.8946637,-2.8685346,-2.8677287,-2.8696907,-2.8705052,-2.8628838,-2.8638973,-2.8736876,-2.8777894,-2.8742528 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1054, "AnimCurve::", "" {
+  Default: -1.341731600626511
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.3417316,-1.3876459,-1.392473,-1.3735093,-1.3929525,-1.3909594,-1.3708149,-1.3722061,-1.3968389,-1.3925412,-1.3735959,-1.3410411,-1.3259519 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1055, "AnimCurve::", "" {
+  Default: 6.451624693042933
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 6.4516247,6.459154,6.4519061,6.4337193,6.4454337,6.4505968,6.4465837,6.4454125,6.4599078,6.4636834,6.4491824,6.4437787,6.4492527 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 114, "Model::neck_0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",21.748227,-2.4207292,0.00026161194
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",18.036688,-2.0172323,17.4457
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 214, "NodeAttribute::neck_0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1056, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",18.036687736946607
+   P: "d|Y", "Number", "", "A",-2.0172322888047445
+   P: "d|Z", "Number", "", "A",17.44569988022873
+  }
+ }
+ AnimationCurve: 1057, "AnimCurve::", "" {
+  Default: 18.036687736946607
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 18.036688,17.673754,17.69205,17.877701,17.590815,17.596856,17.697854,17.763426,17.780679,17.840547,17.954748,18.021793,18.038705 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1058, "AnimCurve::", "" {
+  Default: -2.0172322888047445
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -2.0172323,-1.8535079,-1.7155228,-1.6431838,-1.5190047,-1.6066838,-1.7798361,-1.9097254,-1.9738216,-2.0847731,-2.0730071,-2.0457158,-2.0109564 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1059, "AnimCurve::", "" {
+  Default: 17.44569988022873
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 17.4457,16.85701,16.554697,16.31516,16.115781,16.482173,17.128275,17.259727,16.934985,16.929282,17.446995,17.512042,17.45561 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 115, "Model::head", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",8.9208315,0,-2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",28.668627,-0.96819511,-12.692505
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 215, "NodeAttribute::head", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1060, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",28.66862674779887
+   P: "d|Y", "Number", "", "A",-0.9681951075938301
+   P: "d|Z", "Number", "", "A",-12.6925054805244
+  }
+ }
+ AnimationCurve: 1061, "AnimCurve::", "" {
+  Default: 28.66862674779887
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 28.668627,27.96018,27.825551,27.966898,27.409374,27.506995,27.883811,28.026299,28.187196,28.366975,28.533119,28.622395,28.700835 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1062, "AnimCurve::", "" {
+  Default: -0.9681951075938301
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -0.96819511,-0.62633387,-0.43347143,-0.5963825,-0.83987935,-1.2404251,-0.31658297,-0.53528361,-0.88005058,-1.1243322,-0.93330236,-0.92849839,-0.97119884 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1063, "AnimCurve::", "" {
+  Default: -12.6925054805244
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -12.692505,-11.724251,-10.806542,-9.9241467,-10.230634,-11.426954,-12.451312,-12.086063,-12.573089,-12.56766,-12.00859,-12.220314,-12.682068 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 116, "Model::eye_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",10.522439,7.8974345,3.2832203
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-3.415095e-06,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 216, "NodeAttribute::eye_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 117, "Model::eye_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",10.410954,8.0934644,-3.6862187
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-3.415095e-06,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 217, "NodeAttribute::eye_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 118, "Model::clavicle_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",14.497778,-2.0034581,1.9995873
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",41.653724,-62.731148,-44.8863
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 218, "NodeAttribute::clavicle_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1072, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",41.6537243055079
+   P: "d|Y", "Number", "", "A",-62.731147859224095
+   P: "d|Z", "Number", "", "A",-44.886300102148226
+  }
+ }
+ AnimationCurve: 1073, "AnimCurve::", "" {
+  Default: 41.6537243055079
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 41.653724,42.132556,42.86674,42.623277,42.231613,43.087995,43.448646,42.437577,42.161191,42.819462,42.882973,41.991263,41.622933 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1074, "AnimCurve::", "" {
+  Default: -62.731147859224095
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -62.731148,-62.964842,-63.694562,-63.534848,-62.743038,-62.928211,-63.64683,-63.525598,-62.69607,-62.656284,-63.26944,-63.077525,-62.734843 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1075, "AnimCurve::", "" {
+  Default: -44.886300102148226
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -44.8863,-45.324806,-46.018457,-45.737352,-45.385068,-46.202894,-46.551836,-45.594973,-45.354937,-45.997142,-46.023925,-45.183855,-44.855961 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 119, "Model::arm_upper_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",16.760554,3.6334992e-06,-0.00017440796
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-50.717661,-19.874687,79.001958
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 219, "NodeAttribute::arm_upper_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1076, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-50.71766086406407
+   P: "d|Y", "Number", "", "A",-19.87468688848677
+   P: "d|Z", "Number", "", "A",79.00195803012818
+  }
+ }
+ AnimationCurve: 1077, "AnimCurve::", "" {
+  Default: -50.71766086406407
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -50.717661,-50.961196,-51.208306,-50.607645,-49.852385,-49.998902,-50.911941,-51.083377,-50.166703,-50.173225,-51.109193,-50.952358,-50.714651 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1078, "AnimCurve::", "" {
+  Default: -19.87468688848677
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -19.874687,-18.501092,-18.116193,-19.216497,-18.988529,-18.505444,-17.936153,-18.329363,-19.057335,-18.966302,-18.691338,-19.399809,-19.858975 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1079, "AnimCurve::", "" {
+  Default: 79.00195803012818
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 79.001958,80.018879,79.75815,78.743826,79.449043,79.509183,79.134774,78.699314,79.096804,79.292973,79.336262,79.052099,78.987399 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 120, "Model::arm_upper_L_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",13.378156,9.6893311e-06,-0.00021316528
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",5.4849658,0,-7.9513867e-16
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 220, "NodeAttribute::arm_upper_L_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1080, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",5.484965835832336
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",-7.951386703658792e-16
+  }
+ }
+ AnimationCurve: 1081, "AnimCurve::", "" {
+  Default: 5.484965835832336
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 5.4849658,5.6627041,5.7654402,5.566485,5.4447019,5.5302993,5.7684272,5.7619876,5.5014159,5.5059271,5.6905574,5.5834831,5.4872475 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1082, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,1.2722219e-14,1.2722219e-14,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1083, "AnimCurve::", "" {
+  Default: -7.951386703658792e-16
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -7.9513867e-16,-3.9756934e-16,2.385416e-15,1.5902773e-15,-2.385416e-15,7.9513867e-16,0,1.5902773e-15,0,1.5902773e-15,1.5902773e-15,7.9513867e-16,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 121, "Model::arm_upper_L_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-8.7203979e-05,-4.8446654e-06,-0.00022285462
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",12.341173,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 221, "NodeAttribute::arm_upper_L_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1084, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",12.341173130622753
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",0.0
+  }
+ }
+ AnimationCurve: 1085, "AnimCurve::", "" {
+  Default: 12.341173130622753
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 12.341173,12.741084,12.97224,12.524591,12.250579,12.443173,12.978961,12.964472,12.378186,12.388336,12.803754,12.562837,12.346307 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1086, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1087, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,3.1805547e-15,-1.5902773e-15,1.5902773e-15,0,-1.5902773e-15,0,0,0,0,0,-2.385416e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 122, "Model::arm_lower_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",26.756418,3.3912658e-05,-0.00019378662
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,83.97157
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 222, "NodeAttribute::arm_lower_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1088, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",0.0
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",83.97156975223862
+  }
+ }
+ AnimationCurve: 1089, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,-2.5444437e-14,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1090, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,2.5444437e-14,0,0,0,0,1.2722219e-14,0,1.2722219e-14,0,0,-1.2722219e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1091, "AnimCurve::", "" {
+  Default: 83.97156975223862
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 83.97157,81.726026,80.860743,82.160629,82.7282,82.25846,80.62993,80.201146,82.687482,83.072115,81.520372,82.6218,83.985757 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 123, "Model::arm_lower_L_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",12.419906,1.9378662e-05,-0.00018409729
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-71.262665,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 223, "NodeAttribute::arm_lower_L_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1092, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-71.26266455306313
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",0.0
+  }
+ }
+ AnimationCurve: 1093, "AnimCurve::", "" {
+  Default: -71.26266455306313
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -71.262665,-71.262344,-70.994982,-71.093705,-71.434584,-71.44322,-71.249178,-71.314024,-71.506922,-71.46692,-71.134133,-71.164062,-71.280169 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1094, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,1.2722219e-14,0,-1.2722219e-14,-1.2722219e-14,0,1.2722219e-14,1.2722219e-14,1.2722219e-14,0,-1.2722219e-14,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1095, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,-6.3611094e-15,6.3611094e-15,6.3611094e-15,-6.3611094e-15,0,-6.3611094e-15,-6.3611094e-15,-6.3611094e-15,-6.3611094e-15,-6.3611094e-15,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 124, "Model::arm_lower_L_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-5.8135987e-05,1.4533997e-05,-0.00018409729
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 224, "NodeAttribute::arm_lower_L_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1096, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",0.0
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",0.0
+  }
+ }
+ AnimationCurve: 1097, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1098, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1099, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 125, "Model::hand_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",24.839874,2.4223327e-05,-0.00014533997
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-131.94363,-0.14945295,-18.449405
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 225, "NodeAttribute::hand_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1100, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-131.94362508094468
+   P: "d|Y", "Number", "", "A",-0.14945295194318337
+   P: "d|Z", "Number", "", "A",-18.449404863351727
+  }
+ }
+ AnimationCurve: 1101, "AnimCurve::", "" {
+  Default: -131.94362508094468
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -131.94363,-131.8441,-131.22616,-131.50183,-132.28962,-132.24199,-131.69442,-131.81978,-132.38705,-132.31251,-131.53776,-131.66947,-131.97755 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1102, "AnimCurve::", "" {
+  Default: -0.14945295194318337
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -0.14945295,-0.82534658,-1.662153,-0.99474641,0.021258356,-0.3896239,-1.7212038,-1.7523288,-0.21790935,-0.21652615,-1.2904959,-0.74607252,-0.1400091 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1103, "AnimCurve::", "" {
+  Default: -18.449404863351727
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -18.449405,-16.980335,-16.838259,-17.507906,-17.912626,-17.58577,-16.429877,-15.803537,-17.31163,-17.662686,-16.933984,-17.650308,-18.46892 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 126, "Model::finger_thumb_0_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.872596,3.0835328,2.3715121
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",112,-45,19
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 226, "NodeAttribute::finger_thumb_0_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1104, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",112.0
+   P: "d|Y", "Number", "", "A",-45.0
+   P: "d|Z", "Number", "", "A",18.999999999999996
+  }
+ }
+ AnimationCurve: 1105, "AnimCurve::", "" {
+  Default: 112.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 112,112,112,112,112,112,112,112,112,112,112,112,112 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1106, "AnimCurve::", "" {
+  Default: -45.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -45,-45,-45,-45,-45,-45,-45,-45,-45,-45,-45,-45,-45 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1107, "AnimCurve::", "" {
+  Default: 18.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 19,19,19,19,19,19,19,19,19,19,19,19,19 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 127, "Model::finger_thumb_1_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.3369835,-0.00013565063,-0.0001550293
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.8685075e-15,-16,1.8685075e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 227, "NodeAttribute::finger_thumb_1_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1108, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-1.868507512007776e-15
+   P: "d|Y", "Number", "", "A",-15.999999999999996
+   P: "d|Z", "Number", "", "A",1.868507512007776e-15
+  }
+ }
+ AnimationCurve: 1109, "AnimCurve::", "" {
+  Default: -1.868507512007776e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.8685075e-15,-6.3228148e-15,4.9015118e-15,-4.9015118e-15,7.0135439e-15,-2.0367998e-16,2.4441151e-15,6.0925717e-15,-1.1109205e-14,1.5098614e-15,1.8685075e-15,-3.9672581e-15,-7.141947e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1110, "AnimCurve::", "" {
+  Default: -15.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -16,-16,-16,-16,-16,-16,-16,-16,-16,-16,-16,-16,-16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1111, "AnimCurve::", "" {
+  Default: 1.868507512007776e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.8685075e-15,-7.1729224e-16,-6.3095332e-15,6.3095332e-15,-4.1975011e-15,1.2875873e-14,-5.9641687e-15,2.3555567e-15,4.7731088e-15,-5.0299149e-15,-1.8685075e-15,5.3752795e-15,-6.0217071e-16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 128, "Model::finger_thumb_2_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.5999354,-0.00016471862,-0.00022285462
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.4665916e-15,-11,9.0244846e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 228, "NodeAttribute::finger_thumb_2_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1112, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-2.466591559965269e-15
+   P: "d|Y", "Number", "", "A",-11.000000000000004
+   P: "d|Z", "Number", "", "A",9.024484635349166e-15
+  }
+ }
+ AnimationCurve: 1113, "AnimCurve::", "" {
+  Default: -2.466591559965269e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -2.4665916e-15,1.5349466e-15,1.1556587e-15,7.9553604e-15,4.1810648e-16,-4.7715974e-17,-6.8385203e-15,1.5527415e-16,1.923132e-15,-7.994179e-15,1.7678579e-15,3.1087118e-15,1.0296599e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1114, "AnimCurve::", "" {
+  Default: -11.000000000000004
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11,-11 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1115, "AnimCurve::", "" {
+  Default: 9.024484635349166e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 9.0244846e-15,6.5101771e-16,-3.7059505e-15,-7.9553604e-15,3.9538222e-15,8.7915734e-15,4.6525559e-15,-1.6125837e-15,-3.3804416e-15,8.3585064e-15,-1.7678579e-15,8.9888949e-16,-7.3819798e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 129, "Model::finger_index_meta_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.7605795,2.6272622,-0.062118301
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.6184056,-0.098198918,4.7299331
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 229, "NodeAttribute::finger_index_meta_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1116, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",3.6184056213264366
+   P: "d|Y", "Number", "", "A",-0.09819891817385405
+   P: "d|Z", "Number", "", "A",4.729933097944621
+  }
+ }
+ AnimationCurve: 1117, "AnimCurve::", "" {
+  Default: 3.6184056213264366
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056,3.6184056 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1118, "AnimCurve::", "" {
+  Default: -0.09819891817385405
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918,-0.098198918 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1119, "AnimCurve::", "" {
+  Default: 4.729933097944621
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331,4.7299331 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 130, "Model::finger_index_0_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",6.7673921,-7.7514648e-05,-0.00035850525
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3,-38,-6
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 230, "NodeAttribute::finger_index_0_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1120, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-2.9999999999999996
+   P: "d|Y", "Number", "", "A",-37.99999999999999
+   P: "d|Z", "Number", "", "A",-5.999999999999993
+  }
+ }
+ AnimationCurve: 1121, "AnimCurve::", "" {
+  Default: -2.9999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1122, "AnimCurve::", "" {
+  Default: -37.99999999999999
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -38,-38,-38,-38,-38,-38,-38,-38,-38,-38,-38,-38,-38 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1123, "AnimCurve::", "" {
+  Default: -5.999999999999993
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6,-6 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 131, "Model::finger_index_1_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.2928243,-9.6893311e-05,-0.00045539856
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.2636733e-15,-51,-6.8424333e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 231, "NodeAttribute::finger_index_1_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1124, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",3.2636732509764996e-15
+   P: "d|Y", "Number", "", "A",-51.00000000000001
+   P: "d|Z", "Number", "", "A",-6.8424332638500716e-15
+  }
+ }
+ AnimationCurve: 1125, "AnimCurve::", "" {
+  Default: 3.2636732509764996e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 3.2636733e-15,3.4737311e-15,9.3333022e-15,-4.3515643e-15,8.7031287e-15,3.4737311e-15,5.4394554e-15,-1.5080068e-15,3.4737311e-15,2.38584e-15,-1.217686e-14,-2.38584e-15,-8.0353533e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1126, "AnimCurve::", "" {
+  Default: -51.00000000000001
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -51,-51,-51,-51,-51,-51,-51,-51,-51,-51,-51,-51,-51 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1127, "AnimCurve::", "" {
+  Default: -6.8424332638500716e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.8424333e-15,1.0502892e-16,2.5958978e-15,9.1232444e-15,-1.8246489e-14,1.0502892e-16,-1.1404055e-14,-1.1614113e-14,1.0502892e-16,2.38584e-15,1.814146e-14,-2.38584e-15,2.0707532e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 132, "Model::finger_index_2_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.784985,-0.00017440796,-0.00054744722
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-6.0381603e-15,-35,8.5736331e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 232, "NodeAttribute::finger_index_2_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1128, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-6.038160343602211e-15
+   P: "d|Y", "Number", "", "A",-35.0
+   P: "d|Z", "Number", "", "A",8.573633078629784e-15
+  }
+ }
+ AnimationCurve: 1129, "AnimCurve::", "" {
+  Default: -6.038160343602211e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.0381603e-15,0,1.3679102e-15,-2.5354727e-15,-2.5354727e-15,0,1.1675625e-15,-1.3679102e-15,1.2276668e-14,1.3679102e-15,-1.1109106e-14,-2.5354727e-15,2.5354727e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1130, "AnimCurve::", "" {
+  Default: -35.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -35,-35,-35,-35,-35,-35,-35,-35,-35,-35,-35,-35,-35 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1131, "AnimCurve::", "" {
+  Default: 8.573633078629784e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 8.5736331e-15,0,6.238508e-15,-2.5354727e-15,-2.5354727e-15,0,-3.7030353e-15,-6.238508e-15,-7.2057229e-15,6.238508e-15,3.5026876e-15,-2.5354727e-15,2.5354727e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 133, "Model::finger_middle_meta_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.8097747,1.2767535,-0.0064046481
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.8893752,3.1024501,-6.5251116
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 233, "NodeAttribute::finger_middle_meta_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1132, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-1.8893752163240882
+   P: "d|Y", "Number", "", "A",3.1024500898086265
+   P: "d|Z", "Number", "", "A",-6.5251115946674325
+  }
+ }
+ AnimationCurve: 1133, "AnimCurve::", "" {
+  Default: -1.8893752163240882
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752,-1.8893752 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1134, "AnimCurve::", "" {
+  Default: 3.1024500898086265
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501,3.1024501 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1135, "AnimCurve::", "" {
+  Default: -6.5251115946674325
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116,-6.5251116 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 134, "Model::finger_middle_0_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",6.7903898,-7.7514648e-05,-0.00031974793
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3,-43,1
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 234, "NodeAttribute::finger_middle_0_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1136, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",2.9999999999999964
+   P: "d|Y", "Number", "", "A",-43.0
+   P: "d|Z", "Number", "", "A",1.0000000000000087
+  }
+ }
+ AnimationCurve: 1137, "AnimCurve::", "" {
+  Default: 2.9999999999999964
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 3,3,3,3,3,3,3,3,3,3,3,3,3 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1138, "AnimCurve::", "" {
+  Default: -43.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -43,-43,-43,-43,-43,-43,-43,-43,-43,-43,-43,-43,-43 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1139, "AnimCurve::", "" {
+  Default: 1.0000000000000087
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1,1,1,1,1,1,1,1,1,1,1,1,1 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 135, "Model::finger_middle_1_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",5.3289772,-8.7203979e-05,-0.00046993256
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.5484305e-15,-54,-1.200735e-14
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 235, "NodeAttribute::finger_middle_1_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1140, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",2.5484304859566845e-15
+   P: "d|Y", "Number", "", "A",-53.999999999999986
+   P: "d|Z", "Number", "", "A",-1.2007350096574288e-14
+  }
+ }
+ AnimationCurve: 1141, "AnimCurve::", "" {
+  Default: 2.5484304859566845e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 2.5484305e-15,-4.9131604e-15,-2.3647299e-15,-2.3647299e-15,9.7344705e-15,-2.4565802e-15,-4.8213101e-15,-9.7344705e-15,7.18604e-15,1.446393e-14,-1.2191051e-14,1.200735e-14,9.7344705e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1142, "AnimCurve::", "" {
+  Default: -53.999999999999986
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1143, "AnimCurve::", "" {
+  Default: -1.2007350096574288e-14
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.200735e-14,9.6426202e-15,-2.3647299e-15,-2.3647299e-15,-1.20992e-14,4.8213101e-15,2.4565802e-15,1.20992e-14,-9.1850292e-17,-7.3697406e-15,1.692051e-14,-2.5484305e-15,-1.20992e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 136, "Model::finger_middle_2_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.1532667,-0.0001259613,-0.00035850525
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",5.8378127e-16,-35,-1.8515176e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 236, "NodeAttribute::finger_middle_2_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1144, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",5.837812680957733e-16
+   P: "d|Y", "Number", "", "A",-34.99999999999999
+   P: "d|Z", "Number", "", "A",-1.85151763560956e-15
+  }
+ }
+ AnimationCurve: 1145, "AnimCurve::", "" {
+  Default: 5.837812680957733e-16
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 5.8378127e-16,4.2868165e-15,-3.119254e-15,-2.5354727e-15,-1.7513438e-15,1.7513438e-15,-1.3679102e-15,4.8705978e-15,1.4812141e-14,1.1109106e-14,-1.7513438e-15,-1.1109106e-14,1.1675625e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1146, "AnimCurve::", "" {
+  Default: -34.99999999999999
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -35,-35,-35,-35,-35,-35,-35,-35,-35,-35,-35,-35,-35 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1147, "AnimCurve::", "" {
+  Default: -1.85151763560956e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.8515176e-15,-3.0190802e-15,-6.839551e-16,-2.5354727e-15,5.5545529e-15,-5.5545529e-15,-6.238508e-15,-4.8705978e-15,-4.6702501e-15,-3.5026876e-15,5.5545529e-15,3.5026876e-15,-3.7030353e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 137, "Model::finger_ring_meta_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.8402209,-0.2201513,0.055587692
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-13.273807,-1.8256971,-15.784524
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 237, "NodeAttribute::finger_ring_meta_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1148, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-13.273806876892431
+   P: "d|Y", "Number", "", "A",-1.8256971311207928
+   P: "d|Z", "Number", "", "A",-15.784524026174005
+  }
+ }
+ AnimationCurve: 1149, "AnimCurve::", "" {
+  Default: -13.273806876892431
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807,-13.273807 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1150, "AnimCurve::", "" {
+  Default: -1.8256971311207928
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971,-1.8256971 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1151, "AnimCurve::", "" {
+  Default: -15.784524026174005
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524,-15.784524 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 138, "Model::finger_ring_0_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",6.1848721,-4.8446654e-05,-0.00030036926
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",14,-40,10
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 238, "NodeAttribute::finger_ring_0_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1152, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",13.999999999999998
+   P: "d|Y", "Number", "", "A",-40.0
+   P: "d|Z", "Number", "", "A",10.000000000000004
+  }
+ }
+ AnimationCurve: 1153, "AnimCurve::", "" {
+  Default: 13.999999999999998
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 14,14,14,14,14,14,14,14,14,14,14,14,14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1154, "AnimCurve::", "" {
+  Default: -40.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1155, "AnimCurve::", "" {
+  Default: 10.000000000000004
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 10,10,10,10,10,10,10,10,10,10,10,10,10 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 139, "Model::finger_ring_1_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.6510631,-0.00010173797,-0.00045539856
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.4925013e-15,-52,9.4003998e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 239, "NodeAttribute::finger_ring_1_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1156, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",2.4925012776370468e-15
+   P: "d|Y", "Number", "", "A",-51.99999999999999
+   P: "d|Z", "Number", "", "A",9.40039983100563e-15
+  }
+ }
+ AnimationCurve: 1157, "AnimCurve::", "" {
+  Default: 2.4925012776370468e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 2.4925013e-15,-7.0218196e-15,2.2646592e-15,0,9.4003998e-15,-1.1392106e-16,-2.2646592e-15,-2.2646592e-15,2.3785802e-15,9.1725577e-15,-4.7571604e-15,-9.2864788e-15,-6.9078986e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1158, "AnimCurve::", "" {
+  Default: -51.99999999999999
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -52,-52,-52,-52,-52,-52,-52,-52,-52,-52,-52,-52,-52 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1159, "AnimCurve::", "" {
+  Default: 9.40039983100563e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 9.4003998e-15,-1.1392106e-16,-4.6432394e-15,0,2.4925013e-15,-7.0218196e-15,4.6432394e-15,4.6432394e-15,2.3785802e-15,-1.1551138e-14,-4.7571604e-15,4.5293183e-15,6.9078986e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 140, "Model::finger_ring_2_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.9247633,-7.7514648e-05,-0.00029552461
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.4820193e-15,-33,6.195318e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 240, "NodeAttribute::finger_ring_2_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1160, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",1.4820192522655096e-15
+   P: "d|Y", "Number", "", "A",-33.00000000000001
+   P: "d|Z", "Number", "", "A",6.195317991607233e-15
+  }
+ }
+ AnimationCurve: 1161, "AnimCurve::", "" {
+  Default: 1.4820192522655096e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.4820193e-15,-3.6362056e-15,-5.7903919e-15,2.5591124e-15,8.3495043e-15,3.6362056e-15,-6.8674851e-15,4.0411317e-15,-2.0205658e-15,-1.6156397e-15,-3.6362056e-15,2.5591124e-15,1.0770932e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1162, "AnimCurve::", "" {
+  Default: -33.00000000000001
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -33,-33,-33,-33,-33,-33,-33,-33,-33,-33,-33,-33,-33 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1163, "AnimCurve::", "" {
+  Default: 6.195317991607233e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 6.195318e-15,1.0770932e-15,8.3495043e-15,2.5591124e-15,-5.7903919e-15,-1.0770932e-15,1.198571e-14,8.7544304e-15,-4.3772152e-15,5.4543084e-15,1.0770932e-15,2.5591124e-15,-3.6362056e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 141, "Model::finger_pinky_meta_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.871486,-1.9187297,0.12598068
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-12.925169,-15.773142,-22.947642
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 241, "NodeAttribute::finger_pinky_meta_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1164, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-12.925169042214728
+   P: "d|Y", "Number", "", "A",-15.773141631484616
+   P: "d|Z", "Number", "", "A",-22.94764184616374
+  }
+ }
+ AnimationCurve: 1165, "AnimCurve::", "" {
+  Default: -12.925169042214728
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169,-12.925169 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1166, "AnimCurve::", "" {
+  Default: -15.773141631484616
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142,-15.773142 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1167, "AnimCurve::", "" {
+  Default: -22.94764184616374
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642,-22.947642 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 142, "Model::finger_pinky_0_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",5.3256485,-4.8446654e-05,-0.00031974793
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",16,-21,16
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 242, "NodeAttribute::finger_pinky_0_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1168, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",15.999999999999996
+   P: "d|Y", "Number", "", "A",-21.000000000000004
+   P: "d|Z", "Number", "", "A",16.000000000000004
+  }
+ }
+ AnimationCurve: 1169, "AnimCurve::", "" {
+  Default: 15.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 16,16,16,16,16,16,16,16,16,16,16,16,16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1170, "AnimCurve::", "" {
+  Default: -21.000000000000004
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -21,-21,-21,-21,-21,-21,-21,-21,-21,-21,-21,-21,-21 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1171, "AnimCurve::", "" {
+  Default: 16.000000000000004
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 16,16,16,16,16,16,16,16,16,16,16,16,16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 143, "Model::finger_pinky_1_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.7357604,-6.7825315e-05,-0.00044570922
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.3756597e-15,-48,2.3783474e-16
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 243, "NodeAttribute::finger_pinky_1_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1172, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",3.375659689514748e-15
+   P: "d|Y", "Number", "", "A",-47.99999999999999
+   P: "d|Z", "Number", "", "A",2.378347444394315e-16
+  }
+ }
+ AnimationCurve: 1173, "AnimCurve::", "" {
+  Default: 3.375659689514748e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 3.3756597e-15,1.0617973e-14,2.4089963e-15,9.1756401e-15,1.9333268e-15,-1.2060306e-14,3.8513292e-15,3.8513292e-15,-1.4423329e-15,1.9333268e-15,1.4423329e-15,-7.2423133e-15,1.4423329e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1174, "AnimCurve::", "" {
+  Default: -47.99999999999999
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -48,-48,-48,-48,-48,-48,-48,-48,-48,-48,-48,-48,-48 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1175, "AnimCurve::", "" {
+  Default: 2.378347444394315e-16
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 2.3783474e-16,-8.2089767e-15,2.4089963e-15,-1.2789135e-14,-4.3423231e-15,3.6288189e-15,6.9891541e-15,6.9891541e-15,-4.5801578e-15,-4.3423231e-15,4.5801578e-15,8.4468114e-15,4.5801578e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 144, "Model::finger_pinky_2_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.1147353,-7.2669984e-05,-0.00034881591
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-7.041338e-15,-29,1.8210138e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 244, "NodeAttribute::finger_pinky_2_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1176, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-7.041338046277709e-15
+   P: "d|Y", "Number", "", "A",-28.99999999999999
+   P: "d|Z", "Number", "", "A",1.8210138361615646e-15
+  }
+ }
+ AnimationCurve: 1177, "AnimCurve::", "" {
+  Default: -7.041338046277709e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -7.041338e-15,7.041338e-15,-2.7315208e-15,7.951845e-15,1.0562007e-14,0,7.041338e-15,-1.0562007e-14,7.041338e-15,-5.3416829e-15,-1.0562007e-14,-3.520669e-15,-1.8210138e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1178, "AnimCurve::", "" {
+  Default: -28.99999999999999
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -29,-29,-29,-29,-29,-29,-29,-29,-29,-29,-29,-29,-29 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1179, "AnimCurve::", "" {
+  Default: 1.8210138361615646e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.8210138e-15,-1.8210138e-15,1.0562007e-14,-5.3416829e-15,-2.7315208e-15,0,-1.8210138e-15,2.7315208e-15,-1.8210138e-15,7.951845e-15,2.7315208e-15,9.1050692e-16,7.041338e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 145, "Model::hand_R_to_L_ikrule", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-67.791124,18.275246,74.612957
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-76.841794,-74.525107,62.215574
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 245, "NodeAttribute::hand_R_to_L_ikrule", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 146, "Model::hold_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",9.0066038,-0.22154655,6.4889451
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-85.367609,-43.059007,-21.855368
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 246, "NodeAttribute::hold_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 147, "Model::arm_elbow_helper_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-6.2980651e-05,9.6893311e-06,-0.00020347595
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3.0671764e-05,4.7659901e-05,-102.15002
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 247, "NodeAttribute::arm_elbow_helper_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 148, "Model::clavicle_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",14.497778,-2.0034533,-1.9996841
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",66.571128,64.870928,60.891331
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 248, "NodeAttribute::clavicle_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1192, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",66.5711279470033
+   P: "d|Y", "Number", "", "A",64.87092812942196
+   P: "d|Z", "Number", "", "A",60.891330822323795
+  }
+ }
+ AnimationCurve: 1193, "AnimCurve::", "" {
+  Default: 66.5711279470033
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 66.571128,65.890141,65.897242,66.40552,66.82022,66.465967,66.598376,67.497739,68.197869,66.96364,66.56642,66.928559,66.569562 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1194, "AnimCurve::", "" {
+  Default: 64.87092812942196
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 64.870928,64.836495,64.915066,64.945822,64.974789,64.908816,65.057954,65.241648,65.097105,64.956632,64.972894,64.947172,64.867198 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1195, "AnimCurve::", "" {
+  Default: 60.891330822323795
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 60.891331,60.144381,60.218421,60.769154,61.062999,60.721415,60.911236,61.748989,62.213554,61.134439,60.88726,61.234533,60.890985 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 149, "Model::arm_upper_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",16.760565,-1.2111664e-05,3.8757324e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",34.147419,18.230644,62.077754
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 249, "NodeAttribute::arm_upper_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1196, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",34.147418688906036
+   P: "d|Y", "Number", "", "A",18.230644456601997
+   P: "d|Z", "Number", "", "A",62.077753901945286
+  }
+ }
+ AnimationCurve: 1197, "AnimCurve::", "" {
+  Default: 34.147418688906036
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 34.147419,34.25735,35.113827,34.453652,33.017201,33.318978,34.75119,34.712809,32.962878,33.054641,34.511049,34.365857,34.163331 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1198, "AnimCurve::", "" {
+  Default: 18.230644456601997
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 18.230644,18.067498,17.875408,17.753962,18.115893,17.799617,16.994805,16.550568,17.694098,17.708581,17.40151,17.84074,18.226557 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1199, "AnimCurve::", "" {
+  Default: 62.077753901945286
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 62.077754,61.645278,62.818492,63.254392,61.3986,61.706902,63.557848,64.232964,61.9461,61.761486,63.061241,62.729437,62.069975 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 150, "Model::arm_upper_R_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",13.378176,2.3012161e-05,-3.8757324e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3.6987498,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 250, "NodeAttribute::arm_upper_R_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1200, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-3.6987498376742356
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",0.0
+  }
+ }
+ AnimationCurve: 1201, "AnimCurve::", "" {
+  Default: -3.6987498376742356
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -3.6987498,-3.7471178,-3.8628655,-3.7544309,-3.5524444,-3.6208818,-3.8679798,-3.8848154,-3.5661251,-3.5855941,-3.805314,-3.7496703,-3.7019652 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1202, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,1.2722219e-14,0,1.2722219e-14,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1203, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,3.1805547e-15,-1.5902773e-15,8.7465254e-15,2.385416e-15,1.6697912e-14,0,7.9513867e-15,-3.9756934e-16,-5.5659707e-15,8.7465254e-15,4.770832e-15,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 151, "Model::arm_upper_R_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-4.8446654e-05,2.1800995e-05,-1.9378662e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-8.3221871,0,-1.5902773e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 251, "NodeAttribute::arm_upper_R_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1204, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-8.322187134767024
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",-1.5902773407317584e-15
+  }
+ }
+ AnimationCurve: 1205, "AnimCurve::", "" {
+  Default: -8.322187134767024
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -8.3221871,-8.431015,-8.6914475,-8.4474695,-7.993,-8.1469841,-8.7029545,-8.7408348,-8.0237814,-8.0675866,-8.5619565,-8.4367582,-8.3294217 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1206, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1207, "AnimCurve::", "" {
+  Default: -1.5902773407317584e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.5902773e-15,-3.1805547e-15,3.1805547e-15,4.770832e-15,0,3.1805547e-15,4.770832e-15,6.3611094e-15,6.3611094e-15,3.1805547e-15,4.770832e-15,3.1805547e-15,1.1131941e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 152, "Model::arm_lower_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",26.756439,2.664566e-05,9.6893311e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-6.3611094e-15,1.2722219e-14,107.18284
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 252, "NodeAttribute::arm_lower_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1208, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-6.3611093629270335e-15
+   P: "d|Y", "Number", "", "A",1.2722218725854067e-14
+   P: "d|Z", "Number", "", "A",107.18284033652432
+  }
+ }
+ AnimationCurve: 1209, "AnimCurve::", "" {
+  Default: -6.3611093629270335e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.3611094e-15,1.2722219e-14,0,0,0,-1.2722219e-14,0,0,-1.2722219e-14,0,6.3611094e-15,6.3611094e-15,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1210, "AnimCurve::", "" {
+  Default: 1.2722218725854067e-14
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.2722219e-14,1.2722219e-14,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1211, "AnimCurve::", "" {
+  Default: 107.18284033652432
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 107.18284,106.58891,105.1408,104.8981,106.73857,106.37976,104.09016,102.941,106.31834,106.86454,104.94717,105.73135,107.18616 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 153, "Model::arm_lower_R_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",12.419959,3.3912658e-05,2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",31.653362,0,6.3611094e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 253, "NodeAttribute::arm_lower_R_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1212, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",31.653362044737506
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",6.3611093629270335e-15
+  }
+ }
+ AnimationCurve: 1213, "AnimCurve::", "" {
+  Default: 31.653362044737506
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 31.653362,31.780413,31.700713,31.804716,32.037459,32.044184,31.834989,31.849374,31.825403,31.872671,31.797831,31.700671,31.650618 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1214, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1215, "AnimCurve::", "" {
+  Default: 6.3611093629270335e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 6.3611094e-15,0,0,0,0,0,0,0,0,0,-6.3611094e-15,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 154, "Model::arm_lower_R_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-1.9378662e-05,3.8757324e-05,-2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 254, "NodeAttribute::arm_lower_R_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1216, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",0.0
+   P: "d|Y", "Number", "", "A",0.0
+   P: "d|Z", "Number", "", "A",0.0
+  }
+ }
+ AnimationCurve: 1217, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1218, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1219, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,0,0,0,0,0,0,0,0,0,0,0,0 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 155, "Model::hand_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",24.839948,2.4223327e-05,2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",57.486943,4.3641926,-29.030201
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 255, "NodeAttribute::hand_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1220, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",57.48694302657857
+   P: "d|Y", "Number", "", "A",4.364192624072671
+   P: "d|Z", "Number", "", "A",-29.03020097860913
+  }
+ }
+ AnimationCurve: 1221, "AnimCurve::", "" {
+  Default: 57.48694302657857
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 57.486943,57.856016,57.598375,57.83657,58.480501,58.468718,57.866006,57.863746,58.010307,58.159647,57.802383,57.574252,57.474384 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1222, "AnimCurve::", "" {
+  Default: 4.364192624072671
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 4.3641926,3.8730594,4.4226745,4.3090486,3.3693646,3.4615888,4.3956181,4.5742855,3.6043778,3.3472914,4.3339473,4.4792678,4.3913196 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1223, "AnimCurve::", "" {
+  Default: -29.03020097860913
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -29.030201,-28.850331,-28.083815,-27.654647,-28.250287,-28.281667,-27.784528,-27.421927,-28.796798,-28.933213,-28.035607,-28.321262,-29.041088 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 156, "Model::finger_thumb_0_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.8725741,3.0836586,-2.3717351
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-112,38,19
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 256, "NodeAttribute::finger_thumb_0_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1224, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-112.00000000000003
+   P: "d|Y", "Number", "", "A",38.0
+   P: "d|Z", "Number", "", "A",18.999999999999996
+  }
+ }
+ AnimationCurve: 1225, "AnimCurve::", "" {
+  Default: -112.00000000000003
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -112,-112,-112,-112,-112,-112,-112,-112,-112,-112,-112,-112,-112 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1226, "AnimCurve::", "" {
+  Default: 38.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 38,38,38,38,38,38,38,38,38,38,38,38,38 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1227, "AnimCurve::", "" {
+  Default: 18.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 19,19,19,19,19,19,19,19,19,19,19,19,19 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 157, "Model::finger_thumb_1_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.3369591,-4.3601991e-05,-4.8446654e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.728941e-15,21,2.728941e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 257, "NodeAttribute::finger_thumb_1_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1228, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-2.7289410459797545e-15
+   P: "d|Y", "Number", "", "A",21.000000000000004
+   P: "d|Z", "Number", "", "A",2.7289410459797545e-15
+  }
+ }
+ AnimationCurve: 1229, "AnimCurve::", "" {
+  Default: -2.7289410459797545e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -2.728941e-15,1.2706478e-15,2.0467058e-15,3.104232e-16,-5.08607e-15,7.7605801e-16,-2.2633062e-15,1.6135049e-15,3.104232e-16,1.8914942e-15,4.6563481e-16,-4.5914803e-15,3.0393642e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1230, "AnimCurve::", "" {
+  Default: 21.000000000000004
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 21,21,21,21,21,21,21,21,21,21,21,21,21 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1231, "AnimCurve::", "" {
+  Default: 2.7289410459797545e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 2.728941e-15,-6.2339401e-15,-2.0467058e-15,1.6748937e-15,3.1007531e-15,4.1872343e-15,5.2412816e-15,4.3424459e-15,1.6748937e-15,-2.8841526e-15,2.5123406e-15,-7.3204213e-15,-1.0540473e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 158, "Model::finger_thumb_2_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.5998869,-1.4533997e-05,-3.8757324e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.6148127e-16,17,-6.3328976e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 258, "NodeAttribute::finger_thumb_2_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1232, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",6.614812737456123e-16
+   P: "d|Y", "Number", "", "A",17.00000000000001
+   P: "d|Z", "Number", "", "A",-6.332897618134004e-15
+  }
+ }
+ AnimationCurve: 1233, "AnimCurve::", "" {
+  Default: 6.614812737456123e-16
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 6.6148127e-16,-7.9775716e-15,-9.9222191e-16,-7.4859752e-15,-5.4256182e-15,3.9417999e-15,2.5049675e-15,1.4368324e-15,-9.1686058e-15,-3.9038433e-15,-3.5351461e-15,-8.4942469e-17,-1.2759767e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1234, "AnimCurve::", "" {
+  Default: 17.00000000000001
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 17,17,17,17,17,17,17,17,17,17,17,17,17 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1235, "AnimCurve::", "" {
+  Default: -6.332897618134004e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.3328976e-15,4.1568311e-16,9.4993464e-15,3.705031e-15,-4.0267424e-15,1.0236741e-14,6.002157e-15,4.234584e-15,-2.1742269e-15,-4.6032812e-15,-2.1362703e-15,4.8111228e-15,2.2212128e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 159, "Model::finger_index_meta_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.7605312,2.6273831,0.061905134
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3.6184127,0.098185675,4.7299372
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 259, "NodeAttribute::finger_index_meta_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1236, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-3.6184126988086533
+   P: "d|Y", "Number", "", "A",0.0981856746328403
+   P: "d|Z", "Number", "", "A",4.729937175830989
+  }
+ }
+ AnimationCurve: 1237, "AnimCurve::", "" {
+  Default: -3.6184126988086533
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127,-3.6184127 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1238, "AnimCurve::", "" {
+  Default: 0.0981856746328403
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675,0.098185675 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1239, "AnimCurve::", "" {
+  Default: 4.729937175830989
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372,4.7299372 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 160, "Model::finger_index_0_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",6.7674576,0.0001223278,4.8446654e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",3,-9,-3
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 260, "NodeAttribute::finger_index_0_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1240, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",3.0000000000000018
+   P: "d|Y", "Number", "", "A",-9.0
+   P: "d|Z", "Number", "", "A",-2.9999999999999987
+  }
+ }
+ AnimationCurve: 1241, "AnimCurve::", "" {
+  Default: 3.0000000000000018
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 3,3,3,3,3,3,3,3,3,3,3,3,3 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1242, "AnimCurve::", "" {
+  Default: -9.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -9,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9,-9 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1243, "AnimCurve::", "" {
+  Default: -2.9999999999999987
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 161, "Model::finger_index_1_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.2928484,0.00014897346,0
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",7.5109864e-15,14,9.2223316e-16
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 261, "NodeAttribute::finger_index_1_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1244, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",7.510986362506574e-15
+   P: "d|Y", "Number", "", "A",13.999999999999995
+   P: "d|Z", "Number", "", "A",9.222331624680744e-16
+  }
+ }
+ AnimationCurve: 1245, "AnimCurve::", "" {
+  Default: 7.510986362506574e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 7.5109864e-15,1.0828021e-14,-9.4226389e-16,1.9335616e-15,-5.3758836e-15,-2.2639941e-15,1.0622405e-16,8.974317e-15,5.6427715e-15,-2.2530872e-15,3.2789078e-15,1.4206798e-14,-2.977497e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1246, "AnimCurve::", "" {
+  Default: 13.999999999999995
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 14,14,14,14,14,14,14,14,14,14,14,14,14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1247, "AnimCurve::", "" {
+  Default: 9.222331624680744e-16
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 9.2223316e-16,1.3295138e-15,6.8541456e-16,-5.6369851e-16,-6.6007551e-16,5.231265e-16,8.141527e-16,3.0079755e-16,6.9284522e-16,1.3255757e-15,4.0259925e-16,2.5454855e-15,1.2366294e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 162, "Model::finger_index_2_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.7851303,0.00016835213,-0.00010173797
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",4.1116849e-16,17,6.1449542e-17
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 262, "NodeAttribute::finger_index_2_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1248, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",4.111684866465068e-16
+   P: "d|Y", "Number", "", "A",17.00000000000001
+   P: "d|Z", "Number", "", "A",6.144954205252591e-17
+  }
+ }
+ AnimationCurve: 1249, "AnimCurve::", "" {
+  Default: 4.111684866465068e-16
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 4.1116849e-16,-6.1675273e-15,-4.9340218e-15,-3.9463145e-15,5.8367867e-15,-1.8100443e-15,-6.3328976e-15,8.2233697e-16,-6.7440661e-15,-4.7686515e-15,1.7349504e-14,5.17982e-15,1.0936179e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1250, "AnimCurve::", "" {
+  Default: 17.00000000000001
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 17,17,17,17,17,17,17,17,17,17,17,17,17 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1251, "AnimCurve::", "" {
+  Default: 6.144954205252591e-17
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 6.1449542e-17,-9.2174313e-16,-7.373945e-16,-2.1977198e-15,4.0881919e-15,1.3374262e-15,6.6148127e-16,1.2289908e-16,6.0003173e-16,-2.3206189e-15,5.8087791e-15,2.3820685e-15,3.242362e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 163, "Model::finger_middle_meta_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.8097529,1.2769206,0.0061430357
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",1.8893675,-3.1024234,-6.5250903
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 263, "NodeAttribute::finger_middle_meta_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1252, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",1.8893675482543002
+   P: "d|Y", "Number", "", "A",-3.1024234291279424
+   P: "d|Z", "Number", "", "A",-6.525090303669205
+  }
+ }
+ AnimationCurve: 1253, "AnimCurve::", "" {
+  Default: 1.8893675482543002
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675,1.8893675 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1254, "AnimCurve::", "" {
+  Default: -3.1024234291279424
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234,-3.1024234 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1255, "AnimCurve::", "" {
+  Default: -6.525090303669205
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903,-6.5250903 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 164, "Model::finger_middle_0_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",6.7903656,0.00012838364,2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-3,58,1
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 264, "NodeAttribute::finger_middle_0_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1256, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-3.000000000000016
+   P: "d|Y", "Number", "", "A",58.00000000000001
+   P: "d|Z", "Number", "", "A",0.9999999999999929
+  }
+ }
+ AnimationCurve: 1257, "AnimCurve::", "" {
+  Default: -3.000000000000016
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3,-3 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1258, "AnimCurve::", "" {
+  Default: 58.00000000000001
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 58,58,58,58,58,58,58,58,58,58,58,58,58 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1259, "AnimCurve::", "" {
+  Default: 0.9999999999999929
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1,1,1,1,1,1,1,1,1,1,1,1,1 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 165, "Model::finger_middle_1_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",5.3290109,0.00015745163,-5.3291321e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,65,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 265, "NodeAttribute::finger_middle_1_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1260, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",0.0
+   P: "d|Y", "Number", "", "A",65.0
+   P: "d|Z", "Number", "", "A",0.0
+  }
+ }
+ AnimationCurve: 1261, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,6.3472236e-15,-2.2521733e-14,-6.3472236e-15,-3.4800624e-15,-1.2694447e-14,4.6071924e-15,-6.3472236e-15,-6.3472236e-15,2.0781702e-14,-3.4800624e-15,4.6071924e-15,-4.6071924e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1262, "AnimCurve::", "" {
+  Default: 65.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 65,65,65,65,65,65,65,65,65,65,65,65,65 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1263, "AnimCurve::", "" {
+  Default: 0.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 0,4.0436274e-15,-2.9432522e-14,-4.0436274e-15,-1.730164e-14,-8.0872548e-15,-4.6071924e-15,-4.0436274e-15,-4.0436274e-15,2.0781702e-14,-1.730164e-14,-4.6071924e-15,4.6071924e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 166, "Model::finger_middle_2_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.1533541,0.00019378662,-6.7825315e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-4.822329e-15,39,-1.7076763e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 266, "NodeAttribute::finger_middle_2_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1264, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-4.8223290027367965e-15
+   P: "d|Y", "Number", "", "A",39.000000000000014
+   P: "d|Z", "Number", "", "A",-1.707676262722539e-15
+  }
+ }
+ AnimationCurve: 1265, "AnimCurve::", "" {
+  Default: -4.8223290027367965e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -4.822329e-15,8.6801922e-15,-8.3590747e-15,-1.9289316e-15,-1.0450235e-15,-5.3045619e-15,-1.3583079e-14,-1.5272564e-15,-1.7678162e-15,1.4547545e-14,-4.0167521e-16,3.7773055e-15,1.5272564e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1266, "AnimCurve::", "" {
+  Default: 39.000000000000014
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 39,39,39,39,39,39,39,39,39,39,39,39,39 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1267, "AnimCurve::", "" {
+  Default: -1.707676262722539e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.7076763e-15,3.0738173e-15,3.788071e-15,-6.8307051e-16,3.0040251e-15,-1.8784439e-15,-1.4359332e-15,2.8332574e-15,-7.3741912e-15,1.7774685e-15,-3.5163279e-15,4.7117013e-15,-2.8332574e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 167, "Model::finger_ring_meta_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.8401775,-0.22003987,-0.055800859
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",13.273809,1.8256574,-15.784404
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 267, "NodeAttribute::finger_ring_meta_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1268, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",13.273808978598376
+   P: "d|Y", "Number", "", "A",1.825657400448402
+   P: "d|Z", "Number", "", "A",-15.784404114007073
+  }
+ }
+ AnimationCurve: 1269, "AnimCurve::", "" {
+  Default: 13.273808978598376
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809,13.273809 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1270, "AnimCurve::", "" {
+  Default: 1.825657400448402
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574,1.8256574 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1271, "AnimCurve::", "" {
+  Default: -15.784404114007073
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404,-15.784404 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 168, "Model::finger_ring_0_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",6.184901,0.0001550293,1.9378662e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-14,58,10
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 268, "NodeAttribute::finger_ring_0_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1272, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-14.000000000000005
+   P: "d|Y", "Number", "", "A",58.00000000000003
+   P: "d|Z", "Number", "", "A",9.999999999999996
+  }
+ }
+ AnimationCurve: 1273, "AnimCurve::", "" {
+  Default: -14.000000000000005
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -14,-14,-14,-14,-14,-14,-14,-14,-14,-14,-14,-14,-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1274, "AnimCurve::", "" {
+  Default: 58.00000000000003
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 58,58,58,58,58,58,58,58,58,58,58,58,58 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1275, "AnimCurve::", "" {
+  Default: 9.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 10,10,10,10,10,10,10,10,10,10,10,10,10 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 169, "Model::finger_ring_1_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",4.6511017,0.00023981095,-6.2980651e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-6.7878376e-15,67,-4.4927717e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 269, "NodeAttribute::finger_ring_1_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1276, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-6.7878376249067944e-15
+   P: "d|Y", "Number", "", "A",67.0
+   P: "d|Z", "Number", "", "A",-4.4927717156666635e-15
+  }
+ }
+ AnimationCurve: 1277, "AnimCurve::", "" {
+  Default: -6.7878376249067944e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.7878376e-15,4.5901318e-15,0,2.0363513e-14,-1.5773381e-14,-8.9855434e-15,-8.9855434e-15,1.3575675e-14,4.5901318e-15,-1.5773381e-14,1.5773381e-14,0,-6.7878376e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1278, "AnimCurve::", "" {
+  Default: 67.0
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 67,67,67,67,67,67,67,67,67,67,67,67,67 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1279, "AnimCurve::", "" {
+  Default: -4.4927717156666635e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -4.4927717e-15,-4.5901318e-15,0,1.3478315e-14,-1.8068447e-14,-1.3575675e-14,-1.3575675e-14,8.9855434e-15,-4.5901318e-15,-1.8068447e-14,1.8068447e-14,0,-4.4927717e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 170, "Model::finger_ring_2_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.9248311,0.00017683029,-6.2980651e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-6.4355721e-15,38,4.5116956e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 270, "NodeAttribute::finger_ring_2_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1280, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-6.435572077892408e-15
+   P: "d|Y", "Number", "", "A",38.00000000000003
+   P: "d|Z", "Number", "", "A",4.511695643787492e-15
+  }
+ }
+ AnimationCurve: 1281, "AnimCurve::", "" {
+  Default: -6.435572077892408e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -6.4355721e-15,-1.1687372e-14,8.9422134e-15,1.192589e-15,-1.7866792e-15,-4.1762659e-15,1.3140523e-15,-6.2014629e-15,2.3410913e-16,-5.1215198e-15,2.7407504e-15,-1.0134802e-14,-7.5111065e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1282, "AnimCurve::", "" {
+  Default: 38.00000000000003
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 38,38,38,38,38,38,38,38,38,38,38,38,38 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1283, "AnimCurve::", "" {
+  Default: 4.511695643787492e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 4.5116956e-15,-4.0242851e-15,-2.8476942e-16,4.1064133e-16,2.7486174e-15,-4.8018241e-15,3.8162849e-15,-2.1353349e-15,-6.6470306e-15,8.3279805e-15,-2.4201044e-15,-1.2587191e-16,7.7753902e-16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 171, "Model::finger_pinky_meta_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.8714523,-1.9185893,-0.12623261
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",12.925103,15.773092,-22.947474
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 271, "NodeAttribute::finger_pinky_meta_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1284, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",12.925103211995067
+   P: "d|Y", "Number", "", "A",15.773091622471847
+   P: "d|Z", "Number", "", "A",-22.94747354013967
+  }
+ }
+ AnimationCurve: 1285, "AnimCurve::", "" {
+  Default: 12.925103211995067
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103,12.925103 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1286, "AnimCurve::", "" {
+  Default: 15.773091622471847
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092,15.773092 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1287, "AnimCurve::", "" {
+  Default: -22.94747354013967
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474,-22.947474 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 172, "Model::finger_pinky_0_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",5.3256439,0.00014291763,-1.9378662e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-16,31,16
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 272, "NodeAttribute::finger_pinky_0_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1288, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-15.999999999999996
+   P: "d|Y", "Number", "", "A",31.000000000000007
+   P: "d|Z", "Number", "", "A",15.999999999999996
+  }
+ }
+ AnimationCurve: 1289, "AnimCurve::", "" {
+  Default: -15.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -16,-16,-16,-16,-16,-16,-16,-16,-16,-16,-16,-16,-16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1290, "AnimCurve::", "" {
+  Default: 31.000000000000007
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 31,31,31,31,31,31,31,31,31,31,31,31,31 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1291, "AnimCurve::", "" {
+  Default: 15.999999999999996
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 16,16,16,16,16,16,16,16,16,16,16,16,16 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 173, "Model::finger_pinky_1_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",3.735799,0.0001550293,-3.3912658e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-8.5178174e-15,66,-1.3116289e-14
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 273, "NodeAttribute::finger_pinky_1_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1292, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",-8.517817423211566e-15
+   P: "d|Y", "Number", "", "A",66.00000000000001
+   P: "d|Z", "Number", "", "A",-1.31162886181729e-14
+  }
+ }
+ AnimationCurve: 1293, "AnimCurve::", "" {
+  Default: -8.517817423211566e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -8.5178174e-15,-1.9596731e-15,-8.5178174e-15,-1.0477491e-14,0,-4.5984712e-15,-1.5075962e-14,-1.9674433e-14,-6.5581443e-15,4.5984712e-15,-3.9193462e-15,-2.1634106e-14,1.5075962e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1294, "AnimCurve::", "" {
+  Default: 66.00000000000001
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 66,66,66,66,66,66,66,66,66,66,66,66,66 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1295, "AnimCurve::", "" {
+  Default: -1.31162886181729e-14
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.3116289e-14,-8.8573799e-15,-1.3116289e-14,-2.1973669e-14,0,4.5984712e-15,-1.7375197e-14,-1.2776726e-14,-4.2589087e-15,-4.5984712e-15,-1.771476e-14,-2.1634106e-14,1.7375197e-14 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 174, "Model::finger_pinky_2_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",2.114774,0.00016714097,-9.6893311e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",6.2159486e-15,34,-1.4254736e-15
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 274, "NodeAttribute::finger_pinky_2_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ AnimationCurveNode: 1296, "AnimCurveNode::R", "" {
+  Properties70: {
+   P: "d|X", "Number", "", "A",6.215948605203428e-15
+   P: "d|Y", "Number", "", "A",34.00000000000002
+   P: "d|Z", "Number", "", "A",-1.4254736084821516e-15
+  }
+ }
+ AnimationCurve: 1297, "AnimCurve::", "" {
+  Default: 6.215948605203428e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 6.2159486e-15,9.1720197e-15,5.9121421e-15,4.3815447e-15,4.9949402e-15,-9.1720197e-16,4.790475e-15,-8.0503525e-15,4.790475e-15,-1.8344039e-15,-1.8344039e-15,2.0388691e-15,-1.1216671e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1298, "AnimCurve::", "" {
+  Default: 34.00000000000002
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: 34,34,34,34,34,34,34,34,34,34,34,34,34 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ AnimationCurve: 1299, "AnimCurve::", "" {
+  Default: -1.4254736084821516e-15
+  KeyVer: 4008
+  KeyTime: *13 { a: 0,1539538600,3079077200,4618615800,6158154400,7697693000,9237231600,10776770200,12316308800,13855847400,15395386000,16934924600,18474463200 }
+  KeyValueFloat: *13 { a: -1.4254736e-15,2.8041678e-15,8.4592829e-15,-1.9863072e-15,8.1788661e-15,-2.8041678e-16,4.790475e-15,8.6464004e-16,4.790475e-15,-5.6083356e-16,-5.6083356e-16,3.9492246e-15,-3.6688079e-15 }
+  KeyAttrFlags: *1 { a: 4 }
+  KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+  KeyAttrRefCount: *1 { a: 13 }
+ }
+ Model: 175, "Model::hand_L_to_R_ikrule", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-67.790804,18.275459,-74.61345
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",76.841943,74.524973,62.21586
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 275, "NodeAttribute::hand_L_to_R_ikrule", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 176, "Model::hold_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",9.0065893,-0.22131886,-6.4893325
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-94.632223,43.058927,-21.855225
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 276, "NodeAttribute::hold_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 177, "Model::arm_elbow_helper_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",0,3.3912658e-05,-9.6893311e-06
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-7.665642e-06,4.3503831e-05,-102.15007
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 277, "NodeAttribute::arm_elbow_helper_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 178, "Model::leg_upper_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-4.4174628,-1.1642022,-9.9653801
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-174.50698,6.5735287,-178.785
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 278, "NodeAttribute::leg_upper_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 179, "Model::leg_upper_R_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",20.847566,1.5745163e-05,-1.4533997e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0.0098781619,6.8275402e-06,3.0736436e-05
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 279, "NodeAttribute::leg_upper_R_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 180, "Model::leg_upper_R_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-3.8757324e-05,4.8446654e-06,-4.3601991e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 280, "NodeAttribute::leg_upper_R_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 181, "Model::leg_lower_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",40.772923,7.2669984e-06,-0.00048931121
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-9.6844372e-06,-1.7399695e-05,-3.7280564
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 281, "NodeAttribute::leg_lower_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 182, "Model::leg_lower_R_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",19.646834,2.4828911e-05,-2.1800995e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",4.4121067,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 282, "NodeAttribute::leg_lower_R_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 183, "Model::leg_lower_R_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.4223327e-05,9.0837479e-06,-1.9378662e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 283, "NodeAttribute::leg_lower_R_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 184, "Model::ankle_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",39.29367,4.1179656e-05,-2.1800995e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",8.6959884,-0.35431262,56.326891
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 284, "NodeAttribute::ankle_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 185, "Model::ball_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",13.492659,-0.0091467285,-0.084922142
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-5.0757369e-05,-0.0010542544,37.632756
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 285, "NodeAttribute::ball_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 186, "Model::leg_knee_helper_R", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.9067994e-05,9.0837479e-06,-1.9378662e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-5.7983075e-06,-3.8303017e-06,91.864013
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 286, "NodeAttribute::leg_knee_helper_R", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 187, "Model::leg_upper_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-4.4174532,-1.1641949,9.9653509
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",174.50701,-6.573465,-178.78336
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 287, "NodeAttribute::leg_upper_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 188, "Model::leg_upper_L_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.9067994e-05,-4.8446654e-06,-3.8757324e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-1.7075477e-06,-2.5444437e-14,-1.7075477e-06
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 288, "NodeAttribute::leg_upper_L_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 189, "Model::leg_upper_L_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",20.847566,9.6893311e-06,-3.8757324e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.0098832847,3.4170091e-06,2.2197822e-05
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 289, "NodeAttribute::leg_upper_L_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 190, "Model::leg_lower_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",40.772918,-9.6893311e-06,0.00044086457
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",2.0368641e-05,4.0797878e-06,-3.7279986
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 290, "NodeAttribute::leg_lower_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 191, "Model::leg_lower_L_twist1", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",19.646814,-4.8446654e-06,-3.3912658e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-4.4120495,-3.5440215e-06,-3.2811074e-06
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 291, "NodeAttribute::leg_lower_L_twist1", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 192, "Model::leg_lower_L_twist0", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.9067994e-05,-7.2669984e-06,-2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,-1.7075477e-06
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 292, "NodeAttribute::leg_lower_L_twist0", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 193, "Model::ankle_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",39.293643,0,-2.9067994e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-8.685245,0.36204592,56.341818
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 293, "NodeAttribute::ankle_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 194, "Model::ball_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",13.492636,-0.0091782189,0.084906396
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-0.012014863,0.0084405906,37.618355
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 294, "NodeAttribute::ball_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+ Model: 195, "Model::leg_knee_helper_L", "LimbNode" {
+  Version: 232
+  Properties70: {
+   P: "Lcl Translation", "Lcl Translation", "", "A",-2.4223327e-05,-9.6893311e-06,-3.8757324e-05
+   P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.0276748e-05,6.2168048e-06,91.863988
+   P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+  }
+ }
+ NodeAttribute: 295, "NodeAttribute::leg_knee_helper_L", "LimbNode" {
+  TypeFlags: "Skeleton"
+ }
+}
+Connections: {
+C: "OO",2,1
+C: "OO",100,0
+C: "OO",200,100
+C: "OO",101,100
+C: "OO",201,101
+C: "OO",102,100
+C: "OO",202,102
+C: "OO",103,102
+C: "OO",203,103
+C: "OO",104,100
+C: "OO",204,104
+C: "OO",105,100
+C: "OO",205,105
+C: "OO",106,100
+C: "OO",206,106
+C: "OO",107,106
+C: "OO",207,107
+C: "OO",108,100
+C: "OO",208,108
+C: "OO",109,108
+C: "OO",209,109
+C: "OO",110,0
+C: "OO",210,110
+C: "OO",1040,2
+C: "OP",1040,110,"Lcl Rotation"
+C: "OP",1041,1040,"d|X"
+C: "OP",1042,1040,"d|Y"
+C: "OP",1043,1040,"d|Z"
+C: "OO",111,110
+C: "OO",211,111
+C: "OO",1044,2
+C: "OP",1044,111,"Lcl Rotation"
+C: "OP",1045,1044,"d|X"
+C: "OP",1046,1044,"d|Y"
+C: "OP",1047,1044,"d|Z"
+C: "OO",112,111
+C: "OO",212,112
+C: "OO",1048,2
+C: "OP",1048,112,"Lcl Rotation"
+C: "OP",1049,1048,"d|X"
+C: "OP",1050,1048,"d|Y"
+C: "OP",1051,1048,"d|Z"
+C: "OO",113,112
+C: "OO",213,113
+C: "OO",1052,2
+C: "OP",1052,113,"Lcl Rotation"
+C: "OP",1053,1052,"d|X"
+C: "OP",1054,1052,"d|Y"
+C: "OP",1055,1052,"d|Z"
+C: "OO",114,113
+C: "OO",214,114
+C: "OO",1056,2
+C: "OP",1056,114,"Lcl Rotation"
+C: "OP",1057,1056,"d|X"
+C: "OP",1058,1056,"d|Y"
+C: "OP",1059,1056,"d|Z"
+C: "OO",115,114
+C: "OO",215,115
+C: "OO",1060,2
+C: "OP",1060,115,"Lcl Rotation"
+C: "OP",1061,1060,"d|X"
+C: "OP",1062,1060,"d|Y"
+C: "OP",1063,1060,"d|Z"
+C: "OO",116,115
+C: "OO",216,116
+C: "OO",117,115
+C: "OO",217,117
+C: "OO",118,113
+C: "OO",218,118
+C: "OO",1072,2
+C: "OP",1072,118,"Lcl Rotation"
+C: "OP",1073,1072,"d|X"
+C: "OP",1074,1072,"d|Y"
+C: "OP",1075,1072,"d|Z"
+C: "OO",119,118
+C: "OO",219,119
+C: "OO",1076,2
+C: "OP",1076,119,"Lcl Rotation"
+C: "OP",1077,1076,"d|X"
+C: "OP",1078,1076,"d|Y"
+C: "OP",1079,1076,"d|Z"
+C: "OO",120,119
+C: "OO",220,120
+C: "OO",1080,2
+C: "OP",1080,120,"Lcl Rotation"
+C: "OP",1081,1080,"d|X"
+C: "OP",1082,1080,"d|Y"
+C: "OP",1083,1080,"d|Z"
+C: "OO",121,119
+C: "OO",221,121
+C: "OO",1084,2
+C: "OP",1084,121,"Lcl Rotation"
+C: "OP",1085,1084,"d|X"
+C: "OP",1086,1084,"d|Y"
+C: "OP",1087,1084,"d|Z"
+C: "OO",122,119
+C: "OO",222,122
+C: "OO",1088,2
+C: "OP",1088,122,"Lcl Rotation"
+C: "OP",1089,1088,"d|X"
+C: "OP",1090,1088,"d|Y"
+C: "OP",1091,1088,"d|Z"
+C: "OO",123,122
+C: "OO",223,123
+C: "OO",1092,2
+C: "OP",1092,123,"Lcl Rotation"
+C: "OP",1093,1092,"d|X"
+C: "OP",1094,1092,"d|Y"
+C: "OP",1095,1092,"d|Z"
+C: "OO",124,122
+C: "OO",224,124
+C: "OO",1096,2
+C: "OP",1096,124,"Lcl Rotation"
+C: "OP",1097,1096,"d|X"
+C: "OP",1098,1096,"d|Y"
+C: "OP",1099,1096,"d|Z"
+C: "OO",125,122
+C: "OO",225,125
+C: "OO",1100,2
+C: "OP",1100,125,"Lcl Rotation"
+C: "OP",1101,1100,"d|X"
+C: "OP",1102,1100,"d|Y"
+C: "OP",1103,1100,"d|Z"
+C: "OO",126,125
+C: "OO",226,126
+C: "OO",1104,2
+C: "OP",1104,126,"Lcl Rotation"
+C: "OP",1105,1104,"d|X"
+C: "OP",1106,1104,"d|Y"
+C: "OP",1107,1104,"d|Z"
+C: "OO",127,126
+C: "OO",227,127
+C: "OO",1108,2
+C: "OP",1108,127,"Lcl Rotation"
+C: "OP",1109,1108,"d|X"
+C: "OP",1110,1108,"d|Y"
+C: "OP",1111,1108,"d|Z"
+C: "OO",128,127
+C: "OO",228,128
+C: "OO",1112,2
+C: "OP",1112,128,"Lcl Rotation"
+C: "OP",1113,1112,"d|X"
+C: "OP",1114,1112,"d|Y"
+C: "OP",1115,1112,"d|Z"
+C: "OO",129,125
+C: "OO",229,129
+C: "OO",1116,2
+C: "OP",1116,129,"Lcl Rotation"
+C: "OP",1117,1116,"d|X"
+C: "OP",1118,1116,"d|Y"
+C: "OP",1119,1116,"d|Z"
+C: "OO",130,129
+C: "OO",230,130
+C: "OO",1120,2
+C: "OP",1120,130,"Lcl Rotation"
+C: "OP",1121,1120,"d|X"
+C: "OP",1122,1120,"d|Y"
+C: "OP",1123,1120,"d|Z"
+C: "OO",131,130
+C: "OO",231,131
+C: "OO",1124,2
+C: "OP",1124,131,"Lcl Rotation"
+C: "OP",1125,1124,"d|X"
+C: "OP",1126,1124,"d|Y"
+C: "OP",1127,1124,"d|Z"
+C: "OO",132,131
+C: "OO",232,132
+C: "OO",1128,2
+C: "OP",1128,132,"Lcl Rotation"
+C: "OP",1129,1128,"d|X"
+C: "OP",1130,1128,"d|Y"
+C: "OP",1131,1128,"d|Z"
+C: "OO",133,125
+C: "OO",233,133
+C: "OO",1132,2
+C: "OP",1132,133,"Lcl Rotation"
+C: "OP",1133,1132,"d|X"
+C: "OP",1134,1132,"d|Y"
+C: "OP",1135,1132,"d|Z"
+C: "OO",134,133
+C: "OO",234,134
+C: "OO",1136,2
+C: "OP",1136,134,"Lcl Rotation"
+C: "OP",1137,1136,"d|X"
+C: "OP",1138,1136,"d|Y"
+C: "OP",1139,1136,"d|Z"
+C: "OO",135,134
+C: "OO",235,135
+C: "OO",1140,2
+C: "OP",1140,135,"Lcl Rotation"
+C: "OP",1141,1140,"d|X"
+C: "OP",1142,1140,"d|Y"
+C: "OP",1143,1140,"d|Z"
+C: "OO",136,135
+C: "OO",236,136
+C: "OO",1144,2
+C: "OP",1144,136,"Lcl Rotation"
+C: "OP",1145,1144,"d|X"
+C: "OP",1146,1144,"d|Y"
+C: "OP",1147,1144,"d|Z"
+C: "OO",137,125
+C: "OO",237,137
+C: "OO",1148,2
+C: "OP",1148,137,"Lcl Rotation"
+C: "OP",1149,1148,"d|X"
+C: "OP",1150,1148,"d|Y"
+C: "OP",1151,1148,"d|Z"
+C: "OO",138,137
+C: "OO",238,138
+C: "OO",1152,2
+C: "OP",1152,138,"Lcl Rotation"
+C: "OP",1153,1152,"d|X"
+C: "OP",1154,1152,"d|Y"
+C: "OP",1155,1152,"d|Z"
+C: "OO",139,138
+C: "OO",239,139
+C: "OO",1156,2
+C: "OP",1156,139,"Lcl Rotation"
+C: "OP",1157,1156,"d|X"
+C: "OP",1158,1156,"d|Y"
+C: "OP",1159,1156,"d|Z"
+C: "OO",140,139
+C: "OO",240,140
+C: "OO",1160,2
+C: "OP",1160,140,"Lcl Rotation"
+C: "OP",1161,1160,"d|X"
+C: "OP",1162,1160,"d|Y"
+C: "OP",1163,1160,"d|Z"
+C: "OO",141,125
+C: "OO",241,141
+C: "OO",1164,2
+C: "OP",1164,141,"Lcl Rotation"
+C: "OP",1165,1164,"d|X"
+C: "OP",1166,1164,"d|Y"
+C: "OP",1167,1164,"d|Z"
+C: "OO",142,141
+C: "OO",242,142
+C: "OO",1168,2
+C: "OP",1168,142,"Lcl Rotation"
+C: "OP",1169,1168,"d|X"
+C: "OP",1170,1168,"d|Y"
+C: "OP",1171,1168,"d|Z"
+C: "OO",143,142
+C: "OO",243,143
+C: "OO",1172,2
+C: "OP",1172,143,"Lcl Rotation"
+C: "OP",1173,1172,"d|X"
+C: "OP",1174,1172,"d|Y"
+C: "OP",1175,1172,"d|Z"
+C: "OO",144,143
+C: "OO",244,144
+C: "OO",1176,2
+C: "OP",1176,144,"Lcl Rotation"
+C: "OP",1177,1176,"d|X"
+C: "OP",1178,1176,"d|Y"
+C: "OP",1179,1176,"d|Z"
+C: "OO",145,125
+C: "OO",245,145
+C: "OO",146,125
+C: "OO",246,146
+C: "OO",147,122
+C: "OO",247,147
+C: "OO",148,113
+C: "OO",248,148
+C: "OO",1192,2
+C: "OP",1192,148,"Lcl Rotation"
+C: "OP",1193,1192,"d|X"
+C: "OP",1194,1192,"d|Y"
+C: "OP",1195,1192,"d|Z"
+C: "OO",149,148
+C: "OO",249,149
+C: "OO",1196,2
+C: "OP",1196,149,"Lcl Rotation"
+C: "OP",1197,1196,"d|X"
+C: "OP",1198,1196,"d|Y"
+C: "OP",1199,1196,"d|Z"
+C: "OO",150,149
+C: "OO",250,150
+C: "OO",1200,2
+C: "OP",1200,150,"Lcl Rotation"
+C: "OP",1201,1200,"d|X"
+C: "OP",1202,1200,"d|Y"
+C: "OP",1203,1200,"d|Z"
+C: "OO",151,149
+C: "OO",251,151
+C: "OO",1204,2
+C: "OP",1204,151,"Lcl Rotation"
+C: "OP",1205,1204,"d|X"
+C: "OP",1206,1204,"d|Y"
+C: "OP",1207,1204,"d|Z"
+C: "OO",152,149
+C: "OO",252,152
+C: "OO",1208,2
+C: "OP",1208,152,"Lcl Rotation"
+C: "OP",1209,1208,"d|X"
+C: "OP",1210,1208,"d|Y"
+C: "OP",1211,1208,"d|Z"
+C: "OO",153,152
+C: "OO",253,153
+C: "OO",1212,2
+C: "OP",1212,153,"Lcl Rotation"
+C: "OP",1213,1212,"d|X"
+C: "OP",1214,1212,"d|Y"
+C: "OP",1215,1212,"d|Z"
+C: "OO",154,152
+C: "OO",254,154
+C: "OO",1216,2
+C: "OP",1216,154,"Lcl Rotation"
+C: "OP",1217,1216,"d|X"
+C: "OP",1218,1216,"d|Y"
+C: "OP",1219,1216,"d|Z"
+C: "OO",155,152
+C: "OO",255,155
+C: "OO",1220,2
+C: "OP",1220,155,"Lcl Rotation"
+C: "OP",1221,1220,"d|X"
+C: "OP",1222,1220,"d|Y"
+C: "OP",1223,1220,"d|Z"
+C: "OO",156,155
+C: "OO",256,156
+C: "OO",1224,2
+C: "OP",1224,156,"Lcl Rotation"
+C: "OP",1225,1224,"d|X"
+C: "OP",1226,1224,"d|Y"
+C: "OP",1227,1224,"d|Z"
+C: "OO",157,156
+C: "OO",257,157
+C: "OO",1228,2
+C: "OP",1228,157,"Lcl Rotation"
+C: "OP",1229,1228,"d|X"
+C: "OP",1230,1228,"d|Y"
+C: "OP",1231,1228,"d|Z"
+C: "OO",158,157
+C: "OO",258,158
+C: "OO",1232,2
+C: "OP",1232,158,"Lcl Rotation"
+C: "OP",1233,1232,"d|X"
+C: "OP",1234,1232,"d|Y"
+C: "OP",1235,1232,"d|Z"
+C: "OO",159,155
+C: "OO",259,159
+C: "OO",1236,2
+C: "OP",1236,159,"Lcl Rotation"
+C: "OP",1237,1236,"d|X"
+C: "OP",1238,1236,"d|Y"
+C: "OP",1239,1236,"d|Z"
+C: "OO",160,159
+C: "OO",260,160
+C: "OO",1240,2
+C: "OP",1240,160,"Lcl Rotation"
+C: "OP",1241,1240,"d|X"
+C: "OP",1242,1240,"d|Y"
+C: "OP",1243,1240,"d|Z"
+C: "OO",161,160
+C: "OO",261,161
+C: "OO",1244,2
+C: "OP",1244,161,"Lcl Rotation"
+C: "OP",1245,1244,"d|X"
+C: "OP",1246,1244,"d|Y"
+C: "OP",1247,1244,"d|Z"
+C: "OO",162,161
+C: "OO",262,162
+C: "OO",1248,2
+C: "OP",1248,162,"Lcl Rotation"
+C: "OP",1249,1248,"d|X"
+C: "OP",1250,1248,"d|Y"
+C: "OP",1251,1248,"d|Z"
+C: "OO",163,155
+C: "OO",263,163
+C: "OO",1252,2
+C: "OP",1252,163,"Lcl Rotation"
+C: "OP",1253,1252,"d|X"
+C: "OP",1254,1252,"d|Y"
+C: "OP",1255,1252,"d|Z"
+C: "OO",164,163
+C: "OO",264,164
+C: "OO",1256,2
+C: "OP",1256,164,"Lcl Rotation"
+C: "OP",1257,1256,"d|X"
+C: "OP",1258,1256,"d|Y"
+C: "OP",1259,1256,"d|Z"
+C: "OO",165,164
+C: "OO",265,165
+C: "OO",1260,2
+C: "OP",1260,165,"Lcl Rotation"
+C: "OP",1261,1260,"d|X"
+C: "OP",1262,1260,"d|Y"
+C: "OP",1263,1260,"d|Z"
+C: "OO",166,165
+C: "OO",266,166
+C: "OO",1264,2
+C: "OP",1264,166,"Lcl Rotation"
+C: "OP",1265,1264,"d|X"
+C: "OP",1266,1264,"d|Y"
+C: "OP",1267,1264,"d|Z"
+C: "OO",167,155
+C: "OO",267,167
+C: "OO",1268,2
+C: "OP",1268,167,"Lcl Rotation"
+C: "OP",1269,1268,"d|X"
+C: "OP",1270,1268,"d|Y"
+C: "OP",1271,1268,"d|Z"
+C: "OO",168,167
+C: "OO",268,168
+C: "OO",1272,2
+C: "OP",1272,168,"Lcl Rotation"
+C: "OP",1273,1272,"d|X"
+C: "OP",1274,1272,"d|Y"
+C: "OP",1275,1272,"d|Z"
+C: "OO",169,168
+C: "OO",269,169
+C: "OO",1276,2
+C: "OP",1276,169,"Lcl Rotation"
+C: "OP",1277,1276,"d|X"
+C: "OP",1278,1276,"d|Y"
+C: "OP",1279,1276,"d|Z"
+C: "OO",170,169
+C: "OO",270,170
+C: "OO",1280,2
+C: "OP",1280,170,"Lcl Rotation"
+C: "OP",1281,1280,"d|X"
+C: "OP",1282,1280,"d|Y"
+C: "OP",1283,1280,"d|Z"
+C: "OO",171,155
+C: "OO",271,171
+C: "OO",1284,2
+C: "OP",1284,171,"Lcl Rotation"
+C: "OP",1285,1284,"d|X"
+C: "OP",1286,1284,"d|Y"
+C: "OP",1287,1284,"d|Z"
+C: "OO",172,171
+C: "OO",272,172
+C: "OO",1288,2
+C: "OP",1288,172,"Lcl Rotation"
+C: "OP",1289,1288,"d|X"
+C: "OP",1290,1288,"d|Y"
+C: "OP",1291,1288,"d|Z"
+C: "OO",173,172
+C: "OO",273,173
+C: "OO",1292,2
+C: "OP",1292,173,"Lcl Rotation"
+C: "OP",1293,1292,"d|X"
+C: "OP",1294,1292,"d|Y"
+C: "OP",1295,1292,"d|Z"
+C: "OO",174,173
+C: "OO",274,174
+C: "OO",1296,2
+C: "OP",1296,174,"Lcl Rotation"
+C: "OP",1297,1296,"d|X"
+C: "OP",1298,1296,"d|Y"
+C: "OP",1299,1296,"d|Z"
+C: "OO",175,155
+C: "OO",275,175
+C: "OO",176,155
+C: "OO",276,176
+C: "OO",177,152
+C: "OO",277,177
+C: "OO",178,110
+C: "OO",278,178
+C: "OO",179,178
+C: "OO",279,179
+C: "OO",180,178
+C: "OO",280,180
+C: "OO",181,178
+C: "OO",281,181
+C: "OO",182,181
+C: "OO",282,182
+C: "OO",183,181
+C: "OO",283,183
+C: "OO",184,181
+C: "OO",284,184
+C: "OO",185,184
+C: "OO",285,185
+C: "OO",186,181
+C: "OO",286,186
+C: "OO",187,110
+C: "OO",287,187
+C: "OO",188,187
+C: "OO",288,188
+C: "OO",189,187
+C: "OO",289,189
+C: "OO",190,187
+C: "OO",290,190
+C: "OO",191,190
+C: "OO",291,191
+C: "OO",192,190
+C: "OO",292,192
+C: "OO",193,190
+C: "OO",293,193
+C: "OO",194,193
+C: "OO",294,194
+C: "OO",195,190
+C: "OO",295,195
+}

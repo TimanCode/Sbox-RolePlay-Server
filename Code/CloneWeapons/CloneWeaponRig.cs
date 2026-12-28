@@ -57,6 +57,35 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		return new Transform( wrist.PointToWorld( local ), wrist.Rotation * basis.Inverse, wrist.Scale );
 	}
 
+	// Wardrobe only. Keep the recorded arm motion intact, without combat IK.
+	internal void PreviewSequence( bool twoHanded )
+	{
+		if ( !main.IsValid() ) return;
+		void Mount( ModelRenderer prop, string hand, bool left )
+		{
+			var bone = body.Model.Bones.GetBone( hand );
+			prop.Enabled = bone != null;
+			if ( !prop.Enabled ) return;
+			var wrist = body.SceneModel.GetBoneWorldTransform( bone.Index );
+			var grip = Grip( wrist, left );
+			var mount = item.Mount( prop.Model, grip );
+			if ( twoHanded && item.Support && !left )
+			{
+				var support = body.SceneModel.GetBoneWorldTransform( body.Model.Bones.GetBone( "hand_L" ).Index );
+				var from = item.SocketWorld( prop.Model, mount, "grip_L" ) - grip.Position;
+				var to = support.PointToWorld( Palm ) - grip.Position;
+				if ( from.Length > 1 && to.Length > 1 )
+				{
+					grip.Rotation = Rotation.FromToRotation( from.Normal, to.Normal ) * grip.Rotation;
+					mount = item.Mount( prop.Model, grip );
+				}
+			}
+			prop.WorldTransform = mount;
+		}
+		Mount( main, "hand_R", false );
+		if ( second.IsValid() ) Mount( second, "hand_L", true );
+	}
+
 	public void Update( float dt, bool datapad )
 	{
 		if ( !main.IsValid() ) return;
@@ -84,12 +113,14 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		if ( main.Enabled && !item.Support ) RestorePinky( "L" );
 		if ( !item.Support ) return;
 
-		bool reload = anim.IsTagActive( item.ReleaseTag );
+		bool stdReload = anim.IsTagActive( item.ReleaseTag );
+		bool bf2Reload = item.Bf2ReleaseTag != item.ReleaseTag && anim.IsTagActive( item.Bf2ReleaseTag );
+		bool reload = stdReload || bf2Reload;
 		if ( cell.IsValid() )
 		{
-			heavyTime = reload ? heavyTime + dt : 0;
+			heavyTime = stdReload ? heavyTime + dt : 0;
 			// Keep both contacts through the descent. Release only on the ground.
-			reload = heavyTime is >= 1.36f and < 3.32f;
+			if ( stdReload ) reload = heavyTime is >= 1.36f and < 3.32f;
 			cell.Enabled = !pad && (heavyTime is >= 1.65f and < 2.2f or >= 2.39f and < 3.04f);
 			if ( cell.Enabled && body.TryGetBoneTransformAnimation( "hand_L", out var swap ) )
 				cell.WorldTransform = swap.ToWorld( new Transform( new Vector3( 4, 0, 1.6f ), Rotation.FromPitch( 90 ), .73f ) );

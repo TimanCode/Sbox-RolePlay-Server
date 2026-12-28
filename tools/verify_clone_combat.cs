@@ -75,7 +75,7 @@ try
 	var shell = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "l501_chest" );
 	Check( shell.Model.Bones.AllBones.Count( b => b.Name.StartsWith( "finger_" ) ) >= 30, "articulated gloves" );
 	Check( classes.Length == 8 && Roleplay.CloneWeaponCatalog.All.Count == 17, "catalog" );
-	foreach ( var kind in classes.Skip( 1 ).Concat( new[] { "bandage", "spray", "injector" } ) )
+	foreach ( var kind in classes.Skip( 1 ).Concat( new[] { "bandage", "spray", "injector" } ).Concat( Roleplay.CloneWeaponCatalog.Bf2HoldTypes ) )
 	{
 		string[] actions = kind switch
 		{
@@ -263,7 +263,64 @@ try
 		Check( unarmed || (Tag( hold ) && rig.Weapon.Enabled), "resume" );
 		Grip();
 	}
+	// Verify all 5 native BF2 HoldTypes on Human Citizen AnimGraph (both 501st Clone and bare Human Citizen).
+	var bf2Cases = new[]
+	{
+		("bf2_rifle", Roleplay.CloneWeapon.DC15S),
+		("bf2_heavy", Roleplay.CloneWeapon.DC15A),
+		("bf2_pistol", Roleplay.CloneWeapon.DC17),
+		("bf2_dual_pistol", Roleplay.CloneWeapon.DualDC17),
+		("bf2_z6", Roleplay.CloneWeapon.Z6),
+	};
+	tester.UseBf2HoldTypes = true;
+	foreach ( var (bf2Hold, wepId) in bf2Cases )
+	{
+		var entry = Roleplay.CloneWeaponCatalog.Get( wepId );
+		Check( entry.Bf2HoldType == bf2Hold, $"bf2 mapping {bf2Hold}" );
+		tester.Equip( wepId );
+		tester.Aiming = false;
+		tester.Datapad = false;
+		tester.SetPose( "Idle" );
+		Step( 24 );
+		Check( body.UseAnimGraph && Tag( $"hold_{bf2Hold}_idle" ) && rig.Weapon.IsValid() && rig.Weapon.Enabled, $"{bf2Hold} idle" );
+		Check( rig.Offhand.IsValid() == entry.Dual, $"{bf2Hold} offhand" );
+		Grip();
+		foreach ( var pose in new[] { "Walk", "Run", "Crouch", "Idle" } )
+		{
+			tester.SetPose( pose );
+			Step( 18 );
+			string expected = pose is "Walk" or "Run" ? $"hold_{bf2Hold}_{pose.ToLowerInvariant()}" : $"hold_{bf2Hold}_idle";
+			Check( body.UseAnimGraph && Tag( expected ), $"{bf2Hold} {pose}" );
+			Grip();
+		}
+		tester.Aiming = true;
+		Step( 14 );
+		Check( Tag( $"hold_{bf2Hold}_aim" ), $"{bf2Hold} aim" );
+		Grip();
+		tester.Fire();
+		Step( 3 );
+		Check( Tag( $"action_{bf2Hold}_aim_fire" ), $"{bf2Hold} aim_fire" );
+		Step( 14 );
+		tester.Reload();
+		Step( 10 );
+		Check( Tag( $"action_{bf2Hold}_reload" ), $"{bf2Hold} reload" );
+		if ( entry.Support ) Check( rig.SupportWeight == 0, $"{bf2Hold} reload IK release" );
+		Step( 78 );
+		Grip();
+	}
+	// Bare Human Citizen (zero clone armor equipped) with BF2 HoldType on human_clone_combat.ag
+	tester.Wardrobe.ClearAll();
+	tester.RefreshOutfit();
+	tester.Aiming = false;
+	tester.SelectBf2HoldType( "bf2_rifle" );
+	Step( 20 );
+	Check( body.Model.ResourceName == "human" && body.UseAnimGraph && Tag( "hold_bf2_rifle_idle" ), "bare human citizen bf2_rifle" );
+	tester.UseBf2HoldTypes = false;
+
+	tester.Wardrobe.LoadPreset( "l501_helmet,l501_chest,l501_legs,base_clone_belt".Split( ',' ) );
+	tester.RefreshOutfit();
 	tester.Equip( Roleplay.CloneWeapon.DC15A );
+	tester.Aiming = true;
 	Step( 20 );
 	foreach ( var direction in new[] { "n", "s", "e", "w" } )
 	{

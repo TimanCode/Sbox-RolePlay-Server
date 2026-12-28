@@ -12,6 +12,17 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 {
 	public static readonly string[] PoseNames = [ "Idle", "Walk", "Run", "Crouch", "Rifle", "Pistol", "Bind" ];
 
+	const string Bf2Model = "models/bf2_anim_test/clone_501st/wardrobe_bf2.vmdl";
+	public static readonly string[] Bf2Sequences =
+	[
+		"bf2_idle", "bf2_walk_fwd", "bf2_walk_bwd", "bf2_run_fwd",
+		"bf2_run_left", "bf2_run_right", "bf2_sprint_fwd", "bf2_sprint_charge",
+		"bf2_crouch_idle", "bf2_crouch_run", "bf2_jump_sprint", "bf2_melee_strike",
+		"bf2_grenade_throw", "bf2_death_blaster", "bf2_death_electrocute", "bf2_getup",
+	];
+	public bool InBf2 => ActivePose.StartsWith( "bf2_", StringComparison.Ordinal );
+	Model human, bf2Preview;
+
 	public CloneWardrobe Wardrobe { get; private set; }
 	public string ActivePose { get; private set; } = "Idle";
 	public bool AutoRotate { get; set; }
@@ -23,9 +34,10 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	GameObject visual, tablet;
 	public CloneWeapon Weapon { get; private set; }
 	public CloneWeaponRig Rig { get; private set; }
-	public float JumpHeight => visual.IsValid() ? visual.LocalPosition.z : 0;
+	public float JumpHeight => !InBf2 && visual.IsValid() ? visual.LocalPosition.z : 0;
 	public bool Aiming { get; set; }
 	public bool Datapad { get; set; }
+	public bool UseBf2HoldTypes { get; set; }
 	bool fire, reload;
 	float jumpTime = 2;
 	const float Flight = .72f;
@@ -34,6 +46,22 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	{
 		Weapon = id;
 		if ( ActivePose is "Bind" or "Rifle" or "Pistol" ) ActivePose = "Idle";
+		fire = reload = false;
+	}
+
+	public void SelectBf2HoldType( string holdtype )
+	{
+		UseBf2HoldTypes = true;
+		Weapon = holdtype switch
+		{
+			"bf2_rifle" => CloneWeapon.DC15S,
+			"bf2_heavy" => CloneWeapon.DC15A,
+			"bf2_pistol" => CloneWeapon.DC17,
+			"bf2_dual_pistol" => CloneWeapon.DualDC17,
+			"bf2_z6" => CloneWeapon.Z6,
+			_ => Weapon
+		};
+		if ( InBf2 || ActivePose is "Bind" or "Rifle" or "Pistol" ) SetPose( "Idle" );
 		fire = reload = false;
 	}
 
@@ -81,6 +109,8 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		body = visual.Components.Create<SkinnedModelRenderer>();
 		body.PlayAnimationsInEditorScene = true;
 		outfit = new CloneOutfit( body );
+		human = body.Model;
+		if ( InBf2 ) ActivePose = "Idle";
 		Rig = new CloneWeaponRig( body );
 		HumanAnimation.Bind( body, HumanAnimation.CombatGraph );
 	}
@@ -112,7 +142,38 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 
 	public void SetPose( string pose )
 	{
-		ActivePose = PoseNames.Contains( pose ) ? pose : "Idle";
+		bool bf2 = Bf2Sequences.Contains( pose );
+		if ( bf2 || InBf2 )
+		{
+			var model = bf2 ? (bf2Preview ??= Model.Load( Bf2Model )) : human;
+			if ( model == null || model.IsError || (bf2 && !model.AnimationNames.Contains( pose )) )
+			{
+				Log.Warning( $"Cannot preview {pose}" );
+				return;
+			}
+			Rig.Reset();
+			jumpTime = 2;
+			fire = reload = Datapad = false;
+			if ( tablet.IsValid() ) tablet.Destroy();
+			visual.LocalPosition = Vector3.Zero;
+			body.UseAnimGraph = false;
+			if ( body.Model != model )
+			{
+				if ( bf2 ) body.Animation.Graph = null;
+				body.Model = model;
+				body.BodyGroups = 0;
+				// BoneMergeTarget still points at this renderer. Keep the equipped pieces.
+			}
+			body.Sequence.Blending = false;
+			if ( bf2 )
+			{
+				body.Sequence.Name = pose;
+				body.Sequence.Looping = true;
+				body.Sequence.PlaybackRate = 1;
+				body.Sequence.TimeNormalized = 0;
+			}
+		}
+		ActivePose = bf2 || PoseNames.Contains( pose ) ? pose : "Idle";
 		if ( ActivePose == "Rifle" ) Weapon = CloneWeapon.DC15A;
 		if ( ActivePose == "Pistol" ) Weapon = CloneWeapon.DC17;
 		AdvancePreview( 0 );
@@ -122,6 +183,13 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 
 	public void FinishPose( float dt )
 	{
+		if ( InBf2 )
+		{
+			if ( body.SceneModel == null ) return;
+			Rig?.PreviewSequence( ActivePose is "bf2_walk_fwd" or "bf2_walk_bwd" or "bf2_run_fwd"
+				or "bf2_run_left" or "bf2_run_right" or "bf2_crouch_idle" or "bf2_crouch_run" );
+			return;
+		}
 		Rig?.Update( dt, Datapad );
 		if ( Rig?.HasFinalPose == true ) outfit.MergeFinalPose();
 	}
@@ -130,6 +198,22 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	{
 		if ( !body.IsValid() ) return;
 		Rig.Equip( Weapon );
+		if ( InBf2 )
+		{
+			// ModelDoc handles scale. Move the entire rig once, leaving bone
+			// evaluation and clothing merges to the renderer.
+			if ( ActivePose != "bf2_jump_sprint" && body.SceneModel != null )
+			{
+				float Contact( string name, float clearance ) =>
+					body.TryGetBoneTransformAnimation( name, out var raw )
+						? raw.Position.z - body.WorldPosition.z - clearance : float.MaxValue;
+				float floor = Math.Min( Math.Min( Contact( "ankle_L", 3.6f ), Contact( "ankle_R", 3.6f ) ),
+					Math.Min( Contact( "ball_L", 1.5f ), Contact( "ball_R", 1.5f ) ) );
+				floor = Math.Min( floor, Math.Min( Contact( "pelvis", 5 ), Contact( "spine_2", 5 ) ) );
+				if ( floor is > -40 and < 40 ) visual.LocalPosition = Vector3.Down * floor;
+			}
+			return;
+		}
 		if ( ActivePose == "Bind" )
 		{
 			visual.LocalPosition = Vector3.Zero;
@@ -155,7 +239,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		HumanAnimation.Air( p, ground, jumpTime < .09f, vz, ground && jumpTime < Flight + (speed > 0 ? .16f : .33f),
 			speed > 0 ? "n" : "standing" );
 		p.Set( "duck", ActivePose == "Crouch" ? 1f : 0f );
-		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad );
+		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad, bf2HoldType: UseBf2HoldTypes );
 		fire = reload = false;
 		jumpTime = Math.Min( 2, jumpTime + dt );
 	}
@@ -211,7 +295,8 @@ public sealed class CloneWardrobeCamera : Component
 {
 	public float OrbitYaw { get; set; } = -90f;
 	public float OrbitPitch { get; set; } = 6f;
-	public float Distance { get; set; } = 112f;
+	const float FullDistance = 154f;
+	public float Distance { get; set; } = FullDistance;
 	public float TargetZ { get; set; } = 39f;
 
 	CameraComponent cam;
@@ -220,6 +305,8 @@ public sealed class CloneWardrobeCamera : Component
 	protected override void OnStart()
 	{
 		cam = GetComponent<CameraComponent>();
+		// Avoid multisampled render targets in the equipment preview only.
+		if ( cam.IsValid() ) cam.DisableAntiAliasing = true;
 		Mouse.Visibility = MouseVisibility.Visible;
 		ApplyTransform();
 	}
@@ -229,7 +316,7 @@ public sealed class CloneWardrobeCamera : Component
 		switch ( name )
 		{
 			case "full":
-				OrbitYaw = -90f; OrbitPitch = 5f; Distance = 112f; TargetZ = 39f; break;
+				OrbitYaw = -90f; OrbitPitch = 5f; Distance = FullDistance; TargetZ = 39f; break;
 			case "head":
 				OrbitYaw = -82f; OrbitPitch = 4f; Distance = 38f; TargetZ = 62f; break;
 			case "chest":

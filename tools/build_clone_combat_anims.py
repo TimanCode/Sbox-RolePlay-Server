@@ -5,6 +5,7 @@ human_bind.json is a snapshot of human.skel Bones (name, parent, local XYZ, quat
 
 import json
 import os
+import sys
 import uuid
 from math import pi, sin
 from pathlib import Path
@@ -12,6 +13,8 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial.transform import Rotation as R
+
+from bf2_holdtypes import BF2_FIRE_TIMEOUTS, BF2_HOLDTYPES, BF2_RELOAD_TIMEOUTS, export_all_bf2
 
 TOOLS = Path(__file__).resolve().parent
 ASSETS = TOOLS.parent / "Assets"
@@ -542,23 +545,25 @@ def pose(kind, action, t):
     return out
 
 
-def clips():
+def clips(bf2_only=False):
     OUT.mkdir(parents=True, exist_ok=True)
-    for kind in [*STANCES, "bandage", "spray", "injector"]:
-        actions = {"idle": 90, "aim": 90, "fire": 8, "aim_fire": 8, "reload": 45}
-        if kind == "throw":
-            actions = {"idle": 90, "toss": 24}
-        if kind in ("tool", "bandage", "spray", "injector"):
-            actions = {"idle": 90, "use": 30}
-        actions.update(walk=18, run=22)
-        if kind == "heavy_hip":
-            actions["reload"] = 138
-        if kind == "rifle":
-            actions.update(aim_wide=90, aim_wide_fire=8, aim_carbine=90, aim_carbine_fire=8)
-        for action, count in actions.items():
-            name = kind + "_" + action
-            export(name, [pose(kind, action, i / count) for i in range(count + 1)])
-            print(name, flush=True)
+    if not bf2_only:
+        for kind in [*STANCES, "bandage", "spray", "injector"]:
+            actions = {"idle": 90, "aim": 90, "fire": 8, "aim_fire": 8, "reload": 45}
+            if kind == "throw":
+                actions = {"idle": 90, "toss": 24}
+            if kind in ("tool", "bandage", "spray", "injector"):
+                actions = {"idle": 90, "use": 30}
+            actions.update(walk=18, run=22)
+            if kind == "heavy_hip":
+                actions["reload"] = 138
+            if kind == "rifle":
+                actions.update(aim_wide=90, aim_wide_fire=8, aim_carbine=90, aim_carbine_fire=8)
+            for action, count in actions.items():
+                name = kind + "_" + action
+                export(name, [pose(kind, action, i / count) for i in range(count + 1)])
+                print(name, flush=True)
+    export_all_bf2(BONES, export)
 
 
 def build_graph():
@@ -568,7 +573,7 @@ def build_graph():
     graph = json.loads((PAD / "human_datapad.ag").read_text())
     base, pad, pad_layer, blend, result = graph["nodes"]
     params = {p["Name"]: p for p in graph["parameters"]}
-    names = ["none", *STANCES]
+    names = ["none", *STANCES, *BF2_HOLDTYPES]
     params["holdtype"].update(ExpectedValues=names, ResolvedOptions=names)
     for name, template in [
         ("airborne_vel_z", "move_z"),
@@ -715,7 +720,9 @@ def build_graph():
                 conduit.update(From=name, To="Off")
                 tr = conduit["Graph"]["nodes"][-1]
                 nodes = []
-                kind = next(k for k in [*STANCES, "bandage", "spray", "injector"] if clip.startswith(k + "_"))
+                kind = next(
+                    k for k in [*BF2_HOLDTYPES, *STANCES, "bandage", "spray", "injector"] if clip.startswith(k + "_")
+                )
                 if kind in ("bandage", "spray", "injector"):
                     kind = "tool"
                 expire = ("!", ("&", ("=", "holdtype", kind), ("!", ("timer", timeout))))
@@ -759,7 +766,7 @@ def build_graph():
     none = ("=", "holdtype", "none")
     holds = [("Off", None, none, 0.16, 0)]
     actions = [("Off", None, none, 0.07, 0)]
-    for kind in [*STANCES, "bandage", "spray", "injector"]:
+    for kind in [*STANCES, "bandage", "spray", "injector", *BF2_HOLDTYPES]:
         selected = ("=", "holdtype", kind)
         special = {"throw": "toss", "tool": "use", "spray": "use", "bandage": "use", "injector": "use"}.get(kind)
         if kind == "tool":
@@ -787,12 +794,12 @@ def build_graph():
                     holds.append((state, state, ("&", choice, speed), .16, 0))
             name = kind + "_" + (special or ("aim_fire" if aimed else "fire"))
             trigger = "b_fire" if not special else ("!", ("&", ("!", "b_fire"), ("!", "b_reload")))
-            actions.append(
-                (name, name, ("&", choice, trigger), 0.024, {"toss": .71, "use": .91}.get(special, .18))
-            )
+            fire_timeout = BF2_FIRE_TIMEOUTS.get(kind, {"toss": .71, "use": .91}.get(special, .18))
+            actions.append((name, name, ("&", choice, trigger), 0.024, fire_timeout))
         if not special:
             name = kind + "_reload"
-            actions.append((name, name, ("&", selected, "b_reload"), 0.095, 4.50 if kind == "heavy_hip" else 1.39))
+            reload_timeout = BF2_RELOAD_TIMEOUTS.get(kind, 4.50 if kind == "heavy_hip" else 1.39)
+            actions.append((name, name, ("&", selected, "b_reload"), 0.095, reload_timeout))
     layer("hold", holds, True, 520)
     layer("action", actions, True, 790)
     pad["Position"], pad_layer["Position"] = "0,1060", "390,1060"
@@ -836,5 +843,5 @@ def build_graph():
 
 
 if __name__ == "__main__":
-    clips()
+    clips(bf2_only="--bf2-only" in sys.argv)
     build_graph()

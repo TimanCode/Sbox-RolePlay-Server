@@ -19,10 +19,14 @@
 			<label>ПКМ + мышь / A-D — вращать камеру · Колесо / W-S — зум · Q-E — высота · R — сброс · H — скрыть UI</label>
 		</div>
 
+		var equipped = Tester?.Wardrobe?.GetEquipped() ?? [];
+		var equippedPaths = equipped.Select( c => c.ResourcePath ).ToHashSet();
+		var filteredItems = Catalog.Where( Matches ).ToList();
+
 		<div class="dock left">
 			<div class="header">
 				<label class="title">ГАРДЕРОБ КЛОНА</label>
-				<label class="badge">@($"{FilteredItems.Count} / {Catalog.Count}")</label>
+				<label class="badge">@($"{filteredItems.Count} / {Catalog.Count}")</label>
 			</div>
 
 			<div class="search-row">
@@ -49,30 +53,32 @@
 				}
 			</div>
 
-			<div class="catalog">
-				@foreach ( var item in FilteredItems )
-				{
-					var worn = EquippedPaths.Contains( item.ResourcePath );
-					var slot = CloneWardrobe.Slot( item );
-					<button class="item @(worn ? "worn" : "")" onclick="@(() => ToggleItem(item))">
-						<div class="item-top">
-							<label class="item-title">@item.Title</label>
-							<label class="slot-tag">@slot</label>
-						</div>
-						<label class="item-id">@item.ResourceName</label>
-					</button>
-				}
-			</div>
+			<VirtualList class="catalog" Items=@filteredItems ItemHeight=@(62) @key=@((selectedSlot, selectedLegion, search))>
+				<Item Context="entry">
+					@if ( entry is Clothing item )
+					{
+						var worn = equippedPaths.Contains( item.ResourcePath );
+						var slot = CloneWardrobe.Slot( item );
+						<button class="item @(worn ? "worn" : "")" onclick="@(() => ToggleItem(item))">
+							<div class="item-top">
+								<label class="item-title">@item.Title</label>
+								<label class="slot-tag">@slot</label>
+							</div>
+							<label class="item-id">@item.ResourceName</label>
+						</button>
+					}
+				</Item>
+			</VirtualList>
 		</div>
 
 		<div class="dock right">
 			<div class="header">
 				<label class="title">НА ПЕРСОНАЖЕ</label>
-				<label class="badge">@($"{Equipped.Length} шт.")</label>
+				<label class="badge">@($"{equipped.Length} шт.")</label>
 			</div>
 
 			<div class="equipped-list">
-				@if ( Equipped.Length == 0 )
+				@if ( equipped.Length == 0 )
 				{
 					<div class="empty-state">
 						<label class="empty-title">Базовая модель: clone_undersuit</label>
@@ -81,7 +87,7 @@
 				}
 				else
 				{
-					@foreach ( var item in Equipped )
+					@foreach ( var item in equipped )
 					{
 						<div class="equipped-row">
 							<div class="equipped-info">
@@ -116,6 +122,30 @@
 				<button class="pill @(Tester?.AutoRotate == true ? "active" : "")" onclick="@ToggleRotate">⟳ Крутить</button>
 			</div>
 
+			<div class="section-label">Battlefront II · повтор по кругу</div>
+			<div class="pills">
+				@foreach ( var clip in CloneWardrobeTester.Bf2Sequences )
+				{
+					<button class="pill @(Tester?.ActivePose == clip ? "active" : "")" onclick="@(() => Tester?.SetPose(clip))">@ClipLabel(clip)</button>
+				}
+			</div>
+			@if ( Tester?.InBf2 == true )
+			{
+				<button class="btn accent" onclick="@(() => Tester.SetPose("Idle"))">Вернуть обычные анимации</button>
+			}
+
+			<div class="section-label">BF2 HoldTypes · Human AnimGraph</div>
+			<div class="pills">
+				<button class="pill @(Tester?.UseBf2HoldTypes == true ? "active" : "")" onclick="@ToggleBf2HoldTypes">
+					@(Tester?.UseBf2HoldTypes == true ? "Режим BF2: ВКЛ" : "Режим BF2: ВЫКЛ")
+				</button>
+				<button class="pill @(IsBf2HoldActive("bf2_rifle") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_rifle"))">BF2 Rifle</button>
+				<button class="pill @(IsBf2HoldActive("bf2_heavy") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_heavy"))">BF2 Heavy</button>
+				<button class="pill @(IsBf2HoldActive("bf2_pistol") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_pistol"))">BF2 Pistol</button>
+				<button class="pill @(IsBf2HoldActive("bf2_dual_pistol") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_dual_pistol"))">BF2 Dual</button>
+				<button class="pill @(IsBf2HoldActive("bf2_z6") ? "active" : "")" onclick="@(() => Tester?.SelectBf2HoldType("bf2_z6"))">BF2 Z-6</button>
+			</div>
+
 			<div class="section-label">CloneWeapon</div>
 			<div class="pills">
 				@foreach ( var weapon in CloneWeaponCatalog.All )
@@ -123,7 +153,7 @@
 					<button class="pill @(Tester?.Weapon == weapon.Id ? "active" : "")" onclick="@(() => Tester?.Equip(weapon.Id))">@weapon.Title</button>
 				}
 			</div>
-			@if ( Tester.IsValid() )
+			@if ( Tester.IsValid() && !Tester.InBf2 )
 			{
 				<div class="pills">
 					<button class="pill @(Tester.Aiming ? "active" : "")" onclick="@(() => Tester.Aiming = !Tester.Aiming)">Aim (ADS)</button>
@@ -206,10 +236,26 @@
 	string selectedLegion = "all";
 	bool hidden;
 
-	Clothing[] Equipped => Tester?.Wardrobe?.GetEquipped() ?? [];
-	HashSet<string> EquippedPaths => Equipped.Select( c => c.ResourcePath ).ToHashSet();
-
-	List<Clothing> FilteredItems => Catalog.Where( Matches ).ToList();
+	static string ClipLabel( string name ) => name switch
+	{
+		"bf2_idle" => "Осмотр",
+		"bf2_walk_fwd" => "Шаг вперёд",
+		"bf2_walk_bwd" => "Шаг назад",
+		"bf2_run_fwd" => "Бег",
+		"bf2_run_left" => "Бег влево",
+		"bf2_run_right" => "Бег вправо",
+		"bf2_sprint_fwd" => "Спринт",
+		"bf2_sprint_charge" => "Рывок",
+		"bf2_crouch_idle" => "Присед",
+		"bf2_crouch_run" => "Бег в приседе",
+		"bf2_jump_sprint" => "Прыжок",
+		"bf2_melee_strike" => "Удар",
+		"bf2_grenade_throw" => "Бросок",
+		"bf2_death_blaster" => "Гибель от выстрела",
+		"bf2_death_electrocute" => "Электрошок",
+		"bf2_getup" => "Подъём",
+		_ => name
+	};
 
 	static List<Clothing> ReadCatalog() => CloneWardrobe.Catalog
 		.OrderBy( CloneWardrobe.Slot )
@@ -312,13 +358,24 @@
 		if ( Tester.IsValid() ) Tester.AutoRotate = !Tester.AutoRotate;
 	}
 
+	void ToggleBf2HoldTypes()
+	{
+		if ( !Tester.IsValid() ) return;
+		Tester.UseBf2HoldTypes = !Tester.UseBf2HoldTypes;
+		if ( Tester.UseBf2HoldTypes && Tester.InBf2 ) Tester.SetPose( "Idle" );
+	}
+
+	bool IsBf2HoldActive( string holdtype ) =>
+		Tester.IsValid() && !Tester.InBf2 && Tester.UseBf2HoldTypes &&
+		CloneWeaponCatalog.Get( Tester.Weapon ).Bf2HoldType == holdtype;
+
 	protected override int BuildHash() => HashCode.Combine(
 		hidden,
 		search,
 		selectedSlot,
 		selectedLegion,
 		Tester?.Wardrobe?.Outfit,
-		HashCode.Combine( Tester?.ActivePose, Tester?.Weapon, Tester?.Aiming, Tester?.Datapad ),
+		HashCode.Combine( Tester?.ActivePose, Tester?.Weapon, Tester?.Aiming, Tester?.Datapad, Tester?.UseBf2HoldTypes ),
 		Tester?.AutoRotate,
 		Catalog.Count
 	);

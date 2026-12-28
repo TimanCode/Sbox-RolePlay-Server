@@ -6,7 +6,11 @@ public enum CloneWeapon
 	PlasmaCutter, Multitool, Defibrillator, BactaInjector, BactaBandage, BactaGrenade, BactaSpray
 }
 
-public enum CloneHold { None, Pistol, DualPistol, Rifle, HeavyHip, Launcher, Throw, Tool }
+public enum CloneHold
+{
+	None, Pistol, DualPistol, Rifle, HeavyHip, Launcher, Throw, Tool,
+	Bf2Rifle, Bf2Heavy, Bf2Pistol, Bf2DualPistol, Bf2Z6
+}
 
 public static class CloneWeaponCatalog
 {
@@ -15,14 +19,35 @@ public static class CloneWeaponCatalog
 	{
 		public string Path => $"models/weapons/{Asset}/{Asset}.vmdl";
 		public string HoldType => Types[(int)Hold];
+		public string Bf2HoldType => Id switch
+		{
+			CloneWeapon.DC15A => "bf2_heavy",
+			CloneWeapon.DC15S or CloneWeapon.DC15X or CloneWeapon.WestarM5 or CloneWeapon.DC17m => "bf2_rifle",
+			CloneWeapon.DC17 => "bf2_pistol",
+			CloneWeapon.DualDC17 => "bf2_dual_pistol",
+			CloneWeapon.Z6 => "bf2_z6",
+			_ => HoldType
+		};
+		public bool HasBf2HoldType => Bf2HoldType != HoldType;
+		public string HoldTypeFor( bool bf2 ) => bf2 ? Bf2HoldType : HoldType;
 		public string ReleaseTag => Hold switch
 		{
 			CloneHold.Rifle => "action_rifle_reload",
 			CloneHold.Launcher => "action_launcher_reload",
 			CloneHold.HeavyHip => "action_heavy_hip_reload",
+			CloneHold.Bf2Rifle => "action_bf2_rifle_reload",
+			CloneHold.Bf2Heavy => "action_bf2_heavy_reload",
+			CloneHold.Bf2Z6 => "action_bf2_z6_reload",
 			_ => "action_tool_use"
 		};
-		public bool Dual => Hold == CloneHold.DualPistol;
+		public string Bf2ReleaseTag => Bf2HoldType switch
+		{
+			"bf2_rifle" => "action_bf2_rifle_reload",
+			"bf2_heavy" => "action_bf2_heavy_reload",
+			"bf2_z6" => "action_bf2_z6_reload",
+			_ => ReleaseTag
+		};
+		public bool Dual => Hold is CloneHold.DualPistol or CloneHold.Bf2DualPistol;
 		// Bore-relative wrist angles used in build_clone_combat_anims.py.
 		public Rotation Wrist( bool left ) => Id switch
 		{
@@ -31,10 +56,10 @@ public static class CloneWeaponCatalog
 			CloneWeapon.BactaInjector => Rotation.From( -2, 77.4f, 171.2f ),
 			_ => Hold switch
 			{
-				CloneHold.Rifle => Rotation.From( 3, 10, 90 ),
+				CloneHold.Rifle or CloneHold.Bf2Rifle or CloneHold.Bf2Heavy => Rotation.From( 3, 10, 90 ),
 				CloneHold.Launcher => Rotation.From( -22, 19, 87 ),
-				CloneHold.HeavyHip => Rotation.From( 16, 13, 87 ),
-				CloneHold.Pistol or CloneHold.DualPistol => Rotation.From( 0, left ? -9 : 9, 90 ),
+				CloneHold.HeavyHip or CloneHold.Bf2Z6 => Rotation.From( 16, 13, 87 ),
+				CloneHold.Pistol or CloneHold.DualPistol or CloneHold.Bf2Pistol or CloneHold.Bf2DualPistol => Rotation.From( 0, left ? -9 : 9, 90 ),
 				CloneHold.Throw => Rotation.From( -7, 20, 87 ),
 				_ => Rotation.From( -10, 18, 87 )
 			}
@@ -97,7 +122,13 @@ public static class CloneWeaponCatalog
 			mount.PointToWorld( ModelRotation.Inverse * Socket( model, name ).Position );
 	}
 
-	static readonly string[] Types = [ "none", "pistol", "dual_pistol", "rifle", "heavy_hip", "launcher", "throw", "tool" ];
+	static readonly string[] Types =
+	[
+		"none", "pistol", "dual_pistol", "rifle", "heavy_hip", "launcher", "throw", "tool",
+		"bf2_rifle", "bf2_heavy", "bf2_pistol", "bf2_dual_pistol", "bf2_z6"
+	];
+
+	public static readonly string[] Bf2HoldTypes = [ "bf2_rifle", "bf2_heavy", "bf2_pistol", "bf2_dual_pistol", "bf2_z6" ];
 
 	public static IReadOnlyList<Entry> All => Loadout;
 	static readonly Entry[] Loadout =
