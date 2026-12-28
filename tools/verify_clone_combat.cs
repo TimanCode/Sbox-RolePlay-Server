@@ -59,7 +59,8 @@ try
 			"throw" => ["idle", "toss"],
 			_ => ["idle", "aim", "fire", "aim_fire", "reload"]
 		};
-		if ( Blaster( kind ) ) actions = actions.Concat( new[] { "safe" } ).Concat( actions.Concat( new[] { "safe" } ).Select( a => a + "_upper" ) ).ToArray();
+		if ( Blaster( kind ) ) actions = actions.Concat( new[] { "safe", "safe_walk", "safe_run" } )
+			.Concat( actions.Concat( new[] { "safe" } ).Select( a => a + "_upper" ) ).ToArray();
 		foreach ( var action in actions.Concat( new[] { "walk", "run" } ) )
 		{
 			bool standing = Blaster( kind ) && action is "idle" or "aim" or "safe";
@@ -103,7 +104,7 @@ try
 					Check( offset.Length < .01f, $"{clip.Name} scale {bone.Name}" );
 				if ( bindLeg )
 					Check( MathF.Abs( (start.Rotation.Inverse * bone.LocalTransform.Rotation).w ) > .99999f, $"{clip.Name} lower mask {bone.Name}" );
-				if ( action is "idle" or "aim" or "safe" or "walk" or "run" or "idle_upper" or "aim_upper" or "safe_upper" )
+				if ( action is "idle" or "aim" or "safe" or "walk" or "run" or "safe_walk" or "safe_run" or "idle_upper" or "aim_upper" or "safe_upper" )
 					Check( MathF.Abs( (start.Rotation.Inverse * end.Rotation).w ) > .9999f, $"{clip.Name} loop {bone.Name}" );
 			}
 			++clips;
@@ -192,11 +193,11 @@ try
 			Check( Tag( "hold_" + group + "_safe" ) && !Tag( "hold_" + group + "_idle" ), "safe idle" );
 			Floor();
 			Grip();
-			foreach ( var sp in new[] { "Walk", "Crouch" } )
+			foreach ( var (sp, suffix) in new[] { ("Walk", "safe_walk"), ("Run", "safe_run"), ("Crouch", "safe_upper") } )
 			{
 				tester.SetPose( sp );
 				Step( 20 );
-				Check( Tag( "hold_" + group + "_safe_upper" ), "safe " + sp );
+				Check( Tag( "hold_" + group + "_" + suffix ), "safe " + sp );
 				Grip();
 			}
 			tester.Safe = false;
