@@ -963,7 +963,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -975,7 +975,8 @@
                     "component_id": "b29ec62f-caa8-5c00-b8be-cd822e0d35ed",
                     "go": "fc102cdf-4bbb-55b4-bcaa-c743a77a0e60",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "officer_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -1236,7 +1237,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -1248,7 +1249,8 @@
                     "component_id": "c9bba775-516d-5623-8082-ecf846d3a8e5",
                     "go": "32d54b58-b359-5b00-814a-de50a6f609bf",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "arc_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -1489,7 +1491,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_officer_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -1501,7 +1503,8 @@
                     "component_id": "efe6cd1b-f515-51a0-babd-4a499fe0ffb5",
                     "go": "847d23f8-d6f3-5856-9cce-bcc1c488fe8a",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_officer_helmet"
                 }
               ],
               "Children": [],
@@ -1517,7 +1520,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_officer_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -1529,7 +1532,8 @@
                     "component_id": "efe6cd1b-f515-51a0-babd-4a499fe0ffb5",
                     "go": "847d23f8-d6f3-5856-9cce-bcc1c488fe8a",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_officer_chest"
                 }
               ],
               "Children": [],
@@ -1573,7 +1577,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -1585,7 +1589,8 @@
                     "component_id": "efe6cd1b-f515-51a0-babd-4a499fe0ffb5",
                     "go": "847d23f8-d6f3-5856-9cce-bcc1c488fe8a",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "officer_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -1629,7 +1634,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/rank_plaque/rank_plaque_captain.vmdl",
+                  "Model": "models/clone_attachments/rank_plaque/rank_plaque.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -1641,7 +1646,8 @@
                     "component_id": "efe6cd1b-f515-51a0-babd-4a499fe0ffb5",
                     "go": "847d23f8-d6f3-5856-9cce-bcc1c488fe8a",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "rank_plaque_captain"
                 }
               ],
               "Children": [],
@@ -1962,7 +1968,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_heavy_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -1974,7 +1980,8 @@
                     "component_id": "573a57ac-431f-512f-93c8-c6648ed15c29",
                     "go": "155cb75c-3548-5937-af75-03b21c198123",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_heavy_helmet"
                 }
               ],
               "Children": [],
@@ -1990,7 +1997,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_heavy_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2002,7 +2009,8 @@
                     "component_id": "573a57ac-431f-512f-93c8-c6648ed15c29",
                     "go": "155cb75c-3548-5937-af75-03b21c198123",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_heavy_chest"
                 }
               ],
               "Children": [],
@@ -2412,7 +2420,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2424,7 +2432,8 @@
                     "component_id": "e73c465a-6df6-5606-8688-51c2d930597a",
                     "go": "d430e56a-d0ca-523d-a662-80839c819ad0",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_medic_helmet"
                 }
               ],
               "Children": [],
@@ -2440,7 +2449,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_medic_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2452,7 +2461,8 @@
                     "component_id": "e73c465a-6df6-5606-8688-51c2d930597a",
                     "go": "d430e56a-d0ca-523d-a662-80839c819ad0",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_medic_chest"
                 }
               ],
               "Children": [],
@@ -2496,7 +2506,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2508,7 +2518,8 @@
                     "component_id": "e73c465a-6df6-5606-8688-51c2d930597a",
                     "go": "d430e56a-d0ca-523d-a662-80839c819ad0",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "clone_medic_backpack_501st"
                 }
               ],
               "Children": [],
@@ -2801,7 +2812,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_sniper_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2813,7 +2824,8 @@
                     "component_id": "e4f6a95e-1f87-5f44-845f-e9395021bb44",
                     "go": "d0d3102d-2a3d-5867-842a-8eaf167edee4",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_sniper_helmet"
                 }
               ],
               "Children": [],
@@ -2829,7 +2841,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_sniper_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2841,7 +2853,8 @@
                     "component_id": "e4f6a95e-1f87-5f44-845f-e9395021bb44",
                     "go": "d0d3102d-2a3d-5867-842a-8eaf167edee4",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_sniper_chest"
                 }
               ],
               "Children": [],
@@ -2885,7 +2898,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_501st.vmdl",
+                  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2897,7 +2910,8 @@
                     "component_id": "e4f6a95e-1f87-5f44-845f-e9395021bb44",
                     "go": "d0d3102d-2a3d-5867-842a-8eaf167edee4",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "macrobinoculars_bly_501st"
                 }
               ],
               "Children": [],
@@ -2941,7 +2955,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -2953,7 +2967,8 @@
                     "component_id": "e4f6a95e-1f87-5f44-845f-e9395021bb44",
                     "go": "d0d3102d-2a3d-5867-842a-8eaf167edee4",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "tactical_backpack_501st"
                 }
               ],
               "Children": [],
@@ -3054,7 +3069,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/arf_helmet/arf_helmet_501st.vmdl",
+                  "Model": "models/clone_attachments/arf_helmet/arf_helmet_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -3066,7 +3081,8 @@
                     "component_id": "481d9f4e-ca32-5192-9446-15d422b4fea9",
                     "go": "f7bee481-4556-514b-b2dd-30488ac20e90",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "arf_helmet_501st"
                 }
               ],
               "Children": [],
@@ -3138,7 +3154,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -3150,7 +3166,8 @@
                     "component_id": "481d9f4e-ca32-5192-9446-15d422b4fea9",
                     "go": "f7bee481-4556-514b-b2dd-30488ac20e90",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "tactical_backpack_501st"
                 }
               ],
               "Children": [],
@@ -3251,7 +3268,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_501st.vmdl",
+                  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -3263,7 +3280,8 @@
                     "component_id": "c576113b-871a-532b-9fb4-f43fe44ce0e5",
                     "go": "a4ae8671-f221-5ec6-82f2-7f4a0fc8bda6",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "clone_pilot_helmet_501st"
                 }
               ],
               "Children": [],
@@ -3716,7 +3734,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -3728,7 +3746,8 @@
                     "component_id": "92c30eec-36da-5a9f-9575-041c3270a2a3",
                     "go": "ec1684f4-6b98-56d1-8f63-32f67598c9ff",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "officer_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -3989,7 +4008,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4001,7 +4020,8 @@
                     "component_id": "57efef51-5404-5794-aa27-acaee8b1505c",
                     "go": "521ffa22-433c-5fb7-aa9a-346f597b2ae6",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "arc_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -4242,7 +4262,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_heavy_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4254,7 +4274,8 @@
                     "component_id": "536dd0bb-d441-54ca-9dad-95e61a4802d1",
                     "go": "66a0e2a2-6958-5c26-aac7-5ca479a915cf",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_heavy_helmet"
                 }
               ],
               "Children": [],
@@ -4270,7 +4291,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_heavy_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4282,7 +4303,8 @@
                     "component_id": "536dd0bb-d441-54ca-9dad-95e61a4802d1",
                     "go": "66a0e2a2-6958-5c26-aac7-5ca479a915cf",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_heavy_chest"
                 }
               ],
               "Children": [],
@@ -4692,7 +4714,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/arf_helmet/arf_helmet_501st.vmdl",
+                  "Model": "models/clone_attachments/arf_helmet/arf_helmet_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4704,7 +4726,8 @@
                     "component_id": "a2f41631-e5df-5ffd-9560-71fd09af5f9e",
                     "go": "2112799a-b7a8-5c4e-9c29-f6eaf2f22772",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "arf_helmet_501st"
                 }
               ],
               "Children": [],
@@ -4776,7 +4799,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4788,7 +4811,8 @@
                     "component_id": "a2f41631-e5df-5ffd-9560-71fd09af5f9e",
                     "go": "2112799a-b7a8-5c4e-9c29-f6eaf2f22772",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "tactical_backpack_501st"
                 }
               ],
               "Children": [],
@@ -4889,7 +4913,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_officer_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4901,7 +4925,8 @@
                     "component_id": "56ec22f9-5338-5185-8293-96643cdfe656",
                     "go": "20448f8a-12db-5c54-aef5-ece7014619d3",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_officer_helmet"
                 }
               ],
               "Children": [],
@@ -4917,7 +4942,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_officer_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4929,7 +4954,8 @@
                     "component_id": "56ec22f9-5338-5185-8293-96643cdfe656",
                     "go": "20448f8a-12db-5c54-aef5-ece7014619d3",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_officer_chest"
                 }
               ],
               "Children": [],
@@ -4973,7 +4999,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -4985,7 +5011,8 @@
                     "component_id": "56ec22f9-5338-5185-8293-96643cdfe656",
                     "go": "20448f8a-12db-5c54-aef5-ece7014619d3",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "officer_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -5029,7 +5056,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/rank_plaque/rank_plaque_captain.vmdl",
+                  "Model": "models/clone_attachments/rank_plaque/rank_plaque.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5041,7 +5068,8 @@
                     "component_id": "56ec22f9-5338-5185-8293-96643cdfe656",
                     "go": "20448f8a-12db-5c54-aef5-ece7014619d3",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "rank_plaque_captain"
                 }
               ],
               "Children": [],
@@ -5170,7 +5198,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_sniper_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5182,7 +5210,8 @@
                     "component_id": "51ff8192-6b35-5036-a556-3848419ab7ad",
                     "go": "6fef4425-1ab7-5e80-8720-8678fe027fd2",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_sniper_helmet"
                 }
               ],
               "Children": [],
@@ -5198,7 +5227,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_sniper_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5210,7 +5239,8 @@
                     "component_id": "51ff8192-6b35-5036-a556-3848419ab7ad",
                     "go": "6fef4425-1ab7-5e80-8720-8678fe027fd2",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_sniper_chest"
                 }
               ],
               "Children": [],
@@ -5254,7 +5284,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_501st.vmdl",
+                  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5266,7 +5296,8 @@
                     "component_id": "51ff8192-6b35-5036-a556-3848419ab7ad",
                     "go": "6fef4425-1ab7-5e80-8720-8678fe027fd2",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "macrobinoculars_bly_501st"
                 }
               ],
               "Children": [],
@@ -5310,7 +5341,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5322,7 +5353,8 @@
                     "component_id": "51ff8192-6b35-5036-a556-3848419ab7ad",
                     "go": "6fef4425-1ab7-5e80-8720-8678fe027fd2",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "tactical_backpack_501st"
                 }
               ],
               "Children": [],
@@ -5423,7 +5455,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5435,7 +5467,8 @@
                     "component_id": "5e78d33d-a078-5d92-b6ff-7d23e38200df",
                     "go": "ed47f121-3d4d-51d7-a321-6ab2b776512e",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_medic_helmet"
                 }
               ],
               "Children": [],
@@ -5451,7 +5484,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_medic_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5463,7 +5496,8 @@
                     "component_id": "5e78d33d-a078-5d92-b6ff-7d23e38200df",
                     "go": "ed47f121-3d4d-51d7-a321-6ab2b776512e",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_medic_chest"
                 }
               ],
               "Children": [],
@@ -5507,7 +5541,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5519,7 +5553,8 @@
                     "component_id": "5e78d33d-a078-5d92-b6ff-7d23e38200df",
                     "go": "ed47f121-3d4d-51d7-a321-6ab2b776512e",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "clone_medic_backpack_501st"
                 }
               ],
               "Children": [],
@@ -5620,7 +5655,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_501st.vmdl",
+                  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -5632,7 +5667,8 @@
                     "component_id": "36ba76b8-0767-580d-ace5-708cee07997f",
                     "go": "a7cb1e2f-5ecb-5009-a177-fad490f16269",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "clone_pilot_helmet_501st"
                 }
               ],
               "Children": [],
@@ -6065,7 +6101,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -6077,7 +6113,8 @@
                     "component_id": "d6ff3b95-d210-56da-83cd-c5c361e5c741",
                     "go": "243f3b52-86e7-51f1-b162-da3820723985",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "officer_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -6338,7 +6375,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -6350,7 +6387,8 @@
                     "component_id": "d36e11fa-4c4b-5746-8176-320ac30ebad1",
                     "go": "5ba45302-2c6e-5c45-b5a3-7bbf70be0752",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "arc_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -6591,7 +6629,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_heavy_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -6603,7 +6641,8 @@
                     "component_id": "ebffd96c-5fab-5464-9038-e98548064d00",
                     "go": "0c61c043-bf5e-554d-9735-0a67c21cc415",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_heavy_helmet"
                 }
               ],
               "Children": [],
@@ -6619,7 +6658,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_heavy_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -6631,7 +6670,8 @@
                     "component_id": "ebffd96c-5fab-5464-9038-e98548064d00",
                     "go": "0c61c043-bf5e-554d-9735-0a67c21cc415",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_heavy_chest"
                 }
               ],
               "Children": [],
@@ -7041,7 +7081,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_officer_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7053,7 +7093,8 @@
                     "component_id": "c33592c4-4c63-5b53-84fc-049273367d09",
                     "go": "67e850fc-8d4d-5b9b-8ee2-6d230f689dba",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_officer_helmet"
                 }
               ],
               "Children": [],
@@ -7069,7 +7110,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_officer_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7081,7 +7122,8 @@
                     "component_id": "c33592c4-4c63-5b53-84fc-049273367d09",
                     "go": "67e850fc-8d4d-5b9b-8ee2-6d230f689dba",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_officer_chest"
                 }
               ],
               "Children": [],
@@ -7125,7 +7167,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmdl",
+                  "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7137,7 +7179,8 @@
                     "component_id": "c33592c4-4c63-5b53-84fc-049273367d09",
                     "go": "67e850fc-8d4d-5b9b-8ee2-6d230f689dba",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "officer_pauldron_501st"
                 }
               ],
               "Children": [],
@@ -7181,7 +7224,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/rank_plaque/rank_plaque_captain.vmdl",
+                  "Model": "models/clone_attachments/rank_plaque/rank_plaque.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7193,7 +7236,8 @@
                     "component_id": "c33592c4-4c63-5b53-84fc-049273367d09",
                     "go": "67e850fc-8d4d-5b9b-8ee2-6d230f689dba",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "rank_plaque_captain"
                 }
               ],
               "Children": [],
@@ -7322,7 +7366,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_sniper_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7334,7 +7378,8 @@
                     "component_id": "3e78b9d3-19f1-5725-af9c-79f1b2077c87",
                     "go": "5e013c65-4400-564f-a296-0877c3251790",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_sniper_helmet"
                 }
               ],
               "Children": [],
@@ -7350,7 +7395,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_sniper_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7362,7 +7407,8 @@
                     "component_id": "3e78b9d3-19f1-5725-af9c-79f1b2077c87",
                     "go": "5e013c65-4400-564f-a296-0877c3251790",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_sniper_chest"
                 }
               ],
               "Children": [],
@@ -7406,7 +7452,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_501st.vmdl",
+                  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7418,7 +7464,8 @@
                     "component_id": "3e78b9d3-19f1-5725-af9c-79f1b2077c87",
                     "go": "5e013c65-4400-564f-a296-0877c3251790",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "macrobinoculars_bly_501st"
                 }
               ],
               "Children": [],
@@ -7462,7 +7509,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7474,7 +7521,8 @@
                     "component_id": "3e78b9d3-19f1-5725-af9c-79f1b2077c87",
                     "go": "5e013c65-4400-564f-a296-0877c3251790",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "tactical_backpack_501st"
                 }
               ],
               "Children": [],
@@ -7575,7 +7623,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/arf_helmet/arf_helmet_501st.vmdl",
+                  "Model": "models/clone_attachments/arf_helmet/arf_helmet_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7587,7 +7635,8 @@
                     "component_id": "40a3cc4c-d809-5cf2-b2bd-a46dd900da87",
                     "go": "810d6b8e-ff39-556a-9b7c-bc117ec2484a",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "arf_helmet_501st"
                 }
               ],
               "Children": [],
@@ -7659,7 +7708,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7671,7 +7720,8 @@
                     "component_id": "40a3cc4c-d809-5cf2-b2bd-a46dd900da87",
                     "go": "810d6b8e-ff39-556a-9b7c-bc117ec2484a",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "tactical_backpack_501st"
                 }
               ],
               "Children": [],
@@ -7772,7 +7822,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7784,7 +7834,8 @@
                     "component_id": "a3aa5ec1-7fd3-5d1d-b843-d9dd9b6889d2",
                     "go": "470576b3-0a82-5e33-b7d3-504f257031ee",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_medic_helmet"
                 }
               ],
               "Children": [],
@@ -7800,7 +7851,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/legions/legion501/roles/legion501_medic_chest.vmdl",
+                  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7812,7 +7863,8 @@
                     "component_id": "a3aa5ec1-7fd3-5d1d-b843-d9dd9b6889d2",
                     "go": "470576b3-0a82-5e33-b7d3-504f257031ee",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "legion501_medic_chest"
                 }
               ],
               "Children": [],
@@ -7856,7 +7908,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_501st.vmdl",
+                  "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7868,7 +7920,8 @@
                     "component_id": "a3aa5ec1-7fd3-5d1d-b843-d9dd9b6889d2",
                     "go": "470576b3-0a82-5e33-b7d3-504f257031ee",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "clone_medic_backpack_501st"
                 }
               ],
               "Children": [],
@@ -7969,7 +8022,7 @@
               "Components": [
                 {
                   "__type": "Sandbox.SkinnedModelRenderer",
-                  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_501st.vmdl",
+                  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
                   "RenderType": "On",
                   "BodyGroups": 18446744073709551615,
                   "Tint": "1,1,1,1",
@@ -7981,7 +8034,8 @@
                     "component_id": "24d11722-cbbf-534d-adbc-d63cfc495a60",
                     "go": "0dbd09f9-e7c3-525e-bd07-2fdbb74c0468",
                     "component_type": "SkinnedModelRenderer"
-                  }
+                  },
+                  "MaterialGroup": "clone_pilot_helmet_501st"
                 }
               ],
               "Children": [],

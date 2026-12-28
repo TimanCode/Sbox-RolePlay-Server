@@ -18,6 +18,55 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_212th"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_327th"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_41st"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_501st"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_guard"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arf_helmet_armored_shadow"
+            remaps = [
+              { from = "models/clone_attachments/arf_helmet/arf_helmet_104th.vmat" to = "models/clone_attachments/arf_helmet/arf_helmet_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

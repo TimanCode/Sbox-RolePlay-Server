@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Tops",
   "Tags": "clone,slot:pauldron,legion:327th,item:commander_pauldron_327th",
-  "Model": "models/clone_attachments/commander_pauldron/commander_pauldron_327th.vmdl",
-  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron_327th.vmdl",
+  "Model": "models/clone_attachments/commander_pauldron/commander_pauldron.vmdl",
+  "HumanAltModel": "models/clone_attachments/commander_pauldron/commander_pauldron.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "commander_pauldron_327th"
 }

@@ -17,6 +17,83 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_104th"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/legion104/legion104_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_212th_cody"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/commander_cody/cody_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_2nd_airborne"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/airborne_2nd/airborne_2nd_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_327th"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/legion327/legion327_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_327th_bly"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/commander_bly/bly_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_41st_camo"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/legion41_camo/legion41_camo_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_41st_gree"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/legion41_gree/legion41_gree_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_engineer"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/engineering_battalion/engineering_battalion_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_guard"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/coruscant_guard/coruscant_guard_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_medic"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/medical_corps/medical_corps_legs.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "base_clone_belt_shadow"
+            remaps = [
+              { from = "models/standard_trooper/legs.vmat" to = "models/legions/shadow_trooper/legs.vmat" },
+            ]
+          },
         ]
       },
       {

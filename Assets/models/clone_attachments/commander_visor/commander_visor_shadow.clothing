@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Eyewear",
   "Tags": "clone,slot:visor,legion:shadow,item:commander_visor_shadow",
-  "Model": "models/clone_attachments/commander_visor/commander_visor_shadow.vmdl",
-  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor_shadow.vmdl",
+  "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+  "HumanAltModel": "models/clone_attachments/commander_visor/commander_visor.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "commander_visor_shadow"
 }

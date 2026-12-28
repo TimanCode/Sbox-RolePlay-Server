@@ -2,8 +2,9 @@ Layer0
 {
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
-	TextureColor "models/clone_attachments/belt_pouches/textures/mesh_accent_41st_baseColor.png"
-	TextureNormal "models/clone_attachments/belt_pouches/textures/mesh_accent_blue_normal.png"
+	TextureColor "models/clone_attachments/belt_pouches/textures/mesh_accent_white_baseColor.png"
+    g_vColorTint "[0.16603612 0.22759380 0.17698242 0]"
+	TextureNormal "models/clone_attachments/belt_pouches/textures/mesh_metal_gunmetal_normal.png"
 	TextureRoughness "models/clone_attachments/belt_pouches/textures/mesh_accent_blue_roughness.png"
 	TextureMetalness "models/clone_attachments/belt_pouches/textures/mesh_accent_blue_metallic.png"
 	TextureAmbientOcclusion "models/clone_attachments/belt_pouches/textures/mesh_accent_blue_ambientOcclusion.png"

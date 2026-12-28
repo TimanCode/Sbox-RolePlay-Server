@@ -12,7 +12,14 @@
     children = [ { _class = "DefaultMaterialGroup" remaps = [
  { from = "legs.vmat" to = "models/legions/standard_trooper/roles/standard_trooper_arc_legs.vmat" },
  { from = "waist_seal.vmat" to = "models/clone_attachments/materials/waist_seal.vmat" },
-    ] use_global_default = false } ]
+    ] use_global_default = false },
+          {
+            _class = "MaterialGroup"
+            name = "standard_trooper_commander_legs"
+            remaps = [
+              { from = "models/legions/standard_trooper/roles/standard_trooper_arc_legs.vmat" to = "models/legions/standard_trooper/roles/standard_trooper_commander_legs.vmat" },
+            ]
+          }, ]
    },
    {
     _class = "RenderMeshList"

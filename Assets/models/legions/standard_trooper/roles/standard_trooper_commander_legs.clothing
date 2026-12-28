@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Trousers",
   "Tags": "clone,slot:legs,legion:standard,item:standard_trooper_commander_legs",
-  "Model": "models/legions/standard_trooper/roles/standard_trooper_commander_legs.vmdl",
-  "HumanAltModel": "models/legions/standard_trooper/roles/standard_trooper_commander_legs.vmdl",
+  "Model": "models/legions/standard_trooper/roles/standard_trooper_arc_legs.vmdl",
+  "HumanAltModel": "models/legions/standard_trooper/roles/standard_trooper_arc_legs.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "standard_trooper_commander_legs"
 }

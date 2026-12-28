@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Tops",
   "Tags": "clone,slot:rank_plaque,item:rank_plaque_major",
-  "Model": "models/clone_attachments/rank_plaque/rank_plaque_major.vmdl",
-  "HumanAltModel": "models/clone_attachments/rank_plaque/rank_plaque_major.vmdl",
+  "Model": "models/clone_attachments/rank_plaque/rank_plaque.vmdl",
+  "HumanAltModel": "models/clone_attachments/rank_plaque/rank_plaque.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "rank_plaque_major"
 }

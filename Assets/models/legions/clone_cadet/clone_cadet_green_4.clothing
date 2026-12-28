@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Uniform",
   "Tags": "clone,slot:uniform,item:clone_cadet_green_4",
-  "Model": "models/legions/clone_cadet/clone_cadet_green_4.vmdl",
-  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_green_4.vmdl",
+  "Model": "models/legions/clone_cadet/clone_cadet_green_1.vmdl",
+  "HumanAltModel": "models/legions/clone_cadet/clone_cadet_green_1.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Chest, Groin",
   "HideBody": "Head, Chest, Hands, Legs, Feet",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "clone_cadet_green_4"
 }

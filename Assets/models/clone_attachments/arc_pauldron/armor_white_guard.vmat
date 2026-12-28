@@ -2,8 +2,9 @@ Layer0
 {
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
-	TextureColor "models/clone_attachments/arc_pauldron/textures/mesh_armor_white_guard_baseColor.png"
-	TextureNormal "models/clone_attachments/arc_pauldron/textures/mesh_armor_white_normal.png"
+	TextureColor "models/clone_attachments/arc_pauldron/textures/mesh_armor_white_baseColor.png"
+    g_vColorTint "[0.48428049 0.10428463 0.12494290 0]"
+	TextureNormal "models/clone_attachments/arc_pauldron/textures/mesh_armor_dark_normal.png"
 	TextureRoughness "models/clone_attachments/arc_pauldron/textures/mesh_armor_white_roughness.png"
 	TextureMetalness "models/clone_attachments/arc_pauldron/textures/mesh_armor_white_metallic.png"
 	TextureAmbientOcclusion "models/clone_attachments/arc_pauldron/textures/mesh_armor_white_ambientOcclusion.png"

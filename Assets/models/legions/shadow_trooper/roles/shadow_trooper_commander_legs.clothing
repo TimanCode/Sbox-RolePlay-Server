@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Trousers",
   "Tags": "clone,slot:legs,legion:shadow,item:shadow_trooper_commander_legs",
-  "Model": "models/legions/shadow_trooper/roles/shadow_trooper_commander_legs.vmdl",
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_commander_legs.vmdl",
+  "Model": "models/legions/shadow_trooper/roles/shadow_trooper_arc_legs.vmdl",
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_arc_legs.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Groin",
   "HideBody": "Legs, Feet",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "shadow_trooper_commander_legs"
 }

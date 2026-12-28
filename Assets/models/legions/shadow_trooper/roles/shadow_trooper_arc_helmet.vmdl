@@ -11,7 +11,42 @@
     _class = "MaterialGroupList"
     children = [ { _class = "DefaultMaterialGroup" remaps = [
  { from = "helmet.vmat" to = "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmat" },
-    ] use_global_default = false } ]
+    ] use_global_default = false },
+          {
+            _class = "MaterialGroup"
+            name = "shadow_trooper_commander_helmet"
+            remaps = [
+              { from = "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmat" to = "models/legions/shadow_trooper/roles/shadow_trooper_commander_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "shadow_trooper_heavy_helmet"
+            remaps = [
+              { from = "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmat" to = "models/legions/shadow_trooper/roles/shadow_trooper_heavy_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "shadow_trooper_medic_helmet"
+            remaps = [
+              { from = "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmat" to = "models/legions/shadow_trooper/roles/shadow_trooper_medic_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "shadow_trooper_officer_helmet"
+            remaps = [
+              { from = "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmat" to = "models/legions/shadow_trooper/roles/shadow_trooper_officer_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "shadow_trooper_sniper_helmet"
+            remaps = [
+              { from = "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmat" to = "models/legions/shadow_trooper/roles/shadow_trooper_sniper_helmet.vmat" },
+            ]
+          }, ]
    },
    {
     _class = "RenderMeshList"

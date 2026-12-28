@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Hat",
   "Tags": "clone,slot:helmet,legion:327th,item:legion327_sniper_helmet",
-  "Model": "models/legions/legion327/roles/legion327_sniper_helmet.vmdl",
-  "HumanAltModel": "models/legions/legion327/roles/legion327_sniper_helmet.vmdl",
+  "Model": "models/legions/legion327/roles/legion327_arc_helmet.vmdl",
+  "HumanAltModel": "models/legions/legion327/roles/legion327_arc_helmet.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "HeadTop",
   "HideBody": "Head",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion327_sniper_helmet"
 }

@@ -10,12 +10,21 @@ public sealed class CloneWardrobe : Component
 
 	public static IEnumerable<Clothing> Catalog => ResourceLibrary.GetAll<Clothing>().Where( IsClone );
 
-	static bool IsClone( Clothing item ) =>
-		item is { IsError: false, Type: Clothing.ClothingType.Clothing } &&
-		item.Tags?.StartsWith( "clone,slot:", StringComparison.Ordinal ) == true &&
-		(item.ResourcePath.StartsWith( "models/legions/" ) || item.ResourcePath.StartsWith( "models/legion501/" ) ||
-		 item.ResourcePath.StartsWith( "models/standard_trooper/" ) || item.ResourcePath.StartsWith( "models/clone_attachments/" )) &&
-		item.ResourcePath == item.HumanAltModel?.Replace( ".vmdl", ".clothing" );
+	static bool IsClone( Clothing item )
+	{
+		if ( item is not { IsError: false, Type: Clothing.ClothingType.Clothing } ) return false;
+		if ( item.Tags?.StartsWith( "clone,slot:", StringComparison.Ordinal ) != true ) return false;
+		if ( !(item.ResourcePath.StartsWith( "models/legions/" ) || item.ResourcePath.StartsWith( "models/legion501/" ) ||
+		       item.ResourcePath.StartsWith( "models/standard_trooper/" ) || item.ResourcePath.StartsWith( "models/clone_attachments/" )) )
+			return false;
+		var model = item.HumanAltModel;
+		if ( string.IsNullOrEmpty( model ) || model != item.Model || !model.EndsWith( ".vmdl", StringComparison.Ordinal ) )
+			return false;
+		int clothSlash = item.ResourcePath.LastIndexOf( '/' );
+		int modelSlash = model.LastIndexOf( '/' );
+		return clothSlash > 0 && clothSlash == modelSlash &&
+			item.ResourcePath.AsSpan( 0, clothSlash ).SequenceEqual( model.AsSpan( 0, modelSlash ) );
+	}
 
 	public static string Slot( Clothing item ) => item.Tags.Split( ',' )[1]["slot:".Length..];
 

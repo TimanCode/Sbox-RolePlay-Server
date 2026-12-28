@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Vest",
   "Tags": "clone,slot:backpack,legion:41st_camo,item:arc_backpack_41st_camo",
-  "Model": "models/clone_attachments/arc_backpack/arc_backpack_41st_camo.vmdl",
-  "HumanAltModel": "models/clone_attachments/arc_backpack/arc_backpack_41st_camo.vmdl",
+  "Model": "models/clone_attachments/arc_backpack/arc_backpack.vmdl",
+  "HumanAltModel": "models/clone_attachments/arc_backpack/arc_backpack.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "arc_backpack_41st_camo"
 }

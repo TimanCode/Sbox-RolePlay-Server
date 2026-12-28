@@ -17,6 +17,20 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "arc_backpack_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/arc_backpack/arc_backpack.vmat" to = "models/clone_attachments/arc_backpack/arc_backpack_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_backpack_shadow"
+            remaps = [
+              { from = "models/clone_attachments/arc_backpack/arc_backpack.vmat" to = "models/clone_attachments/arc_backpack/arc_backpack_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

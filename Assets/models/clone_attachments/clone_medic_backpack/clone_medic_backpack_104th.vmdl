@@ -21,6 +21,56 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_212th"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_327th"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_41st"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_501st"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_guard"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_guard.vmat" },
+              { from = "models/clone_attachments/clone_medic_backpack/paint_red.vmat" to = "models/clone_attachments/clone_medic_backpack/paint_red_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_medic_backpack_shadow"
+            remaps = [
+              { from = "models/clone_attachments/clone_medic_backpack/armor_white_104th.vmat" to = "models/clone_attachments/clone_medic_backpack/armor_white_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

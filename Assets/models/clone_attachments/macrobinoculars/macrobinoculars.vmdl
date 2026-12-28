@@ -22,6 +22,64 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_104th"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_104th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_212th"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_327th"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_41st"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/armor_white.vmat" to = "models/clone_attachments/macrobinoculars/armor_white_41st_camo.vmat" },
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_501st"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_guard"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_shadow"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars/armor_white.vmat" to = "models/clone_attachments/macrobinoculars/armor_white_shadow.vmat" },
+              { from = "models/clone_attachments/macrobinoculars/accent_blue.vmat" to = "models/clone_attachments/macrobinoculars/accent_blue_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

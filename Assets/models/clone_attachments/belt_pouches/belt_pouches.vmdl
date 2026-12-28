@@ -22,6 +22,79 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_104th"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_104th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_212th"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_327th"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_41st"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_41st_camo.vmat" },
+              { from = "models/clone_attachments/belt_pouches/armor_white.vmat" to = "models/clone_attachments/belt_pouches/armor_white_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_engineer"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_engineer.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_guard"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_guard.vmat" },
+              { from = "models/clone_attachments/belt_pouches/armor_white.vmat" to = "models/clone_attachments/belt_pouches/armor_white_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_medic"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_medic.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_neutral"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_neutral.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "belt_pouches_shadow"
+            remaps = [
+              { from = "models/clone_attachments/belt_pouches/accent_white.vmat" to = "models/clone_attachments/belt_pouches/accent_shadow.vmat" },
+              { from = "models/clone_attachments/belt_pouches/armor_white.vmat" to = "models/clone_attachments/belt_pouches/armor_white_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

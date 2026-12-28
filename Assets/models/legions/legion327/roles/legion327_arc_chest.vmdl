@@ -12,7 +12,42 @@
     children = [ { _class = "DefaultMaterialGroup" remaps = [
  { from = "weave_gloves.vmat" to = "models/legions/clone_undersuit/weave_gloves.vmat" },
  { from = "chest.vmat" to = "models/legions/legion327/roles/legion327_arc_chest.vmat" },
-    ] use_global_default = false } ]
+    ] use_global_default = false },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_commander_chest"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_chest.vmat" to = "models/legions/legion327/roles/legion327_commander_chest.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_heavy_chest"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_chest.vmat" to = "models/legions/legion327/roles/legion327_heavy_chest.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_medic_chest"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_chest.vmat" to = "models/legions/legion327/roles/legion327_medic_chest.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_officer_chest"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_chest.vmat" to = "models/legions/legion327/roles/legion327_officer_chest.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_sniper_chest"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_chest.vmat" to = "models/legions/legion327/roles/legion327_sniper_chest.vmat" },
+            ]
+          }, ]
    },
    {
     _class = "RenderMeshList"

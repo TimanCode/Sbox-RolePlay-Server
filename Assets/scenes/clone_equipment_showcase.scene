@@ -1504,9 +1504,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "67763691-806c-413a-b2e3-40924f898a07",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama_neutral.vmdl",
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "arc_kama_neutral"
             }
           ]
         },
@@ -1523,9 +1524,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "93e6986a-ec9a-47a4-8070-743c87711985",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_neutral.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_neutral"
             }
           ]
         }
@@ -1636,9 +1638,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5c385d4a-7d5b-4367-80f5-4576cefd4030",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama_212th.vmdl",
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "arc_kama_212th"
             }
           ]
         }
@@ -1975,9 +1978,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "72c6d39d-5396-4c3e-bacb-a34e79193f5b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_41st_camo.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_41st_camo"
             }
           ]
         }
@@ -2201,9 +2205,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a941bb67-2e4a-425b-8e64-7857b1e3b0da",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama_327th.vmdl",
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "arc_kama_327th"
             }
           ]
         },
@@ -2220,9 +2225,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "20aafe08-09b7-4a57-9399-1eb6ec77c3e2",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_327th.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_327th"
             }
           ]
         },
@@ -2352,9 +2358,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "2f7b1aa2-103a-495a-931f-7c742367b359",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama_104th.vmdl",
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "arc_kama_104th"
             }
           ]
         },
@@ -2371,9 +2378,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "cb08de71-103c-4156-8780-40247174d342",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_104th.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_104th"
             }
           ]
         }
@@ -2484,9 +2492,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "81d0f176-279c-4d2a-9a9f-321929896e56",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_guard.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_guard"
             }
           ]
         }
@@ -2597,9 +2606,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e867ec94-76d1-45e7-970d-bdd2ef49b807",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_medic.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_medic"
             }
           ]
         }
@@ -2710,9 +2720,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3d829c66-523c-4efb-8279-af2df504c83c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_engineer.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_engineer"
             }
           ]
         }
@@ -2804,9 +2815,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "cab49b78-5b5b-416a-b9a6-1a28fbf0d112",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama_shadow.vmdl",
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "arc_kama_shadow"
             }
           ]
         },
@@ -2823,9 +2835,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "fbbe1895-3e1b-482b-b5f1-929cf525e04e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_shadow.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_shadow"
             }
           ]
         }
@@ -2936,9 +2949,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "468d021e-2cd0-49bd-b9c2-2db9d6ccc6ad",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama_212th.vmdl",
+              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "arc_kama_212th"
             }
           ]
         }
@@ -3162,9 +3176,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "ed6f9bcb-a97c-41ea-a6fa-415fcbf9d592",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_medic.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_medic"
             }
           ]
         }
@@ -3275,9 +3290,10 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0f9ffb27-facd-448a-8866-a00c136a0ec5",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches_engineer.vmdl",
+              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
-              "Tint": "1,1,1,1"
+              "Tint": "1,1,1,1",
+              "MaterialGroup": "belt_pouches_engineer"
             }
           ]
         }

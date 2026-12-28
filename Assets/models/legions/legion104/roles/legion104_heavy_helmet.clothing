@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Hat",
   "Tags": "clone,slot:helmet,legion:104th,item:legion104_heavy_helmet",
-  "Model": "models/legions/legion104/roles/legion104_heavy_helmet.vmdl",
-  "HumanAltModel": "models/legions/legion104/roles/legion104_heavy_helmet.vmdl",
+  "Model": "models/legions/legion104/roles/legion104_arc_helmet.vmdl",
+  "HumanAltModel": "models/legions/legion104/roles/legion104_arc_helmet.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "HeadTop",
   "HideBody": "Head",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion104_heavy_helmet"
 }

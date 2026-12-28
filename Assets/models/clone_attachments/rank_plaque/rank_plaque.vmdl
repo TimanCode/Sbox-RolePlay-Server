@@ -22,6 +22,47 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "rank_plaque_captain"
+            remaps = [
+              { from = "models/clone_attachments/rank_plaque/pip_red.vmat" to = "models/clone_attachments/rank_plaque/pip_blue.vmat" },
+              { from = "models/clone_attachments/rank_plaque/pip_gold.vmat" to = "models/clone_attachments/rank_plaque/pip_red.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "rank_plaque_commander"
+            remaps = [
+              { from = "models/clone_attachments/rank_plaque/pip_blue.vmat" to = "models/clone_attachments/rank_plaque/pip_red.vmat" },
+              { from = "models/clone_attachments/rank_plaque/pip_red.vmat" to = "models/clone_attachments/rank_plaque/pip_gold.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "rank_plaque_lieutenant"
+            remaps = [
+              { from = "models/clone_attachments/rank_plaque/pip_gold.vmat" to = "models/clone_attachments/rank_plaque/pip_dark.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "rank_plaque_major"
+            remaps = [
+              { from = "models/clone_attachments/rank_plaque/pip_blue.vmat" to = "models/clone_attachments/rank_plaque/pip_red.vmat" },
+              { from = "models/clone_attachments/rank_plaque/pip_red.vmat" to = "models/clone_attachments/rank_plaque/pip_blue.vmat" },
+              { from = "models/clone_attachments/rank_plaque/pip_gold.vmat" to = "models/clone_attachments/rank_plaque/pip_blue.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "rank_plaque_shadow"
+            remaps = [
+              { from = "models/clone_attachments/rank_plaque/pip_blue.vmat" to = "models/clone_attachments/rank_plaque/pip_dark.vmat" },
+              { from = "models/clone_attachments/rank_plaque/pip_red.vmat" to = "models/clone_attachments/rank_plaque/pip_silver.vmat" },
+              { from = "models/clone_attachments/rank_plaque/pip_gold.vmat" to = "models/clone_attachments/rank_plaque/pip_silver.vmat" },
+            ]
+          },
         ]
       },
       {

@@ -2,7 +2,7 @@ Layer0
 {
     shader "standard.vfx"
     F_METALNESS_TEXTURE "1"
-    TextureColor "models/clone_attachments/officer_pauldron/textures/officer_pauldron_501st_basecolor.png"
+    TextureColor "models/clone_attachments/officer_pauldron/textures/officer_pauldron_basecolor.png"
     TextureNormal "models/clone_attachments/officer_pauldron/textures/officer_pauldron_normal.png"
     TextureRoughness "models/clone_attachments/officer_pauldron/textures/officer_pauldron_roughness.png"
     TextureMetalness "models/clone_attachments/officer_pauldron/textures/officer_pauldron_metallic.png"

@@ -17,6 +17,90 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_104th"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_104th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_212th"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_2nd_airborne"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_2nd_airborne.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_327th"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_41st"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_501st"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_engineer"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_engineer.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_guard"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_medic"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_medic.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_neutral"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_neutral.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "officer_pauldron_shadow"
+            remaps = [
+              { from = "models/clone_attachments/officer_pauldron/officer_pauldron.vmat" to = "models/clone_attachments/officer_pauldron/officer_pauldron_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

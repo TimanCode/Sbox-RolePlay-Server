@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clone_attachments/commander_visor/textures/mesh_accent_dark_neutral_baseColor.png"
-	TextureNormal "models/clone_attachments/commander_visor/textures/mesh_accent_blue_normal.png"
+	TextureNormal "models/clone_attachments/commander_visor/textures/mesh_armor_dark_normal.png"
 	TextureRoughness "models/clone_attachments/commander_visor/textures/mesh_accent_blue_roughness.png"
 	TextureMetalness "models/clone_attachments/commander_visor/textures/mesh_accent_blue_metallic.png"
 	TextureAmbientOcclusion "models/clone_attachments/commander_visor/textures/mesh_accent_blue_ambientOcclusion.png"

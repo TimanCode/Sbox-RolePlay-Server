@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Skirt",
   "Tags": "clone,slot:kama,legion:501st,item:arc_kama_501st",
-  "Model": "models/clone_attachments/arc_kama/arc_kama_501st.vmdl",
-  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama_501st.vmdl",
+  "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+  "HumanAltModel": "models/clone_attachments/arc_kama/arc_kama.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "arc_kama_501st"
 }

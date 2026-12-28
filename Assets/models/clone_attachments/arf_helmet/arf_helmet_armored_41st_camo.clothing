@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Hat",
   "Tags": "clone,slot:helmet,legion:41st_camo,item:arf_helmet_armored_41st_camo",
-  "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored_41st_camo.vmdl",
-  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_armored_41st_camo.vmdl",
+  "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored_104th.vmdl",
+  "HumanAltModel": "models/clone_attachments/arf_helmet/arf_helmet_armored_104th.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "HeadTop",
   "HideBody": "Head",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "arf_helmet_armored_41st_camo"
 }

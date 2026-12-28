@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Tops",
   "Tags": "clone,slot:chest,legion:guard,item:coruscant_guard_commander_chest",
-  "Model": "models/legions/coruscant_guard/roles/coruscant_guard_commander_chest.vmdl",
-  "HumanAltModel": "models/legions/coruscant_guard/roles/coruscant_guard_commander_chest.vmdl",
+  "Model": "models/legions/coruscant_guard/roles/coruscant_guard_arc_chest.vmdl",
+  "HumanAltModel": "models/legions/coruscant_guard/roles/coruscant_guard_arc_chest.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "coruscant_guard_commander_chest"
 }

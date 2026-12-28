@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Bottoms",
   "Tags": "clone,slot:belt,legion:medic,item:base_clone_belt_medic",
-  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt_medic.vmdl",
-  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt_medic.vmdl",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Waist",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "base_clone_belt_medic"
 }

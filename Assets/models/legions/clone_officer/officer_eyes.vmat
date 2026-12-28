@@ -6,6 +6,6 @@ Layer0
  TextureColor "models/legions/clone_officer/textures/officer_eyes_baseColor.png"
  TextureNormal "models/legions/clone_officer/textures/officer_eyes_normal.png"
  TextureRoughness "models/legions/clone_officer/textures/officer_eyes_roughness.png"
- TextureMetalness "models/legions/clone_officer/textures/officer_eyes_metallic.png"
+ TextureMetalness "models/legions/clone_officer/textures/officer_skin_metallic.png"
  g_flModelTintAmount "1"
 }

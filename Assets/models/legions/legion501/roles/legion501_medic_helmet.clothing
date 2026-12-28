@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Hat",
   "Tags": "clone,slot:helmet,legion:501st,item:legion501_medic_helmet",
-  "Model": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
-  "HumanAltModel": "models/legions/legion501/roles/legion501_medic_helmet.vmdl",
+  "Model": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
+  "HumanAltModel": "models/legions/legion501/roles/legion501_arc_helmet.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "HeadTop",
   "HideBody": "Head",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion501_medic_helmet"
 }

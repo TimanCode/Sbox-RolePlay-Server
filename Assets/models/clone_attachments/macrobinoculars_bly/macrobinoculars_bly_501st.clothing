@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "GlassesSpecial",
   "Tags": "clone,slot:macrobinoculars,legion:501st,item:macrobinoculars_bly_501st",
-  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_501st.vmdl",
-  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_501st.vmdl",
+  "Model": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmdl",
+  "HumanAltModel": "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_bly_501st"
 }

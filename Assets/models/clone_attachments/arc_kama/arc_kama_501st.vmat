@@ -2,7 +2,7 @@ Layer0
 {
     shader "standard.vfx"
     F_METALNESS_TEXTURE "1"
-    TextureColor "models/clone_attachments/arc_kama/textures/arc_kama_501st_basecolor.png"
+    TextureColor "models/clone_attachments/arc_kama/textures/arc_kama_basecolor.png"
     TextureNormal "models/clone_attachments/arc_kama/textures/arc_kama_normal.png"
     TextureRoughness "models/clone_attachments/arc_kama/textures/arc_kama_roughness.png"
     TextureMetalness "models/clone_attachments/arc_kama/textures/arc_kama_metallic.png"

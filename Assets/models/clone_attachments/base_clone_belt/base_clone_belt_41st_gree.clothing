@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Bottoms",
   "Tags": "clone,slot:belt,legion:41st,item:base_clone_belt_41st_gree",
-  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt_41st_gree.vmdl",
-  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt_41st_gree.vmdl",
+  "Model": "models/clone_attachments/base_clone_belt/base_clone_belt.vmdl",
+  "HumanAltModel": "models/clone_attachments/base_clone_belt/base_clone_belt.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Waist",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "base_clone_belt_41st_gree"
 }

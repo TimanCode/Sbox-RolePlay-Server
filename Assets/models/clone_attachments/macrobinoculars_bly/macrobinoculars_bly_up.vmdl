@@ -17,6 +17,62 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_104th"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_104th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_212th"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_327th"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_41st"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_501st"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_guard"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "macrobinoculars_bly_up_shadow"
+            remaps = [
+              { from = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly.vmat" to = "models/clone_attachments/macrobinoculars_bly/macrobinoculars_bly_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

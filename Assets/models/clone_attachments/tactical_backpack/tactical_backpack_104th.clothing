@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Vest",
   "Tags": "clone,slot:backpack,legion:104th,item:tactical_backpack_104th",
-  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack_104th.vmdl",
-  "HumanAltModel": "models/clone_attachments/tactical_backpack/tactical_backpack_104th.vmdl",
+  "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+  "HumanAltModel": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "tactical_backpack_104th"
 }

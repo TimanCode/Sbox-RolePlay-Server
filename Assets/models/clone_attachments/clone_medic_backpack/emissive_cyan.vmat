@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clone_attachments/clone_medic_backpack/textures/mesh_emissive_cyan_baseColor.png"
-	TextureNormal "models/clone_attachments/clone_medic_backpack/textures/mesh_emissive_cyan_normal.png"
+	TextureNormal "models/clone_attachments/clone_medic_backpack/textures/mesh_armor_white_normal.png"
 	TextureRoughness "models/clone_attachments/clone_medic_backpack/textures/mesh_emissive_cyan_roughness.png"
 	TextureMetalness "models/clone_attachments/clone_medic_backpack/textures/mesh_emissive_cyan_metallic.png"
 	TextureAmbientOcclusion "models/clone_attachments/clone_medic_backpack/textures/mesh_emissive_cyan_ambientOcclusion.png"

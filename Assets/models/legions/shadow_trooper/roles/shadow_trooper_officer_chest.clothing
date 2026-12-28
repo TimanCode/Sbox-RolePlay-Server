@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Tops",
   "Tags": "clone,slot:chest,legion:shadow,item:shadow_trooper_officer_chest",
-  "Model": "models/legions/shadow_trooper/roles/shadow_trooper_officer_chest.vmdl",
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_officer_chest.vmdl",
+  "Model": "models/legions/shadow_trooper/roles/shadow_trooper_arc_chest.vmdl",
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_arc_chest.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "shadow_trooper_officer_chest"
 }

@@ -6,6 +6,6 @@ Layer0
 	TextureColor "models/clone_attachments/commander_pauldron/textures/commander_pauldron_41st_glb_baseColor.png"
 	TextureNormal "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_normal.png"
 	TextureRoughness "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_roughness.png"
-	TextureMetalness "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_metallic.png"
+	TextureMetalness "models/clone_attachments/commander_pauldron/textures/commander_pauldron_glb_roughness.png"
 	g_flModelTintAmount "1"
 }

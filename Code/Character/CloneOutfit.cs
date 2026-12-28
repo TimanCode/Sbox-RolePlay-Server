@@ -37,6 +37,8 @@ internal sealed class CloneOutfit
 		piece.LocalRotation = Rotation.Identity;
 		var renderer = piece.Components.Create<SkinnedModelRenderer>();
 		renderer.Model = Model.Load( item.HumanAltModel );
+		if ( !string.IsNullOrEmpty( item.MaterialGroup ) )
+			renderer.MaterialGroup = item.MaterialGroup;
 		renderer.DeformationMode = item.DeformationMode;
 		renderer.BoneMergeTarget = skin;
 		renderer.Enabled = skin.Enabled;

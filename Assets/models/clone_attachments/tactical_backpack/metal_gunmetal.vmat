@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clone_attachments/tactical_backpack/textures/mesh_metal_gunmetal_baseColor.png"
-	TextureNormal "models/clone_attachments/tactical_backpack/textures/mesh_metal_gunmetal_normal.png"
+	TextureNormal "models/clone_attachments/tactical_backpack/textures/mesh_armor_dark_normal.png"
 	TextureRoughness "models/clone_attachments/tactical_backpack/textures/mesh_metal_gunmetal_roughness.png"
 	TextureMetalness "models/clone_attachments/tactical_backpack/textures/mesh_metal_gunmetal_metallic.png"
 	TextureAmbientOcclusion "models/clone_attachments/tactical_backpack/textures/mesh_metal_gunmetal_ambientOcclusion.png"

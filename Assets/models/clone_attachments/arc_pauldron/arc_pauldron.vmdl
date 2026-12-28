@@ -20,6 +20,62 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_104th"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_104th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_212th"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_327th"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_41st"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_501st"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_guard"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "arc_pauldron_shadow"
+            remaps = [
+              { from = "models/clone_attachments/arc_pauldron/armor_white.vmat" to = "models/clone_attachments/arc_pauldron/armor_white_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

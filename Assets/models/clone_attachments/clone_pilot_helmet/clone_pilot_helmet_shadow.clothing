@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Hat",
   "Tags": "clone,slot:helmet,legion:shadow,item:clone_pilot_helmet_shadow",
-  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_shadow.vmdl",
-  "HumanAltModel": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_shadow.vmdl",
+  "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
+  "HumanAltModel": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "HeadTop",
   "HideBody": "Head",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "clone_pilot_helmet_shadow"
 }

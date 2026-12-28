@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Tops",
   "Tags": "clone,slot:chest,legion:501st,item:legion501_medic_chest",
-  "Model": "models/legions/legion501/roles/legion501_medic_chest.vmdl",
-  "HumanAltModel": "models/legions/legion501/roles/legion501_medic_chest.vmdl",
+  "Model": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
+  "HumanAltModel": "models/legions/legion501/roles/legion501_arc_chest.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "Chest",
   "HideBody": "Chest, Hands",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion501_medic_chest"
 }

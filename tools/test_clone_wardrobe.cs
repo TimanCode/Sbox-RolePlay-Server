@@ -15,7 +15,8 @@ try
 	void Update() => Call( p, "OnUpdate" );
 	void Mode( Roleplay.Locomotion mode ) => typeof(Roleplay.CharacterMovement).GetProperty( "Mode" ).SetValue( movement, mode );
 	SkinnedModelRenderer[] Visible() => scene.GetAllComponents<SkinnedModelRenderer>().Where( x => x.Enabled ).ToArray();
-	SkinnedModelRenderer Part( string name ) => Visible().Single( x => x.Model.ResourceName == name );
+	SkinnedModelRenderer Part( string name ) => Visible().Single( x =>
+		x.GameObject.Name == name || (name == "human" && x.Model.ResourceName == "human") );
 	int checks = 0;
 	void Check( bool ok, string detail )
 	{
@@ -98,6 +99,7 @@ try
 		Update();
 		var renderer = Part( c.ResourceName );
 		Check( renderer.Model.Name == c.HumanAltModel && renderer.BoneMergeTarget == Part( "human" ) &&
+			(renderer.MaterialGroup ?? "") == (c.MaterialGroup ?? "") &&
 			renderer.DeformationMode == SkinnedModelRenderer.DeformationModeType.None, c.ResourceName );
 		if ( Roleplay.CloneWardrobe.Slot( c ) == "legs" )
 			Check( renderer.GetBodyGroup( "Belt" ) == 1, $"Bare waist on {c.ResourceName}" );

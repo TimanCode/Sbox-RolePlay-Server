@@ -23,8 +23,11 @@ foreach ( var file in paths )
 	var source = new Clothing();
 	source.LoadFromJson( System.IO.File.ReadAllText( file ) );
 	var c = asset.LoadResource<Clothing>();
+	var sameDir = System.IO.Path.GetDirectoryName( path )?.Replace( '\\', '/' ) ==
+		System.IO.Path.GetDirectoryName( c?.Model ?? "" )?.Replace( '\\', '/' );
 	if ( c == null || c.IsError || c.ResourcePath != path || c.Model != source.Model ||
-		c.Model != path.Replace( ".clothing", ".vmdl" ) || c.HumanAltModel != c.Model ||
+		!sameDir || !c.Model.EndsWith( ".vmdl" ) || c.HumanAltModel != c.Model ||
+		(c.MaterialGroup ?? "") != (source.MaterialGroup ?? "") ||
 		c.Type != Clothing.ClothingType.Clothing || c.Category != source.Category ||
 		c.Category == Clothing.ClothingCategory.None || c.Tags != source.Tags ||
 		c.SlotsUnder != source.SlotsUnder || c.SlotsOver != source.SlotsOver || c.HideBody != source.HideBody ||
@@ -37,6 +40,9 @@ foreach ( var file in paths )
 	var model = Model.Load( c.Model );
 	if ( model == null || model.IsError || !model.Bones.AllBones.Any( b => bones.Contains( b.Name ) ) )
 		errors.Add( $"No Human-compatible model: {path}" );
+	if ( !string.IsNullOrEmpty( c.MaterialGroup ) &&
+		!System.IO.File.ReadAllText( System.IO.Path.Combine( root, c.Model ) ).Contains( $"name = \"{c.MaterialGroup}\"" ) )
+		errors.Add( $"Missing MaterialGroup '{c.MaterialGroup}' in {c.Model} for {path}" );
 	catalog.Add( c );
 }
 int pairs = 0;

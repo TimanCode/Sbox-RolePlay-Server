@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "GlassesSpecial",
   "Tags": "clone,slot:macrobinoculars,legion:104th,item:macrobinoculars_up_104th",
-  "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_up_104th.vmdl",
-  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_up_104th.vmdl",
+  "Model": "models/clone_attachments/macrobinoculars/macrobinoculars_up.vmdl",
+  "HumanAltModel": "models/clone_attachments/macrobinoculars/macrobinoculars_up.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "None",
   "HideBody": 0,
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_up_104th"
 }

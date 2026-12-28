@@ -23,6 +23,71 @@
             ]
             use_global_default = false
           },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_104th"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_104th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_212th"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_212th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_327th"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_327th.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_41st"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_41st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_41st_camo"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_41st_camo.vmat" },
+              { from = "models/clone_attachments/tactical_backpack/armor_white.vmat" to = "models/clone_attachments/tactical_backpack/armor_white_41st_camo.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_501st"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_501st.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_guard"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_guard.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_neutral"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_white.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "tactical_backpack_shadow"
+            remaps = [
+              { from = "models/clone_attachments/tactical_backpack/accent_blue.vmat" to = "models/clone_attachments/tactical_backpack/accent_blue_shadow.vmat" },
+              { from = "models/clone_attachments/tactical_backpack/armor_white.vmat" to = "models/clone_attachments/tactical_backpack/armor_white_shadow.vmat" },
+            ]
+          },
         ]
       },
       {

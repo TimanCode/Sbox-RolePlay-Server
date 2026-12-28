@@ -6,6 +6,6 @@ Layer0
 	TextureColor "models/clone_attachments/macrobinoculars_bly/textures/macrobinoculars_bly_shadow_baseColor.png"
 	TextureNormal "models/clone_attachments/macrobinoculars_bly/textures/macrobinoculars_bly_shadow_normal.png"
 	TextureRoughness "models/clone_attachments/macrobinoculars_bly/textures/macrobinoculars_bly_shadow_roughness.png"
-	TextureMetalness "models/clone_attachments/macrobinoculars_bly/textures/macrobinoculars_bly_shadow_metallic.png"
+	TextureMetalness "models/clone_attachments/macrobinoculars_bly/textures/macrobinoculars_bly_metallic.png"
 	g_flModelTintAmount "1"
 }

@@ -11,7 +11,42 @@
     _class = "MaterialGroupList"
     children = [ { _class = "DefaultMaterialGroup" remaps = [
  { from = "helmet.vmat" to = "models/legions/legion327/roles/legion327_arc_helmet.vmat" },
-    ] use_global_default = false } ]
+    ] use_global_default = false },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_commander_helmet"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_helmet.vmat" to = "models/legions/legion327/roles/legion327_commander_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_heavy_helmet"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_helmet.vmat" to = "models/legions/legion327/roles/legion327_heavy_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_medic_helmet"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_helmet.vmat" to = "models/legions/legion327/roles/legion327_medic_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_officer_helmet"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_helmet.vmat" to = "models/legions/legion327/roles/legion327_officer_helmet.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "legion327_sniper_helmet"
+            remaps = [
+              { from = "models/legions/legion327/roles/legion327_arc_helmet.vmat" to = "models/legions/legion327/roles/legion327_sniper_helmet.vmat" },
+            ]
+          }, ]
    },
    {
     _class = "RenderMeshList"

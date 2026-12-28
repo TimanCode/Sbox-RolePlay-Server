@@ -4,11 +4,12 @@
   "Type": "Clothing",
   "Category": "Hat",
   "Tags": "clone,slot:helmet,legion:shadow,item:shadow_trooper_heavy_helmet",
-  "Model": "models/legions/shadow_trooper/roles/shadow_trooper_heavy_helmet.vmdl",
-  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_heavy_helmet.vmdl",
+  "Model": "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmdl",
+  "HumanAltModel": "models/legions/shadow_trooper/roles/shadow_trooper_arc_helmet.vmdl",
   "SlotsUnder": "None",
   "SlotsOver": "HeadTop",
   "HideBody": "Head",
   "DeformationMode": "None",
-  "AllowTintSelect": false
+  "AllowTintSelect": false,
+  "MaterialGroup": "shadow_trooper_heavy_helmet"
 }

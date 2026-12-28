@@ -4,7 +4,7 @@ Layer0
 	F_METALNESS_TEXTURE "1"
 	F_RENDER_BACKFACES "1"
 	TextureColor "models/clone_attachments/arc_backpack/textures/arc_backpack_shadow_baseColor.png"
-	TextureNormal "models/clone_attachments/arc_backpack/textures/arc_backpack_shadow_normal.png"
+	TextureNormal "models/clone_attachments/arc_backpack/textures/arc_backpack_normal.png"
 	TextureRoughness "models/clone_attachments/arc_backpack/textures/arc_backpack_shadow_roughness.png"
 	TextureMetalness "models/clone_attachments/arc_backpack/textures/arc_backpack_shadow_metallic.png"
 	g_flModelTintAmount "1"

@@ -18,7 +18,56 @@
      { from = "officer_hands.vmat" to = "models/legions/clone_officer/officer_hands.vmat" },
      { from = "officer_cap.vmat" to = "models/legions/clone_officer/officer_cap.vmat" },
      { from = "officer_badge.vmat" to = "models/legions/clone_officer/officer_badge.vmat" },
-    ] use_global_default = false } ]
+    ] use_global_default = false },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_al"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_al.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_chief"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_chief.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_cmd"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_cmd.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_ens"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_ens.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_fal"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_fal.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_ltcmd"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_ltcmd.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_officer_rank_val"
+            remaps = [
+              { from = "models/legions/clone_officer/officer_badge.vmat" to = "models/legions/clone_officer/officer_rank_val.vmat" },
+            ]
+          }, ]
    },
    {
     _class = "RenderMeshList"
