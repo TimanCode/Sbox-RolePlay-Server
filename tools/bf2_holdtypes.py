@@ -757,6 +757,7 @@ class Bf2Retargeter:
         h_sp2_pos = world[idx["spine_2"]][0]
         w_sp2_pos = w["Spine2"][0]
         dc15a_carry = holdtype == "heavy_rifle" and action in ("idle", "fire")
+        dc15a_move = holdtype == "heavy_rifle" and action in ("walk", "run")
 
         if z6_safe_carry:
             # Natural heavy-gunner relaxed safety carry for Z-6:
@@ -784,7 +785,14 @@ class Bf2Retargeter:
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
             bore_R = w["Wep_Root"][1] * R_SPACE.inv()
-            if dc15a_carry:
+            if dc15a_move:
+                # Preserve the recorded wrist bob in chest space. Citizen supplies the
+                # moving spine, so take out the source lean before placing the stock.
+                wrist = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
+                center = [-4.08, 6.47, -5.29] if action == "walk" else [-4.18, 5.83, -6.35]
+                lateral, rise, travel = wrist - center
+                bore_R = r_sp2_delta * _rot(-4.5 - 1.8 * rise, 43.5 + 0.8 * lateral, -10.0 + travel)
+            elif dc15a_carry:
                 # Cant the pad toward the flank and open the elbow as the rifle rolls in recoil.
                 elbow_swing = np.deg2rad(-19.5) - 2.0 * bore_R.as_euler("xyz")[0]
                 bore_R = _rot(-1.0, 5.0, -2.5) * bore_R
@@ -828,6 +836,11 @@ class Bf2Retargeter:
                 # Keep a quarter of the lateral sway around the armored carry line (inches).
                 sway = target_R[1] - h_sp2_pos[1] + 8.1
                 target_R += V([1.4, -1.6 - 0.75 * sway, -1.25])
+            if dc15a_move:
+                target_R = h_sp2_pos + r_sp2_delta.apply(
+                    [8.85 + 0.25 * travel, -6.45 + 0.2 * lateral, -4.65 + 0.5 * rise]
+                )
+            if dc15a_carry or dc15a_move:
                 # Catalog sockets in bore space after legacy conversion and both contact offsets.
                 grip_R = target_R + hand_R_rot.apply(V([3.65, 0.0, -1.47]))
                 grip_L = grip_R + bore_R.apply(V([10.45997, 0.0, 3.169996]))
@@ -878,7 +891,12 @@ class Bf2Retargeter:
                 return base + "_" + side
 
             clav = bone("clavicle")
-            if z6_safe_carry:
+            if dc15a_move:
+                # Slightly raise the trigger shoulder to clear the pad. Only rotate
+                # the clavicles, keeping both bells attached to their bind sockets.
+                shrug = _rot(0.0, -sign * 7.0, -8.0 if side == "R" else -5.0)
+                solve(clav, r_sp2_delta * shrug * self.h_rest_name[clav][1])
+            elif z6_safe_carry:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
                 solve(clav, r_sp2_delta * _rot(0.0, -sign * 4.5, -sign * 4.0) * self.h_rest_name[clav][1])
             elif z6_combat:
@@ -904,7 +922,10 @@ class Bf2Retargeter:
             d = float(np.clip(raw_d, 6.2, u + v - 0.16))
             axis = _unit(vec)
 
-            if z6_safe_carry:
+            if dc15a_move:
+                pole_dir = [0.50, -0.60, -0.65] if side == "R" else [0.56, 0.25, -0.85]
+                w_elbow_vec = r_sp2_delta.apply(pole_dir)
+            elif z6_safe_carry:
                 # Right elbow hangs naturally back-down along right flank; left elbow hangs naturally
                 # down-outward clear of the chest/ribcage.
                 w_elbow_vec = V([-0.92, -0.22, -0.20]) if side == "R" else V([-0.65, 0.65, -0.35])
@@ -999,6 +1020,20 @@ class Bf2Retargeter:
                             -sign * twist if j == 0 else 0.0,
                         ),
                     )
+        if dc15a_move:
+            # weapon_move retains part of Citizen's arm swing (24% at the right
+            # elbow). Local rotation vectors in degrees counter the blended swing
+            # and keep the pad outside the bicep throughout the running stride.
+            walk = action == "walk"
+            for joint, correction in (
+                ("clavicle_R", (0, 0, 0) if walk else (2.81, 5.49, 2.93)),
+                ("arm_upper_R", (-3.0, -1.8, 0.9) if walk else (4.92, 3.41, 1.22)),
+                ("arm_lower_R", (2.5, -4.2, 19.0) if walk else (-11.12, -20.75, 7.04)),
+                ("hand_R", (0, 0, 0) if walk else (-0.97, 3.27, 1.43)),
+                ("arm_upper_L", (3.4, 1.5, 3.3) if walk else (2.67, 5.92, 2.41)),
+                ("arm_lower_L", (-2.6, 2.3, 5.1) if walk else (-0.2, 4.1, -1.4)),
+            ):
+                out[joint] = (R.from_quat(out[joint]) * R.from_rotvec(correction, degrees=True)).as_quat()
         return out
 
     def _stance(self, holdtype, action):
