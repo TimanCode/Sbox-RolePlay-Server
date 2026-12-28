@@ -757,7 +757,10 @@ class Bf2Retargeter:
         h_sp2_pos = world[idx["spine_2"]][0]
         w_sp2_pos = w["Spine2"][0]
         dc15a_carry = holdtype == "heavy_rifle" and action in ("idle", "fire")
+        rifle_move = holdtype == "rifle" and action in ("walk", "run")
         dc15a_move = holdtype == "heavy_rifle" and action in ("walk", "run")
+        pistol_move = holdtype == "pistol" and action in ("walk", "run")
+        dual_pistol_move = holdtype == "dual_pistol" and action in ("walk", "run")
 
         if z6_safe_carry:
             # Natural heavy-gunner relaxed safety carry for Z-6:
@@ -785,7 +788,16 @@ class Bf2Retargeter:
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
             bore_R = w["Wep_Root"][1] * R_SPACE.inv()
-            if dc15a_move:
+            if rifle_move:
+                # The two rifle takes have different wrist centers from the gunner.
+                # Retain their chest-local sway without doubling Citizen's torso lean.
+                walk = action == "walk"
+                wrist = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
+                center = [7.73, 11.67, 1.54] if walk else [5.98, 11.25, -3.74]
+                lateral, rise, travel = wrist - center
+                pitch, yaw, roll = (-5.85, 46.7, -10.4) if walk else (-10.0, 49.53, -8.54)
+                bore_R = r_sp2_delta * _rot(pitch - 0.6 * rise, yaw + 0.5 * lateral, roll + 0.4 * travel)
+            elif dc15a_move:
                 # Preserve the recorded wrist bob in chest space. Citizen supplies the
                 # moving spine, so take out the source lean before placing the stock.
                 wrist = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
@@ -796,6 +808,27 @@ class Bf2Retargeter:
                 # Cant the pad toward the flank and open the elbow as the rifle rolls in recoil.
                 elbow_swing = np.deg2rad(-19.5) - 2.0 * bore_R.as_euler("xyz")[0]
                 bore_R = _rot(-1.0, 5.0, -2.5) * bore_R
+            elif pistol_move:
+                # Anchor DC-17 straight ahead (+X) in chest space instead of inheriting BF2's
+                # bladed officer spine yaw (-35 deg right under Citizen's weapon_move mask).
+                walk = action == "walk"
+                wrist = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
+                bob_x = float(np.clip(wrist[2] * 0.12, -1.2, 1.2))
+                bob_y = float(np.clip(wrist[0] * 0.08, -0.8, 0.8))
+                bob_z = float(np.clip((wrist[1] - 4.0) * 0.15, -1.0, 1.0))
+                p_pitch = (-2.0 if walk else -10.0) - 1.5 * bob_z
+                p_yaw = (6.0 if walk else 4.0) + 1.2 * bob_y
+                bore_R = r_sp2_delta * _rot(p_pitch, p_yaw, 0.0)
+            elif dual_pistol_move:
+                # Keep both ARC DC-17 pistols aiming straight forward (+X) at chest-ready height
+                # instead of splayed outward or waving up beside the helmet.
+                walk = action == "walk"
+                wristR = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
+                wristL = self.arm_scale * w["Spine2"][1].inv().apply(w["LeftHand"][0] - w_sp2_pos)
+                bob_x = float(np.clip((wristR[2] - wristL[2]) * 0.12, -1.2, 1.2))
+                bob_z = float(np.clip((wristR[1] - wristL[1]) * 0.15, -1.0, 1.0))
+                d_pitch = (-12.0 if walk else -20.0)
+                bore_R = r_sp2_delta * _rot(d_pitch - 1.5 * bob_z, 4.0, 0.0)
             elif z6_cool:
                 # Snappy barrel-dip cooling cycle with active heat-vent rolls and slow heavy hoist.
                 bore_R = bore_R * _rot(
@@ -821,7 +854,10 @@ class Bf2Retargeter:
             hand_R_rot = bore_R * wrist_R_calib
 
             if holdtype == "dual_pistol":
-                bore_L = w["LeftHandAttach"][1] * R_SPACE.inv()
+                if dual_pistol_move:
+                    bore_L = r_sp2_delta * _rot(d_pitch + 1.5 * bob_z, 6.0 if not walk else 2.0, 0.0)
+                else:
+                    bore_L = w["LeftHandAttach"][1] * R_SPACE.inv()
                 p, y, rl = WRIST_CALIB[holdtype]
                 hand_L_rot = bore_L * _rot(p, -y, rl)
             elif holdtype in SUPPORT_ORIENT and not is_reload:
@@ -836,15 +872,54 @@ class Bf2Retargeter:
                 # Keep a quarter of the lateral sway around the armored carry line (inches).
                 sway = target_R[1] - h_sp2_pos[1] + 8.1
                 target_R += V([1.4, -1.6 - 0.75 * sway, -1.25])
+            if rifle_move:
+                carry = V([11.28, -5.67, -3.4] if walk else [11.6, -4.28, -3.51])
+                target_R = h_sp2_pos + r_sp2_delta.apply(carry + [0.11 * travel, 0.12 * lateral, 0.23 * rise])
             if dc15a_move:
                 target_R = h_sp2_pos + r_sp2_delta.apply(
                     [8.85 + 0.25 * travel, -6.45 + 0.2 * lateral, -4.65 + 0.5 * rise]
                 )
-            if dc15a_carry or dc15a_move:
+            if pistol_move:
+                target_R = h_sp2_pos + r_sp2_delta.apply(
+                    [15.8 + 0.45 * bob_x, -6.2 + 0.30 * bob_y, (1.0 if walk else 2.2) + 0.45 * bob_z]
+                )
+                # Natural relaxed free left arm counterbalance swing along left flank.
+                target_L = h_sp2_pos + r_sp2_delta.apply(
+                    [4.0 - 1.0 * bob_x, 9.6, -10.8 + 0.6 * bob_z]
+                )
+                hand_L_rot = r_sp2_delta * _rot(15.0, 0.0, 12.0) * self.h_rest_name["hand_L"][1]
+            elif dual_pistol_move:
+                z_base = 0.5 if walk else 1.8
+                target_R = h_sp2_pos + r_sp2_delta.apply([14.8 + 0.65 * bob_x, -6.8, z_base + 0.55 * bob_z])
+                target_L = h_sp2_pos + r_sp2_delta.apply([14.8 - 0.65 * bob_x, 6.8, z_base - 0.55 * bob_z])
+            elif dc15a_carry or dc15a_move or rifle_move:
                 # Catalog sockets in bore space after legacy conversion and both contact offsets.
                 grip_R = target_R + hand_R_rot.apply(V([3.65, 0.0, -1.47]))
-                grip_L = grip_R + bore_R.apply(V([10.45997, 0.0, 3.169996]))
+                # Use the sniper foregrip as the pole reference for runtime support IK.
+                span = [11.223, 0.0, 3.181] if rifle_move else [10.45997, 0.0, 3.169996]
+                grip_L = grip_R + bore_R.apply(V(span))
                 target_L = grip_L - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
+            elif pistol_move:
+                # Anchor DC-17 straight ahead (+X) in chest space instead of inheriting BF2's
+                # bladed officer spine yaw (-35 deg right under Citizen's weapon_move mask).
+                walk = action == "walk"
+                wrist = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
+                bob_x = float(np.clip(wrist[2] * 0.12, -1.2, 1.2))
+                bob_y = float(np.clip(wrist[0] * 0.08, -0.8, 0.8))
+                bob_z = float(np.clip((wrist[1] - 4.0) * 0.15, -1.0, 1.0))
+                p_pitch = (-2.0 if walk else -10.0) - 1.5 * bob_z
+                p_yaw = (6.0 if walk else 4.0) + 1.2 * bob_y
+                bore_R = r_sp2_delta * _rot(p_pitch, p_yaw, 0.0)
+            elif dual_pistol_move:
+                # Keep both ARC DC-17 pistols aiming straight forward (+X) at chest-ready height
+                # instead of splayed outward or waving up beside the helmet.
+                walk = action == "walk"
+                wristR = self.arm_scale * w["Spine2"][1].inv().apply(w["RightHand"][0] - w_sp2_pos)
+                wristL = self.arm_scale * w["Spine2"][1].inv().apply(w["LeftHand"][0] - w_sp2_pos)
+                bob_x = float(np.clip((wristR[2] - wristL[2]) * 0.12, -1.2, 1.2))
+                bob_z = float(np.clip((wristR[1] - wristL[1]) * 0.15, -1.0, 1.0))
+                d_pitch = (-12.0 if walk else -20.0)
+                bore_R = r_sp2_delta * _rot(d_pitch - 1.5 * bob_z, 4.0, 0.0)
             elif z6_cool:
                 target_R = (
                     target_R
@@ -891,11 +966,20 @@ class Bf2Retargeter:
                 return base + "_" + side
 
             clav = bone("clavicle")
-            if dc15a_move:
+            if rifle_move:
+                # Rotate about the bind sockets, leaving space for the sniper stock.
+                if side == "R":
+                    shrug = _rot(0.0, 24.0, -14.0 if walk else -10.15)
+                else:
+                    shrug = _rot(0.0, -25.0, -22.0) if walk else _rot(0.0, -19.49, -20.7)
+                solve(clav, r_sp2_delta * shrug * self.h_rest_name[clav][1])
+            elif dc15a_move:
                 # Slightly raise the trigger shoulder to clear the pad. Only rotate
                 # the clavicles, keeping both bells attached to their bind sockets.
                 shrug = _rot(0.0, -sign * 7.0, -8.0 if side == "R" else -5.0)
                 solve(clav, r_sp2_delta * shrug * self.h_rest_name[clav][1])
+            elif pistol_move or dual_pistol_move:
+                solve(clav, r_sp2_delta * _rot(0.0, -sign * 5.0, -sign * 3.0) * self.h_rest_name[clav][1])
             elif z6_safe_carry:
                 # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
                 solve(clav, r_sp2_delta * _rot(0.0, -sign * 4.5, -sign * 4.0) * self.h_rest_name[clav][1])
@@ -922,9 +1006,14 @@ class Bf2Retargeter:
             d = float(np.clip(raw_d, 6.2, u + v - 0.16))
             axis = _unit(vec)
 
-            if dc15a_move:
+            if dc15a_move or rifle_move:
                 pole_dir = [0.50, -0.60, -0.65] if side == "R" else [0.56, 0.25, -0.85]
                 w_elbow_vec = r_sp2_delta.apply(pole_dir)
+            elif pistol_move:
+                pole_dir = [-0.45, -0.55, -0.80] if side == "R" else [-0.85, 0.45, -0.50]
+                w_elbow_vec = r_sp2_delta.apply(pole_dir)
+            elif dual_pistol_move:
+                w_elbow_vec = r_sp2_delta.apply([-0.45, sign * 0.55, -0.82])
             elif z6_safe_carry:
                 # Right elbow hangs naturally back-down along right flank; left elbow hangs naturally
                 # down-outward clear of the chest/ribcage.
@@ -949,6 +1038,10 @@ class Bf2Retargeter:
                 pole_proj = V([-0.35, sign * 0.85, -1.2])
                 pole_proj = pole_proj - axis * np.dot(pole_proj, axis)
             pole = _unit(pole_proj)
+            if rifle_move:
+                right, left = (-8.1, 10.1) if walk else (-7.95, 17.75)
+                swing = right if side == "R" else left
+                pole = R.from_rotvec(axis * swing, degrees=True).apply(pole)
             if dc15a_carry and side == "R":
                 pole = R.from_rotvec(axis * elbow_swing).apply(pole)
 
@@ -958,6 +1051,9 @@ class Bf2Retargeter:
 
             arm_rot = _frame(elbow - shoulder, axis)
             fore_rot = _frame(shoulder + axis * d - elbow, shoulder - elbow)
+            if rifle_move and side == "R":
+                # Pronate the sleeve around the forearm, independent of the trigger grip.
+                fore_rot = fore_rot * _rot(roll=77.57 if walk else 63.85)
             solve(upper, arm_rot)
             solve(lower, fore_rot)
 
@@ -1020,6 +1116,16 @@ class Bf2Retargeter:
                             -sign * twist if j == 0 else 0.0,
                         ),
                     )
+        if rifle_move:
+            # Compensate for Citizen's rifle pose under weapon_move (local degrees).
+            for joint, correction in (
+                ("clavicle_L", (-0.07, -1.37, 0.47) if walk else (-2.53, -5.41, 0.67)),
+                ("clavicle_R", (1.58, -0.75, 4.03) if walk else (-0.28, -1.71, 6.93)),
+                ("arm_upper_R", (-2.33, -1.49, -0.36) if walk else (-1.16, -0.08, -0.98)),
+                ("arm_lower_R", (23.97, -10.57, 14.42) if walk else (17.67, -16.1, 10.95)),
+                ("arm_upper_L", (1.22, 3.72, -0.76) if walk else (1.38, 6.62, 0.67)),
+            ):
+                out[joint] = (R.from_quat(out[joint]) * R.from_rotvec(correction, degrees=True)).as_quat()
         if dc15a_move:
             # weapon_move retains part of Citizen's arm swing (24% at the right
             # elbow). Local rotation vectors in degrees counter the blended swing

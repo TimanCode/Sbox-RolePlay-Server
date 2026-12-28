@@ -29,7 +29,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	bool inBf2;
 	public bool InBf2 => inBf2;
 	Model human, bf2Preview;
-	Sandbox.Animation.Clip heavyCarry;
+	Sandbox.Animation.Clip heavyCarry, rifleCarry;
 	Transform?[] carryPose;
 
 	public CloneWardrobe Wardrobe { get; private set; }
@@ -196,38 +196,110 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	protected override void OnPreRender() => FinishPose( Time.Delta );
 
 	// Keep the recorded gait and torso motion. The BF2 rifle clips shoulder a
-	// short stock, so layer the DC-15A's two-handed carry from the clavicles out.
-	// Use the full-weight carry here. The graph walk/run arms expect Citizen's
-	// weapon_move mask and would overcorrect without its underlying arm swing.
-	void PreviewHeavyCarry( bool sprint )
+	// short stock, so layer the two-handed carry from the clavicles out.
+	void PreviewRifleCarry( CloneHold hold, bool sprint )
 	{
-		heavyCarry ??= Sandbox.Animation.Clip.Load( "models/animations/clone_combat/heavy_rifle_idle.anim" );
-		if ( heavyCarry.IsError ) return;
+		bool rifle = hold == CloneHold.Rifle;
+		var clip = rifle
+			? rifleCarry ??= Sandbox.Animation.Clip.Load( "models/animations/clone_combat/rifle_walk.anim" )
+			: heavyCarry ??= Sandbox.Animation.Clip.Load( "models/animations/clone_combat/heavy_rifle_idle.anim" );
+		if ( clip.IsError )
+		{
+			Rig?.PreviewSequence( true );
+			return;
+		}
 		var model = body.SceneModel;
-		var bones = heavyCarry.Skeleton.Bones;
+		var bones = clip.Skeleton.Bones;
 		// The preview skeleton omits metacarpals. Evaluate the full arm hierarchy
 		// in clip order before copying each available joint to the preview model.
-		if ( carryPose?.Length != heavyCarry.Skeleton.BoneCount )
-			carryPose = new Transform?[heavyCarry.Skeleton.BoneCount];
+		if ( carryPose?.Length != clip.Skeleton.BoneCount )
+			carryPose = new Transform?[clip.Skeleton.BoneCount];
 		var phase = body.Sequence.TimeNormalized;
 		var spine = model.GetBoneWorldTransform( "spine_2" );
 		// Pivot around the clavicle sockets to clear the belt and raised knees
 		// as the recorded torso leans forward. Local Z runs between the sockets.
 		var lift = Rotation.FromYaw( sprint ? -24f : -8f );
+		if ( rifle )
+		{
+			// Project the carry direction onto the recorded torso so crouch and
+			// sprint keep the muzzle down without driving the barrel into the knees.
+			var forward = spine.Rotation * new Vector3( 0, .686f, .728f );
+			float lean = MathF.Asin( Math.Clamp( -forward.z, -1f, 1f ) ).RadianToDegree();
+			// The DC-17m receiver is deeper. Keep it ahead of the chest on backsteps.
+			float maxDrop = Weapon == CloneWeapon.DC17m ? 0f : 5.5f;
+			lift = Rotation.FromYaw( Math.Clamp( (11.5f - lean) / .686f, -45f, maxDrop ) );
+		}
 		foreach ( var bone in bones )
 		{
 			if ( bone.ParentIndex < 0 ) continue;
 			bool shoulder = bone.Name is "clavicle_L" or "clavicle_R";
 			var parent = shoulder ? spine : carryPose[bone.ParentIndex];
 			if ( !parent.HasValue ) continue;
-			var local = heavyCarry.GetLocalTransform( phase, bone.Index );
+			var local = clip.GetLocalTransform( phase, bone.Index );
+			// Restore the mean local rotations measured after Citizen's weapon_move
+			// blend. These offsets are the clip-to-graph difference in degrees.
+			if ( rifle )
+			{
+				var correction = bone.Name switch
+				{
+					"clavicle_L" => new Vector3( -0.06f, -1.2f, 0.08f ),
+					"clavicle_R" => new Vector3( 1.05f, -0.45f, 3.78f ),
+					"arm_upper_R" => new Vector3( -2.61f, -1.15f, -0.5f ),
+					"arm_lower_R" => new Vector3( 23.51f, -10.73f, 14.55f ),
+					"arm_upper_L" => new Vector3( 1.21f, 3.71f, -0.77f ),
+					_ => Vector3.Zero
+				};
+				if ( correction.Length > 0 ) local.Rotation *= Rotation.FromAxis( correction.Normal, -correction.Length );
+			}
 			if ( shoulder ) local.Rotation = lift * local.Rotation;
 			var world = parent.Value.ToWorld( local );
 			carryPose[bone.Index] = world;
 			var target = body.Model.Bones.GetBone( bone.Name );
 			if ( target != null ) model.SetBoneWorldTransform( target.Index, world );
 		}
+		if ( rifle )
+		{
+			Rig.PreviewSequence( false );
+			FitRifleSupport();
+		}
 		outfit.MergeFinalPose();
+		if ( !rifle ) Rig?.PreviewSequence( true );
+	}
+
+	// The rifle family shares a trigger pose but not a foregrip. Fit the elbow
+	// to the actual socket, retaining the authored hand orientation and curl.
+	void FitRifleSupport()
+	{
+		var model = body.SceneModel;
+		var prop = Rig.Weapon;
+		if ( !prop.IsValid() || !prop.Enabled ) return;
+		var grip = CloneWeaponCatalog.Get( Weapon ).SocketWorld( prop.Model, prop.WorldTransform, "grip_L" );
+		var upper = model.GetBoneWorldTransform( "arm_upper_L" );
+		var lower = model.GetBoneWorldTransform( "arm_lower_L" );
+		var hand = model.GetBoneWorldTransform( "hand_L" );
+		var shift = grip - hand.PointToWorld( CloneWeaponRig.Palm );
+		var a = lower.Position - upper.Position;
+		var b = hand.Position - lower.Position;
+		var reach = a + b + shift;
+		if ( reach.Length < .001f || reach.Length > a.Length + b.Length ) return;
+		var axis = reach.Normal;
+		var pole = (a - axis * a.Dot( axis )).Normal;
+		float along = (a.LengthSquared - b.LengthSquared + reach.LengthSquared) / (2 * reach.Length);
+		var elbow = axis * along + pole * MathF.Sqrt( MathF.Max( 0, a.LengthSquared - along * along ) );
+		upper.Rotation = Rotation.FromToRotation( a.Normal, elbow.Normal ) * upper.Rotation;
+		lower.Rotation = Rotation.FromToRotation( b.Normal, (reach - elbow).Normal ) * lower.Rotation;
+		lower.Position = upper.Position + elbow;
+		var bones = body.Model.Bones;
+		model.SetBoneWorldTransform( bones.GetBone( "arm_upper_L" ).Index, upper );
+		model.SetBoneWorldTransform( bones.GetBone( "arm_lower_L" ).Index, lower );
+		void MoveHand( BoneCollection.Bone bone )
+		{
+			var world = model.GetBoneWorldTransform( bone.Index );
+			world.Position += shift;
+			model.SetBoneWorldTransform( bone.Index, world );
+			foreach ( var child in bone.Children ) MoveHand( child );
+		}
+		MoveHand( bones.GetBone( "hand_L" ) );
 	}
 
 	public void FinishPose( float dt )
@@ -237,10 +309,13 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 			if ( body.SceneModel == null ) return;
 			if ( !IsRifleCompatible( Weapon ) ) { Rig?.Reset(); return; }
 			bool sprint = ActivePose is "bf2_sprint_fwd" or "bf2_sprint_charge";
-			bool carry = Weapon == CloneWeapon.DC15A && (sprint || ActivePose is "bf2_walk_fwd" or "bf2_run_fwd");
-			if ( carry ) PreviewHeavyCarry( sprint );
-			Rig?.PreviewSequence( carry || ActivePose is "bf2_walk_fwd" or "bf2_walk_bwd" or "bf2_run_fwd"
-				or "bf2_run_left" or "bf2_run_right" or "bf2_crouch_idle" or "bf2_crouch_run" );
+			var hold = CloneWeaponCatalog.Get( Weapon ).Hold;
+			bool moving = ActivePose is "bf2_walk_fwd" or "bf2_walk_bwd" or "bf2_run_fwd"
+				or "bf2_run_left" or "bf2_run_right" or "bf2_crouch_run";
+			bool carry = hold == CloneHold.Rifle && (sprint || moving)
+				|| Weapon == CloneWeapon.DC15A && (sprint || ActivePose is "bf2_walk_fwd" or "bf2_run_fwd");
+			if ( carry ) PreviewRifleCarry( hold, sprint );
+			else Rig?.PreviewSequence( moving || ActivePose == "bf2_crouch_idle" );
 			return;
 		}
 		Rig?.Update( dt, Datapad );
