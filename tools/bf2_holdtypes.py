@@ -645,7 +645,85 @@ class Bf2Retargeter:
                     )
         return out
 
-    def build_clip(self, holdtype, action):
+    def _stance(self, holdtype, aimed):
+        spec = CLIP_SPECS[holdtype, "aim" if aimed else "idle"]
+        w = self._walrus_fk(self._load_clip(spec["base"]))
+        midpoint = (w["LeftFoot"][0] + w["RightFoot"][0]) * .5
+        hip = w["Hips"][0] - midpoint
+        hip[2] = self.h_rest_name["pelvis"][0][2] + w["Hips"][0][2] - self.w_rest["Hips"][0][2]
+        delta = w["Hips"][1] * self.w_rest["Hips"][1].inv()
+        return w, midpoint, hip, delta * self.h_rest_name["pelvis"][1]
+
+    def _plant(self, frames, stance, sway):
+        """Lock the boots in model space. Solve after loop closure so blending cannot slide them."""
+        w, midpoint, hip, pelvis = stance
+        rest = self.h_rest_name
+        # Use the source breathing translation, removing the drift of the sampled slice.
+        t = np.linspace(0, 1, len(frames))[:, None]
+        sway = sway - sway[0] - t * t * (3 - 2 * t) * (sway[-1] - sway[0])
+        sway *= .35
+        for f, shift in zip(frames, sway):
+            f["hip_position"] = hip + shift
+            f["pelvis"] = pelvis.as_quat()
+
+        for src in ("Left", "Right"):
+            side = "_" + src[0]
+            upper, lower, ankle, ball = [n + side for n in ("leg_upper", "leg_lower", "ankle", "ball")]
+            a, k, foot, toe = [w[src + n][0] for n in ("UpLeg", "Leg", "Foot", "ToeBase")]
+            target = foot - midpoint
+            # Measured from the 501st/Wolffe boot mesh. Level the heel and toe together.
+            target[2] = 3.543
+            yaw = np.degrees(np.arctan2(*(toe - foot)[1::-1]))
+            bind_yaw = rest[ball][1].as_euler("xyz", degrees=True)[2]
+            boot = _rot(-.479, yaw) * _rot(yaw=-bind_yaw) * rest[ankle][1]
+            # The graph blends these root-relative targets linearly between stances.
+            # This keeps the soles on the plane while the bent leg rotations interpolate.
+            ik = "foot" + side + "_IK_target"
+            root_pos, root_rot = rest["root_IK"]
+            ik_position = root_rot.inv().apply(target - root_pos)
+            ik_rotation = (root_rot.inv() * boot).as_quat()
+            joint = hip + pelvis.apply(self.human_bones[self.h_idx[upper]][2])
+            # Different femur/tibia proportions. Fit once per stance, never stretch per frame.
+            offsets = V([self.human_bones[self.h_idx[n]][2] for n in (lower, ankle)])
+            u, v = np.linalg.norm(offsets, axis=1)
+            cosine = np.dot(_unit(k - a), _unit(foot - k))
+            fit = np.linalg.norm(target - joint) / np.sqrt(u*u + v*v + 2*u*v*cosine)
+            if abs(fit - 1) > .02:
+                raise ValueError(f"Unexpected {src} leg fit {fit}")
+            u, v = u * fit, v * fit
+            source_axis = _unit(foot - a)
+            pole = k - a - source_axis * np.dot(k - a, source_axis)
+            for f, shift in zip(frames, sway):
+                origin = joint + shift
+                d = np.linalg.norm(target - origin)
+                axis = (target - origin) / d
+                along = (u*u - v*v + d*d) / (2*d)
+                if along >= u:
+                    raise ValueError(f"Straight knee in {src} stance")
+                forward = _unit(pole - axis * np.dot(pole, axis))
+                knee = origin + axis * along + forward * np.sqrt(u*u - along*along)
+                thigh = _frame(knee - origin, forward)
+                shin = _frame(target - knee, forward)
+                f[lower + "_position"], f[ankle + "_position"] = offsets * fit
+                f[upper] = (pelvis.inv() * thigh).as_quat()
+                f[lower] = (thigh.inv() * shin).as_quat()
+                f[ankle] = (shin.inv() * boot).as_quat()
+                f[ball] = V(self.human_bones[self.h_idx[ball]][3])
+                f[ik] = ik_rotation
+                f[ik + "_position"] = ik_position
+                # Distribute axial twist relative to the bind pose, leaving the knee hinge intact.
+                for segment, child, amounts in [(upper, upper, (-.5, -.25)), (lower, ankle, (0, .5))]:
+                    bind = R.from_quat(self.human_bones[self.h_idx[child]][3])
+                    r = R.from_quat(f[child])
+                    rel = bind.inv() * r if segment == upper else r * bind.inv()
+                    x, _, _, qw = rel.as_quat()
+                    twist = (np.degrees(2 * np.arctan2(x, qw)) + 180) % 360 - 180
+                    for j, amount in enumerate(amounts):
+                        name = segment + "_twist" + str(j)
+                        local = R.from_quat(self.human_bones[self.h_idx[name]][3])
+                        f[name] = (_rot(roll=twist * amount) * local).as_quat()
+
+    def build_clip(self, holdtype, action, upper_frames=None):
         spec = CLIP_SPECS[(holdtype, action)]
         base_clip = self._load_clip(spec["base"])
         add_clip = self._load_clip(spec["add"]) if spec.get("add") else None
@@ -657,6 +735,7 @@ class Bf2Retargeter:
         aim_L = spec.get("aim_brace_offset_L")
 
         raw_frames = []
+        sway = []
         base_n = base_clip["frames"]
         for i in range(n_steps + 1):
             bf = spec["base_frame"] if spec.get("base_frame") is not None else min(
@@ -675,6 +754,13 @@ class Bf2Retargeter:
                 additives.append((add2_clip, af2, spec.get("add2_scale", 1.0) * taper2))
 
             w = self._walrus_fk(base_clip, bf, additives)
+            if action in ("idle", "aim"):
+                shift = np.zeros(3)
+                for clip, frame, scale in additives:
+                    positions = clip["pos"].get("Hips")
+                    if positions:
+                        shift += R_SPACE.apply(positions[min(frame, len(positions) - 1)]) * INCH_PER_M * scale
+                sway.append(shift)
             raw_frames.append(self._pose_from_walrus(w, holdtype, is_reload=is_reload, aim_offset_R=aim_R, aim_offset_L=aim_L))
 
         if loop and len(raw_frames) > 8:
@@ -704,15 +790,28 @@ class Bf2Retargeter:
                 if ang > np.deg2rad(35.0):
                     raw_frames[t][b] = _slerp_two(q_prev, q_cur, np.deg2rad(35.0) / ang).as_quat()
 
+        if upper_frames is not None:
+            upper_frames.extend(f.copy() for f in raw_frames)
+        if action not in ("walk", "run"):
+            stance = self._stance(holdtype, action in ("aim", "aim_fire"))
+            # Rebase spine_0 so that the weapon, hands and head retain their world rotations.
+            correction = stance[3].inv() * self.h_rest_name["pelvis"][1]
+            for f in raw_frames:
+                f["spine_0"] = (correction * R.from_quat(f["spine_0"])).as_quat()
+            if sway:
+                self._plant(raw_frames, stance, V(sway))
         return raw_frames
 
 
 def export_all_bf2(human_bones, export_fn, raw_dir=RAW_DEFAULT):
-    """Bake all 35 BF2 primary blaster HoldType clips using build_clone_combat_anims.export()."""
+    """Bake standing and locomotion-compatible clips for the primary blasters."""
     retargeter = Bf2Retargeter(human_bones, raw_dir=raw_dir)
     for holdtype in BF2_HOLDTYPES:
         for action in ("idle", "walk", "run", "aim", "fire", "aim_fire", "reload"):
             name = f"{holdtype}_{action}"
-            frames = retargeter.build_clip(holdtype, action)
+            upper = [] if action not in ("walk", "run") else None
+            frames = retargeter.build_clip(holdtype, action, upper)
             export_fn(name, frames)
+            if upper:
+                export_fn(name + "_upper", upper)
             print(f"{name} ({len(frames)} keys)", flush=True)

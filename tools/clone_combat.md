@@ -11,7 +11,7 @@
 ```powershell
 python -B tools/build_clone_combat_anims.py
 $cli = "$env:FACEPUNCH_ENGINE/bin/managed/sbox-cli.exe"
-foreach ($test in 'verify_clone_clothing','test_clone_wardrobe','verify_clone_combat','render_combat_v2') {
+foreach ($test in 'verify_clone_clothing','test_clone_wardrobe','verify_clone_combat','render_combat_v2','render_bf2_stances') {
     $request = @{path=(Resolve-Path "tools/$test.cs").Path} | ConvertTo-Json -Compress
     & $cli --call run_csharp $request.Replace('"','\"')
     if ($LASTEXITCODE) { throw $test }
@@ -24,4 +24,8 @@ python ../tools/run_full_asset_tests.py
 
 У старых моделей ствол направлен по +Y, а координаты сокетов уже были пересчитаны из метров при импорте. Флаг Legacy в каталоге компенсирует обе особенности. Для DC-15S используется модель `dc15a_carbine` с двумя сокетами. Поправки от сокета к месту контакта ладони задаются в `ContactOffset` в дюймах относительно оси ствола. При изменении углов правой кисти синхронизируйте `Wrist` в каталоге и таблицу положений в генераторе. У DC-15A и DC-15S разные длины приклада, поэтому у карабина отдельные клипы прицеливания и отдачи.
 
-При ходьбе и беге `move_groundspeed` переключает циклы переноски. Маска `weapon_move` сохраняет часть движения позвоночника от базовой походки. За положение левой кисти отвечает `CloneWeaponRig`. Для перезарядки Z-6 используется полнотелый клип длительностью 4,6 с. При изменении фаз синхронизируйте время отпускания рукояти и видимость энергоячейки с этим клипом.
+Для пересборки пяти стоек BF2 и графа используйте `python -B tools/build_clone_combat_anims.py --bf2-only`. Генератор читает скелет и клипы из `../workbench/bf2_clone_weapon_anims_raw/{metadata,anims_json}`. Скрипт `render_bf2_stances.cs` сохраняет 36 кадров в `../workbench/out/bf2_leg_stances_proof.png`.
+
+У пяти типов бластеров слой `hold` управляет всем телом на земле при `duck < 0.25` и `move_groundspeed < 12` после завершения приземления. Генератор центрирует стойку по лодыжкам и один раз подбирает длину бедра и голени для каждой позы. Высота лодыжки 3,543 дюйма и наклон стопы −0,479° рассчитаны по общей модели ботинок 501-го и Вульфа. При смене модели проверьте пятку и носок в `verify_clone_combat.cs`. Для перехода между стойками Z-6 граф интерполирует цели IK обеих ног.
+
+При приседании, прыжке, приземлении и прицеливании на ходу клипы `*_upper` оставляют ноги базовой анимации. При ходьбе и беге без прицеливания маска `weapon_move` сохраняет часть движения позвоночника от базовой походки. Выстрелы и перезарядка используют маску `upper_body`. За положение левой кисти отвечает `CloneWeaponRig`.

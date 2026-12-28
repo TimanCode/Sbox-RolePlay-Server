@@ -102,14 +102,17 @@ Objects:  {{
         if name not in frames[0]:
             continue
         node = 1000 + 4 * i
-        if name == "pelvis" and "hip_position" in frames[0]:
-            positions = basis.apply([f["hip_position"] for f in frames]) * 2.54
-            translation_node = 2000
-            lines.append(' AnimationCurveNode: 2000, "AnimCurveNode::T", "" {\n  Properties70: {')
+        position_key = "hip_position" if name == "pelvis" else name + "_position"
+        if position_key in frames[0]:
+            positions = V([f[position_key] for f in frames]) * 2.54
+            if parent < 0:
+                positions = basis.apply(positions)
+            translation_node = 2000 + 4 * i
+            lines.append(f' AnimationCurveNode: {translation_node}, "AnimCurveNode::T", "" {{\n  Properties70: {{')
             for axis, value in zip("XYZ", positions[0]):
                 lines.append(f'   P: "d|{axis}", "Number", "", "A",{value}')
             lines.append("  }\n }")
-            links.extend(['C: "OO",2000,2', f'C: "OP",2000,{bone},"Lcl Translation"'])
+            links.extend([f'C: "OO",{translation_node},2', f'C: "OP",{translation_node},{bone},"Lcl Translation"'])
             for j, axis in enumerate("XYZ"):
                 curve = translation_node + j + 1
                 lines.append(f""" AnimationCurve: {curve}, "AnimCurve::", "" {{
@@ -630,7 +633,7 @@ def build_graph():
         if op == "&":
             return add("And", Conditions=[{"Input": sub(a)} for a in args])
         if op == "=":
-            return add("IDComparison", Id=sub(args[0]), Comparison="Matches", Ids=[args[1]])
+            return add("IDComparison", Id=sub(args[0]), Comparison="Matches", Ids=args[1:])
         if op == "<":
             return add(
                 "FloatComparison",
@@ -652,6 +655,30 @@ def build_graph():
 
     graph["nodes"] = [base]
     blend["Layers"] = []
+    slow = ("<", "move_groundspeed", 12)
+    planted = ("&", "b_grounded", ("!", "b_landing"), ("<", "duck", .25), slow)
+    standing = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("idle", "aim")}
+    bf2_actions = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("fire", "aim_fire", "reload")}
+
+    def action_blend(key, clip, anim, output):
+        # Both inputs have identical timing. Switch spine space without restarting a shot
+        # or reload when the player starts walking or jumps partway through it.
+        nodes = []
+        test = condition(planted, nodes, key + "/stance", 0)
+        weight = node("FloatSwitchNode", key + "/weight", "2300,0", Condition=test,
+                      TrueValue=1, FalseValue=0, EaseTime=.16, Easing="InOutCubic")
+        points = []
+        for value, variant in enumerate((clip + "_upper", clip)):
+            sample = deepcopy(anim)
+            sample["Identifier"] = guid(key + "/" + variant)
+            sample["DefaultVariationData"]["AnimationName"] = {
+                "Id": guid(variant + ".anim"), "Path": (OUT / (variant + ".anim")).relative_to(ASSETS).as_posix()
+            }
+            result = node("PoseResultNode", key + "/" + variant + "/result", "400,0", Pose=link(sample))
+            points.append(dict(Name=variant, Value=value, Graph=dict(Version=1, nodes=[sample, result])))
+        mix = node("Blend1DNode", key + "/mix", "2620,0", Parameter=link(weight), Points=points, Loop=False)
+        output.update(Position="3040,0", Pose=link(mix))
+        return [*nodes, weight, mix, output]
 
     def layer(label, rows, masked, y):
         sm = deepcopy(pad)
@@ -692,7 +719,9 @@ def build_graph():
                     path = (OUT / (clip + ".anim")).relative_to(ASSETS).as_posix()
                     resource = guid(clip + ".anim")
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
-            if not masked:
+                if label == "action" and clip in bf2_actions:
+                    state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
+            if not masked or (label == "hold" and name in standing):
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
@@ -774,12 +803,18 @@ def build_graph():
         for aimed in [False] if special else [False, True]:
             choice = selected if special else ("&", selected, "b_aim" if aimed else ("!", "b_aim"))
             name = kind + ("_aim" if aimed else "_idle")
-            if aimed:
+            if kind in BF2_HOLDTYPES:
+                idle_or_aim = choice if aimed else ("&", choice, slow)
+                holds.append((name, name, ("&", choice, planted), .16, 0))
+                upper = name + "_upper"
+                holds.append((upper, upper, ("&", idle_or_aim, ("!", planted)), .16, 0))
+            elif aimed:
                 holds.append((name, name, choice, .16, 0))
             else:
-                slow = ("<", "move_groundspeed", 12)
+                holds.append((name, name, ("&", choice, slow), .16, 0))
+            if not aimed:
                 jog = ("<", "move_groundspeed", 155)
-                for suffix, speed in [("idle", slow), ("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
+                for suffix, speed in [("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
                     state = kind + "_" + suffix
                     holds.append((state, state, ("&", choice, speed), .16, 0))
             name = kind + "_" + (special or ("aim_fire" if aimed else "fire"))
@@ -793,6 +828,20 @@ def build_graph():
     layer("hold", holds, True, 520)
     layer("action", actions, True, 790)
     pad["Position"], pad_layer["Position"] = "0,1060", "390,1060"
+    # Slerping the Gunner and Sentry knees alone dips the rear heel during ADS.
+    # Follow the linearly blended sole targets after all three layers have composed.
+    locks = []
+    primary = ("=", "holdtype", *BF2_HOLDTYPES)
+    enabled = condition(("&", planted, primary), locks, "boot", 6)
+    pose = blend
+    for i, side in enumerate(("L", "R")):
+        target = node("ConstBoneTargetNode", "target_" + side, f"{1000 + 380*i},260",
+                      Bone=f"foot_{side}_IK_target")
+        pose = node("TwoBoneIKNode", "boot_" + side, f"{1000 + 380*i},0",
+                    Input=link(pose), EffectorTarget=link(target, "Target"), Enable=enabled, Weight=null,
+                    BlendMode="Effector", IsTargetInWorldSpace=False, ReferencePoseTwistWeight=0,
+                    DefaultVariationData=dict(EffectorBone="ankle_" + side, BlendTime=.12), Overrides=[])
+        locks.extend([target, pose])
     # Aim the assembled weapon and shoulders as a unit. The pad is composited last.
     aim = []
     pitch, yaw, weight = [
@@ -804,8 +853,8 @@ def build_graph():
     look = node(
         "LookAtNode",
         "sightline",
-        "1180,0",
-        Input=link(blend),
+        "1780,0",
+        Input=link(pose),
         Pitch=pitch,
         Yaw=yaw,
         Weight=weight,
@@ -822,13 +871,13 @@ def build_graph():
     final = node(
         "LayerBlendNode",
         "tablet",
-        "1590,0",
+        "2190,0",
         Base=link(look),
         Layers=[link(pad_layer, "Layer")],
         OnlySampleBaseRootMotion=True,
     )
-    result.update(Position="1960,0", Pose=link(final))
-    graph["nodes"].extend([blend, *aim, look, pad, pad_layer, final, result])
+    result.update(Position="2560,0", Pose=link(final))
+    graph["nodes"].extend([blend, *locks, *aim, look, pad, pad_layer, final, result])
     asset(OUT / "human_clone_combat.ag", json.dumps(graph, indent=2) + "\n")
 
 

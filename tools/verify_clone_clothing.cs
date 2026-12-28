@@ -19,7 +19,8 @@ foreach ( var file in paths )
 		continue;
 	}
 	compiled++;
-	if ( compiled % 10 == 0 ) await Task.Yield();
+	// Yield to a new engine frame. Task.Yield can resume in the same editor tick.
+	if ( compiled % 10 == 0 ) await Task.Delay( 16, cancellationToken );
 	var source = new Clothing();
 	source.LoadFromJson( System.IO.File.ReadAllText( file ) );
 	var c = asset.LoadResource<Clothing>();

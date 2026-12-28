@@ -38,6 +38,19 @@ try
 	var shell = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "l501_chest" );
 	Check( shell.Model.Bones.AllBones.Count( b => b.Name.StartsWith( "finger_" ) ) >= 30, "articulated gloves" );
 	Check( classes.Length == 9 && Roleplay.CloneWeaponCatalog.All.Count == 17, "catalog" );
+	bool Blaster( string kind ) => kind is "rifle" or "heavy_rifle" or "heavy_hip" or "pistol" or "dual_pistol";
+	// Walrus stand poses, in inches and degrees. Stagger is left ankle minus right ankle.
+	(float drop, float dx, float dy, float yawL, float yawR, float kneeL, float kneeR) Stance( string kind, bool aim ) =>
+		kind switch
+		{
+			"rifle" => (2.346f, 21.204f, 13.909f, -14.134f, -69.794f, 33.62f, 32.75f),
+			"heavy_rifle" => (1.896f, 21.083f, 13.893f, -14.303f, -69.68f, 26.51f, 32.17f),
+			"heavy_hip" when aim => (4.874f, 31.366f, 16.115f, -17.341f, -74.487f, 37.68f, 34.19f),
+			"heavy_hip" => (6.057f, 31.784f, 13.741f, -16.802f, -74.339f, 38.32f, 60.73f),
+			"pistol" => (1.995f, -19.273f, 16.944f, 49.466f, 8.223f, 24.55f, 28.05f),
+			"dual_pistol" => (2.346f, 21.206f, 13.909f, -14.134f, -69.793f, 32.91f, 33.41f),
+			_ => throw new ArgumentException( kind )
+		};
 	foreach ( var kind in classes.Skip( 1 ).Concat( new[] { "bandage", "spray", "injector" } ) )
 	{
 		string[] actions = kind switch
@@ -46,8 +59,10 @@ try
 			"throw" => ["idle", "toss"],
 			_ => ["idle", "aim", "fire", "aim_fire", "reload"]
 		};
+		if ( Blaster( kind ) ) actions = actions.Concat( actions.Select( a => a + "_upper" ) ).ToArray();
 		foreach ( var action in actions.Concat( new[] { "walk", "run" } ) )
 		{
+			bool standing = Blaster( kind ) && action is "idle" or "aim";
 			var clip = Sandbox.Animation.Clip.Load( folder + kind + "_" + action + ".anim" );
 			Check( !clip.IsError && clip.SkeletonName == skeleton && MathF.Abs( clip.FrameRate - 30 ) < .001f && clip.FrameCount > 2, clip.Name );
 			foreach ( var bone in clip.Skeleton.Bones )
@@ -55,14 +70,35 @@ try
 				var start = clip.GetLocalTransform( 0, bone.Index );
 				var end = clip.GetLocalTransform( 1, bone.Index );
 				var previous = start.Rotation;
+				bool bindLeg = !standing && Blaster( kind ) && (bone.Name == "pelvis" || bone.Name.StartsWith( "leg_" ) ||
+					bone.Name.StartsWith( "ankle_" ) || bone.Name.StartsWith( "ball_" ) || bone.Name.StartsWith( "foot_" ));
 				for ( int i = 1; i < clip.FrameCount; ++i )
 				{
-					var q = clip.GetLocalTransform( i / (clip.FrameCount - 1f), bone.Index ).Rotation;
-					Check( MathF.Abs( (previous.Inverse * q).w ) > .9238f, $"rotation discontinuity {clip.Name} {bone.Name} {i}" );
+					var pose = clip.GetLocalTransform( i / (clip.FrameCount - 1f), bone.Index );
+					var q = pose.Rotation;
+					if ( !(MathF.Abs( (previous.Inverse * q).w ) > .9238f) )
+						throw new Exception( $"rotation discontinuity {clip.Name} {bone.Name} {i}" );
+					if ( bindLeg && ((pose.Position - bone.LocalTransform.Position).Length >= .01f ||
+						MathF.Abs( (q.Inverse * bone.LocalTransform.Rotation).w ) <= .99999f) )
+						throw new Exception( $"{clip.Name} lower mask {bone.Name} {i}" );
+					++checks;
 					previous = q;
 				}
-				Check( (start.Position - bone.LocalTransform.Position).Length < .01f, $"{clip.Name} scale {bone.Name}" );
-				if ( action is "idle" or "aim" or "walk" or "run" )
+				var offset = start.Position - bone.LocalTransform.Position;
+				if ( standing && bone.Name == "pelvis" )
+					Check( MathF.Abs( offset.z + Stance( kind, action == "aim" ).drop ) < .01f &&
+						(start.Position - end.Position).Length < .01f, $"{clip.Name} hip_position" );
+				else if ( standing && bone.Name is "foot_L_IK_target" or "foot_R_IK_target" )
+					Check( MathF.Abs( start.Position.z - 3.543f ) < .001f && (start.Position - end.Position).Length < .001f,
+						$"{clip.Name} planted target {bone.Name}" );
+				else if ( standing && bone.Name is "leg_lower_L" or "leg_lower_R" or "ankle_L" or "ankle_R" )
+					Check( offset.Length < .32f && offset.WithX( 0 ).Length < .001f &&
+						(start.Position - end.Position).Length < .001f, $"{clip.Name} leg fit {bone.Name}" );
+				else
+					Check( offset.Length < .01f, $"{clip.Name} scale {bone.Name}" );
+				if ( bindLeg )
+					Check( MathF.Abs( (start.Rotation.Inverse * bone.LocalTransform.Rotation).w ) > .99999f, $"{clip.Name} lower mask {bone.Name}" );
+				if ( action is "idle" or "aim" or "walk" or "run" or "idle_upper" or "aim_upper" )
 					Check( MathF.Abs( (start.Rotation.Inverse * end.Rotation).w ) > .9999f, $"{clip.Name} loop {bone.Name}" );
 			}
 			++clips;
@@ -83,6 +119,46 @@ try
 			body.TryGetBoneTransformAnimation( "finger_middle_1_L", out var raw ) &&
 			(original.ToLocal( raw ).Position - hand.ToLocal( finger ).Position).Length < .01f, "finger changed" );
 	}
+	// The boot mesh is rigid below the instep. Measure heel and toe in their respective bone spaces.
+	var legs = Model.Load( "models/legion501/l501_legs.vmdl" );
+	var soles = legs.GetVertices().Select( v => v.Position ).Where( v => v.z < .15f )
+		.GroupBy( v => (v.x < 0 ? "ankle_" : "ball_") + (v.y > 0 ? "L" : "R") )
+		.ToDictionary( g => g.Key, g => {
+			var bind = legs.Bones.AllBones.First( b => b.Name == g.Key ).LocalTransform;
+			return g.Select( p => bind.PointToLocal( p ) ).ToArray();
+		} );
+	Check( soles.Count == 4, "boot mesh" );
+	float maxFloorError = 0;
+	Transform Bone( string name ) => sm.GetBoneWorldTransform( name );
+	void Floor()
+	{
+		foreach ( var (name, vertices) in soles )
+		{
+			var bone = Bone( name );
+			float z = vertices.Min( p => bone.PointToWorld( p ).z );
+			maxFloorError = MathF.Max( maxFloorError, MathF.Abs( z ) );
+			Check( MathF.Abs( z ) < .005f, $"{name} sole {z}" );
+		}
+	}
+	void Planted( string kind, bool aim )
+	{
+		var expected = Stance( kind, aim );
+		var l = Bone( "ankle_L" ).Position;
+		var r = Bone( "ankle_R" ).Position;
+		Check( (l + r).WithZ( 0 ).Length < .05f && (l - r - new Vector3( expected.dx, expected.dy, 0 )).Length < .05f,
+			$"{kind} ankle positions {l} {r}" );
+		Check( MathF.Abs( Bone( "pelvis" ).Position.z - 36.6141f + expected.drop ) < .4f, $"{kind} pelvis height" );
+		Floor();
+		foreach ( var side in new[] { "L", "R" } )
+		{
+			var knee = Bone( "leg_lower_" + side ).Position;
+			float bend = Vector3.GetAngle( knee - Bone( "leg_upper_" + side ).Position, Bone( "ankle_" + side ).Position - knee );
+			float yaw = Bone( "ball_" + side ).Rotation.Angles().yaw;
+			Check( MathF.Abs( bend - (side == "L" ? expected.kneeL : expected.kneeR) ) < 5f, $"{kind} {side} knee {bend}" );
+			Check( MathF.Abs( yaw - (side == "L" ? expected.yawL : expected.yawR) ) < .1f, $"{kind} {side} yaw {yaw}" );
+		}
+	}
+	var tested = new HashSet<string>();
 	foreach ( var entry in Roleplay.CloneWeaponCatalog.All )
 	{
 		cancellationToken.ThrowIfCancellationRequested();
@@ -100,6 +176,10 @@ try
 			_ => entry.HoldType
 		};
 		string hold = "hold_" + group + "_idle";
+		bool bf2 = Blaster( group );
+		bool sample = bf2 && tested.Add( group );
+		if ( sample )
+			for ( int i = 0; i < 91; i++ ) { Step( 1 ); Planted( group, false ); }
 		Check( body.UseAnimGraph && (unarmed ? !rig.Weapon.IsValid() : Tag( hold ) &&
 			rig.Weapon.Enabled && !rig.Weapon.Model.IsError), "idle / mounted model" );
 		if ( !unarmed )
@@ -115,6 +195,7 @@ try
 			tester.SetPose( pose );
 			Step( 20 );
 			var locomotion = pose is "Walk" or "Run" ? $"hold_{group}_{pose.ToLowerInvariant()}" : hold;
+			if ( bf2 && pose == "Crouch" ) locomotion += "_upper";
 			Check( body.UseAnimGraph && (unarmed || Tag( locomotion )), pose );
 			Grip();
 		}
@@ -123,6 +204,40 @@ try
 		if ( !special ) hold = "hold_" + group + "_aim";
 		Check( unarmed || Tag( hold ), "ADS" );
 		Grip();
+		if ( sample )
+		{
+			for ( int i = 0; i < 91; i++ ) { Step( 1 ); Planted( group, true ); }
+			foreach ( bool aim in new[] { false, true } )
+			{
+				tester.Aiming = aim;
+				for ( int i = 0; i < 10; i++ ) { Step( 1 ); Floor(); }
+				Planted( group, aim );
+			}
+			tester.Fire();
+			Step( 4 );
+			Planted( group, true );
+			Grip();
+			Step( 15 );
+			tester.Reload();
+			Step( 12 );
+			Check( Tag( "action_" + group + "_reload" ), "standing reload" );
+			Planted( group, true );
+			Step( 85 );
+			foreach ( var pose in new[] { "Walk", "Run", "Crouch" } )
+			{
+				tester.SetPose( pose );
+				Step( 20 );
+				Check( Tag( hold + "_upper" ) && !Tag( hold ), pose + " ADS mask" );
+				var foot = Bone( "ankle_L" ).Position;
+				Step( 6 );
+				Check( pose == "Crouch" ? Bone( "pelvis" ).Position.z < 29 : (foot - Bone( "ankle_L" ).Position).Length > 1,
+					pose + " ADS legs" );
+				Grip();
+			}
+			tester.SetPose( "Idle" );
+			Step( 20 );
+			Planted( group, true );
+		}
 		tester.Jump();
 		tester.Fire();
 		var tags = new HashSet<string>();
@@ -133,7 +248,8 @@ try
 			Step( 1 );
 			foreach ( var stage in new[] { "jump", "rise", "apex", "fall", "land_standing" } )
 				if ( Tag( "air_" + stage ) ) tags.Add( stage );
-			Check( body.UseAnimGraph && (unarmed || Tag( hold )), $"lost hold at {i}" );
+			Check( body.UseAnimGraph && (unarmed || Tag( hold ) || (bf2 && Tag( hold + "_upper" ))), $"lost hold at {i}" );
+			if ( bf2 && i == 10 ) Check( Tag( hold + "_upper" ) && !Tag( hold ), "jump ADS mask" );
 			if ( i == 3 && !unarmed ) Check( Tag( action ), action );
 			if ( i == 19 && entry.Support && !special ) Check( rig.SupportWeight is > 0 and < 1, "IK release" );
 			if ( i == 25 && !special && !unarmed )
@@ -172,13 +288,20 @@ try
 	tester.Equip( Roleplay.CloneWeapon.DC15A );
 	tester.Aiming = true;
 	Step( 20 );
+	foreach ( var (duck, speed, upper) in new[] { (.249f, 11.99f, false), (.25f, 0f, true), (0f, 12f, true), (0f, 0f, false) } )
+	{
+		body.Animation.Parameters.Set( "duck", duck );
+		body.Animation.Parameters.Set( "move_groundspeed", speed );
+		for ( int i = 0; i < 10; ++i ) sm.Update( dt );
+		Check( Tag( upper ? "hold_heavy_rifle_aim_upper" : "hold_heavy_rifle_aim" ), $"threshold duck={duck} speed={speed}" );
+	}
 	foreach ( var direction in new[] { "n", "s", "e", "w" } )
 	{
 		var p = body.Animation.Parameters;
 		p.Set( "land_type", direction );
 		p.Set( "b_landing", true );
 		for ( int i = 0; i < 5; i++ ) sm.Update( dt );
-		Check( Tag( "air_land_" + direction ) && Tag( "hold_heavy_rifle_aim" ), "landing " + direction );
+		Check( Tag( "air_land_" + direction ) && Tag( "hold_heavy_rifle_aim_upper" ), "landing " + direction );
 		p.Set( "b_landing", false );
 		Step( 12 );
 	}
@@ -227,7 +350,7 @@ try
 	Mode( Roleplay.Locomotion.Airborne );
 	Tick( 9 );
 	Check( skin.UseAnimGraph && skin.Animation.IsTagActive( "air_apex" ) &&
-		skin.Animation.IsTagActive( "hold_heavy_rifle_idle" ), "player airborne hold" );
+		skin.Animation.IsTagActive( "hold_heavy_rifle_idle_upper" ), "player airborne hold" );
 	Mode( Roleplay.Locomotion.Ladder );
 	Tick( 5 );
 	Check( !skin.UseAnimGraph && skin.Sequence.Name == "Climb_Idle", "ladder" );
@@ -240,6 +363,6 @@ try
 	typeof(Roleplay.CharacterMovement).GetProperty( "Life" ).SetValue( pawn, Roleplay.Life.Alive );
 	Tick( 25 );
 	Check( skin.UseAnimGraph && skin.Animation.IsTagActive( "hold_heavy_rifle_idle" ), "recovery" );
-	return new { checks, clips, weapons = Roleplay.CloneWeaponCatalog.All.Count - 1, classes, maxGripError = worst };
+	return new { checks, clips, weapons = Roleplay.CloneWeaponCatalog.All.Count - 1, classes, maxGripError = worst, maxFloorError };
 }
 finally { scene.Destroy(); }
