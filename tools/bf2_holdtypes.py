@@ -569,26 +569,34 @@ class Bf2Retargeter:
 
         solve("pelvis")
 
-        for wn, hn, damp in [
-            ("Spine", "spine_0", 0.90),
-            ("Spine1", "spine_1", 0.95),
-            ("Spine2", "spine_2", 1.00),
-            ("Neck", "neck_0", 0.95),
-            ("Head", "head", 1.00),
+        z6_torso_yaw = -12.0 if z6_safe_carry else 0.0
+        for wn, hn, damp, ty_frac in [
+            ("Spine", "spine_0", 0.90, 0.30),
+            ("Spine1", "spine_1", 0.95, 0.65),
+            ("Spine2", "spine_2", 1.00, 1.00),
+            ("Neck", "neck_0", 0.95, 0.35),
+            ("Head", "head", 1.00, 0.00),
         ]:
-            solve(hn, retarget_rot(wn, hn, damp))
+            rot = retarget_rot(wn, hn, damp)
+            if z6_torso_yaw:
+                rot = _rot(0.0, z6_torso_yaw * ty_frac, 0.0) * rot
+            solve(hn, rot)
 
         r_sp2_delta = world[idx["spine_2"]][1] * self.h_rest_name["spine_2"][1].inv()
         h_sp2_pos = world[idx["spine_2"]][0]
         w_sp2_pos = w["Spine2"][0]
 
         if z6_safe_carry:
-            # Diagonal low-chest safety carry for Z-6: muzzle safely angled down-left across front,
-            # rear grip cradled near right hip/waist and left hand holding top carry handle.
-            bore_R = r_sp2_delta * _rot(18.0, 36.0, 12.0)
+            # Natural heavy-gunner relaxed safety carry for Z-6:
+            # Subtle right-bladed torso (-12 deg, head straight forward) keeps both arms naturally
+            # clear of the chest/ribs with ~55 deg relaxed elbow bend and zero chicken-wing flare.
+            # Cannon sits clearly in front of the hips/thighs (zero thigh/knee clipping in Idle or Walk),
+            # angled safely down-left (~22 deg down, ~52 deg left).
+            r_gun_base = _rot(0.0, -z6_torso_yaw, 0.0) * r_sp2_delta
+            bore_R = r_gun_base * _rot(22.0, 52.0, 10.0)
             hand_R_rot = bore_R * _rot(*WRIST_CALIB[holdtype])
             hand_L_rot = bore_R * _rot(*SUPPORT_ORIENT[holdtype])
-            target_R = h_sp2_pos + r_sp2_delta.apply(V([1.2, -9.8, -10.2]))
+            target_R = h_sp2_pos + r_gun_base.apply(V([5.5, -9.4, -10.6]))
             grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
@@ -622,7 +630,11 @@ class Bf2Retargeter:
                 return base + "_" + side
 
             clav = bone("clavicle")
-            solve(clav, retarget_rot(w_clav, clav, 0.85))
+            if z6_safe_carry:
+                # Relaxed dropped shoulders for heavy cannon carry instead of rifle clavicle shrug.
+                solve(clav, r_sp2_delta * _rot(0.0, 0.0, -sign * 3.0) * self.h_rest_name[clav][1])
+            else:
+                solve(clav, retarget_rot(w_clav, clav, 0.85))
 
             upper, lower = bone("arm_upper"), bone("arm_lower")
             shoulder = solve(upper)
@@ -634,7 +646,12 @@ class Bf2Retargeter:
             d = float(np.clip(raw_d, 6.2, u + v - 0.16))
             axis = _unit(vec)
 
-            w_elbow_vec = w[w_fore][0] - w[w_arm][0]
+            if z6_safe_carry:
+                # Right elbow hangs naturally back-down along right flank; left elbow hangs naturally
+                # down-outward clear of the chest/ribcage.
+                w_elbow_vec = V([-0.92, -0.25, -0.20]) if side == "R" else V([-0.55, 0.70, -0.45])
+            else:
+                w_elbow_vec = w[w_fore][0] - w[w_arm][0]
             pole_proj = w_elbow_vec - axis * np.dot(w_elbow_vec, axis)
             if np.linalg.norm(pole_proj) < 0.5:
                 pole_proj = V([-0.35, sign * 0.85, -1.2])
