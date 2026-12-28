@@ -734,8 +734,13 @@ class Bf2Retargeter:
             if z6_combat:
                 # Lower and clear the heavy Z-6 in front of the torso so the left elbow hangs much
                 # straighter (~32-42 deg bend) with a straight wrist (~15 deg) and zero chest/bicep clip.
-                sc = 0.72 if action in ("walk", "run") else (0.85 if action in ("aim", "aim_fire") else 1.0)
-                target_R = target_R + V([3.5 * sc, 1.4, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
+                # During Run the torso leans ~18 deg forward and right thigh drives high, so keep
+                # hand_R slightly higher & further right/forward, clear of the right belt pouch & hip.
+                if action == "run":
+                    target_R = target_R + V([4.4, -2.6, -0.6]) + r_sp2_delta.apply(V([2.4, 0.0, 0.0]))
+                else:
+                    sc = 0.72 if action == "walk" else (0.85 if action in ("aim", "aim_fire") else 1.0)
+                    target_R = target_R + V([3.5 * sc, 1.4, -3.8 * sc]) + r_sp2_delta.apply(V([2.4 * sc, 0.0, 0.0]))
                 grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
                 target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             else:
@@ -785,6 +790,9 @@ class Bf2Retargeter:
                 # Keep the left bicep & elbow strictly outside the pectoral chest edge while keeping
                 # the forearm straight into the Z-6 top handle.
                 w_elbow_vec = r_sp2_delta.apply(V([-0.35, 1.00, -0.35]))
+            elif z6_combat and action == "run" and side == "R":
+                # Keep the right forearm & wrist cleanly outside the right belt pouches during Run.
+                w_elbow_vec = r_sp2_delta.apply(V([-0.80, -0.65, -0.35]))
             else:
                 w_elbow_vec = w[w_fore][0] - w[w_arm][0]
             pole_proj = w_elbow_vec - axis * np.dot(w_elbow_vec, axis)
