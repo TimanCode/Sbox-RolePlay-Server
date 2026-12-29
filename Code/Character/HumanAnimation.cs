@@ -45,6 +45,15 @@ internal static class HumanAnimation
 		var anim = body.Animation;
 		var p = anim.Parameters;
 		if ( weapon != state.Weapon ) state = default;
+		// GunAction is a one-update pulse. Keep time since the last round on the
+		// graph so switching between hip fire and ADS cannot reset a burst.
+		float age = Math.Min( 1f, p.GetFloat( "burst_age" ) + dt );
+		if ( weapon != CloneWeapon.Z6 || p.GetBool( "b_reload" ) || p.GetBool( "b_safe" ) || p.GetBool( "datapad_open" ) )
+			age = 1f;
+		else if ( p.GetBool( "b_fire" ) )
+			age = 0f;
+		p.Set( "burst_age", age );
+
 		// Tools and thrown items only have use/toss poses, even if aim is held.
 		if ( !p.GetBool( "b_aim" ) || p.GetBool( "datapad_open" ) || p.GetBool( "b_reload" )
 			|| CloneWeaponCatalog.Get( weapon ).Hold is CloneHold.None or CloneHold.Tool or CloneHold.Throw
@@ -67,7 +76,7 @@ internal static class HumanAnimation
 			var forward = (body.WorldRotation.Inverse * pelvis.Rotation).Left;
 			float target = Math.Clamp( -MathF.Atan2( forward.y, forward.x ).RadianToDegree(), -55f, 55f );
 			// The planted clip already cancels its own hip angle. Remove that share
-			// while the graph crossfades to aim_upper (0.16 s, InOutCubic).
+			// while the graph crossfades to aim_upper (0.22 s, InOutCubic).
 			bool planting = anim.IsTagActive( "aim_planting" );
 			bool blending = planting || state.PlantBlend > 0;
 			if ( blending )
@@ -77,7 +86,7 @@ internal static class HumanAnimation
 				float u = Math.Min( t, 1 - t );
 				float cubic = 4 * u * u * u;
 				target -= state.PlantedYaw * (t < .5f ? cubic : 1 - cubic);
-				state.PlantBlend = Math.Clamp( t + (planting ? dt : -dt) / .16f, 0, 1 );
+				state.PlantBlend = Math.Clamp( t + (planting ? dt : -dt) / .22f, 0, 1 );
 			}
 			// The sampled pose is one evaluation old. Lead the stride by 50 ms, bounded
 			// so a change of gait or a planted-to-upper transition cannot cause a snap.

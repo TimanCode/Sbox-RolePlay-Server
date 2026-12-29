@@ -668,6 +668,7 @@ class Bf2Retargeter:
         z6_safe_carry=False,
         z6_move_bob=None,
         rifle_safe_bob=None,
+        walking_center=False,
         z6_cool_u=None,
         z6_crouch_u=None,
         action="idle",
@@ -782,6 +783,9 @@ class Bf2Retargeter:
                 hand_R_rot = bore_R * _rot(*WRIST_CALIB[holdtype])
                 hand_L_rot = bore_R * _rot(20.0, -28.0, 178.0)
                 target_R = h_sp2_pos + r_gun_base.apply(V([4.0, -8.8, -13.0]) + bob_pos)
+            if action == "safe":
+                # Bring the rear housing ahead of the thigh on the forward stride.
+                target_R += V([4.45, 0, 4.25] if walking_center else [3.4, 0, 3.65])
             grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
@@ -956,6 +960,9 @@ class Bf2Retargeter:
                 else:
                     sc = 0.72 if action == "walk" else (0.85 if action in ("aim", "aim_fire") else 1.0)
                     target_R = target_R + V([3.6 * sc, 1.8, -3.8 * sc]) + r_sp2_delta.apply(V([3.2 * sc, 0.0, 0.0]))
+                if action == "idle":
+                    # Clear the right thigh and absorb part of the Sentry stance's hip drop.
+                    target_R += V([-1.85, -3.65, -.95] if walking_center else [.55, -2.65, 2.9])
                 grip_R = target_R + hand_R_rot.apply(V([3.65, -0.43, -1.54]))
                 target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             else:
@@ -1428,6 +1435,24 @@ class Bf2Retargeter:
                 ang = (q_prev.inv() * q_cur).magnitude()
                 if ang > np.deg2rad(35.0):
                     raw_frames[t][b] = _slerp_two(q_prev, q_cur, np.deg2rad(35.0) / ang).as_quat()
+
+        # Match the standing carry in local joint space. Retain the cyclic part of
+        # the source stride, without the source take's different shoulder and wrist set.
+        if (holdtype, action) in (("rifle", "safe_walk"), ("heavy_hip", "safe_walk"), ("heavy_hip", "walk")):
+            rest = "safe" if action == "safe_walk" else "idle"
+            ref = CLIP_SPECS[holdtype, rest]
+            neutral = self._pose_from_walrus(
+                self._walrus_fk(self._load_clip(ref["base"]), ref["base_frame"]),
+                holdtype, action=rest, walking_center=True, aim_offset_R=ref.get("aim_brace_offset"),
+                z6_safe_carry=ref.get("z6_safe_carry", False),
+            )
+            for bone in bones:
+                stride = R.from_quat([frame[bone] for frame in raw_frames])
+                delta = stride[:-1].mean().inv() * stride
+                center = R.from_quat(neutral[bone])
+                cycle = center * R.from_rotvec(.45 * delta.as_rotvec())
+                for frame, q in zip(raw_frames, cycle.as_quat()):
+                    frame[bone] = q
 
         if upper_frames is not None:
             if holdtype == "heavy_hip" and action == "idle":

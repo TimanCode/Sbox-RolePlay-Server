@@ -8,6 +8,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 	ModelRenderer main, second;
 	CloneWeaponCatalog.Entry item;
 	float releaseTime;
+	Rotation? supportRotation;
 	public float SupportWeight { get; private set; }
 	public Vector3 SupportTarget { get; private set; }
 	public ModelRenderer Weapon => main;
@@ -44,6 +45,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		if ( main.IsValid() ) main.Enabled = false;
 		if ( second.IsValid() ) second.Enabled = false;
 		SupportWeight = releaseTime = 0;
+		supportRotation = null;
 	}
 
 	Transform Grip( Transform wrist, bool left )
@@ -115,7 +117,7 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 		if ( SupportWeight <= 0 ) return;
 
 		SupportTarget = item.SocketWorld( main.Model, main.WorldTransform, "grip_L" );
-		var orientation = anchor.Rotation * (item.Id switch
+		var relative = item.Id switch
 		{
 			CloneWeapon.Z6 => anim.Parameters.GetBool( "b_safe" ) ? Rotation.From( 20, -28, 178 )
 				: (anim.IsTagActive( "hold_heavy_hip_run" ) || anim.IsTagActive( "hold_heavy_hip_crouch_walk" )) ? Rotation.From( 10, -64, 174 )
@@ -123,7 +125,16 @@ public sealed class CloneWeaponRig( SkinnedModelRenderer body )
 			CloneWeapon.BactaBandage => Rotation.From( 0, -90, 0 ),
 			CloneWeapon.Defibrillator => Rotation.From( -5, -24, 87 ),
 			_ => Rotation.From( -6, -72, 4 )
-		});
+		};
+		// Blend the Z-6 handle grip in bore space. Safety and gait tags change
+		// instantly, while the arm pose takes several frames to catch up.
+		if ( item.Id == CloneWeapon.Z6 )
+		{
+			if ( supportRotation is { } previous )
+				relative = Rotation.Slerp( previous, relative, 1 - MathF.Exp( -15f * dt ) );
+			supportRotation = relative;
+		}
+		var orientation = anchor.Rotation * relative;
 		Solve( SupportTarget - orientation * (Palm * anchor.Scale), orientation );
 	}
 

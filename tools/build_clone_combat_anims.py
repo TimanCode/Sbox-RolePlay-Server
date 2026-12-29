@@ -651,6 +651,14 @@ def clips(bf2_only=False):
 
 
 def build_graph():
+    # Import the Sentry fire loop as recoil relative to its neutral last key.
+    # Leave the source clips available as ordinary poses for sequence previews.
+    recoil_clip = (OUT / "heavy_hip_fire_upper.anim").read_text().replace(
+        'm_additiveType = "None"', 'm_additiveType = "RelativeToFrame"\n\tm_nAdditiveBaseFrameIdx = 15\n\tm_bSmoothLoop = true\n\t'
+        'm_nSmoothLoopFramesFromStart = 2\n\tm_nSmoothLoopFramesFromEnd = 3'
+    )
+    asset(OUT / "heavy_hip_recoil.anim", recoil_clip)
+
     # Keep TiMaN's state machine intact as the final layer, including all timed events.
     from copy import deepcopy
 
@@ -666,6 +674,7 @@ def build_graph():
         ("strafe_aim_yaw", "aim_body_yaw"),
         ("strafe_aim_weight", "aim_body_weight"),
         ("b_landing", "datapad_open"),
+        ("burst_age", "move_z"),
         ("b_fire", "datapad_open"),
         ("b_aim", "datapad_open"),
         ("b_safe", "datapad_open"),
@@ -678,6 +687,8 @@ def build_graph():
         p.update(Name=name, Identifier=guid(name), Group="Clone Combat")
         if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight"):
             p.update(DefaultFloat=0, RuntimeDefaultFloat=0)
+        if name == "burst_age":
+            p.update(DefaultFloat=1, RuntimeDefaultFloat=1)
         if name == "land_type":
             options = ["standing", "n", "s", "e", "w"]
             p.update(
@@ -739,6 +750,10 @@ def build_graph():
 
     graph["nodes"] = [base]
     blend["Layers"] = []
+    carries = {"rifle_safe", "rifle_safe_walk", "heavy_hip_safe", "heavy_hip_safe_walk",
+               "heavy_hip_idle", "heavy_hip_walk"}
+    hold_time = .28
+    aim_time = .22  # See HumanAnimation.StrafeAim.
     slow = ("<", "move_groundspeed", 12)
     planted = ("&", "b_grounded", ("!", "b_landing"), ("<", "duck", .25), slow)
     standing = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("idle", "aim", "safe")}
@@ -750,7 +765,8 @@ def build_graph():
         nodes = []
         test = condition(planted, nodes, key + "/stance", 0)
         weight = node("FloatSwitchNode", key + "/weight", "2300,0", Condition=test,
-                      TrueValue=1, FalseValue=0, EaseTime=.16, Easing="InOutCubic")
+                      TrueValue=1, FalseValue=0, EaseTime=aim_time if "_aim_" in clip else hold_time,
+                      Easing="InOutCubic" if "_aim_" in clip else "InOutSine")
         points = []
         for value, variant in enumerate((clip + "_upper", clip)):
             sample = deepcopy(anim)
@@ -764,7 +780,7 @@ def build_graph():
         output.update(Position="3040,0", Pose=link(mix))
         return [*nodes, weight, mix, output]
 
-    def layer(label, rows, masked, y, tag_prefix=None):
+    def layer(label, rows, masked, y, tag_prefix=None, mode="Overlay"):
         prefix = tag_prefix or label
         sm = deepcopy(pad)
         sm.update(Identifier=guid(label), Position=f"0,{y}", States=[], Conduits=[])
@@ -799,7 +815,7 @@ def build_graph():
                 anim, output = state["Graph"]["nodes"]
                 anim.update(
                     Identifier=guid(key + "clip"),
-                    Loop=not timeout and name not in ("jump", "rise") and not name.startswith("land"),
+                    Loop=label == "recoil" or (not timeout and name not in ("jump", "rise") and not name.startswith("land")),
                 )
                 output.update(Identifier=guid(key + "result"), Pose=link(anim))
                 if clip.startswith("human/"):
@@ -811,15 +827,19 @@ def build_graph():
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
                 if label == "action" and clip in bf2_actions:
                     state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
-            if not masked or (label in ("hold", "safe") and name in standing):
+            if not masked or (label != "carry" and name in standing):
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
-                if name.endswith(("_walk", "_run")):
+                if label == "recoil" or (name not in carries and name.endswith(("_walk", "_run"))):
                     masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
+                if label == "recoil":
+                    strength = node("ConstFloatNode", key + "strength", "0,160", Value=.5)
+                    masks[-1]["LayerWeight"] = link(strength)
+                    masks.insert(1, strength)
             sm["States"].append(state)
             nodes = []
             tr = deepcopy(pad["GlobalGraph"]["nodes"][0])
@@ -827,7 +847,8 @@ def build_graph():
                 Identifier=guid(key + "global"),
                 StateName=name,
                 Duration=duration,
-                BlendWeightEasing="InOutCubic",
+                # Sine reduces peak speed at mid-stride while retaining zero end velocities.
+                BlendWeightEasing="InOutSine" if duration == hold_time else "InOutCubic",
                 Position=f"2650,{i * 220}",
                 Condition=condition(expr, nodes, key, i),
             )
@@ -838,22 +859,28 @@ def build_graph():
                 tr = conduit["Graph"]["nodes"][-1]
                 nodes = []
                 kind = next(
-                    k for k in [*ALL_HOLDTYPES, "bandage", "spray", "injector"] if clip.startswith(k + "_")
+                    k for k in [*ALL_HOLDTYPES, "bandage", "spray", "injector"] if name.startswith(k + "_")
                 )
                 if kind in ("bandage", "spray", "injector"):
                     kind = "tool"
                 expire = ("!", ("&", ("=", "holdtype", kind), ("!", ("timer", timeout))))
+                if label == "recoil":
+                    # Raw graph previews may drive only b_fire. In gameplay the
+                    # age parameter extends this window from the latest pulse.
+                    elapsed = ("&", ("timer", timeout), ("!", "b_fire"), ("!", ("<", "burst_age", timeout)))
+                    expire = ("!", ("&", ("=", "holdtype", kind), ("!", "b_safe"), ("!", "b_reload"),
+                                    ("!", "datapad_open"), ("!", elapsed)))
                 tr.update(
                     Identifier=guid(key + "end"),
                     TransitionName=name + " to Off",
                     Position="1560,0",
-                    Duration=0.09,
+                    Duration=.14 if name.endswith("_reload") else .15 if name.endswith("_fire") else .09,
                     Condition=condition(expire, nodes, key + "end", 0),
                 )
                 conduit["Graph"]["nodes"] = [*nodes, tr]
                 sm["Conduits"].append(conduit)
         overlay = deepcopy(pad_layer)
-        overlay.update(Identifier=guid(label + "layer"), Position=f"390,{y}", StateMachine=link(sm))
+        overlay.update(Identifier=guid(label + "layer"), Position=f"390,{y}", StateMachine=link(sm), BlendMode=mode)
         graph["nodes"].extend([sm, overlay])
         blend["Layers"].append(link(overlay, "Layer"))
 
@@ -884,12 +911,13 @@ def build_graph():
     safe_active = ("&", ("=", "holdtype", *BF2_HOLDTYPES), "b_safe", ("!", "b_aim"))
     none_idle_active = ("&", none, planted)
     # Keep each state machine well below s&box's 64-state limit by separating safety-on & unarmed idle holds.
-    holds = [("Off", None, ("!", ("&", ("!", none), ("!", safe_active))), 0.16, 0)]
+    holds = [("Off", None, ("!", ("&", ("!", none), ("!", safe_active))), hold_time, 0)]
     safes = [
-        ("Off", None, ("&", ("!", safe_active), ("!", none_idle_active)), 0.16, 0),
-        ("none_idle", "none_idle", none_idle_active, 0.18, 0),
+        ("Off", None, ("&", ("!", safe_active), ("!", none_idle_active)), hold_time, 0),
+        ("none_idle", "none_idle", none_idle_active, hold_time, 0),
     ]
-    actions = [("Off", None, none, 0.07, 0)]
+    actions = [("Off", None, none, .14, 0)]
+    recoil = [("Off", None, none, .15, 0)]
     for kind in [*ALL_HOLDTYPES, "bandage", "spray", "injector"]:
         selected = ("=", "holdtype", kind)
         special = {"throw": "toss", "tool": "use", "spray": "use", "bandage": "use", "injector": "use"}.get(kind)
@@ -902,20 +930,20 @@ def build_graph():
             name = kind + ("_aim" if aimed else "_idle")
             if kind in BF2_HOLDTYPES:
                 if aimed:
-                    holds.append((name, name, ("&", choice, planted), .16, 0))
+                    holds.append((name, name, ("&", choice, planted), aim_time, 0))
                     upper = name + "_upper"
-                    holds.append((upper, upper, ("&", choice, ("!", planted)), .16, 0))
+                    holds.append((upper, upper, ("&", choice, ("!", planted)), aim_time, 0))
                 else:
                     combat = ("&", choice, ("!", "b_safe"))
                     safe = ("&", choice, "b_safe")
-                    holds.append((name, name, ("&", combat, planted), .16, 0))
-                    holds.append((name + "_upper", name + "_upper", ("&", combat, slow, ("!", planted)), .16, 0))
-                    safes.append((kind + "_safe", kind + "_safe", ("&", safe, planted), .16, 0))
-                    safes.append((kind + "_safe_upper", kind + "_safe_upper", ("&", safe, slow, ("!", planted)), .16, 0))
+                    holds.append((name, name, ("&", combat, planted), hold_time, 0))
+                    holds.append((name + "_upper", name + "_upper", ("&", combat, slow, ("!", planted)), hold_time, 0))
+                    safes.append((kind + "_safe", kind + "_safe", ("&", safe, planted), hold_time, 0))
+                    safes.append((kind + "_safe_upper", kind + "_safe_upper", ("&", safe, slow, ("!", planted)), hold_time, 0))
             elif aimed:
-                holds.append((name, name, choice, .16, 0))
+                holds.append((name, name, choice, aim_time, 0))
             else:
-                holds.append((name, name, ("&", choice, slow), .16, 0))
+                holds.append((name, name, ("&", choice, slow), hold_time, 0))
             if not aimed:
                 jog = ("<", "move_groundspeed", 155)
                 not_duck = ("<", "duck", .25)
@@ -923,29 +951,41 @@ def build_graph():
                 for suffix, speed in [("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
                     state = kind + "_" + suffix
                     cond = ("&", move_choice, speed, not_duck) if kind == "heavy_hip" else ("&", move_choice, speed)
-                    holds.append((state, state, cond, .16, 0))
+                    holds.append((state, state, cond, hold_time, 0))
                     if kind in BF2_HOLDTYPES:
                         safe_state = kind + "_safe_" + suffix
                         safe_cond = ("&", choice, "b_safe", speed, not_duck) if kind == "heavy_hip" else ("&", choice, "b_safe", speed)
-                        safes.append((safe_state, safe_state, safe_cond, .16, 0))
+                        safes.append((safe_state, safe_state, safe_cond, hold_time, 0))
                 if kind == "heavy_hip":
                     crouch_move = ("&", ("!", slow), ("!", not_duck))
-                    holds.append((kind + "_crouch_walk", kind + "_crouch_walk", ("&", move_choice, crouch_move), .16, 0))
-                    safes.append((kind + "_safe_crouch_walk", kind + "_safe_crouch_walk", ("&", choice, "b_safe", crouch_move), .16, 0))
+                    holds.append((kind + "_crouch_walk", kind + "_crouch_walk", ("&", move_choice, crouch_move), hold_time, 0))
+                    safes.append((kind + "_safe_crouch_walk", kind + "_safe_crouch_walk", ("&", choice, "b_safe", crouch_move), hold_time, 0))
             name = kind + "_" + (special or ("aim_fire" if aimed else "fire"))
             trigger = "b_fire" if not special else ("!", ("&", ("!", "b_fire"), ("!", "b_reload")))
             fire_timeout = BF2_FIRE_TIMEOUTS.get(kind, {"toss": .71, "use": .91}.get(special, .18))
-            actions.append((name, name, ("&", choice, trigger), 0.024, fire_timeout))
+            if kind == "heavy_hip":
+                recoil.append((name, "heavy_hip_recoil", ("&", choice, trigger), .055, fire_timeout))
+            else:
+                actions.append((name, name, ("&", choice, trigger), .024 if special else .055, fire_timeout))
         if not special:
             name = kind + "_reload"
             reload_timeout = BF2_RELOAD_TIMEOUTS.get(kind, 1.39)
-            actions.append((name, name, ("&", selected, "b_reload"), 0.095, reload_timeout))
+            actions.append((name, name, ("&", selected, "b_reload"), .14, reload_timeout))
+    # These carries retain their own upper-body frame while Citizen drives the legs.
+    # Model-space rotation blending keeps a strafe reversal out of the spine chain.
+    # Mirror both endpoints here. The original layers still control legs and tags
+    # and keep the pose continuous when this correction fades out into run or ADS.
+    carry = [row for row in holds + safes if row[0] in carries]
+    carry_off = ("&", *(("!", row[2]) for row in carry))
+    carry.insert(0, ("Off", None, carry_off, hold_time, 0))
     layer("hold", holds, True, 520)
     layer("safe", safes, True, 790, tag_prefix="hold")
-    layer("action", actions, True, 1060)
-    pad["Position"], pad_layer["Position"] = "0,1330", "390,1330"
+    layer("carry", carry, True, 1060, mode="ModelSpace")
+    layer("recoil", recoil, True, 1330, tag_prefix="action", mode="Additive")
+    layer("action", actions, True, 1600)
+    pad["Position"], pad_layer["Position"] = "0,1870", "390,1870"
     # Slerping the Gunner and Sentry knees alone dips the rear heel during ADS.
-    # Follow the linearly blended sole targets after all three layers have composed.
+    # Follow the linearly blended sole targets after the pose layers have composed.
     locks = []
     primary = ("=", "holdtype", *BF2_HOLDTYPES)
     enabled = condition(("&", planted, primary), locks, "boot", 6)
@@ -956,7 +996,7 @@ def build_graph():
         pose = node("TwoBoneIKNode", "boot_" + side, f"{1000 + 380*i},0",
                     Input=link(pose), EffectorTarget=link(target, "Target"), Enable=enabled, Weight=null,
                     BlendMode="Effector", IsTargetInWorldSpace=False, ReferencePoseTwistWeight=0,
-                    DefaultVariationData=dict(EffectorBone="ankle_" + side, BlendTime=.12), Overrides=[])
+                    DefaultVariationData=dict(EffectorBone="ankle_" + side, BlendTime=.21), Overrides=[])
         locks.extend([target, pose])
     # Aim the assembled weapon and shoulders as a unit. The pad is composited last.
     aim = []
