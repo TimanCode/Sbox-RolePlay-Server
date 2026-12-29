@@ -65,7 +65,8 @@ internal static class HumanAnimation
 		// entering the planted pose. Follow the sampled state, not just speed.
 		else if ( anim.IsTagActive( "aim_planted" )
 			|| (state.PlantedYaw == 0 && p.GetBool( "b_grounded" ) && !p.GetBool( "b_landing" )
-				&& p.GetFloat( "duck" ) < .25f && p.GetFloat( "move_groundspeed" ) < 12f) )
+				&& p.GetFloat( "duck" ) < .25f && p.GetFloat( "move_groundspeed" ) < 12f
+				&& p.GetFloat( "combat_intent_speed" ) < 12f) )
 		{
 			state = new StrafeState { PlantBlend = 1 };
 		}

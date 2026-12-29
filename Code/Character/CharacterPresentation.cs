@@ -16,7 +16,7 @@ public sealed class CharacterPresentation : Component
 	ModelPhysics ragdoll;
 	string applied;
 	string appliedInventory;
-	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
+	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical, moveHold;
 	HumanAnimation.StrafeState strafe;
 	float impact, landing, landingTime, jumpTime;
 	string landingDirection = "standing";
@@ -318,6 +318,9 @@ public sealed class CharacterPresentation : Component
 		// During a pivot the desired direction can reverse before the feet stop.
 		var wish = grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish;
 		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
+		float moveSpeed = pawn.Velocity.WithZ( 0 ).Length;
+		moveHold = moveSpeed >= 12 ? 0.45f : Math.Max( 0, moveHold - dt );
+		parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? pawn.Wish.WithZ( 0 ).Length : moveSpeed );
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
 		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f, WeaponSafe );

@@ -682,10 +682,11 @@ def build_graph():
         ("b_spray", "datapad_open"),
         ("b_injector", "datapad_open"),
         ("move_groundspeed", "wish_groundspeed"),
+        ("combat_intent_speed", "wish_groundspeed"),
     ]:
         p = deepcopy(params[template])
         p.update(Name=name, Identifier=guid(name), Group="Clone Combat")
-        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight"):
+        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight", "combat_intent_speed"):
             p.update(DefaultFloat=0, RuntimeDefaultFloat=0)
         if name == "burst_age":
             p.update(DefaultFloat=1, RuntimeDefaultFloat=1)
@@ -754,7 +755,7 @@ def build_graph():
                "heavy_hip_idle", "heavy_hip_walk"}
     hold_time = .28
     aim_time = .22  # See HumanAnimation.StrafeAim.
-    slow = ("<", "move_groundspeed", 12)
+    slow = ("&", ("<", "move_groundspeed", 12), ("<", "combat_intent_speed", 12))
     planted = ("&", "b_grounded", ("!", "b_landing"), ("<", "duck", .25), slow)
     standing = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("idle", "aim", "safe")}
     bf2_actions = {f"{kind}_{action}" for kind in BF2_HOLDTYPES for action in ("fire", "aim_fire", "reload")}
@@ -945,7 +946,8 @@ def build_graph():
             else:
                 holds.append((name, name, ("&", choice, slow), hold_time, 0))
             if not aimed:
-                jog = ("<", "move_groundspeed", 155)
+                run_speed = 105 if kind == "heavy_hip" else 155
+                jog = ("&", ("<", "move_groundspeed", run_speed), ("<", "combat_intent_speed", run_speed))
                 not_duck = ("<", "duck", .25)
                 move_choice = ("&", choice, ("!", "b_safe")) if kind in BF2_HOLDTYPES else choice
                 for suffix, speed in [("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
