@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Backpack - Commander Cody",
+  "Subtitle": "Commander Cody",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:212th,item:cody_backpack",
+  "Model": "models/clones/commanders/commander_cody/cody_backpack.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_cody/cody_backpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

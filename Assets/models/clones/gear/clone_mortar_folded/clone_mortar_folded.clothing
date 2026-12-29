@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Mortar Folded - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,item:clone_mortar_folded",
+  "Model": "models/clones/gear/clone_mortar_folded/clone_mortar_folded.vmdl",
+  "HumanAltModel": "models/clones/gear/clone_mortar_folded/clone_mortar_folded.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

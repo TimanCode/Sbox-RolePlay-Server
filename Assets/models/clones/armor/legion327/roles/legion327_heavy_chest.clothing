@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Chest Armor - 327th Heavy",
+  "Subtitle": "327th Heavy",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:327th,item:legion327_heavy_chest",
+  "Model": "models/clones/armor/legion327/roles/legion327_arc_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/legion327/roles/legion327_arc_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion327_heavy_chest"
+}

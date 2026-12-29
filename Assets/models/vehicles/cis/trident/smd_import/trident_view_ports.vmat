@@ -1,0 +1,17 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_SELF_ILLUM "1"
+	g_flSelfIllumScale "2.2"
+	g_vSelfIllumTint "[1 1 1 0]"
+	TextureColor "models/vehicles/cis/trident/smd_import/textures/trident_view_ports_baseColor.png"
+	TextureNormal "models/vehicles/cis/trident/smd_import/textures/trident_view_ports_normal.png"
+	TextureRoughness "models/vehicles/cis/trident/smd_import/textures/trident_view_ports_roughness.png"
+	TextureMetalness "models/vehicles/cis/trident/smd_import/textures/trident_view_ports_metallic.png"
+	TextureAmbientOcclusion "models/vehicles/cis/trident/smd_import/textures/trident_view_ports_ao.png"
+	TextureSelfIllumMask "models/vehicles/cis/trident/smd_import/textures/trident_view_ports_emissive.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

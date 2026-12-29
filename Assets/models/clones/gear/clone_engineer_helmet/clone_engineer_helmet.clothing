@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Engineer Helmet - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,item:clone_engineer_helmet",
+  "Model": "models/clones/gear/clone_engineer_helmet/clone_engineer_helmet.vmdl",
+  "HumanAltModel": "models/clones/gear/clone_engineer_helmet/clone_engineer_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

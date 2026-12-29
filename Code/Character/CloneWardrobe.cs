@@ -14,8 +14,7 @@ public sealed class CloneWardrobe : Component
 	{
 		if ( item is not { IsError: false, Type: Clothing.ClothingType.Clothing } ) return false;
 		if ( item.Tags?.StartsWith( "clone,slot:", StringComparison.Ordinal ) != true ) return false;
-		if ( !(item.ResourcePath.StartsWith( "models/legions/" ) || item.ResourcePath.StartsWith( "models/legion501/" ) ||
-		       item.ResourcePath.StartsWith( "models/standard_trooper/" ) || item.ResourcePath.StartsWith( "models/clone_attachments/" )) )
+		if ( !item.ResourcePath.StartsWith( "models/clones/", StringComparison.Ordinal ) )
 			return false;
 		var model = item.HumanAltModel;
 		if ( string.IsNullOrEmpty( model ) || model != item.Model || !model.EndsWith( ".vmdl", StringComparison.Ordinal ) )
@@ -39,6 +38,10 @@ public sealed class CloneWardrobe : Component
 		// Unnumbered cadet resources are aliases for the first skin.
 		var stem = name[(name.LastIndexOf( '/' ) + 1)..];
 		if ( stem is "clone_cadet_red" or "clone_cadet_green" or "clone_cadet_yellow" ) name += "_1";
+		// Presets saved before the model folders were reorganized use the old paths.
+		if ( name.StartsWith( "models/legions/" ) || name.StartsWith( "models/legion501/" ) ||
+		     name.StartsWith( "models/standard_trooper/" ) || name.StartsWith( "models/clone_attachments/" ) )
+			name = name[(name.LastIndexOf( '/' ) + 1)..];
 		var path = name + ".clothing";
 		return Catalog.FirstOrDefault( c => c.ResourceName == name || c.ResourcePath == path );
 	}

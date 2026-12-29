@@ -11,8 +11,8 @@ internal record Receipt( string Payload, long Revision, Guid Correlation );
 internal record State( int Schema, bool Bootstrapped, Dictionary<long, Account> Accounts,
 	List<Audit> History, Dictionary<string, Receipt> Results, long PolicyVersion, string PolicyIdentity, Ticket[] Tickets = null, Penalty[] Penalties = null );
 internal record Intent( Guid Generation, Guid Request, string Action, long Target = 0, long Revision = 0,
-	string Role = "", string Reason = "", Guid Confirmation = default, int Page = 0, int Minutes = 0 );
-internal record OnlinePlayer( long Id, string Name, bool CanRead );
+	string Role = "", string Reason = "", Guid Confirmation = default, int Page = 0, int Minutes = 0, string Number = "" );
+internal record OnlinePlayer( long Id, string Name, bool CanRead, string Number = "" );
 internal record Projection( Guid Generation, string Role, bool Duty, bool CanDuty, bool Read, bool History,
 	long Version, string Status, string[] Rows, long Target, long Revision, string[] Choices, Guid Confirmation, Guid Correlation,
 	OnlinePlayer[] Players = null, bool MorePlayers = false, string[] Modes = null, Ticket[] Tickets = null,

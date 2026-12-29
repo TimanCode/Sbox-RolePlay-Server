@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/clones/armor/legion41_camo/roles/textures/legion41_camo_medic_helmet.png"
+	TextureNormal "models/clones/shared/helmetn.png"
+	g_flRoughness 0.44
+}

@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - 212th",
+  "Subtitle": "212th",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:212th,item:legion212_helmet",
+  "Model": "models/clones/armor/legion212/legion212_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/legion212/legion212_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

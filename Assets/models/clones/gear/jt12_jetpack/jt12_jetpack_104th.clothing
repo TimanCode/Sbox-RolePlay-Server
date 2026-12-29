@@ -1,0 +1,14 @@
+{
+  "Title": "Clone JT-12 Jetpack - 104th",
+  "Subtitle": "104th",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:104th,item:jt12_jetpack_104th",
+  "Model": "models/clones/gear/jt12_jetpack/jt12_jetpack_104th.vmdl",
+  "HumanAltModel": "models/clones/gear/jt12_jetpack/jt12_jetpack_104th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

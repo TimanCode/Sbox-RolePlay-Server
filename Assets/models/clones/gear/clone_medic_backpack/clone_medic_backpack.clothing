@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Medic Backpack - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,item:clone_medic_backpack",
+  "Model": "models/clones/gear/clone_medic_backpack/clone_medic_backpack.vmdl",
+  "HumanAltModel": "models/clones/gear/clone_medic_backpack/clone_medic_backpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

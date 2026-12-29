@@ -605,7 +605,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -670,7 +670,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -734,7 +734,7 @@
               "Materials": null,
               "Model": {
                 "Id": "1f900be0-9593-4463-bc8d-eace399a92e1",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -786,7 +786,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -850,7 +850,7 @@
               "Materials": null,
               "Model": {
                 "Id": "0ad52a1f-711e-4d38-b3c1-1d10962b0638",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_sniper/dc17m_mod_sniper.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_sniper/dc17m_mod_sniper.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -902,7 +902,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -966,7 +966,7 @@
               "Materials": null,
               "Model": {
                 "Id": "1ddb07c1-8244-4256-81ed-326c8cdaa29c",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_antiarmor/dc17m_mod_antiarmor.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_antiarmor/dc17m_mod_antiarmor.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -1018,7 +1018,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1082,7 +1082,7 @@
               "Materials": null,
               "Model": {
                 "Id": "3cfb91b0-0bc4-43a6-8c69-50499bc86a6b",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_pep/dc17m_mod_pep.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_pep/dc17m_mod_pep.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -1134,7 +1134,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1198,7 +1198,7 @@
               "Materials": null,
               "Model": {
                 "Id": "1e89c289-b67e-48be-8205-bed78b9d8605",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -1250,7 +1250,7 @@
           "Materials": null,
           "Model": {
             "Id": "1f900be0-9593-4463-bc8d-eace399a92e1",
-            "Path": "models/weapons/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1300,7 +1300,7 @@
           "Materials": null,
           "Model": {
             "Id": "0ad52a1f-711e-4d38-b3c1-1d10962b0638",
-            "Path": "models/weapons/dc17m_modules/dc17m_mod_sniper/dc17m_mod_sniper.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_sniper/dc17m_mod_sniper.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1350,7 +1350,7 @@
           "Materials": null,
           "Model": {
             "Id": "1ddb07c1-8244-4256-81ed-326c8cdaa29c",
-            "Path": "models/weapons/dc17m_modules/dc17m_mod_antiarmor/dc17m_mod_antiarmor.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_antiarmor/dc17m_mod_antiarmor.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1400,7 +1400,7 @@
           "Materials": null,
           "Model": {
             "Id": "3cfb91b0-0bc4-43a6-8c69-50499bc86a6b",
-            "Path": "models/weapons/dc17m_modules/dc17m_mod_pep/dc17m_mod_pep.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_pep/dc17m_mod_pep.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1450,7 +1450,7 @@
           "Materials": null,
           "Model": {
             "Id": "1e89c289-b67e-48be-8205-bed78b9d8605",
-            "Path": "models/weapons/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -2515,7 +2515,7 @@
           "Materials": null,
           "Model": {
             "Id": "af94f490-1ed3-4f58-aa6c-e2b91cb1cf99",
-            "Path": "models/weapons/dc15x_sniper/dc15x_sniper.vmdl"
+            "Path": "models/weapons/republic/dc15x_sniper/dc15x_sniper.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -2565,7 +2565,7 @@
           "Materials": null,
           "Model": {
             "Id": "af94f490-1ed3-4f58-aa6c-e2b91cb1cf99",
-            "Path": "models/weapons/dc15x_sniper/dc15x_sniper.vmdl"
+            "Path": "models/weapons/republic/dc15x_sniper/dc15x_sniper.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -2887,7 +2887,7 @@
           "Materials": null,
           "Model": {
             "Id": "66495dd7-df3c-4302-be6b-944e5856047e",
-            "Path": "models/weapons/dc15a_blaster/dc15a_blaster.vmdl"
+            "Path": "models/weapons/republic/dc15a_blaster/dc15a_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -2937,7 +2937,7 @@
           "Materials": null,
           "Model": {
             "Id": "66495dd7-df3c-4302-be6b-944e5856047e",
-            "Path": "models/weapons/dc15a_blaster/dc15a_blaster.vmdl"
+            "Path": "models/weapons/republic/dc15a_blaster/dc15a_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -3259,7 +3259,7 @@
           "Materials": null,
           "Model": {
             "Id": "1aa2a59d-e8f2-4b2e-b8e4-e391bfa77106",
-            "Path": "models/weapons/dc15a_carbine/dc15a_carbine.vmdl"
+            "Path": "models/weapons/republic/dc15a_carbine/dc15a_carbine.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -3378,7 +3378,7 @@
           "Materials": null,
           "Model": {
             "Id": "1aa2a59d-e8f2-4b2e-b8e4-e391bfa77106",
-            "Path": "models/weapons/dc15a_carbine/dc15a_carbine.vmdl"
+            "Path": "models/weapons/republic/dc15a_carbine/dc15a_carbine.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -3700,7 +3700,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -3764,7 +3764,7 @@
               "Materials": null,
               "Model": {
                 "Id": "1f900be0-9593-4463-bc8d-eace399a92e1",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -3816,7 +3816,7 @@
           "Materials": null,
           "Model": {
             "Id": "ce07f76b-a4ff-495a-91c4-1c525b82a29e",
-            "Path": "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl"
+            "Path": "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -3880,7 +3880,7 @@
               "Materials": null,
               "Model": {
                 "Id": "1f900be0-9593-4463-bc8d-eace399a92e1",
-                "Path": "models/weapons/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
+                "Path": "models/weapons/republic/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -3985,7 +3985,7 @@
           "Materials": null,
           "Model": {
             "Id": "78becf74-95f5-41df-8824-7b7269af3bcb",
-            "Path": "models/weapons/westar_m5/westar_m5.vmdl"
+            "Path": "models/weapons/republic/westar_m5/westar_m5.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4035,7 +4035,7 @@
           "Materials": null,
           "Model": {
             "Id": "78becf74-95f5-41df-8824-7b7269af3bcb",
-            "Path": "models/weapons/westar_m5/westar_m5.vmdl"
+            "Path": "models/weapons/republic/westar_m5/westar_m5.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4207,7 +4207,7 @@
           "Materials": null,
           "Model": {
             "Id": "8c80154d-7203-4f29-8a62-6f1188ff5f25",
-            "Path": "models/weapons/dc15s_blaster/dc15s_blaster.vmdl"
+            "Path": "models/weapons/republic/dc15s_blaster/dc15s_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4257,7 +4257,7 @@
           "Materials": null,
           "Model": {
             "Id": "76d1cca2-edd3-4939-bd5b-081efbc64117",
-            "Path": "models/weapons/dc17_blaster/dc17_blaster.vmdl"
+            "Path": "models/weapons/republic/dc17_blaster/dc17_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4307,7 +4307,7 @@
           "Materials": null,
           "Model": {
             "Id": "2cb449a2-558d-4619-8613-ff4de74395d8",
-            "Path": "models/weapons/dc17a_blaster/dc17a_blaster.vmdl"
+            "Path": "models/weapons/republic/dc17a_blaster/dc17a_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4357,7 +4357,7 @@
           "Materials": null,
           "Model": {
             "Id": "2cb449a2-558d-4619-8613-ff4de74395d8",
-            "Path": "models/weapons/dc17a_blaster/dc17a_blaster.vmdl"
+            "Path": "models/weapons/republic/dc17a_blaster/dc17a_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4460,7 +4460,7 @@
           "Materials": null,
           "Model": {
             "Id": "ba674ecf-f5ea-416f-aa82-eed7a075d408",
-            "Path": "models/weapons/z6_rotary_blaster/z6_rotary_body.vmdl"
+            "Path": "models/weapons/republic/z6_rotary_blaster/z6_rotary_body.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4531,7 +4531,7 @@
               "Materials": null,
               "Model": {
                 "Id": "b9d0ec82-093b-45f8-9fc1-c3a42626fb00",
-                "Path": "models/weapons/z6_rotary_blaster/z6_rotary_barrels.vmdl"
+                "Path": "models/weapons/republic/z6_rotary_blaster/z6_rotary_barrels.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -4583,7 +4583,7 @@
           "Materials": null,
           "Model": {
             "Id": "158d71b4-e1c6-4ed3-883e-f489952129a5",
-            "Path": "models/weapons/z6_rotary_blaster/z6_rotary_blaster.vmdl"
+            "Path": "models/weapons/republic/z6_rotary_blaster/z6_rotary_blaster.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4686,7 +4686,7 @@
           "Materials": null,
           "Model": {
             "Id": "9c4f1375-b49e-4cde-bae9-80f1eaa9cc42",
-            "Path": "models/weapons/rps6_launcher/rps6_launcher.vmdl"
+            "Path": "models/weapons/republic/rps6_launcher/rps6_launcher.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4736,7 +4736,7 @@
           "Materials": null,
           "Model": {
             "Id": "9c4f1375-b49e-4cde-bae9-80f1eaa9cc42",
-            "Path": "models/weapons/rps6_launcher/rps6_launcher.vmdl"
+            "Path": "models/weapons/republic/rps6_launcher/rps6_launcher.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4786,7 +4786,7 @@
           "Materials": null,
           "Model": {
             "Id": "8b560fc3-4eef-4565-9743-7dd3fe7ee71d",
-            "Path": "models/weapons/clone_mortar_deployed/clone_mortar_deployed.vmdl"
+            "Path": "models/weapons/republic/clone_mortar_deployed/clone_mortar_deployed.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4889,7 +4889,7 @@
           "Materials": null,
           "Model": {
             "Id": "0bbf011d-bc93-4b9c-912b-2e95528d03d5",
-            "Path": "models/weapons/sw_ap_mine/sw_ap_mine.vmdl"
+            "Path": "models/weapons/mines/sw_ap_mine/sw_ap_mine.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4939,7 +4939,7 @@
           "Materials": null,
           "Model": {
             "Id": "3d055f30-8d3e-43d5-89ce-324cc24b493e",
-            "Path": "models/weapons/sw_vehicle_mine/sw_vehicle_mine.vmdl"
+            "Path": "models/weapons/mines/sw_vehicle_mine/sw_vehicle_mine.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -4989,7 +4989,7 @@
           "Materials": null,
           "Model": {
             "Id": "0bbf011d-bc93-4b9c-912b-2e95528d03d5",
-            "Path": "models/weapons/sw_ap_mine/sw_ap_mine.vmdl"
+            "Path": "models/weapons/mines/sw_ap_mine/sw_ap_mine.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -5039,7 +5039,7 @@
           "Materials": null,
           "Model": {
             "Id": "3d055f30-8d3e-43d5-89ce-324cc24b493e",
-            "Path": "models/weapons/sw_vehicle_mine/sw_vehicle_mine.vmdl"
+            "Path": "models/weapons/mines/sw_vehicle_mine/sw_vehicle_mine.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -5120,7 +5120,7 @@
               "Materials": null,
               "Model": {
                 "Id": "ef3e942b-6ac1-4eeb-88a5-61f9fbc22f5d",
-                "Path": "models/standard_trooper/standard_helmet.vmdl"
+                "Path": "models/clones/armor/standard_trooper/base/standard_helmet.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5170,7 +5170,7 @@
               "Materials": null,
               "Model": {
                 "Id": "1aa5955a-2750-4203-b265-681e7705fb63",
-                "Path": "models/standard_trooper/standard_chest.vmdl"
+                "Path": "models/clones/armor/standard_trooper/base/standard_chest.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5220,7 +5220,7 @@
               "Materials": null,
               "Model": {
                 "Id": "6d7d985d-722f-4efa-915e-53e2c7a1aacc",
-                "Path": "models/standard_trooper/standard_legs.vmdl"
+                "Path": "models/clones/armor/standard_trooper/base/standard_legs.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5270,7 +5270,7 @@
               "Materials": null,
               "Model": {
                 "Id": "5912da35-130c-4d30-a2f4-d99bdd3a74f0",
-                "Path": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl"
+                "Path": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5320,7 +5320,7 @@
               "Materials": null,
               "Model": {
                 "Id": "194c4240-4374-451b-ae99-2caabf8318c9",
-                "Path": "models/clone_attachments/belt_pouches/belt_pouches.vmdl"
+                "Path": "models/clones/gear/belt_pouches/belt_pouches.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5403,7 +5403,7 @@
               "Materials": null,
               "Model": {
                 "Id": "7d52a3c7-d502-4110-9e63-454127ff9951",
-                "Path": "models/legion501/l501_helmet.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_helmet.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5453,7 +5453,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a03a5c70-2e9c-4abf-b8e6-87ea082b3f5e",
-                "Path": "models/legion501/l501_chest.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_chest.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5503,7 +5503,7 @@
               "Materials": null,
               "Model": {
                 "Id": "568408c4-3f9c-4976-af99-d57fbec312d6",
-                "Path": "models/legion501/l501_legs.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_legs.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5553,7 +5553,7 @@
               "Materials": null,
               "Model": {
                 "Id": "52321c6c-41e4-42af-a25c-ff33a4b7e774",
-                "Path": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl"
+                "Path": "models/clones/gear/chest_ammo_rig/chest_ammo_rig.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5603,7 +5603,7 @@
               "Materials": null,
               "Model": {
                 "Id": "744cb90d-0995-4f71-9abf-2eabcaca863c",
-                "Path": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl"
+                "Path": "models/clones/gear/macrobinoculars/macrobinoculars.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5653,7 +5653,7 @@
               "Materials": null,
               "Model": {
                 "Id": "6632dbf2-687c-49f7-9c59-836ba698078a",
-                "Path": "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.vmdl"
+                "Path": "models/clones/gear/phase2_standard_backpack/phase2_standard_backpack.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5736,7 +5736,7 @@
               "Materials": null,
               "Model": {
                 "Id": "7d52a3c7-d502-4110-9e63-454127ff9951",
-                "Path": "models/legion501/l501_helmet.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_helmet.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5786,7 +5786,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a03a5c70-2e9c-4abf-b8e6-87ea082b3f5e",
-                "Path": "models/legion501/l501_chest.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_chest.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5836,7 +5836,7 @@
               "Materials": null,
               "Model": {
                 "Id": "568408c4-3f9c-4976-af99-d57fbec312d6",
-                "Path": "models/legion501/l501_legs.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_legs.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5886,7 +5886,7 @@
               "Materials": null,
               "Model": {
                 "Id": "237ca170-82de-49d6-9b78-29ed6880de3a",
-                "Path": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl"
+                "Path": "models/clones/gear/arc_pauldron/arc_pauldron.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5936,7 +5936,7 @@
               "Materials": null,
               "Model": {
                 "Id": "7233ce05-f5c3-426c-bebd-28f855ce9222",
-                "Path": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl"
+                "Path": "models/clones/gear/rangefinder_antenna/rangefinder_antenna.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -5986,7 +5986,7 @@
               "Materials": null,
               "Model": {
                 "Id": "284a5320-5616-492d-ba28-542ca0eef4d5",
-                "Path": "models/clone_attachments/arc_kama/arc_kama.vmdl"
+                "Path": "models/clones/gear/arc_kama/arc_kama.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6036,7 +6036,7 @@
               "Materials": null,
               "Model": {
                 "Id": "194c4240-4374-451b-ae99-2caabf8318c9",
-                "Path": "models/clone_attachments/belt_pouches/belt_pouches.vmdl"
+                "Path": "models/clones/gear/belt_pouches/belt_pouches.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6086,7 +6086,7 @@
               "Materials": null,
               "Model": {
                 "Id": "079c47f3-7ebe-467e-a6cc-f27712ef727b",
-                "Path": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl"
+                "Path": "models/clones/gear/dc17_holster_rig/dc17_holster_rig.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6136,7 +6136,7 @@
               "Materials": null,
               "Model": {
                 "Id": "76d1cca2-edd3-4939-bd5b-081efbc64117",
-                "Path": "models/weapons/dc17_blaster/dc17_blaster.vmdl"
+                "Path": "models/weapons/republic/dc17_blaster/dc17_blaster.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6186,7 +6186,7 @@
               "Materials": null,
               "Model": {
                 "Id": "76d1cca2-edd3-4939-bd5b-081efbc64117",
-                "Path": "models/weapons/dc17_blaster/dc17_blaster.vmdl"
+                "Path": "models/weapons/republic/dc17_blaster/dc17_blaster.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6269,7 +6269,7 @@
               "Materials": null,
               "Model": {
                 "Id": "91f1adf5-5e1f-467f-b5e0-d160110bf41f",
-                "Path": "models/legions/legion212/legion212_helmet.vmdl"
+                "Path": "models/clones/armor/legion212/legion212_helmet.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6319,7 +6319,7 @@
               "Materials": null,
               "Model": {
                 "Id": "2b9ef5d2-b216-4205-8c3c-df5499bc3414",
-                "Path": "models/legions/legion212/legion212_chest.vmdl"
+                "Path": "models/clones/armor/legion212/legion212_chest.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6369,7 +6369,7 @@
               "Materials": null,
               "Model": {
                 "Id": "801fea54-98b2-4e1e-a44a-f0cdbf2239a8",
-                "Path": "models/legions/legion212/legion212_legs.vmdl"
+                "Path": "models/clones/armor/legion212/legion212_legs.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6419,7 +6419,7 @@
               "Materials": null,
               "Model": {
                 "Id": "8c4a0814-c598-4368-b2ea-0eaced3310e3",
-                "Path": "models/clone_attachments/clone_mortar_folded/clone_mortar_folded.vmdl"
+                "Path": "models/clones/gear/clone_mortar_folded/clone_mortar_folded.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6469,7 +6469,7 @@
               "Materials": null,
               "Model": {
                 "Id": "194c4240-4374-451b-ae99-2caabf8318c9",
-                "Path": "models/clone_attachments/belt_pouches/belt_pouches.vmdl"
+                "Path": "models/clones/gear/belt_pouches/belt_pouches.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -6519,7 +6519,7 @@
               "Materials": null,
               "Model": {
                 "Id": "dc0b2274-6f2d-4ddb-920e-ba10a257b5f5",
-                "Path": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl"
+                "Path": "models/clones/gear/clone_blast_visor/clone_blast_visor.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,

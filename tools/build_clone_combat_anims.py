@@ -191,7 +191,7 @@ GRIP = V([3.65, 0, -1.47])
 
 
 def z6_vertices():
-    path = ASSETS / "models/weapons/z6_rotary_blaster/z6_rotary_blaster.obj"
+    path = ASSETS / "models/weapons/republic/z6_rotary_blaster/z6_rotary_blaster.obj"
     with path.open() as src:
         points = V([line.split()[1:4] for line in src if line.startswith("v ")], dtype=float)
     return points[:, [0, 2, 1]] * [39.37, -39.37, 39.37] - [-20.125, 0, -1.067]

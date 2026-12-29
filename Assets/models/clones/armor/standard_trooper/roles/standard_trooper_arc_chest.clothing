@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Standard ARC",
+  "Subtitle": "Standard ARC",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:standard,item:standard_trooper_arc_chest",
+  "Model": "models/clones/armor/standard_trooper/roles/standard_trooper_arc_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/standard_trooper/roles/standard_trooper_arc_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

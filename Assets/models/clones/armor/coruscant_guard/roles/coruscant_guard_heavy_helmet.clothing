@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Helmet - Guard Heavy",
+  "Subtitle": "Guard Heavy",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:guard,item:coruscant_guard_heavy_helmet",
+  "Model": "models/clones/armor/coruscant_guard/roles/coruscant_guard_arc_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/coruscant_guard/roles/coruscant_guard_arc_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "coruscant_guard_heavy_helmet"
+}

@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Commander Bly",
+  "Subtitle": "Commander Bly",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:327th,item:bly_chest",
+  "Model": "models/clones/commanders/commander_bly/bly_chest.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_bly/bly_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -1,0 +1,14 @@
+{
+  "Title": "Clone ARF Cheek Flaps - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Headwear",
+  "Tags": "clone,slot:cheek_flaps,item:arf_cheek_flaps",
+  "Model": "models/clones/gear/arf_cheek_flaps/arf_cheek_flaps.vmdl",
+  "HumanAltModel": "models/clones/gear/arf_cheek_flaps/arf_cheek_flaps.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Leg Armor - Commander Rex",
+  "Subtitle": "Commander Rex",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:501st,item:rex_legs",
+  "Model": "models/clones/commanders/commander_rex/rex_legs.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_rex/rex_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

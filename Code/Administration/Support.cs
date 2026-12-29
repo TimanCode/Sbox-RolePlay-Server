@@ -3,7 +3,7 @@ using System;
 namespace Roleplay.Administration;
 
 internal record Ticket( long Number, long Author, string Name, string Message, DateTime Created,
-	long Handler = 0, string Answer = null );
+	long Handler = 0, string Answer = null, string AuthorNumber = "" );
 
 internal sealed partial class AdminService
 {
@@ -72,6 +72,6 @@ internal sealed partial class AdminService
 		var rows = Tickets.Reverse().Where( t => queue ? t.Answer == null : t.Author == id )
 			.Skip( q.Page * 10 ).Take( 11 ).ToArray();
 		return View( actor, status ) with { Queue = queue, TicketPage = q.Page, MoreTickets = rows.Length > 10,
-			Tickets = rows.Take( 10 ).Select( t => queue ? t : t with { Handler = t.Handler == 0 ? 0 : -1 } ).ToArray() };
+			Tickets = rows.Take( 10 ).Select( t => queue ? t with { AuthorNumber = Label( t.Author ) } : t with { Handler = t.Handler == 0 ? 0 : -1 } ).ToArray() };
 	}
 }

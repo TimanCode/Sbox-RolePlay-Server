@@ -1,0 +1,15 @@
+{
+  "Title": "Clone ARC Backpack - 41st Camo",
+  "Subtitle": "41st Camo",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:41st_camo,item:arc_backpack_41st_camo",
+  "Model": "models/clones/gear/arc_backpack/arc_backpack.vmdl",
+  "HumanAltModel": "models/clones/gear/arc_backpack/arc_backpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "arc_backpack_41st_camo"
+}

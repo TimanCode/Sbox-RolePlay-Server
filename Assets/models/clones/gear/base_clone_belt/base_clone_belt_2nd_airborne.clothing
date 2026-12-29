@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Base Utility Belt - 2nd Airborne",
+  "Subtitle": "2nd Airborne",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:2nd_airborne,item:base_clone_belt_2nd_airborne",
+  "Model": "models/clones/gear/base_clone_belt/base_clone_belt.vmdl",
+  "HumanAltModel": "models/clones/gear/base_clone_belt/base_clone_belt.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "base_clone_belt_2nd_airborne"
+}

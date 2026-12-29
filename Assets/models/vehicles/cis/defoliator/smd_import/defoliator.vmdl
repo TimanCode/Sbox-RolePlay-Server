@@ -1,0 +1,194 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+              {
+                from = "back.vmat"
+                to = "models/vehicles/cis/defoliator/smd_import/back.vmat"
+              },
+              {
+                from = "front.vmat"
+                to = "models/vehicles/cis/defoliator/smd_import/front.vmat"
+              },
+              {
+                from = "interior.vmat"
+                to = "models/vehicles/cis/defoliator/smd_import/interior.vmat"
+              },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            name = "body1_model0"
+            filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/body1_model0.fbx"
+            import_scale = 1.0
+          },
+          {
+            _class = "RenderMeshFile"
+            name = "body2_model0"
+            filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/body2_model0.fbx"
+            import_scale = 1.0
+          },
+          {
+            _class = "RenderMeshFile"
+            name = "body3_model0"
+            filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/body3_model0.fbx"
+            import_scale = 1.0
+          },
+          {
+            _class = "RenderMeshFile"
+            name = "defoliator"
+            filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/defoliator.fbx"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsMeshFile"
+            filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/defoliator_physics.fbx"
+            import_scale = 1.0
+            surface_prop = "metal"
+            collision_tags = "solid"
+          },
+        ]
+      },
+      {
+        _class = "AnimationList"
+        children = [
+          {
+            _class = "AnimFile"
+            name = "ref"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/ref.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backc"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_backc.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backc_corrective_animation"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_backc_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backo"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_backo.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backo_corrective_animation"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_backo_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_frontc"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_frontc.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_frontc_corrective_animation"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_frontc_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_fronto"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_fronto.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_fronto_corrective_animation"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_fronto_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/params.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params_front"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/params_front.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_front"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_front.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_back"
+            source_filename = "models/vehicles/cis/defoliator/smd_import/smd/defoliator/anims/hatch_back.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+        ]
+      },
+    ]
+  }
+}

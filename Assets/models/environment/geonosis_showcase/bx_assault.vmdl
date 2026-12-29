@@ -5,9 +5,9 @@
         children = [
             { _class = "MaterialGroupList" children = [
                 { _class = "DefaultMaterialGroup" remaps = [
-                    { from = "bx_body_captain.vmat" to = "models/cis_droids/bx_commando_droid/materials/bx_body_captain.vmat" },
-{ from = "bx_glow_white.vmat" to = "models/cis_droids/bx_commando_droid/materials/bx_glow_white.vmat" },
-{ from = "bx_glow_red.vmat" to = "models/cis_droids/bx_commando_droid/materials/bx_glow_red.vmat" },
+                    { from = "bx_body_captain.vmat" to = "models/cis/bx_commando_droid/materials/bx_body_captain.vmat" },
+{ from = "bx_glow_white.vmat" to = "models/cis/bx_commando_droid/materials/bx_glow_white.vmat" },
+{ from = "bx_glow_red.vmat" to = "models/cis/bx_commando_droid/materials/bx_glow_red.vmat" },
                 ] use_global_default = false }
             ] },
             { _class = "RenderMeshList" children = [

@@ -1,0 +1,20 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+
+	F_METALNESS_TEXTURE 1
+	F_ALPHA_TEST 1
+	F_RENDER_BACKFACES 1
+
+	TextureAmbientOcclusion "models/vehicles/republic/laat_i/bf2/textures/t_laat_cargo_net_nma_ao.png"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureColor "models/vehicles/republic/laat_i/bf2/textures/laat_i_cargonet_baseColor.png"
+	TextureMetalness "models/vehicles/republic/laat_i/bf2/textures/t_laat_cargo_net_nma_metallic.png"
+	TextureNormal "models/vehicles/republic/laat_i/bf2/textures/t_laat_cargo_net_nma_normal.png"
+	TextureRoughness "models/vehicles/republic/laat_i/bf2/textures/laat_i_cargonet_roughness.png"
+	g_flAlphaTestReference "0.350"
+	g_flAntiAliasedEdgeStrength "1.000"
+	TextureTranslucency "models/vehicles/republic/laat_i/bf2/textures/laat_i_cargonet_opacity.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+}

@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Macrobinoculars Bly - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:guard,item:macrobinoculars_bly_guard",
+  "Model": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_bly_guard"
+}

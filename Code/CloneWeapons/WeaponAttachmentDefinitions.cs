@@ -152,11 +152,11 @@ public static class WeaponAttachmentCatalog
 
 	public static string GetBaseWeaponModel( CloneWeaponId weapon ) => weapon switch
 	{
-		CloneWeaponId.DC15A_Rifle => "models/weapons/dc15a_blaster/dc15a_blaster.vmdl",
-		CloneWeaponId.DC15S_Carbine => "models/weapons/dc15a_carbine/dc15a_carbine.vmdl",
-		CloneWeaponId.DC15X_Sniper => "models/weapons/dc15x_sniper/dc15x_sniper.vmdl",
-		CloneWeaponId.WESTAR_M5 => "models/weapons/westar_m5/westar_m5.vmdl",
-		_ => "models/weapons/dc15a_carbine/dc15a_carbine.vmdl",
+		CloneWeaponId.DC15A_Rifle => "models/weapons/republic/dc15a_blaster/dc15a_blaster.vmdl",
+		CloneWeaponId.DC15S_Carbine => "models/weapons/republic/dc15a_carbine/dc15a_carbine.vmdl",
+		CloneWeaponId.DC15X_Sniper => "models/weapons/republic/dc15x_sniper/dc15x_sniper.vmdl",
+		CloneWeaponId.WESTAR_M5 => "models/weapons/republic/westar_m5/westar_m5.vmdl",
+		_ => "models/weapons/republic/dc15a_carbine/dc15a_carbine.vmdl",
 	};
 
 	public static WeaponSocketLayout GetLayout( CloneWeaponId weapon ) => weapon switch

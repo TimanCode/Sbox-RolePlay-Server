@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Undersuit - Bare Head",
+  "Subtitle": "Bare Head",
+  "Type": "Clothing",
+  "Category": "Underwear",
+  "Tags": "clone,slot:base,item:clone_undersuit",
+  "Model": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl",
+  "HumanAltModel": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl",
+  "SlotsUnder": "Chest, Groin",
+  "SlotsOver": "None",
+  "HideBody": "Head, Chest, Hands, Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

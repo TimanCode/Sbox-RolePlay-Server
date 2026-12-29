@@ -1,0 +1,15 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+
+	F_METALNESS_TEXTURE 1
+
+	TextureAmbientOcclusion "models/weapons/cis/ion_disruptor/textures/t_iondisruptor_nam_ao.png"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureColor "models/weapons/cis/ion_disruptor/textures/ion_disruptor_baseColor.png"
+	TextureMetalness "models/weapons/cis/ion_disruptor/textures/t_iondisruptor_nam_metallic.png"
+	TextureNormal "models/weapons/cis/ion_disruptor/textures/t_iondisruptor_nam_normal.png"
+	TextureRoughness "models/weapons/cis/ion_disruptor/textures/ion_disruptor_roughness.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+}

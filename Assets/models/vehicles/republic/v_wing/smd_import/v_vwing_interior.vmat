@@ -1,0 +1,12 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/vehicles/republic/v_wing/smd_import/textures/v_vwing_interior_baseColor.png"
+	TextureNormal "models/vehicles/republic/v_wing/smd_import/textures/v_vwing_interior_normal.png"
+	TextureRoughness "models/vehicles/republic/v_wing/smd_import/textures/v_vwing_interior_roughness.png"
+	TextureMetalness "models/vehicles/republic/v_wing/smd_import/textures/v_vwing_interior_metallic.png"
+	TextureAmbientOcclusion "models/vehicles/republic/v_wing/smd_import/textures/v_vwing_interior_ao.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+}

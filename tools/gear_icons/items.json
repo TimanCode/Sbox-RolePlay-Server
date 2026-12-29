@@ -1,10 +1,10 @@
 {
   "dc15s": {"model": "weapons/dc15a_carbine/dc15a_carbine.obj", "view": [0.18, -1, 0.08]},
   "z6": {"model": "weapons/z6_rotary_blaster/z6_rotary_blaster.obj", "view": [0.38, -1, 0.12]},
-  "standard_helmet": {"model": "legion501/l501_helmet.fbx", "material": "standard_trooper/helmet.vmat"},
-  "standard_chest":  {"model": "legion501/l501_chest.fbx",  "material": "standard_trooper/chest.vmat"},
-  "standard_legs":   {"model": "legion501/l501_legs.fbx",   "material": "standard_trooper/legs.vmat"},
-  "l501_helmet":     {"model": "legion501/l501_helmet.fbx", "material": "legion501/helmet.vmat"},
-  "l501_chest":      {"model": "legion501/l501_chest.fbx",  "material": "legion501/chest.vmat"},
-  "l501_legs":       {"model": "legion501/l501_legs.fbx",   "material": "legion501/legs.vmat"}
+  "standard_helmet": {"model": "clones/shared/l501_helmet.fbx", "material": "clones/armor/standard_trooper/base/helmet.vmat"},
+  "standard_chest":  {"model": "clones/shared/l501_chest.fbx",  "material": "clones/armor/standard_trooper/base/chest.vmat"},
+  "standard_legs":   {"model": "clones/shared/l501_legs.fbx",   "material": "clones/armor/standard_trooper/base/legs.vmat"},
+  "l501_helmet":     {"model": "clones/shared/l501_helmet.fbx", "material": "clones/armor/legion501/base/helmet.vmat"},
+  "l501_chest":      {"model": "clones/shared/l501_chest.fbx",  "material": "clones/armor/legion501/base/chest.vmat"},
+  "l501_legs":       {"model": "clones/shared/l501_legs.fbx",   "material": "clones/armor/legion501/base/legs.vmat"}
 }

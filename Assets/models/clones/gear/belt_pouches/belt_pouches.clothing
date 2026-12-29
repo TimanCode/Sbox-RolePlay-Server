@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Belt Pouches - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,item:belt_pouches",
+  "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
+  "HumanAltModel": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

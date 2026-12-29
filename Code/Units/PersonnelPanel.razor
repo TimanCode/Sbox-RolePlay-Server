@@ -155,7 +155,7 @@
 								<button class="@(op == key ? "active" : "")" onclick="@(() => Choose(key))">@titles.GetValueOrDefault(key,key)</button>
 							}
 						</div>
-						<TextEntry Value:bind="@target" MaxLength=@(7) placeholder="Номер персонажа, например CT-0001" />
+						<TextEntry Value:bind="@target" MaxLength=@(10) placeholder="Номер персонажа, например CT-01-7428" />
 						@if ( op == "enroll" )
 						{
 							<div class="bar">

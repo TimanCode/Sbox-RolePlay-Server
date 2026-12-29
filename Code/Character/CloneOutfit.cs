@@ -7,7 +7,7 @@ internal sealed class CloneOutfit
 {
 	readonly SkinnedModelRenderer skin;
 	readonly List<SkinnedModelRenderer> pieces = new();
-	const string Base = "models/legions/clone_undersuit/clone_undersuit";
+	const string Base = "models/clones/shared/clone_undersuit/clone_undersuit";
 
 	public CloneOutfit( SkinnedModelRenderer target )
 	{

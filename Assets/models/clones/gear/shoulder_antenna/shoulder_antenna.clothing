@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Shoulder Antenna - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:shoulder_antenna,item:shoulder_antenna",
+  "Model": "models/clones/gear/shoulder_antenna/shoulder_antenna.vmdl",
+  "HumanAltModel": "models/clones/gear/shoulder_antenna/shoulder_antenna.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

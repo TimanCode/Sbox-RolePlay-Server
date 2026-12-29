@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 ASSETS = Path(__file__).resolve().parents[1] / "Assets"
-ROOTS = ("legions", "legion501", "standard_trooper", "clone_attachments")
+ROOTS = ("clones",)
 # Only the equipment replacements occupy outer slots. The inner suit is independent.
 # Complete belts share Waist. Other accessories remain stackable.
 CATEGORIES = {
@@ -54,7 +54,7 @@ def label(slug):
 
 def describe(p):
     stem, parent = p.stem, p.parent.name
-    if p.parts[1] == "clone_attachments":
+    if p.parts[2] == "gear":
         suffix = stem.removeprefix(parent).lstrip("_")
         unit = next((v for v in UNITS.values() if suffix == v or suffix.endswith("_" + v)), "")
         slot = ATTACHMENTS.get(parent, parent.split("_")[-1])
@@ -83,7 +83,7 @@ def describe(p):
             return "helmet", "Cadet Helmet", "Training", ""
         _, _, color, index = stem.split("_")
         return "uniform", "Cadet Uniform", f"{color.capitalize()} Squad {index}", ""
-    group = p.parts[2] if p.parts[1] == "legions" else p.parts[1]
+    group = p.parts[3]
     unit = UNITS[group]
     role = stem.removeprefix(group + "_").rsplit("_", 1)[0] if parent == "roles" else ""
     variant = label(group) if group.startswith("commander_") else label(unit)

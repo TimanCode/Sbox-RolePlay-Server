@@ -189,7 +189,7 @@ public sealed partial class CharacterLab
 				break;
 			case Invite: case Promote: case Demote: case Kick: case Deputy: case RemoveDeputy:
 			case Enroll: case Expel: case AssignCommander: case RemoveCommander: case SetRank:
-				if ( registry.Find( target ) is not { } entry ) return "Укажите номер CT-XXXX";
+				if ( registry.Find( target ) is not { } entry ) return "Укажите номер CT-XX-XXXX";
 				subject = entry.Card.Id;
 				if ( op is Promote or Demote or SetRank ) rank = value;
 				if ( op == Enroll ) unit = value is "" or "-" ? personnel.BaseUnit : value;

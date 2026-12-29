@@ -174,7 +174,7 @@ public sealed partial class CharacterLab
 	{
 		var peer = Rpc.Caller;
 		if ( !Authority || peer == null || !sessions.TryGetValue( peer, out var actor ) || !Current( actor ) ||
-			actor.Guest || RealTime.NowDouble < actor.NextIntent || current?.Length != 7 || value == null || value.Length > 24 || confirm == null || confirm.Length > 36 ) return;
+			actor.Guest || RealTime.NowDouble < actor.NextIntent || !CharacterRegistry.ValidNumber( current ) || value == null || value.Length > 24 || confirm == null || confirm.Length > 36 ) return;
 		actor.NextIntent = RealTime.NowDouble + 0.5;
 		var context = DedicatedAdministration.ContextFor( peer );
 		var action = archive ? AdminAction.CharacterArchive : AdminAction.CharacterNumber;

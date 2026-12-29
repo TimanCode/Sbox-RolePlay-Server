@@ -1,0 +1,110 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "ModelModifierList"
+				children = 
+				[
+					{ _class = "ModelModifier_ScaleAndMirror" scale = 39.3701 },
+				]
+			},
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{ from = "M_body.vmat" to = "models/cis/bx_commando_droid/materials/bx_body_default.vmat" },
+							{ from = "M_body" to = "models/cis/bx_commando_droid/materials/bx_body_default.vmat" },
+							{ from = "M_Glow_white.vmat" to = "models/cis/bx_commando_droid/materials/bx_glow_white.vmat" },
+							{ from = "M_Glow_white" to = "models/cis/bx_commando_droid/materials/bx_glow_white.vmat" },
+							{ from = "M_Glow_red.vmat" to = "models/cis/bx_commando_droid/materials/bx_glow_red.vmat" },
+							{ from = "M_Glow_red" to = "models/cis/bx_commando_droid/materials/bx_glow_red.vmat" },
+						]
+						use_global_default = false
+						global_default_material = ""
+					},
+					{
+						_class = "MaterialGroup"
+						name = "captain"
+						remaps = 
+						[
+							{ from = "models/cis/bx_commando_droid/materials/bx_body_default.vmat" to = "models/cis/bx_commando_droid/materials/bx_body_captain.vmat" },
+						]
+					},
+					{
+						_class = "MaterialGroup"
+						name = "training"
+						remaps = 
+						[
+							{ from = "models/cis/bx_commando_droid/materials/bx_body_default.vmat" to = "models/cis/bx_commando_droid/materials/bx_body_training.vmat" },
+						]
+					},
+					{
+						_class = "MaterialGroup"
+						name = "diplomat"
+						remaps = 
+						[
+							{ from = "models/cis/bx_commando_droid/materials/bx_body_default.vmat" to = "models/cis/bx_commando_droid/materials/bx_body_diplomat.vmat" },
+						]
+					},
+					{
+						_class = "MaterialGroup"
+						name = "citadel"
+						remaps = 
+						[
+							{ from = "models/cis/bx_commando_droid/materials/bx_body_default.vmat" to = "models/cis/bx_commando_droid/materials/bx_body_citadel.vmat" },
+						]
+					},
+				]
+			},
+			{
+				_class = "PhysicsShapeList"
+				children = 
+				[
+					{
+						_class = "PhysicsShapeBox"
+						parent_bone = ""
+						surface_prop = "metal"
+						collision_tags = "solid"
+						origin = [ 0.00, 4.21, 34.65 ]
+						angles = [ 0.0, 0.0, 0.0 ]
+						dimensions = [ 44.25, 19.93, 68.65 ]
+					},
+				]
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/cis/bx_commando_droid/fbx/bx_commando_droid.fbx"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = false
+							exception_list = [ ]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		base_model_name = ""
+	}
+}

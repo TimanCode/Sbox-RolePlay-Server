@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Belt Pouches - Medic",
+  "Subtitle": "Medic",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:medic,item:belt_pouches_medic",
+  "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
+  "HumanAltModel": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "belt_pouches_medic"
+}

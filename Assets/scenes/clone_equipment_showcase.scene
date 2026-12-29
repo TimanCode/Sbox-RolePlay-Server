@@ -146,7 +146,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "6ff29d69-a187-43b5-a96c-e33c12ac8815",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -165,7 +165,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "16a5c7f3-bcac-477b-90b8-5bc7cfef196f",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -184,7 +184,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a60d35d5-00b1-473e-b42e-ef63dca401a5",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -203,7 +203,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "b4749d31-756a-4aa8-ab9a-1d05b06a7dcf",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_comms_backpack/phase2_comms_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -222,7 +222,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "325e21d6-ae81-41ac-b2a2-3c400d5809af",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "Model": "models/clones/gear/rangefinder_antenna/rangefinder_antenna.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -259,7 +259,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "81af96fb-1c49-43bc-b2c2-a51d6353f055",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -278,7 +278,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "8188b171-cfff-4605-b94e-bc69392240b2",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -297,7 +297,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0be70877-b950-4085-9ceb-02d82e6ce252",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -316,7 +316,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d7eb7095-9aa9-4215-8436-1bec2514cc4d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -335,7 +335,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d2979e16-394d-4f29-8ad7-9cbea033b73e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+              "Model": "models/clones/gear/macrobinoculars/macrobinoculars.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -354,7 +354,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "27d41dda-7a84-4831-9def-aaa0e4438b26",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl",
+              "Model": "models/clones/gear/chest_ammo_rig/chest_ammo_rig.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -391,7 +391,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "6240467e-8ead-4430-bb8e-daab23629ff4",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -410,7 +410,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "00a9918f-345b-4169-8db4-2d362fdda397",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -429,7 +429,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0ebbf192-209e-49ff-aae6-aca5fd1a4234",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -448,7 +448,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "bb8232aa-c670-4a8a-8479-b1fd429a791e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_standard_backpack/phase2_standard_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -467,7 +467,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "232ede0d-0b80-4cd3-a51c-43e069492715",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+              "Model": "models/clones/gear/commander_visor/commander_visor.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -486,7 +486,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "ed32993e-00d5-4488-90d7-788bb900166c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -523,7 +523,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "301caff4-2b38-4a72-9b0a-f8182382c96a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -542,7 +542,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3a520ec8-5cd0-4652-8796-7841cd430e5a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -561,7 +561,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3fd03774-cf8f-409f-91a3-42a1b830e255",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -580,7 +580,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "8a60ca1b-4ee7-43c9-a439-89d1042bc7ec",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
+              "Model": "models/clones/gear/officer_pauldron/officer_pauldron.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -599,7 +599,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a7d5c74d-5ec6-4130-8369-3f1774a40039",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/commander_visor/commander_visor.vmdl",
+              "Model": "models/clones/gear/commander_visor/commander_visor.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -618,7 +618,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "63e4bbda-85b6-4622-93af-fac905471142",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -637,7 +637,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "40ee2dac-e39a-457b-abb8-ccd974d59c32",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -674,7 +674,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "4b27df6f-6c65-4c4c-96f1-5ba1c9e309e7",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -693,7 +693,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "6fe1670f-7535-42ea-9c72-e1b5338052cb",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -712,7 +712,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "ef4c6a84-2c6a-43ff-b3c4-0b8ecc52938b",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -731,7 +731,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "6b53e335-3a4a-415b-be11-4c700e16c166",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/jt12_jetpack/jt12_jetpack.vmdl",
+              "Model": "models/clones/gear/jt12_jetpack/jt12_jetpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -750,7 +750,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d5af3b6f-3aaa-4a39-beb4-78ead204c8e8",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+              "Model": "models/clones/gear/macrobinoculars/macrobinoculars.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -769,7 +769,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "467f1a4e-d6de-45e1-b15e-a7fb27e7def2",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -788,7 +788,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5b10ffb1-4fe7-4e92-bf0d-a19f48173763",
               "BodyGroups": 1,
-              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "Model": "models/clones/gear/dc17_holster_rig/dc17_holster_rig.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -825,7 +825,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "defe5ac5-a975-423d-900f-72d52796530c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -844,7 +844,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "73d05456-61c9-45ed-a781-6dada87d57c3",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -863,7 +863,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d5eb12d9-24df-46ca-9bbc-7e25e14f2682",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -882,7 +882,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e4f891cd-ab26-4a65-8301-d5f906639cfe",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/chest_ammo_rig/chest_ammo_rig.vmdl",
+              "Model": "models/clones/gear/chest_ammo_rig/chest_ammo_rig.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -901,7 +901,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e406ec6c-55f3-4c23-91b8-273b6c88a56f",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "Model": "models/clones/gear/rangefinder_antenna/rangefinder_antenna.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -920,7 +920,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "057e6cbf-fcac-4d65-be9e-c949d8b2c50c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -939,7 +939,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0e7e72f1-940d-4532-b5a7-41f012a955fe",
               "BodyGroups": 1,
-              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "Model": "models/clones/gear/dc17_holster_rig/dc17_holster_rig.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -976,7 +976,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "b66880d5-b448-46c3-bfbf-d2c9bdbaa2e9",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -995,7 +995,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "c6163973-6272-45d1-971e-d100b0258080",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1014,7 +1014,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3d5568b8-2382-4b42-a57e-5c5754414541",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1033,7 +1033,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a31be6d3-192b-44bc-b58e-8b8caa8e7c9c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_pauldron/arc_pauldron.vmdl",
+              "Model": "models/clones/gear/arc_pauldron/arc_pauldron.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1052,7 +1052,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "4ad5f446-2708-412c-a976-5b1df83f785a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/rangefinder_antenna/rangefinder_antenna.vmdl",
+              "Model": "models/clones/gear/rangefinder_antenna/rangefinder_antenna.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1071,7 +1071,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "990b8130-937c-49b7-acf7-b5bb0abbbd8b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1090,7 +1090,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "97fbae4e-297e-4a3b-b463-ba293fe44294",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1109,7 +1109,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "297428ca-7a92-4649-9c6d-ddfd867acf94",
               "BodyGroups": 2,
-              "Model": "models/clone_attachments/dc17_holster_rig/dc17_holster_rig.vmdl",
+              "Model": "models/clones/gear/dc17_holster_rig/dc17_holster_rig.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1128,7 +1128,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "2bc957eb-5a2b-47e0-965a-ae4feec1046d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1165,7 +1165,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "7929cbef-956c-44dc-b31e-d817b64645f4",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arf_helmet/arf_helmet.vmdl",
+              "Model": "models/clones/gear/arf_helmet/arf_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1184,7 +1184,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "58cfb4ac-3591-43b4-a1de-f0b0911dbc6b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1203,7 +1203,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "76b9d1fe-aaea-4ab4-8109-e8141ae52fb6",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1222,7 +1222,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "56d27dca-f9cd-4382-9d89-49d5c94b215e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1259,7 +1259,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "24801d7b-3d2f-4501-a70c-adf418018b72",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arf_helmet/arf_helmet_armored.vmdl",
+              "Model": "models/clones/gear/arf_helmet/arf_helmet_armored.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1278,7 +1278,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "bd52957d-6371-4d23-9fad-0902edf78c2b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/coruscant_guard/coruscant_guard_chest.vmdl",
+              "Model": "models/clones/armor/coruscant_guard/coruscant_guard_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1297,7 +1297,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "daa718ca-555c-461e-94f4-5675f7e47d88",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
+              "Model": "models/clones/armor/coruscant_guard/coruscant_guard_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1316,7 +1316,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "94ad0993-940e-4bb2-8613-77d6d997120a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1353,7 +1353,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a22c15f3-87fe-4781-a0a5-d97e0ae77885",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_pilot_helmet/clone_pilot_helmet.vmdl",
+              "Model": "models/clones/gear/clone_pilot_helmet/clone_pilot_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1372,7 +1372,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3ad71d5b-3dcd-4e41-ae66-7a1eeff8e68b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1391,7 +1391,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "f4a75f4b-7600-4421-95db-80391420b748",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1410,7 +1410,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "11b5de72-5663-4fc4-a13c-58ed23f1aa5c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1447,7 +1447,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3c0d9335-de39-4cf3-95ed-30179c7c796e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/standard_trooper/standard_helmet.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1466,7 +1466,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "7d512e0c-7723-4bbb-8901-09700a0ac699",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/standard_trooper/standard_chest.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1485,7 +1485,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "4802a220-a72c-4fc3-97e7-bbfce5e1ce9f",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/standard_trooper/standard_legs.vmdl",
+              "Model": "models/clones/armor/standard_trooper/base/standard_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1504,7 +1504,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "67763691-806c-413a-b2e3-40924f898a07",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "arc_kama_neutral"
@@ -1524,7 +1524,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "93e6986a-ec9a-47a4-8070-743c87711985",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_neutral"
@@ -1562,7 +1562,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3a257cc0-a1bc-4440-bcb2-769a4d4a323c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_airborne_helmet/clone_airborne_helmet.vmdl",
+              "Model": "models/clones/gear/clone_airborne_helmet/clone_airborne_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1581,7 +1581,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e819d5d2-1016-43b8-a0aa-dd6c1d4cf172",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/airborne_2nd/airborne_2nd_chest.vmdl",
+              "Model": "models/clones/armor/airborne_2nd/airborne_2nd_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1600,7 +1600,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "06abf270-6896-4338-a03f-778648b7e90a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/airborne_2nd/airborne_2nd_legs.vmdl",
+              "Model": "models/clones/armor/airborne_2nd/airborne_2nd_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1619,7 +1619,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "59bcf161-8d3c-4002-aba5-98ca9785c84b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/airborne_bandolier/airborne_bandolier.vmdl",
+              "Model": "models/clones/gear/airborne_bandolier/airborne_bandolier.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1638,7 +1638,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5c385d4a-7d5b-4367-80f5-4576cefd4030",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "arc_kama_212th"
@@ -1676,7 +1676,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "eee06976-1591-4dc9-a6f6-e00e0ff2b757",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion212/legion212_helmet.vmdl",
+              "Model": "models/clones/armor/legion212/legion212_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1695,7 +1695,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "4391f55f-6d20-4f92-a6de-8baed22e49c0",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion212/legion212_chest.vmdl",
+              "Model": "models/clones/armor/legion212/legion212_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1714,7 +1714,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a6f4d4fb-6e03-44ad-a4e9-5425776b0d5d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion212/legion212_legs.vmdl",
+              "Model": "models/clones/armor/legion212/legion212_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1733,7 +1733,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5c040d25-ffb3-480b-820b-4fed8e8c8f46",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl",
+              "Model": "models/clones/gear/clone_blast_visor/clone_blast_visor.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1752,7 +1752,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "92acff08-aa07-4843-bebd-c0174326e173",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/shoulder_antenna/shoulder_antenna.vmdl",
+              "Model": "models/clones/gear/shoulder_antenna/shoulder_antenna.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1771,7 +1771,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3f1c14ad-6f33-4faa-81d5-7fc02d2b772b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_standard_backpack/phase2_standard_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_standard_backpack/phase2_standard_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1808,7 +1808,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "fc108499-db82-4559-8030-c60ee7e90f56",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41/legion41_helmet.vmdl",
+              "Model": "models/clones/armor/legion41/legion41_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1827,7 +1827,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "f162572b-60b3-457a-bebc-a66679f5fe79",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41/legion41_chest.vmdl",
+              "Model": "models/clones/armor/legion41/legion41_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1846,7 +1846,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "644e8011-9835-489b-aaac-51c722a7228f",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41/legion41_legs.vmdl",
+              "Model": "models/clones/armor/legion41/legion41_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1865,7 +1865,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "1cfc7c51-5af2-4fca-af86-a939fa63e717",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1902,7 +1902,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d097b0ea-c2a2-4f57-9474-94589089947a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_camo/legion41_camo_helmet.vmdl",
+              "Model": "models/clones/armor/legion41_camo/legion41_camo_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1921,7 +1921,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "254bcbe7-e4f4-4977-8a60-af49c8d07346",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_camo/legion41_camo_chest.vmdl",
+              "Model": "models/clones/armor/legion41_camo/legion41_camo_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1940,7 +1940,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "af711454-9cbe-46b0-bb95-7757de6f35ea",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/legion41_camo/legion41_camo_legs.vmdl",
+              "Model": "models/clones/armor/legion41_camo/legion41_camo_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1959,7 +1959,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "8d3777a5-eb95-439c-816a-2f57efca02d8",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/tactical_backpack/tactical_backpack.vmdl",
+              "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -1978,7 +1978,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "72c6d39d-5396-4c3e-bacb-a34e79193f5b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_41st_camo"
@@ -2016,7 +2016,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "db7c15d0-a916-4b38-82df-99db05eabd76",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_gree/legion41_gree_helmet.vmdl",
+              "Model": "models/clones/commanders/legion41_gree/legion41_gree_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2035,7 +2035,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "9b0300e3-8ae4-4a9d-a451-e992d8c44e70",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_gree/legion41_gree_chest.vmdl",
+              "Model": "models/clones/commanders/legion41_gree/legion41_gree_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2054,7 +2054,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "961eb1e9-054a-4e18-83b5-8356addb7ee3",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_gree/legion41_gree_legs.vmdl",
+              "Model": "models/clones/commanders/legion41_gree/legion41_gree_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2073,7 +2073,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "aa302cf1-0bcf-4f4f-8cfa-0d8c04c175cb",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_comms_backpack/phase2_comms_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2092,7 +2092,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "07ef560a-17ea-4d42-8061-9e3f82419d78",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/gree_suspenders/gree_suspenders.vmdl",
+              "Model": "models/clones/gear/gree_suspenders/gree_suspenders.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2129,7 +2129,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "de088499-3824-4d5f-918e-e87816b119cd",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion327/legion327_helmet.vmdl",
+              "Model": "models/clones/armor/legion327/legion327_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2148,7 +2148,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "1b55ad7d-143f-413f-afb6-94d447c73d3b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion327/legion327_chest.vmdl",
+              "Model": "models/clones/armor/legion327/legion327_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2167,7 +2167,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "00fc9d8e-03d2-4fed-a4cf-1d8583e8caa6",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/legion327/legion327_legs.vmdl",
+              "Model": "models/clones/armor/legion327/legion327_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2186,7 +2186,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5b9e3364-67fd-4960-9257-44caee36f59f",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/officer_pauldron/officer_pauldron.vmdl",
+              "Model": "models/clones/gear/officer_pauldron/officer_pauldron.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2205,7 +2205,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "a941bb67-2e4a-425b-8e64-7857b1e3b0da",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "arc_kama_327th"
@@ -2225,7 +2225,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "20aafe08-09b7-4a57-9399-1eb6ec77c3e2",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_327th"
@@ -2245,7 +2245,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "be837f04-801e-4389-abfa-447d7e4692b2",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/macrobinoculars/macrobinoculars.vmdl",
+              "Model": "models/clones/gear/macrobinoculars/macrobinoculars.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2282,7 +2282,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "fd871712-7518-4612-9a3b-b59761ee887f",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion104/legion104_helmet.vmdl",
+              "Model": "models/clones/armor/legion104/legion104_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2301,7 +2301,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0e922972-464b-4e97-8185-6bca3a3904a0",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion104/legion104_chest.vmdl",
+              "Model": "models/clones/armor/legion104/legion104_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2320,7 +2320,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d91ed883-26f0-4c64-9365-04fe6ef10192",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/legion104/legion104_legs.vmdl",
+              "Model": "models/clones/armor/legion104/legion104_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2339,7 +2339,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "8c9327ea-fcae-4efb-9444-b273ded1d02d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_comms_backpack/phase2_comms_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2358,7 +2358,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "2f7b1aa2-103a-495a-931f-7c742367b359",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "arc_kama_104th"
@@ -2378,7 +2378,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "cb08de71-103c-4156-8780-40247174d342",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_104th"
@@ -2416,7 +2416,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "48a45e6f-ddd6-44bd-b2ac-3768fe56d4e6",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/coruscant_guard/coruscant_guard_helmet.vmdl",
+              "Model": "models/clones/armor/coruscant_guard/coruscant_guard_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2435,7 +2435,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e292bcb3-09c8-49a9-ab61-bd69b9bede79",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/coruscant_guard/coruscant_guard_chest.vmdl",
+              "Model": "models/clones/armor/coruscant_guard/coruscant_guard_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2454,7 +2454,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "9c50e032-b6e8-44ab-951b-9b05db3af5c1",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/coruscant_guard/coruscant_guard_legs.vmdl",
+              "Model": "models/clones/armor/coruscant_guard/coruscant_guard_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2473,7 +2473,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "4febab5b-210f-45d1-9975-55cce53c28fa",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_blast_visor/clone_blast_visor.vmdl",
+              "Model": "models/clones/gear/clone_blast_visor/clone_blast_visor.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2492,7 +2492,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "81d0f176-279c-4d2a-9a9f-321929896e56",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_guard"
@@ -2530,7 +2530,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "765a2343-29d9-45f9-a452-640fc6e86524",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/medical_corps/medical_corps_helmet.vmdl",
+              "Model": "models/clones/armor/medical_corps/medical_corps_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2549,7 +2549,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d0cf5642-0c27-42ad-a0f4-4017828691d0",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/medical_corps/medical_corps_chest.vmdl",
+              "Model": "models/clones/armor/medical_corps/medical_corps_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2568,7 +2568,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "56e0b4f6-93f5-4491-ae65-29c16a866b36",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/medical_corps/medical_corps_legs.vmdl",
+              "Model": "models/clones/armor/medical_corps/medical_corps_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2587,7 +2587,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "cd4c7bb6-d581-476f-848f-57a79611618a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl",
+              "Model": "models/clones/gear/clone_medic_backpack/clone_medic_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2606,7 +2606,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e867ec94-76d1-45e7-970d-bdd2ef49b807",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_medic"
@@ -2644,7 +2644,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "9ca76def-a9eb-4627-8b90-0bfb61900bec",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_engineer_helmet/clone_engineer_helmet.vmdl",
+              "Model": "models/clones/gear/clone_engineer_helmet/clone_engineer_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2663,7 +2663,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "816bdd48-a869-47fb-9ad8-faba473db830",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/engineering_battalion/engineering_battalion_chest.vmdl",
+              "Model": "models/clones/armor/engineering_battalion/engineering_battalion_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2682,7 +2682,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "87af6ca5-8e80-49d7-b18a-c3be10376598",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/engineering_battalion/engineering_battalion_legs.vmdl",
+              "Model": "models/clones/armor/engineering_battalion/engineering_battalion_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2701,7 +2701,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "27e6675d-3f94-4ece-bf43-48b934153238",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2720,7 +2720,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "3d829c66-523c-4efb-8279-af2df504c83c",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_engineer"
@@ -2758,7 +2758,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "e5ab8f72-c4f4-46c7-bcec-0f3755edf86a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/shadow_trooper/shadow_trooper_helmet.vmdl",
+              "Model": "models/clones/armor/shadow_trooper/shadow_trooper_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2777,7 +2777,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "de8587c5-12e1-4663-9f6d-55825f10f219",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/shadow_trooper/shadow_trooper_chest.vmdl",
+              "Model": "models/clones/armor/shadow_trooper/shadow_trooper_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2796,7 +2796,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5cd47c92-f27e-457a-bf1a-b0c3a120f799",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/shadow_trooper/shadow_trooper_legs.vmdl",
+              "Model": "models/clones/armor/shadow_trooper/shadow_trooper_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2815,7 +2815,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "cab49b78-5b5b-416a-b9a6-1a28fbf0d112",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "arc_kama_shadow"
@@ -2835,7 +2835,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "fbbe1895-3e1b-482b-b5f1-929cf525e04e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_shadow"
@@ -2873,7 +2873,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "f80a18ef-fe1d-4f0c-88b0-640fe0bcdfd9",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_airborne_helmet/clone_airborne_helmet.vmdl",
+              "Model": "models/clones/gear/clone_airborne_helmet/clone_airborne_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2892,7 +2892,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5e3e1a12-8860-469a-97dd-c846948c7fd8",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/airborne_2nd/airborne_2nd_chest.vmdl",
+              "Model": "models/clones/armor/airborne_2nd/airborne_2nd_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2911,7 +2911,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "90be6997-b4ca-44db-868b-a0b54f9c8fec",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/airborne_2nd/airborne_2nd_legs.vmdl",
+              "Model": "models/clones/armor/airborne_2nd/airborne_2nd_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2930,7 +2930,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "21b60087-d505-4fdf-8ef0-4536fb1f3a93",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/airborne_bandolier/airborne_bandolier.vmdl",
+              "Model": "models/clones/gear/airborne_bandolier/airborne_bandolier.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -2949,7 +2949,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "468d021e-2cd0-49bd-b9c2-2db9d6ccc6ad",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/arc_kama/arc_kama.vmdl",
+              "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "arc_kama_212th"
@@ -2987,7 +2987,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5d9b0320-8583-498a-88e4-d1b8560e98c6",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_gree/legion41_gree_helmet.vmdl",
+              "Model": "models/clones/commanders/legion41_gree/legion41_gree_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3006,7 +3006,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "063799bd-0efc-460b-840f-157ab8a2b6e4",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_gree/legion41_gree_chest.vmdl",
+              "Model": "models/clones/commanders/legion41_gree/legion41_gree_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3025,7 +3025,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "afff3516-8629-4c3c-b9c4-6cb95837cfbd",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/legion41_gree/legion41_gree_legs.vmdl",
+              "Model": "models/clones/commanders/legion41_gree/legion41_gree_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3044,7 +3044,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "22b7dcb7-0008-48af-82dd-d026e59f89b9",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_comms_backpack/phase2_comms_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_comms_backpack/phase2_comms_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3063,7 +3063,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "03ccd1a4-6a45-4f43-a408-2fcc2a896146",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/gree_suspenders/gree_suspenders.vmdl",
+              "Model": "models/clones/gear/gree_suspenders/gree_suspenders.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3100,7 +3100,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "06952c52-cb06-4239-872a-2dc41afe4841",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/medical_corps/medical_corps_helmet.vmdl",
+              "Model": "models/clones/armor/medical_corps/medical_corps_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3119,7 +3119,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "c9fd48e6-209f-4983-a1ce-18afc858f4ee",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/medical_corps/medical_corps_chest.vmdl",
+              "Model": "models/clones/armor/medical_corps/medical_corps_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3138,7 +3138,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5dcb9176-159d-4c09-bec2-1c39906e2f24",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/medical_corps/medical_corps_legs.vmdl",
+              "Model": "models/clones/armor/medical_corps/medical_corps_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3157,7 +3157,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "63f86678-b56f-4881-9ebc-ef2a70fdf652",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_medic_backpack/clone_medic_backpack.vmdl",
+              "Model": "models/clones/gear/clone_medic_backpack/clone_medic_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3176,7 +3176,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "ed6f9bcb-a97c-41ea-a6fa-415fcbf9d592",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_medic"
@@ -3214,7 +3214,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "8cfa8bab-f359-4560-99a7-b860df46df1b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/clone_engineer_helmet/clone_engineer_helmet.vmdl",
+              "Model": "models/clones/gear/clone_engineer_helmet/clone_engineer_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3233,7 +3233,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "7e2e5126-6f0d-4b31-a5f7-9309e4533a68",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legions/engineering_battalion/engineering_battalion_chest.vmdl",
+              "Model": "models/clones/armor/engineering_battalion/engineering_battalion_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3252,7 +3252,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d0d285d3-597c-4bc8-9ce5-c441a400a1de",
               "BodyGroups": 18446744073709551614,
-              "Model": "models/legions/engineering_battalion/engineering_battalion_legs.vmdl",
+              "Model": "models/clones/armor/engineering_battalion/engineering_battalion_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3271,7 +3271,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "12e027ef-5db0-4041-9a6d-ebbdd1228d5e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
+              "Model": "models/clones/gear/phase2_heavy_pouch_backpack/phase2_heavy_pouch_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -3290,7 +3290,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "0f9ffb27-facd-448a-8866-a00c136a0ec5",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/clone_attachments/belt_pouches/belt_pouches.vmdl",
+              "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "belt_pouches_engineer"
@@ -3312,7 +3312,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "83cca2bb-94c4-4852-ab37-306cfa90750b",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/quest_props/recon_beacon/recon_beacon.vmdl",
+          "Model": "models/items/quest/recon_beacon/recon_beacon.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -3331,7 +3331,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "41c804e3-989e-4f61-9198-8d4a2027c3e2",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/quest_props/recon_scanner/recon_scanner.vmdl",
+          "Model": "models/items/quest/recon_scanner/recon_scanner.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }

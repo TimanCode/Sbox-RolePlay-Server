@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Leg Armor - Commander Bly",
+  "Subtitle": "Commander Bly",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:327th,item:bly_legs",
+  "Model": "models/clones/commanders/commander_bly/bly_legs.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_bly/bly_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

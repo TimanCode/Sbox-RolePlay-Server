@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Leg Armor - Commander Wolffe",
+  "Subtitle": "Commander Wolffe",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:104th,item:wolffe_legs",
+  "Model": "models/clones/commanders/commander_wolffe/wolffe_legs.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_wolffe/wolffe_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

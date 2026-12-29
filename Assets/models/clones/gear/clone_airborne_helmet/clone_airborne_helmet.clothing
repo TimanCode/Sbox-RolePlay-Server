@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Airborne Helmet - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,item:clone_airborne_helmet",
+  "Model": "models/clones/gear/clone_airborne_helmet/clone_airborne_helmet.vmdl",
+  "HumanAltModel": "models/clones/gear/clone_airborne_helmet/clone_airborne_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:shadow,item:shadow_trooper_helmet",
+  "Model": "models/clones/armor/shadow_trooper/shadow_trooper_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/shadow_trooper/shadow_trooper_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

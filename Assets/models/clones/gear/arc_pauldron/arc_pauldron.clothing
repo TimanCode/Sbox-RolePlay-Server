@@ -1,0 +1,14 @@
+{
+  "Title": "Clone ARC Pauldron - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:pauldron,item:arc_pauldron",
+  "Model": "models/clones/gear/arc_pauldron/arc_pauldron.vmdl",
+  "HumanAltModel": "models/clones/gear/arc_pauldron/arc_pauldron.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

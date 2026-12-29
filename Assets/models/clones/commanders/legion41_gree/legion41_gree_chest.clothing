@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Commander Gree",
+  "Subtitle": "Commander Gree",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:41st,item:legion41_gree_chest",
+  "Model": "models/clones/commanders/legion41_gree/legion41_gree_chest.vmdl",
+  "HumanAltModel": "models/clones/commanders/legion41_gree/legion41_gree_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

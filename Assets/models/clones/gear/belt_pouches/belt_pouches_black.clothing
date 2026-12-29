@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Belt Pouches - Black",
+  "Subtitle": "Black",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,item:belt_pouches_black",
+  "Model": "models/clones/gear/belt_pouches/belt_pouches_black.vmdl",
+  "HumanAltModel": "models/clones/gear/belt_pouches/belt_pouches_black.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

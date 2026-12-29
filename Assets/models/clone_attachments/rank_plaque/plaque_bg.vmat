@@ -1,9 +1,0 @@
-Layer0
-{
-	shader "standard.vfx"
-	F_METALNESS_TEXTURE "1"
-	TextureColor "models/clone_attachments/rank_plaque/textures/plaque_bg_baseColor.png"
-	TextureRoughness "models/clone_attachments/rank_plaque/textures/plaque_bg_roughness.png"
-	TextureMetalness "models/clone_attachments/rank_plaque/textures/plaque_bg_metallic.png"
-	g_flModelTintAmount "1"
-}

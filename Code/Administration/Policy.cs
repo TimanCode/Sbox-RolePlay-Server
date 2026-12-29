@@ -33,6 +33,7 @@ internal record Configuration( int SchemaVersion, long PolicyVersion, Dictionary
 		var roles = Policy.Order.ToDictionary( r => r.ToString(), r => new Grants( [], [] ) );
 		roles["Helper"] = new( [Policy.Duty], [] );
 		roles["DepChief"] = new( [Policy.Read, Policy.Manage], [] );
+		roles["Chief"] = new( [Policy.CharacterNumber], [] );
 		return new( 1, 1, roles );
 	}
 }

@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Chest Armor - Shadow Commander",
+  "Subtitle": "Shadow Commander",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:shadow,item:shadow_trooper_commander_chest",
+  "Model": "models/clones/armor/shadow_trooper/roles/shadow_trooper_arc_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/shadow_trooper/roles/shadow_trooper_arc_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "shadow_trooper_commander_chest"
+}

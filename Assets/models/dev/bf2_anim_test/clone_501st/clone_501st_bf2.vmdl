@@ -1,0 +1,343 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{ from = "weave_gloves.vmat" to = "models/clones/shared/clone_undersuit/weave_gloves.vmat" },
+							{ from = "chest.vmat" to = "models/clones/armor/legion501/base/chest.vmat" },
+							{ from = "chest" to = "models/clones/armor/legion501/base/chest.vmat" },
+							{ from = "helmet.vmat" to = "models/clones/armor/legion501/base/helmet.vmat" },
+							{ from = "helmet" to = "models/clones/armor/legion501/base/helmet.vmat" },
+							{ from = "legs.vmat" to = "models/clones/armor/legion501/base/legs.vmat" },
+							{ from = "legs" to = "models/clones/armor/legion501/base/legs.vmat" },
+							{ from = "waist_seal.vmat" to = "models/clones/shared/waist_seal/materials/waist_seal.vmat" },
+							{ from = "waist_seal" to = "models/clones/shared/waist_seal/materials/waist_seal.vmat" },
+						]
+						use_global_default = false
+						global_default_material = ""
+					},
+				]
+			},
+			{
+				_class = "PhysicsShapeList"
+				children = 
+				[
+					{
+						_class = "PhysicsShapeBox"
+						parent_bone = ""
+						surface_prop = "default"
+						collision_tags = "solid"
+						origin = [ 0.0, 0.0, 36.0 ]
+						angles = [ 0.0, 0.0, 0.0 ]
+						dimensions = [ 24.0, 24.0, 72.0 ]
+					},
+				]
+			},
+			{
+				_class = "AnimationList"
+				children = 
+				[
+					{
+						_class = "AnimFile"
+						name = "bf2_idle"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_idle.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 107
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_walk_fwd"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_walk_fwd.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 58
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_walk_bwd"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_walk_bwd.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 34
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_run_fwd"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_run_fwd.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 86
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_run_left"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_run_left.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 60
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_run_right"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_run_right.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 60
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_sprint_fwd"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_sprint_fwd.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 35
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_sprint_charge"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_sprint_charge.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 30
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_crouch_idle"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_crouch_idle.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 42
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_crouch_run"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_crouch_run.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 23
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_jump_sprint"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_jump_sprint.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 41
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_melee_strike"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_melee_strike.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 30
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_grenade_throw"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_grenade_throw.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 39
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_death_blaster"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_death_blaster.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 39
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_death_electrocute"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_death_electrocute.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 87
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "bf2_getup"
+						source_filename = "models/dev/bf2_anim_test/clone_501st/anims/bf2_getup.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 85
+						framerate = 30.0
+						reverse = false
+					},
+				]
+				default_root_bone_name = ""
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{ _class = "RenderMeshFile" name = "gloves" filename = "models/clones/shared/clone_undersuit/clone_undersuit_gloves.fbx" import_scale = 1.0 },
+					{ _class = "RenderMeshFile" name = "helmet" filename = "models/clones/shared/l501_helmet.fbx" import_scale = 1.0 },
+					{ _class = "RenderMeshFile" name = "chest" filename = "models/clones/shared/l501_chest.fbx" import_scale = 1.0 },
+					{ _class = "RenderMeshFile" name = "legs_body" filename = "models/clones/shared/l501_legs_nobelt.fbx" import_scale = 1.0 },
+					{ _class = "RenderMeshFile" name = "legs_belt" filename = "models/clones/shared/l501_legs_belt.fbx" import_scale = 1.0 },
+					{ _class = "RenderMeshFile" name = "waist_seal" filename = "models/clones/shared/waist_seal/waist_seal.fbx" import_scale = 1.0 },
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		base_model_name = ""
+	}
+}

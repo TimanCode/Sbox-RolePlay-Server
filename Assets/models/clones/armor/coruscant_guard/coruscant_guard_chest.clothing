@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:guard,item:coruscant_guard_chest",
+  "Model": "models/clones/armor/coruscant_guard/coruscant_guard_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/coruscant_guard/coruscant_guard_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

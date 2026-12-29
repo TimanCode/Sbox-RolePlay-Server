@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Pilot Helmet - Guard",
+  "Subtitle": "Guard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:guard,item:clone_pilot_helmet_guard",
+  "Model": "models/clones/gear/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
+  "HumanAltModel": "models/clones/gear/clone_pilot_helmet/clone_pilot_helmet_104th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "clone_pilot_helmet_guard"
+}

@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Base Utility Belt - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:shadow,item:base_clone_belt_shadow",
+  "Model": "models/clones/gear/base_clone_belt/base_clone_belt.vmdl",
+  "HumanAltModel": "models/clones/gear/base_clone_belt/base_clone_belt.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "base_clone_belt_shadow"
+}

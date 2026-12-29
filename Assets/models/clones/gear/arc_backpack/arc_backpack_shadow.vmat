@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clones/gear/arc_backpack/textures/arc_backpack_shadow_baseColor.png"
+	TextureNormal "models/clones/gear/arc_backpack/textures/arc_backpack_normal.png"
+	TextureRoughness "models/clones/gear/arc_backpack/textures/arc_backpack_shadow_roughness.png"
+	TextureMetalness "models/clones/gear/arc_backpack/textures/arc_backpack_shadow_metallic.png"
+	g_flModelTintAmount "1"
+}

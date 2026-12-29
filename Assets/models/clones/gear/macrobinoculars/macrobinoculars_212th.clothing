@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Macrobinoculars - 212th",
+  "Subtitle": "212th",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:212th,item:macrobinoculars_212th",
+  "Model": "models/clones/gear/macrobinoculars/macrobinoculars.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars/macrobinoculars.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_212th"
+}

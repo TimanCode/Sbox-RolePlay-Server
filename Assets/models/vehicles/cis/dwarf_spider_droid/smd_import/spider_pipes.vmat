@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/vehicles/cis/dwarf_spider_droid/smd_import/textures/spider_pipes_baseColor.png"
+	TextureNormal "models/vehicles/cis/dwarf_spider_droid/smd_import/textures/spider_pipes_normal.png"
+	TextureRoughness "models/vehicles/cis/dwarf_spider_droid/smd_import/textures/spider_pipes_roughness.png"
+	TextureMetalness "models/vehicles/cis/dwarf_spider_droid/smd_import/textures/spider_pipes_metallic.png"
+	TextureAmbientOcclusion "models/vehicles/cis/dwarf_spider_droid/smd_import/textures/spider_pipes_ao.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

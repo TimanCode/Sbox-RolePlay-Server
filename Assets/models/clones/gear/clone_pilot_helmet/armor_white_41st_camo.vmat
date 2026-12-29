@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/clones/gear/clone_pilot_helmet/textures/mesh_armor_white_41st_camo_baseColor.png"
+	TextureNormal "models/clones/gear/clone_pilot_helmet/textures/pilot_helmet_normal.png"
+	TextureRoughness "models/clones/gear/clone_pilot_helmet/textures/mesh_armor_white_roughness.png"
+	TextureMetalness "models/clones/gear/clone_pilot_helmet/textures/mesh_armor_white_metallic.png"
+	TextureAmbientOcclusion "models/clones/gear/clone_pilot_helmet/textures/mesh_armor_white_ambientOcclusion.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "shaders/complex.shader"
+ F_RENDER_BACKFACES 1
+ TextureColor "models/clones/armor/legion501/base/matclonetrooper_skin04.png"
+ TextureNormal "models/clones/shared/lowerbodynormal.png"
+ g_flRoughness 0.42
+}

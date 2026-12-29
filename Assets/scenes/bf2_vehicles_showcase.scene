@@ -336,7 +336,7 @@
               "Materials": null,
               "Model": {
                 "Id": "7d52a3c7-d502-4110-9e63-454127ff9951",
-                "Path": "models/legion501/l501_helmet.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_helmet.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -386,7 +386,7 @@
               "Materials": null,
               "Model": {
                 "Id": "a03a5c70-2e9c-4abf-b8e6-87ea082b3f5e",
-                "Path": "models/legion501/l501_chest.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_chest.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -436,7 +436,7 @@
               "Materials": null,
               "Model": {
                 "Id": "568408c4-3f9c-4976-af99-d57fbec312d6",
-                "Path": "models/legion501/l501_legs.vmdl"
+                "Path": "models/clones/armor/legion501/base/l501_legs.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,
@@ -488,7 +488,7 @@
           "Materials": null,
           "Model": {
             "Id": "48f419c7-14e7-453f-abac-aa66760802dd",
-            "Path": "models/bf2_vehicles/republic/barc_speeder/barc_speeder.vmdl"
+            "Path": "models/vehicles/republic/barc_speeder/bf2/barc_speeder.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -538,7 +538,7 @@
           "Materials": null,
           "Model": {
             "Id": "c9190a81-d974-4c35-8351-94f13595983d",
-            "Path": "models/bf2_vehicles/republic/at_rt/at_rt.vmdl"
+            "Path": "models/vehicles/republic/at_rt/bf2/at_rt.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -588,7 +588,7 @@
           "Materials": null,
           "Model": {
             "Id": "9605061e-cdca-407f-ac05-3233a2ae491b",
-            "Path": "models/bf2_vehicles/republic/tx130/tx130.vmdl"
+            "Path": "models/vehicles/republic/tx130/bf2/tx130.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -638,7 +638,7 @@
           "Materials": null,
           "Model": {
             "Id": "00c78f0b-f532-4118-b5de-ed26a67e4321",
-            "Path": "models/bf2_vehicles/republic/at_te/at_te.vmdl"
+            "Path": "models/vehicles/republic/at_te/bf2/at_te.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -688,7 +688,7 @@
           "Materials": null,
           "Model": {
             "Id": "3e612570-5b06-4d58-96ab-c8a1ed2dd808",
-            "Path": "models/bf2_vehicles/cis/stap/stap.vmdl"
+            "Path": "models/vehicles/cis/stap/bf2/stap.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -738,7 +738,7 @@
           "Materials": null,
           "Model": {
             "Id": "3e612570-5b06-4d58-96ab-c8a1ed2dd808",
-            "Path": "models/bf2_vehicles/cis/stap/stap.vmdl"
+            "Path": "models/vehicles/cis/stap/bf2/stap.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -788,7 +788,7 @@
           "Materials": null,
           "Model": {
             "Id": "39df8a36-0a83-4c32-a41c-283b0e37b41e",
-            "Path": "models/bf2_vehicles/cis/aat/aat.vmdl"
+            "Path": "models/vehicles/cis/aat/bf2/aat.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -838,7 +838,7 @@
           "Materials": null,
           "Model": {
             "Id": "39df8a36-0a83-4c32-a41c-283b0e37b41e",
-            "Path": "models/bf2_vehicles/cis/aat/aat.vmdl"
+            "Path": "models/vehicles/cis/aat/bf2/aat.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -888,7 +888,7 @@
           "Materials": null,
           "Model": {
             "Id": "f9f658e9-bc7f-4a4c-a92c-30b3419eb4a2",
-            "Path": "models/bf2_vehicles/cis/nr_n99_persuader/nr_n99_persuader.vmdl"
+            "Path": "models/vehicles/cis/nr_n99_persuader/bf2/nr_n99_persuader.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -938,7 +938,7 @@
           "Materials": null,
           "Model": {
             "Id": "71316693-17f8-416a-b322-a6205fa6d526",
-            "Path": "models/bf2_vehicles/republic/eta2_jedi_interceptor/eta2_jedi_interceptor.vmdl"
+            "Path": "models/vehicles/republic/eta2_jedi_interceptor/bf2/eta2_jedi_interceptor.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -988,7 +988,7 @@
           "Materials": null,
           "Model": {
             "Id": "b5b19e82-aed8-4cc5-813e-2544ad88402c",
-            "Path": "models/bf2_vehicles/republic/v_wing/v_wing.vmdl"
+            "Path": "models/vehicles/republic/v_wing/bf2/v_wing.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1038,7 +1038,7 @@
           "Materials": null,
           "Model": {
             "Id": "30fccd3c-bad1-4d56-b3ad-c67aaa53c24c",
-            "Path": "models/bf2_vehicles/republic/n1_starfighter/n1_starfighter.vmdl"
+            "Path": "models/vehicles/republic/n1_starfighter/bf2/n1_starfighter.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1088,7 +1088,7 @@
           "Materials": null,
           "Model": {
             "Id": "3905d506-cd3a-4c5d-a779-3dd774c293d0",
-            "Path": "models/bf2_vehicles/republic/arc170/arc170.vmdl"
+            "Path": "models/vehicles/republic/arc170/bf2/arc170.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1138,7 +1138,7 @@
           "Materials": null,
           "Model": {
             "Id": "03d959fd-6519-44c7-b00f-ae95ab61a836",
-            "Path": "models/bf2_vehicles/republic/btl_b_ywing/btl_b_ywing.vmdl"
+            "Path": "models/vehicles/republic/btl_b_ywing/bf2/btl_b_ywing.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1188,7 +1188,7 @@
           "Materials": null,
           "Model": {
             "Id": "87c8e988-10e1-453b-8b6a-c3c91d98a9fd",
-            "Path": "models/bf2_vehicles/republic/laat_i/laat_i.vmdl"
+            "Path": "models/vehicles/republic/laat_i/bf2/laat_i.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1238,7 +1238,7 @@
           "Materials": null,
           "Model": {
             "Id": "499d55c9-fd19-4719-8356-6b1d9a2b27ae",
-            "Path": "models/bf2_vehicles/republic/laat_c/laat_c.vmdl"
+            "Path": "models/vehicles/republic/laat_c/bf2/laat_c.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1288,7 +1288,7 @@
           "Materials": null,
           "Model": {
             "Id": "a49f275f-77b0-468f-b06d-9210666f3ad7",
-            "Path": "models/bf2_vehicles/cis/hmp_gunship/hmp_gunship.vmdl"
+            "Path": "models/vehicles/cis/hmp_gunship/bf2/hmp_gunship.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1338,7 +1338,7 @@
           "Materials": null,
           "Model": {
             "Id": "845c2ad4-ac3f-4214-972a-e468a9d4e542",
-            "Path": "models/bf2_vehicles/cis/scimitar/scimitar.vmdl"
+            "Path": "models/vehicles/cis/scimitar/bf2/scimitar.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1388,7 +1388,7 @@
           "Materials": null,
           "Model": {
             "Id": "a6704f32-53de-4e3b-80fe-d59a1da29d03",
-            "Path": "models/bf2_vehicles/cis/mtt/mtt.vmdl"
+            "Path": "models/vehicles/cis/mtt/bf2/mtt.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1438,7 +1438,7 @@
           "Materials": null,
           "Model": {
             "Id": "a6704f32-53de-4e3b-80fe-d59a1da29d03",
-            "Path": "models/bf2_vehicles/cis/mtt/mtt.vmdl"
+            "Path": "models/vehicles/cis/mtt/bf2/mtt.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -1488,7 +1488,7 @@
           "Materials": null,
           "Model": {
             "Id": "ffd0a2e9-83b9-434c-b1c4-3dd2bcf988d1",
-            "Path": "models/bf2_vehicles/republic/spha_t/spha_t.vmdl"
+            "Path": "models/vehicles/republic/spha_t/bf2/spha_t.vmdl"
           },
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,

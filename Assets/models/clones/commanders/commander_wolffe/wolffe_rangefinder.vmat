@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clones/commanders/commander_wolffe/textures/wolffe_rangefinder_baseColor.png"
+	TextureNormal "models/clones/commanders/commander_wolffe/textures/wolffe_rangefinder_normal.png"
+	TextureRoughness "models/clones/commanders/commander_wolffe/textures/wolffe_rangefinder_roughness.png"
+	TextureMetalness "models/clones/commanders/commander_wolffe/textures/wolffe_rangefinder_metallic.png"
+	g_flModelTintAmount "1"
+}

@@ -46,7 +46,7 @@ public static class DedicatedAdministration
 		return Json.Deserialize<Configuration>( raw );
 	}
 
-	internal static void Start()
+	internal static void Start( Func<string, long> resolve, Func<long, string> label )
 	{
 		if ( !Dedicated || service != null ) return;
 		try
@@ -57,7 +57,7 @@ public static class DedicatedAdministration
 			var store = new CommitStore<State>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<State>( x ),
 				x => Json.Serialize( x ), x => Json.Deserialize<Envelope>( x ), x => Crc32.FromString( x ) );
 			var seed = Read( "bootstrap.txt" );
-			service = new( store, () => RealTime.NowDouble, Config(), seed == null ? 0 : long.Parse( seed.Trim() ) );
+			service = new( store, () => RealTime.NowDouble, Config(), seed == null ? 0 : long.Parse( seed.Trim() ) ) { ResolveNumber = resolve, CharacterLabel = label };
 			service.Refresh += Refresh;
 			service.Kick = ( id, reason ) => Connection.All.FirstOrDefault( c => c.SteamId == id )?.Kick( reason );
 			service.Teleport = Teleport;
@@ -143,7 +143,9 @@ public static class DedicatedAdministration
 	[ConCmd( "rp_chief" )]
 	static void Chief( string operation, string steamId, string reason )
 	{
-		if ( !Dedicated || service == null || operation is not ("grant" or "remove") || !long.TryParse( steamId, out var id ) ) return;
+		if ( !Dedicated || service == null || operation is not ("grant" or "remove") ) return;
+		if ( !long.TryParse( steamId, out var id ) ) id = service.ResolveNumber( steamId );
+		if ( id <= 0 ) return;
 		Log.Info( service.Chief( id, operation == "grant", reason ) );
 	}
 

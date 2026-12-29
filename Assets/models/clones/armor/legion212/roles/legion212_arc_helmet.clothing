@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - 212th ARC",
+  "Subtitle": "212th ARC",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:212th,item:legion212_arc_helmet",
+  "Model": "models/clones/armor/legion212/roles/legion212_arc_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/legion212/roles/legion212_arc_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

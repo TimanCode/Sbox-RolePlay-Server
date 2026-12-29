@@ -1,0 +1,15 @@
+{
+  "Title": "Clone ARC Kama - Engineer",
+  "Subtitle": "Engineer",
+  "Type": "Clothing",
+  "Category": "Skirt",
+  "Tags": "clone,slot:kama,legion:engineer,item:arc_kama_engineer",
+  "Model": "models/clones/gear/arc_kama/arc_kama.vmdl",
+  "HumanAltModel": "models/clones/gear/arc_kama/arc_kama.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "arc_kama_engineer"
+}

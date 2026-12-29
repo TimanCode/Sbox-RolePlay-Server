@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Macrobinoculars Bly - Up 327th",
+  "Subtitle": "Up 327th",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:327th,item:macrobinoculars_bly_up_327th",
+  "Model": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly_up.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly_up.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_bly_up_327th"
+}

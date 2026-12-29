@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Macrobinoculars Bly - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,item:macrobinoculars_bly",
+  "Model": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

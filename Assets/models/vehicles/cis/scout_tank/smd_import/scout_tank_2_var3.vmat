@@ -1,0 +1,17 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_SELF_ILLUM "1"
+	g_flSelfIllumScale "2.2"
+	g_vSelfIllumTint "[1 1 1 0]"
+	TextureColor "models/vehicles/cis/scout_tank/smd_import/textures/scout_tank_2_var3_baseColor.png"
+	TextureNormal "models/vehicles/cis/scout_tank/smd_import/textures/scout_tank_2_var3_normal.png"
+	TextureRoughness "models/vehicles/cis/scout_tank/smd_import/textures/scout_tank_2_var3_roughness.png"
+	TextureMetalness "models/vehicles/cis/scout_tank/smd_import/textures/scout_tank_2_var3_metallic.png"
+	TextureAmbientOcclusion "models/vehicles/cis/scout_tank/smd_import/textures/scout_tank_2_var3_ao.png"
+	TextureSelfIllumMask "models/vehicles/cis/scout_tank/smd_import/textures/scout_tank_2_var3_emissive.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

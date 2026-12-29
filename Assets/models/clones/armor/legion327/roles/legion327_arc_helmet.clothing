@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - 327th ARC",
+  "Subtitle": "327th ARC",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:327th,item:legion327_arc_helmet",
+  "Model": "models/clones/armor/legion327/roles/legion327_arc_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/legion327/roles/legion327_arc_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

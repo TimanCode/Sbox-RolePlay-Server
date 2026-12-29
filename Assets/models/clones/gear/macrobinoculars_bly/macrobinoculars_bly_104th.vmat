@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_104th_baseColor.png"
+	TextureNormal "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_normal.png"
+	TextureRoughness "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_roughness.png"
+	TextureMetalness "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_metallic.png"
+	g_flModelTintAmount "1"
+}

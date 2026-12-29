@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Blast Visor - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,item:clone_blast_visor",
+  "Model": "models/clones/gear/clone_blast_visor/clone_blast_visor.vmdl",
+  "HumanAltModel": "models/clones/gear/clone_blast_visor/clone_blast_visor.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

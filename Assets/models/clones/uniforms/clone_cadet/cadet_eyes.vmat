@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clones/uniforms/clone_cadet/textures/cadet_eyes_baseColor.png"
+	g_flRoughness "0.14"
+	g_flMetalness "0.0"
+	g_flModelTintAmount "1"
+}

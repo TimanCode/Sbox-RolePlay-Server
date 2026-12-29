@@ -1,0 +1,438 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+              {
+                from = "aat_body.vmat"
+                to = "models/vehicles/cis/aat/smd_import/aat_body.vmat"
+              },
+              {
+                from = "interior.vmat"
+                to = "models/vehicles/cis/aat/smd_import/interior.vmat"
+              },
+            ]
+            use_global_default = false
+          },
+          {
+            _class = "MaterialGroup"
+            name = "skin_2"
+            remaps = [
+              {
+                from = "models/vehicles/cis/aat/smd_import/aat_body.vmat"
+                to = "models/vehicles/cis/aat/smd_import/aat_body2.vmat"
+              },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "skin_3"
+            remaps = [
+              {
+                from = "models/vehicles/cis/aat/smd_import/aat_body.vmat"
+                to = "models/vehicles/cis/aat/smd_import/aat_body3.vmat"
+              },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "skin_4"
+            remaps = [
+              {
+                from = "models/vehicles/cis/aat/smd_import/aat_body.vmat"
+                to = "models/vehicles/cis/aat/smd_import/aat_body_d.vmat"
+              },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "skin_5"
+            remaps = [
+              {
+                from = "models/vehicles/cis/aat/smd_import/aat_body.vmat"
+                to = "models/vehicles/cis/aat/smd_import/aat_body2_d.vmat"
+              },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "skin_6"
+            remaps = [
+              {
+                from = "models/vehicles/cis/aat/smd_import/aat_body.vmat"
+                to = "models/vehicles/cis/aat/smd_import/aat_body3_d.vmat"
+              },
+            ]
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            name = "aat"
+            filename = "models/vehicles/cis/aat/smd_import/smd/aat/aat.fbx"
+            import_scale = 1.0
+          },
+          {
+            _class = "RenderMeshFile"
+            name = "body1_model0"
+            filename = "models/vehicles/cis/aat/smd_import/smd/aat/body1_model0.fbx"
+            import_scale = 1.0
+          },
+          {
+            _class = "RenderMeshFile"
+            name = "body2_model0"
+            filename = "models/vehicles/cis/aat/smd_import/smd/aat/body2_model0.fbx"
+            import_scale = 1.0
+          },
+          {
+            _class = "RenderMeshFile"
+            name = "body3_model0"
+            filename = "models/vehicles/cis/aat/smd_import/smd/aat/body3_model0.fbx"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsMeshFile"
+            filename = "models/vehicles/cis/aat/smd_import/smd/aat/aat_physics.fbx"
+            import_scale = 1.0
+            surface_prop = "metal"
+            collision_tags = "solid"
+          },
+        ]
+      },
+      {
+        _class = "AnimationList"
+        children = [
+          {
+            _class = "AnimFile"
+            name = "ref"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/ref.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backc"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_backc.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backc_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_backc_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backo"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_backo.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_backo_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_backo_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_frontc"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_frontc.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_frontc_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_frontc_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_fronto"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_fronto.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_fronto_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_fronto_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_movec"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_movec.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_movec_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_movec_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_moveo"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_moveo.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_moveo_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_moveo_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/params.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params_back"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/params_back.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params_front"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/params_front.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params_turret_pitch"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/params_turret_pitch.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "params_turret_yaw"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/params_turret_yaw.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "pitch_down"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/pitch_down.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "pitch_down_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/pitch_down_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "pitch_up"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/pitch_up.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "pitch_up_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/pitch_up_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_0"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_0.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_0_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_0_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_120"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_120.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_120_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_120_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_240"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_240.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_240_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_240_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_360"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_360.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "yaw_360_corrective_animation"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/yaw_360_corrective_animation.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "turret_yaw"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/turret_yaw.fbx"
+            framerate = 30.0
+            looping = true
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "turret_pitch"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/turret_pitch.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_front"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_front.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_back"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_back.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+          {
+            _class = "AnimFile"
+            name = "hatch_move"
+            source_filename = "models/vehicles/cis/aat/smd_import/smd/aat/anims/hatch_move.fbx"
+            framerate = 30.0
+            looping = false
+            start_frame = 0
+            end_frame = -1
+          },
+        ]
+      },
+    ]
+  }
+}

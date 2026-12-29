@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - Commander Bly",
+  "Subtitle": "Commander Bly",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:327th,item:bly_helmet",
+  "Model": "models/clones/commanders/commander_bly/bly_helmet.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_bly/bly_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

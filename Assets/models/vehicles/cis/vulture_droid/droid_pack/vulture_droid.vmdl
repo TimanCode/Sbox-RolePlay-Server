@@ -1,0 +1,84 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "ModelModifierList"
+				children = 
+				[
+					{ _class = "ModelModifier_ScaleAndMirror" scale = 39.3701 },
+				]
+			},
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{ from = "T_Body_Mat1.vmat" to = "models/vehicles/cis/vulture_droid/droid_pack/materials/vulture_body.vmat" },
+							{ from = "T_Body_Mat1" to = "models/vehicles/cis/vulture_droid/droid_pack/materials/vulture_body.vmat" },
+							{ from = "T_Window_Mat1.vmat" to = "models/vehicles/cis/vulture_droid/droid_pack/materials/vulture_eyes.vmat" },
+							{ from = "T_Window_Mat1" to = "models/vehicles/cis/vulture_droid/droid_pack/materials/vulture_eyes.vmat" },
+						]
+						use_global_default = false
+						global_default_material = ""
+					},
+					{
+						_class = "MaterialGroup"
+						name = "cis_blue"
+						remaps = 
+						[
+							{ from = "models/vehicles/cis/vulture_droid/droid_pack/materials/vulture_body.vmat" to = "models/vehicles/cis/vulture_droid/droid_pack/materials/vulture_body_cis_blue.vmat" },
+						]
+					},
+				]
+			},
+			{
+				_class = "PhysicsShapeList"
+				children = 
+				[
+					{
+						_class = "PhysicsShapeBox"
+						parent_bone = ""
+						surface_prop = "metal"
+						collision_tags = "solid"
+						origin = [ 0.00, 26.34, 0.00 ]
+						angles = [ 0.0, 0.0, 0.0 ]
+						dimensions = [ 168.71, 273.67, 69.39 ]
+					},
+				]
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/vehicles/cis/vulture_droid/droid_pack/fbx/vulture_droid.fbx"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = false
+							exception_list = [ ]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		base_model_name = ""
+	}
+}

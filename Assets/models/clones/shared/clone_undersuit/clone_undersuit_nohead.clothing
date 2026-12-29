@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Undersuit - Helmet Ready",
+  "Subtitle": "Helmet Ready",
+  "Type": "Clothing",
+  "Category": "Underwear",
+  "Tags": "clone,slot:base,item:clone_undersuit_nohead",
+  "Model": "models/clones/shared/clone_undersuit/clone_undersuit_nohead.vmdl",
+  "HumanAltModel": "models/clones/shared/clone_undersuit/clone_undersuit_nohead.vmdl",
+  "SlotsUnder": "Chest, Groin",
+  "SlotsOver": "None",
+  "HideBody": "Head, Chest, Hands, Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

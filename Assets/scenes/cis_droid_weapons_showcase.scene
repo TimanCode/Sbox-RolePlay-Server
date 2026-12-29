@@ -109,7 +109,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "d0780f13-92a8-503b-932c-e574def2719f",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/e5/e5.vmdl",
+          "Model": "models/weapons/cis/e5/e5.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -145,7 +145,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "afc0da1e-13f8-5ab1-bafe-c122a5e0da4c",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/e5c/e5c.vmdl",
+          "Model": "models/weapons/cis/e5c/e5c.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -181,7 +181,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "eece5eec-00d7-597b-877b-016f69cd2781",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/e5s/e5s.vmdl",
+          "Model": "models/weapons/cis/e5s/e5s.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -217,7 +217,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "f70ba565-7b5b-567c-bfdc-76810a701d91",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/rg4d/rg4d.vmdl",
+          "Model": "models/weapons/cis/rg4d/rg4d.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -253,7 +253,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "7f5ae251-272f-5207-b6c5-f47dfa80b127",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/se14c/se14c.vmdl",
+          "Model": "models/weapons/cis/se14c/se14c.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -289,7 +289,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "3264929f-f8ef-539c-a4d1-cf26a3fe2a90",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/ion_disruptor/ion_disruptor.vmdl",
+          "Model": "models/weapons/cis/ion_disruptor/ion_disruptor.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -325,7 +325,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "db66604b-f55c-53e0-89b4-96e610265115",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/rocket_launcher/rocket_launcher.vmdl",
+          "Model": "models/weapons/cis/rocket_launcher/rocket_launcher.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -361,7 +361,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "c26bb99a-10ba-5b9f-9882-a1003ea9c64c",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/mpl_barrage/mpl_barrage.vmdl",
+          "Model": "models/weapons/cis/mpl_barrage/mpl_barrage.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -397,7 +397,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "1be17ec2-6b8d-58b7-9c18-6b163d46f3f7",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/bx_vibrosword/bx_vibrosword.vmdl",
+          "Model": "models/weapons/cis/bx_vibrosword/bx_vibrosword.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -433,7 +433,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "3a94fbcf-a955-549f-86a9-925b035e771d",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/grievous_saber_1/grievous_saber_1.vmdl",
+          "Model": "models/weapons/cis/grievous_saber_1/grievous_saber_1.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -469,7 +469,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "0840fad5-bbbe-512d-bc93-52b6a9efc871",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/grievous_saber_2/grievous_saber_2.vmdl",
+          "Model": "models/weapons/cis/grievous_saber_2/grievous_saber_2.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -505,7 +505,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "29cfdde6-3fd5-52ae-9ffd-030e040e3c03",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/bx_smokescreen/bx_smokescreen.vmdl",
+          "Model": "models/weapons/cis/bx_smokescreen/bx_smokescreen.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -541,7 +541,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "35820ed3-c0b8-53df-9353-81f965211947",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/thermal_detonator/thermal_detonator.vmdl",
+          "Model": "models/weapons/cis/thermal_detonator/thermal_detonator.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -577,7 +577,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "5e139369-3fdb-56bc-acab-ab884b62f556",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/thermal_detonator/thermal_detonator.vmdl",
+          "Model": "models/weapons/cis/thermal_detonator/thermal_detonator.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "red"
@@ -614,7 +614,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "0ab5f804-ffa3-5959-b4c3-0fe16f653cb7",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/bf2_cis_weapons/scout_binoculars/scout_binoculars.vmdl",
+          "Model": "models/items/optics/scout_binoculars/scout_binoculars.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -633,7 +633,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "27b42f9f-5115-528b-882c-fd82f7d0ca26",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -652,7 +652,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "2f150cdd-837e-5783-9310-6ce205543b22",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/bx_commando_droid/bx_commando_droid.vmdl",
+          "Model": "models/cis/bx_commando_droid/bx_commando_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }

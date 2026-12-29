@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clones/commanders/commander_cody/textures/cody_chest_addons_baseColor.png"
+	TextureNormal "models/clones/commanders/commander_cody/textures/cody_chest_addons_normal.png"
+	TextureRoughness "models/clones/commanders/commander_cody/textures/cody_chest_addons_roughness.png"
+	TextureMetalness "models/clones/commanders/commander_cody/textures/cody_chest_addons_metallic.png"
+	g_flModelTintAmount "1"
+}

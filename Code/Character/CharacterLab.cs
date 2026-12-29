@@ -78,7 +78,9 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		if ( !Authority ) return;
 		try { registry = LoadRegistry(); }
 		catch ( Exception error ) { Log.Error( error ); }
-		DedicatedAdministration.Start();
+		DedicatedAdministration.Start( number => registry?.Find( number )?.Account ?? 0,
+			account => sessions.Values.FirstOrDefault( s => s.Account == account && Current( s ) )?.Pawn.CharacterNumber
+				?? registry?.Cards( account ).OrderBy( c => c.Slot ).FirstOrDefault()?.Number );
 		InitializeUnits();
 		foreach ( var peer in Connection.All )
 		{

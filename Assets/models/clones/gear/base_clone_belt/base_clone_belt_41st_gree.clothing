@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Base Utility Belt - 41st Gree",
+  "Subtitle": "41st Gree",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:41st,item:base_clone_belt_41st_gree",
+  "Model": "models/clones/gear/base_clone_belt/base_clone_belt.vmdl",
+  "HumanAltModel": "models/clones/gear/base_clone_belt/base_clone_belt.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "base_clone_belt_41st_gree"
+}

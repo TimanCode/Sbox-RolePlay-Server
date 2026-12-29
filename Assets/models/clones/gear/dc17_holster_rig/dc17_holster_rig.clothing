@@ -1,0 +1,14 @@
+{
+  "Title": "Clone DC-17 Holster Rig - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:holster,item:dc17_holster_rig",
+  "Model": "models/clones/gear/dc17_holster_rig/dc17_holster_rig.vmdl",
+  "HumanAltModel": "models/clones/gear/dc17_holster_rig/dc17_holster_rig.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

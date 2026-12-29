@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Leg Armor - 212th Commander",
+  "Subtitle": "212th Commander",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:212th,item:legion212_commander_legs",
+  "Model": "models/clones/armor/legion212/roles/legion212_arc_legs.vmdl",
+  "HumanAltModel": "models/clones/armor/legion212/roles/legion212_arc_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion212_commander_legs"
+}

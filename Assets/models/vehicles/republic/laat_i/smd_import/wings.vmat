@@ -1,0 +1,12 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/vehicles/republic/laat_i/smd_import/textures/wings_baseColor.png"
+	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/wings_normal.png"
+	TextureRoughness "models/vehicles/republic/laat_i/smd_import/textures/wings_roughness.png"
+	TextureMetalness "models/vehicles/republic/laat_i/smd_import/textures/wings_metallic.png"
+	TextureAmbientOcclusion "models/vehicles/republic/laat_i/smd_import/textures/wings_ao.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+}

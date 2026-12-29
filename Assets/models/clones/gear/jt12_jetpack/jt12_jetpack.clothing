@@ -1,0 +1,14 @@
+{
+  "Title": "Clone JT-12 Jetpack - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,item:jt12_jetpack",
+  "Model": "models/clones/gear/jt12_jetpack/jt12_jetpack.vmdl",
+  "HumanAltModel": "models/clones/gear/jt12_jetpack/jt12_jetpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

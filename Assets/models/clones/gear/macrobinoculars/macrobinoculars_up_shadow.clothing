@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Macrobinoculars - Up Shadow",
+  "Subtitle": "Up Shadow",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:shadow,item:macrobinoculars_up_shadow",
+  "Model": "models/clones/gear/macrobinoculars/macrobinoculars_up.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars/macrobinoculars_up.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_up_shadow"
+}

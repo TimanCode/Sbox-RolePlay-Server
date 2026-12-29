@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Ammo Rig - Black",
+  "Subtitle": "Black",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:chest_rig,item:chest_ammo_rig_black",
+  "Model": "models/clones/gear/chest_ammo_rig/chest_ammo_rig_black.vmdl",
+  "HumanAltModel": "models/clones/gear/chest_ammo_rig/chest_ammo_rig_black.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

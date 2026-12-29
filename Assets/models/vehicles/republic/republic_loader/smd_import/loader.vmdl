@@ -1,0 +1,30 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = { _class = "RootNode"
+  children = [
+    { _class = "ModelModifierList" children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 0.01 } ] },
+    { _class = "MaterialGroupList"
+    children = [
+      { _class = "DefaultMaterialGroup" use_global_default = false remaps = [
+        { from = "loader.vmat" to = "models/vehicles/republic/republic_loader/smd_import/loader.vmat" },
+        { from = "loaderbutton.vmat" to = "models/vehicles/republic/republic_loader/smd_import/loaderbutton.vmat" },
+        { from = "loaderglass.vmat" to = "models/vehicles/republic/republic_loader/smd_import/loaderglass.vmat" },
+        { from = "loaderglassmat.vmat" to = "models/vehicles/republic/republic_loader/smd_import/loaderglassmat.vmat" }] }
+      ] },
+      { _class = "RenderMeshList"
+      children = [
+        { _class = "RenderMeshFile" name = "loader" filename = "models/vehicles/republic/republic_loader/smd_import/smd/loader/loader.fbx" import_scale = 1.0 },
+        { _class = "RenderMeshFile" name = "loaderbutton" filename = "models/vehicles/republic/republic_loader/smd_import/smd/loader/loaderbutton.fbx" import_scale = 1.0 },
+        { _class = "RenderMeshFile" name = "loaderglass" filename = "models/vehicles/republic/republic_loader/smd_import/smd/loader/loaderglass.fbx" import_scale = 1.0 },
+        { _class = "RenderMeshFile" name = "loaderglassmat" filename = "models/vehicles/republic/republic_loader/smd_import/smd/loader/loaderglassmat.fbx" import_scale = 1.0 }
+      ] },
+      { _class = "AnimationList"
+      children = [
+        { _class = "AnimFile" name = "idle" source_filename = "models/vehicles/republic/republic_loader/smd_import/smd/loader/anims/idle.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 }
+      ] },
+      { _class = "PhysicsShapeList"
+      children = [
+        { _class = "PhysicsMeshFile" filename = "models/vehicles/republic/republic_loader/smd_import/smd/loader/loader_physics.fbx" import_scale = 1.0 surface_prop = "metal" }
+      ] }
+    ] }
+  }

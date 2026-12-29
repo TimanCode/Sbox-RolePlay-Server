@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Medic",
+  "Subtitle": "Medic",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:medic,item:medical_corps_chest",
+  "Model": "models/clones/armor/medical_corps/medical_corps_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/medical_corps/medical_corps_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

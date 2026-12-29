@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Rank Plaque - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:rank_plaque,item:rank_plaque",
+  "Model": "models/clones/gear/rank_plaque/rank_plaque.vmdl",
+  "HumanAltModel": "models/clones/gear/rank_plaque/rank_plaque.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

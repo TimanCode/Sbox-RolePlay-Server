@@ -1,0 +1,79 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+          { from = "field_kit.vmat" to = "models/items/medical/bacta_spray/field_kit.vmat" },
+            ]
+            use_global_default = false
+          },
+        ]
+      },
+      {
+        _class = "AttachmentList"
+        children = [
+          {
+            _class = "Attachment"
+            name = "grip"
+            parent_bone = ""
+            relative_origin = [ 0.0000000, 0.0000000, 0.0000000 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "muzzle"
+            parent_bone = ""
+            relative_origin = [ 0.0712000, 0.0000000, 0.0890000 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+          {
+            _class = "Attachment"
+            name = "spray"
+            parent_bone = ""
+            relative_origin = [ 0.0712000, 0.0000000, 0.0890000 ]
+            relative_angles = [ 0.0, 0.0, 0.0 ]
+            weight = 1.0
+            ignore_rotation = false
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/items/medical/bacta_spray/bacta_spray.obj"
+            import_scale = 1.0
+          },
+        ]
+      },
+      {
+        _class = "PhysicsShapeList"
+        children = [
+          {
+            _class = "PhysicsShapeBox"
+            surface_prop = "metal"
+            collision_tags = "solid"
+            origin = [ 0.0230000, 0.0000000, 0.0000000 ]
+            dimensions = [ 0.0870000, 0.0480000, 0.1840000 ]
+          },
+        ]
+      },
+    ]
+    model_archetype = "static_prop_model"
+  }
+}

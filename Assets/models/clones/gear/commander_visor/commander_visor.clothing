@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Commander Visor - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,item:commander_visor",
+  "Model": "models/clones/gear/commander_visor/commander_visor.vmdl",
+  "HumanAltModel": "models/clones/gear/commander_visor/commander_visor.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

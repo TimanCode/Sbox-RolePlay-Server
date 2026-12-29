@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Belt Pouches - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:belt,legion:327th,item:belt_pouches_327th",
+  "Model": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
+  "HumanAltModel": "models/clones/gear/belt_pouches/belt_pouches.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Waist",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "belt_pouches_327th"
+}

@@ -12,7 +12,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 {
 	public static readonly string[] PoseNames = [ "Idle", "Walk", "Run", "Crouch", "Rifle", "Pistol", "Bind" ];
 
-	const string Bf2Model = "models/bf2_anim_test/clone_501st/wardrobe_bf2.vmdl";
+	const string Bf2Model = "models/dev/bf2_anim_test/clone_501st/wardrobe_bf2.vmdl";
 	public static readonly string[] Bf2Sequences =
 	[
 		"bf2_idle", "bf2_walk_fwd", "bf2_walk_bwd", "bf2_run_fwd",

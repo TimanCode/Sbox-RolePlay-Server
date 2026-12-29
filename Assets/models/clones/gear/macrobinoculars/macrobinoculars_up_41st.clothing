@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Macrobinoculars - Up 41st",
+  "Subtitle": "Up 41st",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,legion:41st,item:macrobinoculars_up_41st",
+  "Model": "models/clones/gear/macrobinoculars/macrobinoculars_up.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars/macrobinoculars_up.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "macrobinoculars_up_41st"
+}

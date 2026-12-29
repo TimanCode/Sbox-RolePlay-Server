@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Holster - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Bottoms",
+  "Tags": "clone,slot:holster,item:clone_officer_holster",
+  "Model": "models/clones/uniforms/clone_officer/clone_officer_holster.vmdl",
+  "HumanAltModel": "models/clones/uniforms/clone_officer/clone_officer_holster.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

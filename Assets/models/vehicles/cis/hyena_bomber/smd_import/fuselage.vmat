@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "standard.vfx"
+	F_METALNESS_TEXTURE "1"
+	TextureColor "models/vehicles/cis/hyena_bomber/smd_import/textures/fuselage_baseColor.png"
+	TextureNormal "models/vehicles/cis/hyena_bomber/smd_import/textures/fuselage_normal.png"
+	TextureRoughness "models/vehicles/cis/hyena_bomber/smd_import/textures/fuselage_roughness.png"
+	TextureMetalness "models/vehicles/cis/hyena_bomber/smd_import/textures/fuselage_metallic.png"
+	TextureAmbientOcclusion "models/vehicles/cis/hyena_bomber/smd_import/textures/fuselage_ao.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+	g_flModelTintAmount "1"
+}

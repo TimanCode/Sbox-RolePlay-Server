@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - 41st ARC",
+  "Subtitle": "41st ARC",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:41st,item:legion41_arc_helmet",
+  "Model": "models/clones/armor/legion41/roles/legion41_arc_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/legion41/roles/legion41_arc_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

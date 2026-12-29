@@ -1,0 +1,148 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = { _class = "RootNode"
+  children = [
+    { _class = "ModelModifierList" children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 0.01 } ] },
+    { _class = "MaterialGroupList"
+    children = [
+      { _class = "DefaultMaterialGroup" use_global_default = false remaps = [
+        { from = "tx130_back.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_back.vmat" },
+        { from = "tx130_back_hatch.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_back_hatch.vmat" },
+        { from = "tx130_buttons.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_buttons.vmat" },
+        { from = "tx130_chair.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_chair.vmat" },
+        { from = "tx130_charge.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_charge.vmat" },
+        { from = "tx130_consoles.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_consoles.vmat" },
+        { from = "tx130_consoles_broken.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_consoles_broken.vmat" },
+        { from = "tx130_front.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_front.vmat" },
+        { from = "tx130_hatch.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_hatch.vmat" },
+        { from = "tx130_hatch_panel.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_hatch_panel.vmat" },
+        { from = "tx130_interior.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_interior.vmat" },
+        { from = "tx130_joystick.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_joystick.vmat" },
+        { from = "tx130_panels.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_panels.vmat" },
+        { from = "tx130_pipes.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_pipes.vmat" },
+        { from = "tx130_side.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_side.vmat" },
+        { from = "tx130_turret.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_turret.vmat" },
+        { from = "tx130_turret_joystick.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_turret_joystick.vmat" }] },
+        { _class = "MaterialGroup" name = "tx130_back_hatch_b" remaps = [
+          { from = "tx130_back_hatch.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_back_hatch_b.vmat" },
+          { from = "tx130_front.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_front_b.vmat" },
+          { from = "tx130_back.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_back_b.vmat" },
+          { from = "tx130_turret.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_turret_b.vmat" },
+          { from = "tx130_side.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_side_b.vmat" }] },
+          { _class = "MaterialGroup" name = "tx130_back_hatch_imp" remaps = [
+            { from = "tx130_back_hatch.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_back_hatch_imp.vmat" },
+            { from = "tx130_front.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_front_imp.vmat" },
+            { from = "tx130_back.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_back_imp.vmat" },
+            { from = "tx130_turret.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_turret_imp.vmat" },
+            { from = "tx130_side.vmat" to = "models/vehicles/republic/tx130/smd_import/tx130_side_imp.vmat" }] }
+          ] },
+          { _class = "RenderMeshList"
+          children = [
+            { _class = "RenderMeshFile" name = "tx130_interior" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_interior.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_interior_2" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_interior_2.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_body" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_body.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_flaps" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_flaps.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_hatch" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_hatch.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_light" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_light.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_rocketpods" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_rocketpods.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_sideguns" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_sideguns.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_top_barrier" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_top_barrier.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_turret" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_turret.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_model_wings" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_model_wings.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_panel" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_panel.fbx" import_scale = 1.0 },
+            { _class = "RenderMeshFile" name = "tx130_panel_b" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_panel_b.fbx" import_scale = 1.0 }
+          ] },
+          { _class = "BodyGroupList"
+          children = [
+            { _class = "BodyGroup" name = "Turret modification"
+            children = [
+              { _class = "BodyGroupChoice" meshes = ["tx130_model_top_barrier"] },
+              { _class = "BodyGroupChoice" meshes = ["tx130_model_turret"] }
+            ] },
+            { _class = "BodyGroup" name = "panels"
+            children = [
+              { _class = "BodyGroupChoice" meshes = ["tx130_panel"] },
+              { _class = "BodyGroupChoice" meshes = ["tx130_panel_b"] }
+            ] },
+            { _class = "BodyGroup" name = "light"
+            children = [
+              { _class = "BodyGroupChoice" meshes = [] },
+              { _class = "BodyGroupChoice" meshes = ["tx130_model_light"] }
+            ] },
+            { _class = "BodyGroup" name = "Fixed hull"
+              children = [
+                { _class = "BodyGroupChoice" meshes = ["tx130_interior", "tx130_interior_2", "tx130_model_body", "tx130_model_flaps", "tx130_model_hatch", "tx130_model_rocketpods", "tx130_model_sideguns", "tx130_model_wings"] }
+              ]
+            }
+          ] },
+          { _class = "AnimationList"
+          children = [
+            { _class = "AnimFile" name = "idle" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/idle.fbx" framerate = 1.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_r_anim" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_r_anim.fbx" framerate = 35.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_l_anim" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_l_anim.fbx" framerate = 35.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rear_hatch" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rear_hatch.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "open_hatch" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/open_hatch.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rocket_hatch" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rocket_hatch.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "sidegun_pitch" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/sidegun_pitch.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "sidegun_left_yaw" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/sidegun_left_yaw.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "sidegun_right_yaw" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/sidegun_right_yaw.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "move_x" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/move_x.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "move_y" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/move_y.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "cannon_pitch" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/cannon_pitch.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "cannon_yaw" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/cannon_yaw.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim0" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim0.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim0_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim0_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim180" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim180.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim180_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim180_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim270" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim270.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim270_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim270_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim360" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim360.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim360_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim360_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim90" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim90.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "aim90_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/aim90_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "c_pitch_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/c_pitch_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "c_pitch_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/c_pitch_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "c_pitch_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/c_pitch_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "c_pitch_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/c_pitch_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "forward_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/forward_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "forward_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/forward_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "forward_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/forward_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "forward_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/forward_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_l_yaw_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_l_yaw_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_l_yaw_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_l_yaw_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_l_yaw_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_l_yaw_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_l_yaw_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_l_yaw_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_pitch_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_pitch_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_pitch_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_pitch_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_pitch_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_pitch_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_pitch_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_pitch_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_r_yaw_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_r_yaw_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_r_yaw_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_r_yaw_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_r_yaw_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_r_yaw_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "gun_r_yaw_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/gun_r_yaw_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "hatch_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/hatch_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "hatch_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/hatch_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "hatch_mid" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/hatch_mid.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "hatch_mid_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/hatch_mid_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "hatch_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/hatch_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "hatch_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/hatch_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "neutral" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/neutral.fbx" framerate = 1.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rear_hatch_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rear_hatch_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rear_hatch_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rear_hatch_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rear_hatch_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rear_hatch_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rear_hatch_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rear_hatch_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rocket_hatch_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rocket_hatch_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rocket_hatch_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rocket_hatch_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rocket_hatch_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rocket_hatch_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "rocket_hatch_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/rocket_hatch_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "side_max" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/side_max.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "side_max_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/side_max_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "side_min" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/side_min.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+            { _class = "AnimFile" name = "side_min_corrective_animation" source_filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/anims/side_min_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 }
+          ] },
+          { _class = "PhysicsShapeList"
+          children = [
+            { _class = "PhysicsMeshFile" filename = "models/vehicles/republic/tx130/smd_import/smd/tx130/tx130_physics.fbx" import_scale = 1.0 surface_prop = "metal" }
+          ] }
+        ] }
+      }

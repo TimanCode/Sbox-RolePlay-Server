@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Officer Uniform - Fleet Admiral",
+  "Subtitle": "Fleet Admiral",
+  "Type": "Clothing",
+  "Category": "Uniform",
+  "Tags": "clone,slot:uniform,item:clone_officer_rank_fal",
+  "Model": "models/clones/uniforms/clone_officer/clone_officer.vmdl",
+  "HumanAltModel": "models/clones/uniforms/clone_officer/clone_officer.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest, Groin",
+  "HideBody": "Head, Chest, Hands, Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "clone_officer_rank_fal"
+}

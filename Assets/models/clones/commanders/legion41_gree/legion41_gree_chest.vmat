@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/clones/commanders/legion41_gree/textures/legion41_gree_chest.png"
+	TextureNormal "models/clones/shared/upperbodyn.png"
+	g_flRoughness 0.40
+}

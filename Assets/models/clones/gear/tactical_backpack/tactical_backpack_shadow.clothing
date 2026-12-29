@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Tactical Backpack - Shadow",
+  "Subtitle": "Shadow",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:backpack,legion:shadow,item:tactical_backpack_shadow",
+  "Model": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
+  "HumanAltModel": "models/clones/gear/tactical_backpack/tactical_backpack.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "tactical_backpack_shadow"
+}

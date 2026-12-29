@@ -1,0 +1,21 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+
+	F_METALNESS_TEXTURE 1
+	F_SELF_ILLUM 1
+
+	TextureAmbientOcclusion "materials/default/default_ao.tga"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureColor "models/cis/general_grievous/textures/grievous_03_head_b_baseColor.png"
+	TextureMetalness "models/cis/general_grievous/textures/t_grievous_03_head_b_nme_metallic.png"
+	TextureNormal "models/cis/general_grievous/textures/t_grievous_03_head_b_nme_normal.png"
+	TextureRoughness "models/cis/general_grievous/textures/grievous_03_head_b_roughness.png"
+	g_flSelfIllumAlbedoFactor "0.000"
+	g_flSelfIllumBrightness "3.800"
+	g_flSelfIllumScale "3.800"
+	g_vSelfIllumTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureSelfIllumMask "models/cis/general_grievous/textures/t_grievous_03_head_b_nme_emissive.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+}

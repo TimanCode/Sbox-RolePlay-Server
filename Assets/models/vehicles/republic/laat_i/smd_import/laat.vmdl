@@ -1,0 +1,114 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = { _class = "RootNode"
+  children = [
+    { _class = "ModelModifierList" children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 0.01 } ] },
+    { _class = "MaterialGroupList"
+    children = [
+      { _class = "DefaultMaterialGroup" use_global_default = false remaps = [
+        { from = "base.vmat" to = "models/vehicles/republic/laat_i/smd_import/base.vmat" },
+        { from = "cargonet.vmat" to = "models/vehicles/republic/laat_i/smd_import/cargonet.vmat" },
+        { from = "glass.vmat" to = "models/vehicles/republic/laat_i/smd_import/glass.vmat" },
+        { from = "guns2.vmat" to = "models/vehicles/republic/laat_i/smd_import/guns2.vmat" },
+        { from = "hatch.vmat" to = "models/vehicles/republic/laat_i/smd_import/hatch.vmat" },
+        { from = "inside.vmat" to = "models/vehicles/republic/laat_i/smd_import/inside.vmat" },
+        { from = "interior_light.vmat" to = "models/vehicles/republic/laat_i/smd_import/interior_light.vmat" },
+        { from = "wings.vmat" to = "models/vehicles/republic/laat_i/smd_import/wings.vmat" }] },
+        { _class = "MaterialGroup" name = "baseimp" remaps = [
+          { from = "base.vmat" to = "models/vehicles/republic/laat_i/smd_import/baseimp.vmat" },
+          { from = "inside.vmat" to = "models/vehicles/republic/laat_i/smd_import/insideimp.vmat" },
+          { from = "wings.vmat" to = "models/vehicles/republic/laat_i/smd_import/wingsimp.vmat" },
+          { from = "guns2.vmat" to = "models/vehicles/republic/laat_i/smd_import/guns2imp.vmat" }] },
+          { _class = "MaterialGroup" name = "basepb" remaps = [
+            { from = "base.vmat" to = "models/vehicles/republic/laat_i/smd_import/basepb.vmat" },
+            { from = "wings.vmat" to = "models/vehicles/republic/laat_i/smd_import/wingspb.vmat" }] },
+            { _class = "MaterialGroup" name = "basewhite" remaps = [
+              { from = "base.vmat" to = "models/vehicles/republic/laat_i/smd_import/basewhite.vmat" },
+              { from = "inside.vmat" to = "models/vehicles/republic/laat_i/smd_import/insidewhite.vmat" },
+              { from = "wings.vmat" to = "models/vehicles/republic/laat_i/smd_import/wingswhite.vmat" },
+              { from = "guns2.vmat" to = "models/vehicles/republic/laat_i/smd_import/guns2white.vmat" }] }
+            ] },
+            { _class = "RenderMeshList"
+            children = [
+              { _class = "RenderMeshFile" name = "balls" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/balls.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "base" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/base.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "cargonet" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/cargonet.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "guns2" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/guns2.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "inside" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/inside.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "inside2" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/inside2.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "interior_light" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/interior_light.fbx" import_scale = 1.0 },
+              { _class = "RenderMeshFile" name = "wings" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/wings.fbx" import_scale = 1.0 }
+            ] },
+            { _class = "BodyGroupList"
+            children = [
+              { _class = "BodyGroup" name = "balls"
+              children = [
+                { _class = "BodyGroupChoice" meshes = ["balls"] },
+                { _class = "BodyGroupChoice" meshes = [] }
+              ] },
+              { _class = "BodyGroup" name = "Cargo Net"
+              children = [
+                { _class = "BodyGroupChoice" meshes = ["cargonet"] },
+                { _class = "BodyGroupChoice" meshes = [] }
+              ] },
+              { _class = "BodyGroup" name = "Fixed hull"
+                children = [
+                  { _class = "BodyGroupChoice" meshes = ["base", "guns2", "inside", "inside2", "interior_light", "wings"] }
+                ]
+              }
+            ] },
+            { _class = "AnimationList"
+            children = [
+              { _class = "AnimFile" name = "idle" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/idle.fbx" framerate = 1.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "Door_Open_Half" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/Door_Open_Half.fbx" framerate = 15.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "Door_Open_Both" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/Door_Open_Both.fbx" framerate = 15.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "Door_Closed_Half" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/Door_Closed_Half.fbx" framerate = 15.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "Door_Closed_Both" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/Door_Closed_Both.fbx" framerate = 15.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_z" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_z.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_y" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_y.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_z" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_z.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_y" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_y.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_z" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_z.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_y" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_y.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_z" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_z.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_y" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_y.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_down" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_down.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_down_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_down_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_left" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_left.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_left_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_left_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_right" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_right.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_right_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_right_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_up" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_up.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "back_turret_up_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/back_turret_up_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_down" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_down.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_down_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_down_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_left" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_left.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_left_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_left_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_right" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_right.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_right_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_right_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_up" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_up.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "front_turret_up_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/front_turret_up_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_down" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_down.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_down_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_down_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_left" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_left.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_left_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_left_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_right" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_right.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_right_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_right_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_up" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_up.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "left_side_turret_up_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/left_side_turret_up_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "neutral" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/neutral.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_down" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_down.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_down_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_down_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_left" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_left.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_left_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_left_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_right" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_right.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_right_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_right_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_up" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_up.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 },
+              { _class = "AnimFile" name = "right_side_turret_up_corrective_animation" source_filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/anims/right_side_turret_up_corrective_animation.fbx" framerate = 30.0 looping = false start_frame = 0 end_frame = -1 }
+            ] },
+            { _class = "PhysicsShapeList"
+            children = [
+              { _class = "PhysicsMeshFile" filename = "models/vehicles/republic/laat_i/smd_import/smd/laat/laat_physics.fbx" import_scale = 1.0 surface_prop = "metal" }
+            ] }
+          ] }
+        }

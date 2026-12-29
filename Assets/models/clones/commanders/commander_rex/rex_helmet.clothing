@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Helmet - Commander Rex",
+  "Subtitle": "Commander Rex",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:501st,item:rex_helmet",
+  "Model": "models/clones/commanders/commander_rex/rex_helmet.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_rex/rex_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

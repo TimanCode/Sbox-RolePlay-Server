@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - 41st Camo",
+  "Subtitle": "41st Camo",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:41st_camo,item:legion41_camo_chest",
+  "Model": "models/clones/armor/legion41_camo/legion41_camo_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/legion41_camo/legion41_camo_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

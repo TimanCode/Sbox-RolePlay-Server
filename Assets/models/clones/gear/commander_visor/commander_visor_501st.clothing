@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Commander Visor - 501st",
+  "Subtitle": "501st",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,legion:501st,item:commander_visor_501st",
+  "Model": "models/clones/gear/commander_visor/commander_visor.vmdl",
+  "HumanAltModel": "models/clones/gear/commander_visor/commander_visor.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "commander_visor_501st"
+}

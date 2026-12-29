@@ -4,6 +4,10 @@ namespace Roleplay.Administration;
 
 internal sealed partial class AdminService
 {
+	internal Func<long, string> CharacterLabel;
+	internal Func<string, long> ResolveNumber;
+	string Label( long account ) => CharacterLabel?.Invoke( account ) ?? "Без персонажа";
+
 	internal Projection View( CommandContext actor, string status = "Ready", string[] rows = null,
 		long target = 0, long revision = 0, string[] choices = null, Guid token = default, Guid correlation = default )
 	{
@@ -47,6 +51,12 @@ internal sealed partial class AdminService
 		}
 		if ( q == null || q.Request == default || q.Generation != actor.Generation || q.Page is < 0 or > 10000000 ||
 			q.Role == null || q.Role.Length > 16 || q.Reason == null || q.Reason.Length > 200 ) return Fail( "Stale" );
+		if ( q.Action is "get" or "history" && !string.IsNullOrEmpty( q.Number ) )
+		{
+			var resolved = q.Number.Length == 10 ? ResolveNumber?.Invoke( q.Number ) ?? 0 : 0;
+			if ( resolved <= 0 ) return Fail( "Denied" );
+			q = q with { Target = resolved };
+		}
 		if ( q.Action is "preview" or "execute" or "unwatch" )
 			return Moderate( s, q ) ?? Fail( "Denied" );
 		if ( q.Action is "mode" or "queue" or "mine" or "report" or "answer" or "claim" )
@@ -71,7 +81,7 @@ internal sealed partial class AdminService
 			return View( actor ) with
 			{
 				Players = online.Take( 10 ).Select( x => new OnlinePlayer( x, sessions[x].Name,
-					x == id || CanTarget( actor, x, AdminAction.Read ).Allowed ) ).ToArray(),
+					x == id || CanTarget( actor, x, AdminAction.Read ).Allowed, Label( x ) ) ).ToArray(),
 				MorePlayers = online.Length > 10
 			};
 		}
@@ -122,7 +132,7 @@ internal sealed partial class AdminService
 			s.Pending = payload;
 			s.Token = Guid.NewGuid();
 			s.Deadline = clock() + 60;
-			return View( actor, "Confirm", [$"{target} · {account.Role} → {role}", q.Reason], target, account.Revision, token: s.Token );
+			return View( actor, "Confirm", [$"{Label( target )} · {account.Role} → {role}", q.Reason], target, account.Revision, token: s.Token );
 		}
 		if ( q.Confirmation == default || s.Token != q.Confirmation || s.Pending != payload || clock() >= s.Deadline )
 			return Fail( "Stale" );
@@ -131,5 +141,5 @@ internal sealed partial class AdminService
 		return View( actor, result.Status, target: target, revision: state.Accounts[target].Revision, correlation: result.Correlation );
 	}
 
-	string Describe( long id ) => $"{id} · {GetRole( id )} · {(sessions.ContainsKey( id ) ? "online" : "offline")}";
+	string Describe( long id ) => $"{Label( id )} · {GetRole( id )} · {(sessions.ContainsKey( id ) ? "online" : "offline")}";
 }

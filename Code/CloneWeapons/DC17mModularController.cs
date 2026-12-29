@@ -43,15 +43,15 @@ public readonly record struct DC17mModeStats(
 
 public static class DC17mCatalog
 {
-	public const string CoreModelPath = "models/weapons/dc17m_modules/dc17m_core/dc17m_core.vmdl";
+	public const string CoreModelPath = "models/weapons/republic/dc17m_modules/dc17m_core/dc17m_core.vmdl";
 
 	public static string GetModuleModel( DC17mConfiguration config ) => config switch
 	{
-		DC17mConfiguration.BlasterRifle => "models/weapons/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl",
-		DC17mConfiguration.SniperAttachment => "models/weapons/dc17m_modules/dc17m_mod_sniper/dc17m_mod_sniper.vmdl",
-		DC17mConfiguration.AntiArmorLauncher => "models/weapons/dc17m_modules/dc17m_mod_antiarmor/dc17m_mod_antiarmor.vmdl",
-		DC17mConfiguration.PepLaserStun => "models/weapons/dc17m_modules/dc17m_mod_pep/dc17m_mod_pep.vmdl",
-		DC17mConfiguration.BreachingLauncher => "models/weapons/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl",
+		DC17mConfiguration.BlasterRifle => "models/weapons/republic/dc17m_modules/dc17m_mod_blaster/dc17m_mod_blaster.vmdl",
+		DC17mConfiguration.SniperAttachment => "models/weapons/republic/dc17m_modules/dc17m_mod_sniper/dc17m_mod_sniper.vmdl",
+		DC17mConfiguration.AntiArmorLauncher => "models/weapons/republic/dc17m_modules/dc17m_mod_antiarmor/dc17m_mod_antiarmor.vmdl",
+		DC17mConfiguration.PepLaserStun => "models/weapons/republic/dc17m_modules/dc17m_mod_pep/dc17m_mod_pep.vmdl",
+		DC17mConfiguration.BreachingLauncher => "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/dc17m_mod_breaching.vmdl",
 		_ => null,
 	};
 

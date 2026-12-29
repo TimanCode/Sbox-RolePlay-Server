@@ -16,7 +16,13 @@ public static class CloneWeaponCatalog
 	public readonly record struct Entry( CloneWeapon Id, string Title, string Asset, CloneHold Hold,
 		bool Legacy = false, bool Support = false, float SightHeight = 2.5f )
 	{
-		public string Path => $"models/weapons/{Asset}/{Asset}.vmdl";
+		public string Path => Id switch
+		{
+			CloneWeapon.PlasmaCutter or CloneWeapon.Multitool => $"models/items/tools/{Asset}/{Asset}.vmdl",
+			CloneWeapon.Defibrillator or CloneWeapon.BactaInjector or CloneWeapon.BactaBandage or
+				CloneWeapon.BactaGrenade or CloneWeapon.BactaSpray => $"models/items/medical/{Asset}/{Asset}.vmdl",
+			_ => $"models/weapons/republic/{Asset}/{Asset}.vmdl"
+		};
 		public string HoldType => Types[(int)Hold];
 		public string ReleaseTag => Hold switch
 		{

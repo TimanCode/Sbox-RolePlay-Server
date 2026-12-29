@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Leg Armor - 501st Commander",
+  "Subtitle": "501st Commander",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:501st,item:legion501_commander_legs",
+  "Model": "models/clones/armor/legion501/roles/legion501_arc_legs.vmdl",
+  "HumanAltModel": "models/clones/armor/legion501/roles/legion501_arc_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion501_commander_legs"
+}

@@ -1,8 +1,0 @@
-Layer0
-{
-	shader "shaders/complex.shader"
-	F_RENDER_BACKFACES 1
-	TextureColor "models/legions/legion41/roles/textures/legion41_heavy_helmet.png"
-	TextureNormal "models/legion501/helmetn.png"
-	g_flRoughness 0.37
-}

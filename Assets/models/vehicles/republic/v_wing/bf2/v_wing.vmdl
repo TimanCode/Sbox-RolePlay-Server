@@ -1,0 +1,138 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "ModelModifierList"
+				children = 
+				[
+					{ _class = "ModelModifier_ScaleAndMirror" scale = 39.3701 },
+				]
+			},
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{ from = "M_Vwing.vmat" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_body.vmat" },
+							{ from = "M_Vwing" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_body.vmat" },
+							{ from = "M_Vwing_lods.vmat" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_body.vmat" },
+							{ from = "M_Vwing_lods" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_body.vmat" },
+							{ from = "M_Vwing_Interior.vmat" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_interior.vmat" },
+							{ from = "M_Vwing_Interior" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_interior.vmat" },
+							{ from = "M_Glass_lods.vmat" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_glass.vmat" },
+							{ from = "M_Glass_lods" to = "models/vehicles/republic/v_wing/bf2/materials/v_wing_glass.vmat" },
+						]
+						use_global_default = false
+						global_default_material = ""
+					},
+				]
+			},
+			{
+				_class = "PhysicsShapeList"
+				children = 
+				[
+					{
+						_class = "PhysicsShapeBox"
+						parent_bone = ""
+						surface_prop = "metal"
+						collision_tags = "solid"
+						origin = [ 42.52, 0.00, -22.76 ]
+						angles = [ 0.0, 0.0, 0.0 ]
+						dimensions = [ 311.11, 148.64, 228.69 ]
+					},
+				]
+			},
+			{
+				_class = "AnimationList"
+				children = 
+				[
+					{
+						_class = "AnimFile"
+						name = "idle"
+						source_filename = "models/vehicles/republic/v_wing/bf2/anims/idle.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = true
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 47
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "wings_open"
+						source_filename = "models/vehicles/republic/v_wing/bf2/anims/wings_open.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 27
+						framerate = 30.0
+						reverse = false
+					},
+					{
+						_class = "AnimFile"
+						name = "wings_close"
+						source_filename = "models/vehicles/republic/v_wing/bf2/anims/wings_close.fbx"
+						fade_in_time = 0.2
+						fade_out_time = 0.2
+						looping = false
+						delta = false
+						worldSpace = false
+						hidden = false
+						anim_markup_ordered = false
+						disable_compression = false
+						source_frame_start = 0
+						source_frame_end = 27
+						framerate = 30.0
+						reverse = false
+					},
+				]
+				default_root_bone_name = ""
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/vehicles/republic/v_wing/bf2/fbx/v_wing.fbx"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = false
+							exception_list = [ ]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		base_model_name = ""
+	}
+}

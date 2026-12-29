@@ -128,7 +128,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "b172d249-fe1f-5467-bd90-b85aaf727041",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -147,7 +147,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "106e72b9-8b8f-5e3f-903d-58ff75efaded",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -166,7 +166,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "81dfd448-2d6d-5222-aa20-4b18328e2828",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -187,7 +187,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "f754d24d-e6de-5388-845d-156acdf87e57",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -206,7 +206,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "f8542c9b-a4e6-553d-bae7-5ef67dd2321f",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b1_battle_droid/b1_backpack.vmdl",
+              "Model": "models/cis/b1_battle_droid/b1_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -227,7 +227,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "1a127a69-63a3-5655-b864-9a6d56c833bc",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "officer"
@@ -247,7 +247,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "9d4d0d6d-10f1-56b2-90ae-c76fcc68bf9a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b1_battle_droid/b1_officer_radio.vmdl",
+              "Model": "models/cis/b1_battle_droid/b1_officer_radio.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -268,7 +268,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "19aa8126-93ed-5a94-bdf9-fab280ad2165",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "heavy"
@@ -288,7 +288,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "ad4c9e91-8b9a-52ae-8528-f1b1c531c64e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b1_battle_droid/b1_heavy_backpack.vmdl",
+              "Model": "models/cis/b1_battle_droid/b1_heavy_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -309,7 +309,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "666507cb-0225-54f4-a53d-7ca9931fdfd7",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "heavy_geonosis"
@@ -329,7 +329,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "2ce6db3a-69c0-55b3-8dad-c936e4043149",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b1_battle_droid/b1_heavy_backpack.vmdl",
+              "Model": "models/cis/b1_battle_droid/b1_heavy_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "geonosis"
@@ -351,7 +351,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "01876cec-4b29-5475-bf29-bc07dbd20131",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "specialist"
@@ -371,7 +371,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "58b860a4-97b6-5fc5-a953-32bf5313cdff",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b1_battle_droid/b1_backpack.vmdl",
+              "Model": "models/cis/b1_battle_droid/b1_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -392,7 +392,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "3b7a8b7f-b819-54e4-ad70-544df81ecbdf",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_battle_droid.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "geonosis"
@@ -412,7 +412,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "6c944023-0dc2-59d2-9f64-d4fa21a524c3",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b1_battle_droid/b1_backpack.vmdl",
+              "Model": "models/cis/b1_battle_droid/b1_backpack.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1",
               "MaterialGroup": "geonosis"
@@ -434,7 +434,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "125484f0-9a33-5168-93cf-d85ef2e08593",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b2_super_battle_droid/b2_super_battle_droid.vmdl",
+          "Model": "models/cis/b2_super_battle_droid/b2_super_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -453,7 +453,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "464b82e4-7a62-54bd-88b1-bb6fb7824c94",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b2_super_battle_droid/b2_super_battle_droid.vmdl",
+          "Model": "models/cis/b2_super_battle_droid/b2_super_battle_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "rocket_trooper"
@@ -473,7 +473,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "5f34c396-f268-5a2b-9bfd-a6080e8816a4",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/b2_super_battle_droid/b2_rocket_parts.vmdl",
+              "Model": "models/cis/b2_super_battle_droid/b2_rocket_parts.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -494,7 +494,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "be052b80-1171-5923-abc4-f5e3f2bea5d2",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/bx_commando_droid/bx_commando_droid.vmdl",
+          "Model": "models/cis/bx_commando_droid/bx_commando_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -513,7 +513,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "492854fa-bad7-5baf-8e55-7173fdecb310",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/bx_commando_droid/bx_sword_on_back.vmdl",
+              "Model": "models/cis/bx_commando_droid/bx_sword_on_back.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -534,7 +534,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "0a4f9d6d-b61b-5fa7-a5da-a1fd52b978eb",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/bx_commando_droid/bx_commando_droid.vmdl",
+          "Model": "models/cis/bx_commando_droid/bx_commando_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "captain"
@@ -554,7 +554,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "edf3e18c-24c5-5b38-87b0-f73bfb7c8b76",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/bx_commando_droid/bx_sword_on_back.vmdl",
+              "Model": "models/cis/bx_commando_droid/bx_sword_on_back.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -575,7 +575,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "d3b9d832-3f80-5515-9b38-986222068d0e",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/bx_commando_droid/bx_commando_droid.vmdl",
+          "Model": "models/cis/bx_commando_droid/bx_commando_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "training"
@@ -595,7 +595,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "910c5d6f-cbe3-57a7-85f5-78c7895c5801",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/bx_commando_droid/bx_sword_on_back.vmdl",
+              "Model": "models/cis/bx_commando_droid/bx_sword_on_back.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -616,7 +616,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "d509d18a-23da-5b18-a9f8-a3aae5fa1376",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/bx_commando_droid/bx_commando_droid.vmdl",
+          "Model": "models/cis/bx_commando_droid/bx_commando_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "diplomat"
@@ -636,7 +636,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d7d0ca2e-13c9-5711-aad6-8cef1f0bd58d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/bx_commando_droid/bx_sword_on_back.vmdl",
+              "Model": "models/cis/bx_commando_droid/bx_sword_on_back.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -657,7 +657,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "b462ed6c-fa40-52f8-9257-cbe197a0bf97",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/bx_commando_droid/bx_commando_droid.vmdl",
+          "Model": "models/cis/bx_commando_droid/bx_commando_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "citadel"
@@ -677,7 +677,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "770c5996-c9a8-5729-8265-9775192660a8",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/bx_commando_droid/bx_sword_on_back.vmdl",
+              "Model": "models/cis/bx_commando_droid/bx_sword_on_back.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -698,7 +698,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "26ac47e4-2d87-57d7-b58f-120bda035d79",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/general_grievous/grievous_01.vmdl",
+          "Model": "models/cis/general_grievous/grievous_01.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -717,7 +717,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "2d9881b1-2afd-56c0-b8e1-28d5dd39bb09",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/general_grievous/grievous_02.vmdl",
+          "Model": "models/cis/general_grievous/grievous_02.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -736,7 +736,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "192ca4df-2a92-5f9e-939f-572a39f92390",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/general_grievous/grievous_03.vmdl",
+          "Model": "models/cis/general_grievous/grievous_03.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -755,7 +755,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "f0a7e34e-7e50-5fa7-96f4-256f83185c86",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/general_grievous/grievous_03_cowl.vmdl",
+              "Model": "models/cis/general_grievous/grievous_03_cowl.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -776,7 +776,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "fda460e8-85e7-560b-965d-2b4c09dc8261",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/droideka/droideka.vmdl",
+          "Model": "models/cis/droideka/droideka.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -795,7 +795,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "776280f0-95b1-54ba-a5ba-f3fd231289a6",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/cis_droids/droideka/droideka_shield.vmdl",
+              "Model": "models/cis/droideka/droideka_shield.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -816,7 +816,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "796b9477-1cae-59d3-b6a9-008996709dc8",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/droideka/droideka.vmdl",
+          "Model": "models/cis/droideka/droideka.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "training"
@@ -836,7 +836,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "1db90a7a-bf41-5418-adc2-8146bd98baaa",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/droideka/droideka_destroyed.vmdl",
+          "Model": "models/cis/droideka/droideka_destroyed.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -855,7 +855,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "a895254b-b6f5-5065-b435-a7f13c787b62",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_folded_rack_left.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_folded_rack_left.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -874,7 +874,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "48c0da66-d212-5ecc-b435-53efb706f9c9",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/b1_battle_droid/b1_folded_rack_right.vmdl",
+          "Model": "models/cis/b1_battle_droid/b1_folded_rack_right.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -893,7 +893,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "8e5b3f0a-deee-5fa4-8837-b7b13083f53b",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/dwarf_spider_droid/dwarf_spider_droid.vmdl",
+          "Model": "models/vehicles/cis/dwarf_spider_droid/droid_pack/dwarf_spider_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -912,7 +912,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "99cbdc32-8179-5c34-ad5f-5328b54cdf7a",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/hailfire_droid/hailfire_droid.vmdl",
+          "Model": "models/vehicles/cis/hailfire_droid/droid_pack/hailfire_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -931,7 +931,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "7156cf72-7d06-5406-b4de-bd6692bdb124",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/hailfire_droid/hailfire_droid.vmdl",
+          "Model": "models/vehicles/cis/hailfire_droid/droid_pack/hailfire_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "cis_blue"
@@ -951,7 +951,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "28532f03-1b27-508b-8c31-2f35db56c3a4",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/homing_spider_droid/homing_spider_droid.vmdl",
+          "Model": "models/vehicles/cis/homing_spider_droid/droid_pack/homing_spider_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -970,7 +970,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "605e82f8-5f7e-56af-b963-a56139b079b6",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/vulture_droid/vulture_droid.vmdl",
+          "Model": "models/vehicles/cis/vulture_droid/droid_pack/vulture_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -989,7 +989,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "d24a03e7-7a47-5e16-b1e5-1f6f98f79d28",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/vulture_droid/vulture_droid.vmdl",
+          "Model": "models/vehicles/cis/vulture_droid/droid_pack/vulture_droid.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1",
           "MaterialGroup": "cis_blue"
@@ -1009,7 +1009,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "c0895991-6058-5e55-a5d0-055eb98a2e63",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/droid_tri_fighter/droid_tri_fighter.vmdl",
+          "Model": "models/vehicles/cis/droid_tri_fighter/droid_pack/droid_tri_fighter.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }
@@ -1028,7 +1028,7 @@
           "__type": "Sandbox.ModelRenderer",
           "__guid": "54a4b84d-c18a-580f-b1be-ce5db3f03df7",
           "BodyGroups": 18446744073709551615,
-          "Model": "models/cis_droids/hyena_bomber/hyena_bomber.vmdl",
+          "Model": "models/vehicles/cis/hyena_bomber/droid_pack/hyena_bomber.vmdl",
           "RenderType": "On",
           "Tint": "1,1,1,1"
         }

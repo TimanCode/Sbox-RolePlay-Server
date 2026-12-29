@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Rank Plaque - Captain",
+  "Subtitle": "Captain",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:rank_plaque,item:rank_plaque_captain",
+  "Model": "models/clones/gear/rank_plaque/rank_plaque.vmdl",
+  "HumanAltModel": "models/clones/gear/rank_plaque/rank_plaque.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "rank_plaque_captain"
+}

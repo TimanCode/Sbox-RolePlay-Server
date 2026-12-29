@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/clones/armor/shadow_trooper/roles/textures/shadow_trooper_medic_chest.png"
+	TextureNormal "models/clones/shared/upperbodyn.png"
+	g_flRoughness 0.40
+}

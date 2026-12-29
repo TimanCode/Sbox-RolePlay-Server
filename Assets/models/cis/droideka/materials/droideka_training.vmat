@@ -1,0 +1,21 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+
+	F_METALNESS_TEXTURE 1
+	F_SELF_ILLUM 1
+
+	TextureAmbientOcclusion "models/cis/droideka/textures/t_droideka_training_droid_01_nma_ao.png"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureColor "models/cis/droideka/textures/droideka_training_baseColor.png"
+	TextureMetalness "models/cis/droideka/textures/t_droideka_training_droid_01_nma_metallic.png"
+	TextureNormal "models/cis/droideka/textures/t_droideka_training_droid_01_nma_normal.png"
+	TextureRoughness "models/cis/droideka/textures/droideka_training_roughness.png"
+	g_flSelfIllumAlbedoFactor "0.000"
+	g_flSelfIllumBrightness "4.000"
+	g_flSelfIllumScale "4.000"
+	g_vSelfIllumTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureSelfIllumMask "models/cis/droideka/textures/t_droideka_01_emiss_emissive.png"
+	g_flAmbientOcclusionDirectDiffuse "0.35"
+	g_flAmbientOcclusionDirectSpecular "0.55"
+}

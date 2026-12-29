@@ -128,7 +128,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "b29c818d-a475-4ce9-992b-d0f79c89338a",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_helmet.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_helmet.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -147,7 +147,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "9c49d0bc-ec15-4f90-bade-2aba7c0473b6",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_chest.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_chest.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -166,7 +166,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "402700a7-2fb2-4da1-ae78-d1e652498698",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/legion501/l501_legs.vmdl",
+              "Model": "models/clones/armor/legion501/base/l501_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -197,7 +197,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "f6121994-8ec2-4cdb-a553-6e2e7fd9dfec",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/laat_i/laat.vmdl",
+              "Model": "models/vehicles/republic/laat_i/smd_import/laat.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -216,7 +216,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "76449217-521f-4590-be5b-94ea63f479f6",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/laat_i/laatspace.vmdl",
+              "Model": "models/vehicles/republic/laat_i/smd_import/laatspace.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -235,7 +235,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "72be9390-d909-4dc3-9a2d-8b38e63b059e",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/laat_le/laat_le.vmdl",
+              "Model": "models/vehicles/republic/laat_le/smd_import/laat_le.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -254,7 +254,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "f725ef1a-d801-44c2-8a71-c56c4a0e47ed",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/tx130/tx130.vmdl",
+              "Model": "models/vehicles/republic/tx130/smd_import/tx130.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -273,7 +273,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "bfcd1b34-c972-4a3a-98c8-d7e1040f9e27",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/vwing/vwing.vmdl",
+              "Model": "models/vehicles/republic/v_wing/smd_import/vwing.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -292,7 +292,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "c7dc739b-b941-48b9-bf5e-026f4765e56d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/vwing/vwing_landed.vmdl",
+              "Model": "models/vehicles/republic/v_wing/smd_import/vwing_landed.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -311,7 +311,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "fb7bea99-0cf0-4e52-b2fb-ca0947ab7f58",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/nu_class_shuttle/nu_class_top.vmdl",
+              "Model": "models/vehicles/republic/nu_class_shuttle/smd_import/nu_class_top.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -330,7 +330,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "1a0948ef-aa4c-4ffe-a478-01fcab4f2f40",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/republic_loader/loader.vmdl",
+              "Model": "models/vehicles/republic/republic_loader/smd_import/loader.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -349,7 +349,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "fff17204-f940-4f9e-aa77-958a665e71d5",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/ck6_swoop/ck6_swoop.vmdl",
+              "Model": "models/vehicles/independent/ck6_swoop/smd_import/ck6_swoop.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -380,7 +380,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "95eb2604-262a-45ea-977d-16a99775d29b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_aat/aat.vmdl",
+              "Model": "models/vehicles/cis/aat/smd_import/aat.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -399,7 +399,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "b3bc4191-1b8c-4867-b569-f6526b88ff95",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_defoliator/defoliator.vmdl",
+              "Model": "models/vehicles/cis/defoliator/smd_import/defoliator.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -418,7 +418,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "ca803e39-e7dd-4568-82f8-1ee6f608dab7",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_defoliator/defoliator_rnd.vmdl",
+              "Model": "models/vehicles/cis/defoliator/smd_import/defoliator_rnd.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -437,7 +437,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "ed89ed8a-ac73-4c74-b33f-f3f1f73b63d5",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_scout_tank/scout_tank.vmdl",
+              "Model": "models/vehicles/cis/scout_tank/smd_import/scout_tank.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -456,7 +456,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "53041fae-fdbb-4099-a9f3-17d651d5285d",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_hyena_bomber/hyenaclassbomber.vmdl",
+              "Model": "models/vehicles/cis/hyena_bomber/smd_import/hyenaclassbomber.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -475,7 +475,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "428b9c07-9071-4738-9705-83b297bc8792",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_trident/cl_trident.vmdl",
+              "Model": "models/vehicles/cis/trident/smd_import/cl_trident.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -494,7 +494,7 @@
               "__type": "Sandbox.ModelRenderer",
               "__guid": "d61c3890-d56f-4fe9-891a-f6d9b9eca6ba",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_trident/cl_trident_legs.vmdl",
+              "Model": "models/vehicles/cis/trident/smd_import/cl_trident_legs.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -513,7 +513,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "264d32d7-626a-4a9a-8fc1-7bbe5c6bc8be",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_dwarf_spider_droid/cl_dsd.vmdl",
+              "Model": "models/vehicles/cis/dwarf_spider_droid/smd_import/cl_dsd.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }
@@ -532,7 +532,7 @@
               "__type": "Sandbox.SkinnedModelRenderer",
               "__guid": "20b93ae1-9958-4503-9768-ca378faf7e7b",
               "BodyGroups": 18446744073709551615,
-              "Model": "models/vehicles/cis_dwarf_spider_droid/f_dsd.vmdl",
+              "Model": "models/vehicles/cis/dwarf_spider_droid/smd_import/f_dsd.vmdl",
               "RenderType": "On",
               "Tint": "1,1,1,1"
             }

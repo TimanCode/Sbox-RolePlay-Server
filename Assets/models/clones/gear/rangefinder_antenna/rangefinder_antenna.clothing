@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Rangefinder Antenna - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "HeadTech",
+  "Tags": "clone,slot:antenna,item:rangefinder_antenna",
+  "Model": "models/clones/gear/rangefinder_antenna/rangefinder_antenna.vmdl",
+  "HumanAltModel": "models/clones/gear/rangefinder_antenna/rangefinder_antenna.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

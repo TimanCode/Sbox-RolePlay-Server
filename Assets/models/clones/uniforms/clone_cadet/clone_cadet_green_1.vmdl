@@ -1,0 +1,113 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+  rootNode = {
+    _class = "RootNode"
+    children = [
+      {
+        _class = "ModelModifierList"
+        children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 0.3937 } ]
+      },
+      {
+        _class = "MaterialGroupList"
+        children = [
+          {
+            _class = "DefaultMaterialGroup"
+            remaps = [
+              { from = "cadet_body.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" },
+              { from = "cadet_face.vmat" to = "models/clones/uniforms/clone_cadet/cadet_face.vmat" },
+              { from = "cadet_eyes.vmat" to = "models/clones/uniforms/clone_cadet/cadet_eyes.vmat" },
+            ]
+            use_global_default = false
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_green_2"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_green_2.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_green_3"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_green_3.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_green_4"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_green_4.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_red_1"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_red_1.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_red_2"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_red_2.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_red_3"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_red_3.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_red_4"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_red_4.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_yellow_1"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_yellow_1.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_yellow_2"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_yellow_2.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_yellow_3"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_yellow_3.vmat" },
+            ]
+          },
+          {
+            _class = "MaterialGroup"
+            name = "clone_cadet_yellow_4"
+            remaps = [
+              { from = "models/clones/uniforms/clone_cadet/cadet_body_green_1.vmat" to = "models/clones/uniforms/clone_cadet/cadet_body_yellow_4.vmat" },
+            ]
+          },
+        ]
+      },
+      {
+        _class = "RenderMeshList"
+        children = [
+          {
+            _class = "RenderMeshFile"
+            filename = "models/clones/uniforms/clone_cadet/clone_cadet_body.fbx"
+            import_scale = 1.0
+          },
+        ]
+      },
+    ]
+  }
+}

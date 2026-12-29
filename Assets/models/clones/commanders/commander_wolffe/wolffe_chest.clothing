@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Commander Wolffe",
+  "Subtitle": "Commander Wolffe",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:104th,item:wolffe_chest",
+  "Model": "models/clones/commanders/commander_wolffe/wolffe_chest.vmdl",
+  "HumanAltModel": "models/clones/commanders/commander_wolffe/wolffe_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

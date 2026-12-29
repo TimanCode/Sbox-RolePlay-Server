@@ -18,7 +18,7 @@
 			if ( behind ) continue;
 			var name = Connection.All.FirstOrDefault( c => c.Id == target.Driver )?.DisplayName;
 			var distance = (int)(target.WorldPosition.Distance( Scene.Camera.WorldPosition ) * 0.0254f);
-			<label class="marker" style="@Position(point)">@($"{name} · {Endpoint.HealthLabel( target.Driver )} · {distance} м")</label>
+			<label class="marker" style="@Position(point)">@($"{target.CharacterNumber} · {name} · {Endpoint.HealthLabel( target.Driver )} · {distance} м")</label>
 		}
 	}
 	@if ( Open && (!Endpoint.IsValid() || Endpoint.Current == null) )
@@ -67,7 +67,7 @@
 				{
 					<div class="ticket">
 						<label class="status">@($"#{ticket.Number} · {ticket.Name} · {ticket.Created:dd.MM HH:mm} UTC")</label>
-						@if ( view.Queue ) { <button onclick="@(() => CopyId(ticket.Author))">@($"SteamID · {ticket.Author}")</button> }
+						@if ( view.Queue ) { <button onclick="@(() => CopyId(ticket.AuthorNumber))">@ticket.AuthorNumber</button> }
 						<label class="row">@ticket.Message</label>
 						<label class="row">@(ticket.Answer != null ? $"Закрыто · {ticket.Answer}" : ticket.Handler == 0 ? "Ожидает" : "В работе")</label>
 						@if ( view.Queue )
@@ -104,7 +104,7 @@
 			@if ( view.Tickets == null && (view.Read || view.History) )
 			{
 				<div class="line">
-					<TextEntry Value:bind="@search" MaxLength=@(17) placeholder="SteamID64" />
+					<TextEntry Value:bind="@search" MaxLength=@(17) placeholder="CT-01-7428" />
 					@if ( view.Read )
 					{
 						<button onclick="@Lookup">Найти</button>
@@ -122,11 +122,11 @@
 					@foreach ( var player in online )
 					{
 						<div class="line">
-							<div class="identity"><label>@player.Name</label><label class="status">@player.Id</label></div>
-							<button onclick="@(() => CopyId(player.Id))">@(copied == player.Id ? "Скопировано" : "Копировать")</button>
+							<div class="identity"><label>@player.Name</label><label class="status">@player.Number</label></div>
+							<button onclick="@(() => CopyId(player.Number))">@(copied == player.Number ? "Скопировано" : "Копировать")</button>
 							@if ( player.CanRead )
 							{
-								<button onclick="@(() => Inspect(player.Id))">Просмотр</button>
+								<button onclick="@(() => Inspect(player.Number))">Просмотр</button>
 							}
 						</div>
 					}
@@ -301,7 +301,9 @@
 		if ( Pending ) return;
 		browsing = action is "list" or "history";
 		if ( action == "mine" && Endpoint.Current.Status == "Sent" ) message = "";
-		Post( new( Endpoint.Current.Generation, Guid.NewGuid(), action, target, Page: index ) );
+		var number = "";
+		if ( action is "get" or "history" && !(search.Length == 17 && long.TryParse( search, out target )) ) number = search;
+		Post( new( Endpoint.Current.Generation, Guid.NewGuid(), action, target, Page: index, Number: number ) );
 	}
 
 	void Post( Intent intent )
@@ -312,44 +314,43 @@
 		Endpoint.SubmitIntent( intent );
 	}
 
-	long copied;
+	string copied;
 
-	void CopyId( long id )
+	void CopyId( string id )
 	{
-		Clipboard.SetText( id.ToString() );
+		Clipboard.SetText( id );
 		copied = id;
 	}
 
 	void Players( int index )
 	{
 		if ( Pending ) return;
-		copied = 0;
+		copied = "";
 		page = index;
 		Send( "players", index: index );
 	}
 
-	void Inspect( long id )
+	void Inspect( string id )
 	{
 		if ( Pending ) return;
-		search = id.ToString();
+		search = id.Trim().ToUpperInvariant();
 		reason = "";
 		change = null;
-		Send( "get", id );
+		Send( "get" );
 	}
 
 	void Lookup()
 	{
-		if ( long.TryParse( search, out var id ) ) Inspect( id );
+		Inspect( search );
 	}
 
 	void Browse( bool audit, int index )
 	{
 		if ( Pending ) return;
-		long id = 0;
-		if ( audit && !long.TryParse( search, out id ) ) return;
+		search = search.Trim().ToUpperInvariant();
 		page = index;
 		history = audit;
-		Send( audit ? "history" : "list", id, page );
+		Send( audit ? "history" : "list", index: page );
 	}
 
 	void Prepare( string role )

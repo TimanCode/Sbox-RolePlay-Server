@@ -1,0 +1,15 @@
+{
+  "Title": "Clone ARF Helmet - Armored Guard",
+  "Subtitle": "Armored Guard",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:guard,item:arf_helmet_armored_guard",
+  "Model": "models/clones/gear/arf_helmet/arf_helmet_armored_104th.vmdl",
+  "HumanAltModel": "models/clones/gear/arf_helmet/arf_helmet_armored_104th.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "arf_helmet_armored_guard"
+}

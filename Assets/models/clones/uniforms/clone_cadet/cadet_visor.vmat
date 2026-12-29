@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_TRANSLUCENT "1"
+	g_flOpacityScale "0.68"
+	F_RENDER_BACKFACES "1"
+	TextureColor "models/clones/uniforms/clone_cadet/textures/cadet_visor_baseColor.png"
+	g_flRoughness "0.12"
+	g_flMetalness "0.15"
+	g_flModelTintAmount "1"
+}

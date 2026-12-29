@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Leg Armor - 327th",
+  "Subtitle": "327th",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,legion:327th,item:legion327_legs",
+  "Model": "models/clones/armor/legion327/legion327_legs.vmdl",
+  "HumanAltModel": "models/clones/armor/legion327/legion327_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

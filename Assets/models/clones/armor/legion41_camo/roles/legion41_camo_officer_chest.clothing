@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Chest Armor - 41st Camo Officer",
+  "Subtitle": "41st Camo Officer",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:41st_camo,item:legion41_camo_officer_chest",
+  "Model": "models/clones/armor/legion41_camo/roles/legion41_camo_arc_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/legion41_camo/roles/legion41_camo_arc_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "legion41_camo_officer_chest"
+}

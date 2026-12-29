@@ -3515,7 +3515,7 @@
               "Materials": null,
               "Model": {
                 "Id": "5efa7abf-8625-4239-9842-a1a3f75305b3",
-                "Path": "models/vehicles/republic_loader/loader.vmdl"
+                "Path": "models/vehicles/republic/republic_loader/smd_import/loader.vmdl"
               },
               "OnComponentDestroy": null,
               "OnComponentDisabled": null,

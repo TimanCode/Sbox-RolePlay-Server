@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Airborne Bandolier - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Vest",
+  "Tags": "clone,slot:bandolier,item:airborne_bandolier",
+  "Model": "models/clones/gear/airborne_bandolier/airborne_bandolier.vmdl",
+  "HumanAltModel": "models/clones/gear/airborne_bandolier/airborne_bandolier.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

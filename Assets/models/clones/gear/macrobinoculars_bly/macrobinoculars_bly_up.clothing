@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Macrobinoculars Bly - Up",
+  "Subtitle": "Up",
+  "Type": "Clothing",
+  "Category": "GlassesSpecial",
+  "Tags": "clone,slot:macrobinoculars,item:macrobinoculars_bly_up",
+  "Model": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly_up.vmdl",
+  "HumanAltModel": "models/clones/gear/macrobinoculars_bly/macrobinoculars_bly_up.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Commander Visor - 41st",
+  "Subtitle": "41st",
+  "Type": "Clothing",
+  "Category": "Eyewear",
+  "Tags": "clone,slot:visor,legion:41st,item:commander_visor_41st",
+  "Model": "models/clones/gear/commander_visor/commander_visor.vmdl",
+  "HumanAltModel": "models/clones/gear/commander_visor/commander_visor.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "None",
+  "HideBody": 0,
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "commander_visor_41st"
+}

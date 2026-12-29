@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - 2nd Airborne",
+  "Subtitle": "2nd Airborne",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:2nd_airborne,item:airborne_2nd_chest",
+  "Model": "models/clones/armor/airborne_2nd/airborne_2nd_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/airborne_2nd/airborne_2nd_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

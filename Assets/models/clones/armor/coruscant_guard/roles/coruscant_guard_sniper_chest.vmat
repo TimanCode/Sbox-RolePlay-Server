@@ -1,0 +1,8 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_RENDER_BACKFACES 1
+	TextureColor "models/clones/armor/coruscant_guard/roles/textures/coruscant_guard_sniper_chest.png"
+	TextureNormal "models/clones/shared/upperbodyn.png"
+	g_flRoughness 0.35
+}

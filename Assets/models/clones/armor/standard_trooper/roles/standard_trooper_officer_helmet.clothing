@@ -1,0 +1,15 @@
+{
+  "Title": "Clone Helmet - Standard Officer",
+  "Subtitle": "Standard Officer",
+  "Type": "Clothing",
+  "Category": "Hat",
+  "Tags": "clone,slot:helmet,legion:standard,item:standard_trooper_officer_helmet",
+  "Model": "models/clones/armor/standard_trooper/roles/standard_trooper_arc_helmet.vmdl",
+  "HumanAltModel": "models/clones/armor/standard_trooper/roles/standard_trooper_arc_helmet.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "HeadTop",
+  "HideBody": "Head",
+  "DeformationMode": "None",
+  "AllowTintSelect": false,
+  "MaterialGroup": "standard_trooper_officer_helmet"
+}

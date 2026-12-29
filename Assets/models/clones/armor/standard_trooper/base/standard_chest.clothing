@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Chest Armor - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,legion:standard,item:standard_chest",
+  "Model": "models/clones/armor/standard_trooper/base/standard_chest.vmdl",
+  "HumanAltModel": "models/clones/armor/standard_trooper/base/standard_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}
