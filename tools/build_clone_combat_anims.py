@@ -1133,11 +1133,11 @@ def build_graph():
         ReferenceBone="root_IK",
         ReferenceAngles="0,0,0",
         YawLimit=45,
-        PitchLimit=50,
+        PitchLimit=70,
         Bones=[
-            {"Bone": "spine_2", "Weight": 0.5},
-            {"Bone": "spine_1", "Weight": 0.32},
-            {"Bone": "spine_0", "Weight": 0.18},
+            {"Bone": "spine_2", "Weight": 0.90},
+            {"Bone": "spine_1", "Weight": 0.52},
+            {"Bone": "spine_0", "Weight": 0.22},
         ],
     )
     final = node(

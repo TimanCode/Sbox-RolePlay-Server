@@ -16,7 +16,7 @@ public sealed class CharacterPresentation : Component
 	ModelPhysics ragdoll;
 	string applied;
 	string appliedInventory;
-	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical, moveHold;
+	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, combatLook, crouch, lastVertical, moveHold;
 	HumanAnimation.StrafeState strafe;
 	HumanAnimation.MotionState motion;
 	float impact, landing, landingTime, jumpTime;
@@ -309,19 +309,25 @@ public sealed class CharacterPresentation : Component
 		impact *= MathF.Exp( -10 * dt );
 		crouch += Math.Clamp( (pawn.Duck ? 1 : 0) - crouch, -4 * dt, 5 * dt );
 		// Relax the neck when the camera moves behind the character.
+		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
+		bool sprintTucked = active == CloneWeapon.DC15S && !aiming && !Shooting && !fire
+			&& body.UseAnimGraph && body.Animation.IsValid
+			&& (body.Animation.IsTagActive( "carry_dc15s_sprint" ) || body.Animation.IsTagActive( "carry_dc15s_sprint_diag" ));
+		bool combatReadyAim = active != CloneWeapon.None && !pawn.DatapadOpen && !pawn.Reloading && !sprintTucked
+			&& (aiming || !WeaponSafe || Shooting || fire);
 		float relative = new Angles( 0, pawn.Aim.yaw - yaw, 0 ).Normal.yaw;
-		float follow = aiming ? 1 : Math.Clamp( (135 - Math.Abs( relative )) / 60, 0, 1 );
+		float follow = (aiming || combatReadyAim) ? 1 : Math.Clamp( (135 - Math.Abs( relative )) / 60, 0, 1 );
 		float limit = aiming ? 45 : stationary ? 40 : 20;
 		lookYaw += (Math.Clamp( relative, -limit, limit ) * follow - lookYaw) * blend;
-		lookPitch += (Math.Clamp( pawn.Aim.pitch, -50, 50 ) * follow - lookPitch) * blend;
+		lookPitch += (Math.Clamp( pawn.Aim.pitch, -68, 68 ) * follow - lookPitch) * blend;
 		aimWeight += ((aiming ? 0.65f : 0) - aimWeight) * blend;
+		combatLook += ((combatReadyAim ? 1f : 0f) - combatLook) * blend;
 		if ( !body.UseAnimGraph || !body.Animation.IsValid ) return;
 
 		var parameters = body.Animation.Parameters;
 		parameters.Set( "move_rotationspeed", Math.Clamp( turnSpeed * 0.4f, -120, 120 ) );
 		parameters.Set( "duck", Stance );
 		HumanAnimation.Air( parameters, grounded, jumpTime > 0 && !grounded, pawn.Velocity.z, landingTime > 0, landingDirection );
-		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
 		if ( grounded && active is CloneWeapon.DC15S or CloneWeapon.Z6 )
 		{
 			HumanAnimation.GroundMotion( parameters, WorldRotation, pawn.Velocity, pawn.Wish, dt, ref motion );
@@ -337,7 +343,7 @@ public sealed class CharacterPresentation : Component
 			parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? pawn.Wish.WithZ( 0 ).Length : moveSpeed );
 		}
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
-		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f, WeaponSafe );
+		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, combatLook, WeaponSafe );
 		HumanAnimation.StrafeAim( body, pawn.Reloading ? CloneWeapon.None : active, dt, ref strafe );
 	}
 
