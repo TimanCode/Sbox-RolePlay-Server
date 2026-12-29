@@ -50,7 +50,11 @@ public sealed class CharacterPresentation : Component
 	{
 		if ( !Game.IsEditor || Networking.IsActive ) return;
 		foreach ( var p in Game.ActiveScene.GetAllComponents<CharacterPresentation>() )
-			if ( p.pawn.IsValid() && p.pawn.Local ) p.SetWeaponSafe( safe );
+			if ( p.pawn.IsValid() && p.pawn.Local )
+			{
+				p.pawn.SetCombatReady( !safe );
+				p.SetWeaponSafe( safe );
+			}
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]

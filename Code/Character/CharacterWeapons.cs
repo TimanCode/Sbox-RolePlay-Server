@@ -58,6 +58,7 @@ public sealed partial class CharacterMovement
 	Guid equipped;
 	long inventoryRevision;
 	float cooldown, spin, raised, loading;
+	bool combatReady;
 	[Sync( SyncFlags.FromHost )] public int Rounds { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int Cells { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool Reloading { get; private set; }
@@ -88,11 +89,36 @@ public sealed partial class CharacterMovement
 		SetGun( gun.Id == equipped ? null : gun );
 	}
 
+	internal void ToggleWeaponSafe()
+	{
+		if ( CharacterLab.Authority ) HandleWeaponSafe( Connection.Local );
+		else RequestWeaponSafe();
+	}
+
+	[Rpc.Host]
+	void RequestWeaponSafe() => HandleWeaponSafe( Rpc.Caller );
+
+	void HandleWeaponSafe( Connection caller )
+	{
+		if ( !CharacterLab.Authority || caller == null || caller != peer ||
+			!CanReadDatapad || DatapadOpen || !simulation.Body.CanFight ) return;
+		var visual = GetComponent<CharacterPresentation>();
+		if ( !visual.IsValid() || visual.Weapon == CloneWeapon.None ) return;
+		combatReady = !combatReady;
+		visual.SetWeaponSafe( !combatReady && !GunRaised && Combat != Combat.Aiming && !Reloading );
+	}
+
+	internal void SetCombatReady( bool ready )
+	{
+		if ( CharacterLab.Authority ) combatReady = ready;
+	}
+
 	void SetGun( Item gun )
 	{
 		equipped = gun?.Id ?? default;
 		HeavyGun = gun?.Type == "z6";
 		spin = raised = loading = 0;
+		combatReady = false;
 		Reloading = false;
 		var visual = GetComponent<CharacterPresentation>();
 		visual.Equip( gun?.Type switch { "dc15s" => CloneWeapon.DC15S, "z6" => CloneWeapon.Z6, _ => CloneWeapon.None } );
@@ -150,7 +176,7 @@ public sealed partial class CharacterMovement
 		bool trigger = (buttons & Trigger) != 0 && Rounds > 0;
 		spin = trigger ? spin + dt : 0;
 		if ( trigger ) raised = .45f;
-		visual.SetWeaponSafe( !GunRaised && Combat != Combat.Aiming );
+		visual.SetWeaponSafe( !combatReady && !GunRaised && Combat != Combat.Aiming );
 		if ( !trigger || cooldown > 0 || HeavyGun && spin < .4f ) return;
 		cooldown = HeavyGun ? .065f : .115f;
 		Armory.Charges[equipped] = --Rounds;

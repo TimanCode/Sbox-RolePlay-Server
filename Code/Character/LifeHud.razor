@@ -14,6 +14,7 @@
 		<div class="ammo">
 			<label>@(gun.Weapon == CloneWeapon.Z6 ? "Z-6" : "DC-15S") · @Pawn.Rounds / @(gun.Weapon == CloneWeapon.Z6 ? 120 : 40)</label>
 			<label>@(Pawn.Reloading ? "Перезарядка…" : Pawn.Rounds == 0 ? Pawn.Cells > 0 ? "R · Перезарядить" : "Нет боеприпасов" : $"Энергоячейки · {Pawn.Cells}")</label>
+			<label>@(gun.WeaponSafe ? "Предохранитель · E+R" : "Боевой режим · E+R")</label>
 		</div>
 	}
 	@if ( Pawn.IsValid() && Pawn.JailSeconds > 0 )
@@ -89,5 +90,5 @@
 	int Read( StatId id ) => Stats.TryGetOwnerValue( id, out var v ) ? (int)Math.Round( v ) : -1;
 	int Energy => (int)Math.Clamp( Read( StatId.Stamina ) * 100 / Stats.Status.Capacity, 0, 100 );
 	internal bool Reticle { get; set; }
-	protected override int BuildHash() => HashCode.Combine( Reticle, Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Stats?.Status, Pawn?.Life, Pawn?.Unconscious, (int)(Time.Now * 5) );
+	protected override int BuildHash() => HashCode.Combine( Reticle, Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Pawn?.GetComponent<CharacterPresentation>()?.WeaponSafe, Stats?.Status, Pawn?.Life, HashCode.Combine( Pawn?.Unconscious, (int)(Time.Now * 5) ) );
 }

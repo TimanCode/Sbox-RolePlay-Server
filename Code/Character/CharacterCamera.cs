@@ -95,7 +95,7 @@ public sealed class CharacterCamera : Component
 	void UpdateInventory()
 	{
 		bool tab = Input.Keyboard.Pressed( "TAB" );
-		bool use = Input.Keyboard.Pressed( "E" );
+		bool use = Input.Keyboard.Pressed( "E" ) && !Input.Down( "Reload" );
 		if ( inventory.IsValid() )
 		{
 			if ( (inventory is WarehousePanel or ProductionPanel ? use : tab) || Input.Keyboard.Pressed( "ESCAPE" ) || pawn.Life != Life.Alive || pawn.Unconscious )
@@ -273,7 +273,11 @@ public sealed class CharacterCamera : Component
 		{
 			for ( int slot = 0; slot < Units.Items.QuickSlots; slot++ )
 				if ( Input.Pressed( $"Slot{slot + 1}" ) ) pawn.SelectGun( slot );
-			if ( Input.Pressed( "Reload" ) ) pawn.SelectGun( -1 );
+			if ( Input.Pressed( "Reload" ) )
+			{
+				if ( Input.Down( "Use" ) || Input.Keyboard.Down( "E" ) ) pawn.ToggleWeaponSafe();
+				else pawn.SelectGun( -1 );
+			}
 		}
 		view = (view + Input.AnalogLook).Normal;
 		view.pitch = Math.Clamp( view.pitch, -85, 85 );
