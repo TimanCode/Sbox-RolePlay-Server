@@ -655,7 +655,7 @@ def braced_clips():
     for gun in ("dc15s", "z6"):
         actions = ["ready", "walk", "run", "aim", "kick", "crouch"]
         if gun == "dc15s":
-            actions.append("sprint")
+            actions.extend(["sprint", "sprint_upper"])
         if gun == "z6":
             actions.append("crouch_ads")
         for action in actions:
@@ -840,7 +840,7 @@ def build_graph():
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
                 if label == "action" and clip in bf2_actions:
                     state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
-            if not masked or (label != "carry" and name in standing):
+            if not masked or (label != "carry" and name in standing) or (label == "carry" and name in ("dc15s_sprint", "dc15s_safe_sprint")):
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
@@ -1011,13 +1011,19 @@ def build_graph():
             carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), hold_time, 0))
             ready = ("&", ready, upright)
         if gun == "dc15s":
-            # Replace standard DC-15S run (both combat & safety) with tight-to-chest BF2 Sprint;
-            # smoothly snap to braced forward dc15s_run while actively firing on the run!
-            firing = ("!", ("&", ("!", "b_fire"), ("!", ("<", "burst_age", 0.34))))
-            sprinting_combat = ("&", ready, ("!", slow), upright, ("!", walking), ("!", firing))
-            sprinting_safe = ("&", selected, "b_safe", ("!", "b_aim"), ("!", slow), upright, ("!", walking))
-            carry.append(("dc15s_sprint", "dc15s_sprint", sprinting_combat, hold_time, 0))
-            carry.append(("dc15s_safe_sprint", "dc15s_sprint", sprinting_safe, hold_time, 0))
+            # Replace DC-15S Run with the real full-body Battlefront II Sprint (tight-to-chest DC-15S!)
+            # when running forward on the ground; use upper-body sprint when running diagonally
+            # (so Citizen's 8-way legs strafe naturally); and snap briskly (0.12s) to braced forward
+            # dc15s_run whenever firing (holding steady for 0.85s after last shot so Shift+A+W+Fire
+            # never thrashes or fights StrafeAim!).
+            firing = ("!", ("&", ("!", "b_fire"), ("!", ("<", "burst_age", 0.85))))
+            fwd_sprint = ("&", "b_grounded", ("!", "b_landing"), ("!", ("<", "move_x", 110)), ("<", "move_y", 115), ("!", ("<", "move_y", -115)))
+            running_combat = ("&", ready, ("!", slow), upright, ("!", walking), ("!", firing))
+            running_safe = ("&", selected, "b_safe", ("!", "b_aim"), ("!", slow), upright, ("!", walking))
+            carry.append(("dc15s_sprint", "dc15s_sprint", ("&", running_combat, fwd_sprint), 0.22, 0))
+            carry.append(("dc15s_safe_sprint", "dc15s_sprint", ("&", running_safe, fwd_sprint), 0.22, 0))
+            carry.append(("dc15s_sprint_diag", "dc15s_sprint_upper", ("&", running_combat, ("!", fwd_sprint)), 0.22, 0))
+            carry.append(("dc15s_safe_sprint_diag", "dc15s_sprint_upper", ("&", running_safe, ("!", fwd_sprint)), 0.22, 0))
             run_expr = ("&", ready, ("!", slow), upright, ("!", walking), firing)
         else:
             run_expr = ("&", ready, ("!", slow), upright, ("!", walking))
@@ -1029,7 +1035,8 @@ def build_graph():
             ("run", run_expr),
         ]:
             name = gun + "_" + action
-            carry.append((name, name, expr, hold_time, 0))
+            dur = 0.12 if (gun == "dc15s" and action == "run") else hold_time
+            carry.append((name, name, expr, dur, 0))
     carry_off = ("&", *(("!", row[2]) for row in carry))
     carry.insert(0, ("Off", None, carry_off, hold_time, 0))
     layer("hold", holds, True, 520)

@@ -65,24 +65,14 @@ internal static class HumanAnimation
 
 		if ( braced )
 		{
-			// The model-space layer already cancels pelvis yaw in this evaluation.
-			// Trim only the residual sway of the authored grip. Sampling the hips
-			// again here would double the correction during a strafe reversal.
-			bool steady = !blocked && !anim.IsTagActive( "weapon_reloading" )
-				&& (p.GetBool( "b_aim" ) || age < (weapon == CloneWeapon.Z6 ? .42f : .34f));
-			float error = 0;
-			if ( steady && body.SceneModel != null )
-			{
-				var hand = body.SceneModel.GetBoneWorldTransform( "hand_R" );
-				var grip = weapon == CloneWeapon.Z6 ? Rotation.From( 16, 13, 87 ) : Rotation.From( 3, 10, 90 );
-				var bore = body.WorldRotation.Inverse * hand.Rotation * grip.Inverse;
-				float sight = p.GetFloat( "aim_body_yaw" ) * p.GetFloat( "combat_look" ) * .5f;
-				error = Math.Clamp( sight - bore.Angles().yaw + state.Weight * state.Yaw, -4, 4 );
-			}
-			float lead = Math.Clamp( (error - state.Previous) * .025f / Math.Max( dt, .001f ), -.6f, .6f );
-			state.Previous = error;
-			state.Yaw += (error + lead - state.Yaw) * (1 - MathF.Exp( -16 * dt ));
-			state.Weight += ((steady ? 1 : 0) - state.Weight) * (1 - MathF.Exp( -18 * dt ));
+			// DC-15S and Z-6 run on the ModelSpace carry layer, which already holds the
+			// upper body and barrel locked dead-straight forward across all 8 movement
+			// directions (including Shift+A+W / Shift+D+W diagonal runs). Do NOT engage
+			// strafe_stabilize (LookAtNode relative to root_IK), because root_IK rotates
+			// +-45 deg on diagonal runs and would pull the barrel 42 deg sideways!
+			state.Yaw = 0f;
+			state.Weight = 0f;
+			state.Previous = 0f;
 		}
 
 		// Tools and thrown items only have use/toss poses, even if aim is held.
