@@ -17,7 +17,10 @@ public sealed class CharacterCamera : Component
 	bool jump;
 	Occupancy previous;
 	public bool FirstPerson => mode == 2;
-	public bool HideBody => offset.x < 22;
+	bool shoulderView;
+	float warehouseBlend;
+	Vector3 warehouseCenter;
+	public bool HideBody => offset.x < 22 && warehouseBlend < 0.18f;
 
 	protected override void OnStart()
 	{
@@ -81,24 +84,75 @@ public sealed class CharacterCamera : Component
 	}
 
 	PersonnelPanel staff;
-	InventoryPanel inventory;
+	PanelComponent inventory;
+	Component PreviewStation => inventory.IsValid() ? inventory switch
+	{
+		WarehousePanel warehouse => warehouse.Cabinet,
+		ProductionPanel panel when panel.Point.IsValid() && panel.Crafting => panel.Point,
+		_ => null
+	} : null;
 
 	void UpdateInventory()
 	{
 		bool tab = Input.Keyboard.Pressed( "TAB" );
+		bool use = Input.Keyboard.Pressed( "E" );
 		if ( inventory.IsValid() )
 		{
-			if ( tab || Input.Keyboard.Pressed( "ESCAPE" ) || pawn.Life != Life.Alive || pawn.Unconscious )
+			if ( (inventory is WarehousePanel or ProductionPanel ? use : tab) || Input.Keyboard.Pressed( "ESCAPE" ) || pawn.Life != Life.Alive || pawn.Unconscious )
 				inventory.GameObject.Destroy();
 			return;
 		}
-		if ( !tab || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen || staff.IsValid()
+		if ( (!tab && !use) || Watching != 0 || debug.IsValid() || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen || staff.IsValid()
 			|| (administration.IsValid() && administration.Open) ) return;
+		if ( pawn.Seat == Occupancy.Seated )
+		{
+			if ( use ) pawn.ExitLoader();
+			return;
+		}
+		ProductionPoint point = null;
+		UnitWarehouse cabinet = null;
+		if ( use )
+		{
+			var camera = Scene.Camera;
+			if ( !camera.IsValid() ) return;
+			var hit = Scene.Trace.Ray( camera.WorldPosition, camera.WorldPosition + camera.WorldRotation.Forward * 420 )
+				.IgnoreGameObjectHierarchy( pawn.GameObject ).Run();
+			if ( !hit.Hit ) return;
+			cabinet = hit.GameObject.Components.Get<UnitWarehouse>();
+			point = hit.GameObject.Components.Get<ProductionPoint>();
+			if ( point.IsValid() ? !point.Near( pawn ) : !cabinet.IsValid() || !cabinet.InReach( pawn ) ) return;
+		}
+		var lab = Scene.GetAllComponents<CharacterLab>().FirstOrDefault();
+		if ( cabinet.IsValid() && pawn.Carrying )
+		{
+			lab?.InventoryAction( new( "unload", Unit: cabinet.UnitId ) );
+			return;
+		}
 		var ui = new GameObject( false, "Inventory" );
 		ui.NetworkMode = NetworkMode.Never;
 		ui.Components.Create<ScreenPanel>().ZIndex = 110;
-		inventory = ui.Components.Create<InventoryPanel>();
-		inventory.Lab = Scene.GetAllComponents<CharacterLab>().FirstOrDefault();
+		if ( point.IsValid() )
+		{
+			var panel = ui.Components.Create<ProductionPanel>();
+			panel.Lab = lab;
+			panel.Point = point;
+			panel.Pawn = pawn;
+			inventory = panel;
+		}
+		else if ( use )
+		{
+			var panel = ui.Components.Create<WarehousePanel>();
+			panel.Lab = lab;
+			panel.Cabinet = cabinet;
+			panel.Pawn = pawn;
+			inventory = panel;
+		}
+		else
+		{
+			var panel = ui.Components.Create<InventoryPanel>();
+			panel.Lab = lab;
+			inventory = panel;
+		}
 		ui.Enabled = true;
 	}
 
@@ -185,6 +239,7 @@ public sealed class CharacterCamera : Component
 	{
 		if ( debug.IsValid() && (!pawn.Local || Networking.IsActive) ) CloseStats();
 		if ( !pawn.Local ) return;
+		shoulderView = false;
 		if ( !inventory.IsValid() && !staff.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
 		if ( debug.IsValid() ) return;
 		if ( !hud.IsValid() )
@@ -198,6 +253,7 @@ public sealed class CharacterCamera : Component
 			panel.Enabled = true;
 		}
 		UpdateInventory();
+		hud.GameObject.Enabled = !PreviewStation.IsValid();
 		if ( !inventory.IsValid() )
 		{
 			UpdateDatapad();
@@ -213,18 +269,22 @@ public sealed class CharacterCamera : Component
 			previous = pawn.Seat;
 			jump = false;
 		}
-		if ( Watching == 0 && !pawn.DatapadOpen )
+		if ( Watching == 0 && !pawn.DatapadOpen && !pawn.Carrying && pawn.Seat == Occupancy.OnFoot )
 		{
-			if ( Input.Pressed( "Reload" ) ) GetComponent<CharacterPresentation>()?.Reload();
-			else if ( Input.Pressed( "Attack1" ) ) GetComponent<CharacterPresentation>()?.Fire();
+			for ( int slot = 0; slot < Units.Items.QuickSlots; slot++ )
+				if ( Input.Pressed( $"Slot{slot + 1}" ) ) pawn.SelectGun( slot );
+			if ( Input.Pressed( "Reload" ) ) pawn.SelectGun( -1 );
 		}
 		view = (view + Input.AnalogLook).Normal;
 		view.pitch = Math.Clamp( view.pitch, -85, 85 );
 		view.roll = 0;
 		if ( pawn.Life == Life.Alive && Input.Pressed( "View" ) ) Cycle();
 		bool aiming = pawn.Life == Life.Alive && Input.Down( "Attack2" );
-		var next = FirstPerson ? Vector2.Zero : aiming ? new Vector2( AimDistance, 20 ) :
-			new Vector2( mode == 0 ? NearDistance : FarDistance, 10 );
+		var gun = GetComponent<CharacterPresentation>();
+		shoulderView = gun.Weapon != CloneWeapon.None && pawn.CanReadDatapad && !pawn.DatapadOpen &&
+			(aiming || gun.Shooting && !pawn.Reloading);
+		var next = pawn.Seat == Occupancy.Seated ? new Vector2( 240, 0 ) : FirstPerson ? Vector2.Zero : aiming ? new Vector2( AimDistance, shoulderView ? 36 : 20 ) :
+			new Vector2( mode == 0 ? NearDistance : FarDistance, shoulderView ? 38 : 10 );
 		if ( next != targetOffset )
 		{
 			startOffset = offset;
@@ -251,9 +311,9 @@ public sealed class CharacterCamera : Component
 			return;
 		}
 		var move = Input.AnalogMove.WithZ( 0 );
-		int flags = (Input.Down( "Run" ) ? Run : 0) |
+		int flags = (Input.Down( "Attack1" ) ? Trigger : 0) | (Input.Down( "Run" ) ? Run : 0) |
 			(Input.Down( "Duck" ) ? Crouch : 0) | (Input.Down( "Attack2" ) ? AimButton : 0) | (jump ? Jump : 0) | (Input.Down( "Jump" ) ? Ascend : 0);
-		pawn.Send( move.Length > 1 ? move.Normal : move, view, flags );
+		pawn.Send( move.Length > 1 ? move.Normal : move, view, flags, offset );
 		jump = false;
 	}
 
@@ -285,9 +345,29 @@ public sealed class CharacterCamera : Component
 			eye = Scene.Trace.Sphere( 4, low, eye ).IgnoreGameObjectHierarchy( GameObject ).Run().EndPosition;
 		}
 		var target = eye - rotation.Forward * offset.x + rotation.Right * offset.y;
+		var station = PreviewStation;
+		bool preview = station.IsValid() && pawn.Life == Life.Alive;
+		if ( preview ) warehouseCenter = station.WorldPosition;
+
+		warehouseBlend = pawn.Life == Life.Alive ? Math.Clamp( warehouseBlend + Time.Delta * (preview ? 1.4f : -2.5f), 0f, 1f ) : 0f;
+		float t = warehouseBlend * warehouseBlend * (3 - 2 * warehouseBlend);
+		if ( t > 0 )
+		{
+			var toward = Rotation.LookAt( (warehouseCenter - WorldPosition).WithZ( 0 ), Vector3.Up );
+			var shoulder = eye - toward.Forward * 24 + toward.Right * 24 + Vector3.Up * 7;
+			target = Vector3.Lerp( target, shoulder, t );
+		}
 		var trace = Scene.Trace.Sphere( 5, eye, target ).IgnoreGameObjectHierarchy( GameObject ).Run();
 		Scene.Camera.WorldPosition = trace.StartedSolid ? eye : trace.EndPosition;
+		if ( t > 0 )
+		{
+			var focus = warehouseCenter + Vector3.Up * 55;
+			var look = Rotation.LookAt( focus - Scene.Camera.WorldPosition, Vector3.Up );
+			rotation = Rotation.Slerp( rotation, look, t );
+		}
 		Scene.Camera.WorldRotation = rotation;
+		if ( hud.IsValid() )
+			hud.Reticle = shoulderView && t == 0;
 		GetComponent<CharacterPresentation>().PresentViewmodel( Scene.Camera, FirstPerson && HideBody );
 	}
 }

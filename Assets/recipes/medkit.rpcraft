@@ -1,0 +1,9 @@
+{
+  "Product": "medkit",
+  "Station": "Medicine",
+  "Unit": "",
+  "Technical": 2,
+  "Weapons": 0,
+  "Medical": 10,
+  "Seconds": 15
+}

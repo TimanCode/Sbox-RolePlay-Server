@@ -1,0 +1,11 @@
+{
+  "Key": "gas",
+  "Name": "Газ тибанна",
+  "Description": "Баллон со сжатым газом тибанна для бластеров. В одной стопке до 250 единиц.",
+  "IconPath": "ui/gear/gas.png",
+  "Width": 1,
+  "Height": 2,
+  "Grams": 2,
+  "Limit": 250,
+  "Kind": "Ammo"
+}

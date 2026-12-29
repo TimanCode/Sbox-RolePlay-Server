@@ -3,7 +3,7 @@ using System;
 namespace Roleplay.Administration;
 
 public enum AdminRole { Player, Helper, Admin2, Admin3, Admin4, SeniorAdmin, DepChief, Chief }
-public enum AdminAction { Duty, Read, Manage, History, UnitInspect, UnitCommander, UnitMembership, UnitRank, UnitMaterials, UnitWarehouse, UnitAudit, CharacterNumber, CharacterArchive }
+public enum AdminAction { Duty, Read, Manage, History, UnitInspect, UnitCommander, UnitMembership, UnitRank, UnitMaterials, UnitWarehouse, UnitAudit, CharacterNumber, CharacterArchive, WarehouseInspect, WarehouseManage }
 public record CommandContext( long Account, Guid Generation );
 public record Decision( bool Allowed, string Code );
 public interface IAuthorization
@@ -47,6 +47,8 @@ internal sealed class Policy
 		[AdminAction.UnitRank] = "admin.unit.rank.manage",
 		[AdminAction.UnitMaterials] = "admin.unit.materials.adjust",
 		[AdminAction.UnitWarehouse] = "admin.unit.warehouse.adjust",
+		[AdminAction.WarehouseInspect] = "admin.unit.warehouse.inspect",
+		[AdminAction.WarehouseManage] = "admin.unit.warehouse.manage",
 		[AdminAction.UnitAudit] = "admin.unit.audit.view"
 	};
 	internal const string CharacterNumber = "admin.character.number", CharacterArchive = "admin.character.archive";

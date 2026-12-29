@@ -1,0 +1,13 @@
+{
+  "Key": "l501_helmet",
+  "Name": "Шлем 501-го",
+  "Description": "Шлем бойца 501-го легиона. Синяя полоса проходит от макушки до визора.",
+  "IconPath": "ui/gear/l501_helmet.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 1200,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Helmet",
+  "Garment": "l501_helmet"
+}

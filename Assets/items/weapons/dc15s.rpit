@@ -1,0 +1,11 @@
+{
+  "Key": "dc15s",
+  "Name": "DC-15S",
+  "Description": "Автоматический карабин. Энергоячейка на 40 выстрелов.",
+  "IconPath": "ui/gear/dc15s.png",
+  "Width": 4,
+  "Height": 2,
+  "Grams": 3200,
+  "Limit": 1,
+  "Kind": "Weapon"
+}

@@ -1,0 +1,9 @@
+{
+  "Product": "pack",
+  "Station": "Workshop",
+  "Unit": "",
+  "Technical": 10,
+  "Weapons": 0,
+  "Medical": 0,
+  "Seconds": 15
+}

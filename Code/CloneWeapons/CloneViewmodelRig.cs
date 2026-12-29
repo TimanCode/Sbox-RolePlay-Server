@@ -7,11 +7,12 @@ public sealed class CloneViewmodelRig : Component
 {
 	ModelRenderer main, second;
 	CloneWeaponCatalog.Entry item;
-	float ads, phase, stride, kick, reload, equip;
+	float lowered, ads, phase, stride, kick, reload, equip;
 	Angles previous, sway;
 	bool visible;
+	internal ModelRenderer Weapon => main;
 
-	public void Present( CameraComponent camera, CloneWeapon id, bool aiming, float speed )
+	public void Present( CameraComponent camera, CloneWeapon id, bool aiming, float speed, bool safe = false )
 	{
 		if ( item.Id != id )
 		{
@@ -50,7 +51,8 @@ public sealed class CloneViewmodelRig : Component
 		float amplitude = stride * (1 - .8f * ads);
 		var bob = new Vector3( -2 * kick, .7f * MathF.Sin( phase ) * amplitude,
 			.42f * MathF.Cos( phase * 2 ) * amplitude - dip * 6 );
-		var rotation = (sway * (1 - ads * .7f) + new Angles( dip * 22 - kick * 6, 0, dip * 18 )).ToRotation();
+		lowered += ((safe && !aiming ? 1f : 0f) - lowered) * Math.Min( 1, Time.Delta * 10 );
+		var rotation = (sway * (1 - ads * .7f) + new Angles( lowered * 18 + dip * 22 - kick * 6, 0, dip * 18 )).ToRotation();
 		void Place( ModelRenderer prop, float side )
 		{
 			var from = new Vector3( 13, side * 6, -8 );

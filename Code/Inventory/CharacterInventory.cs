@@ -4,24 +4,25 @@ using Roleplay.Units;
 namespace Roleplay;
 
 internal record BagRequest( string Action, Guid Id = default, Place To = null, int Count = 0,
-	long Revision = 0, Guid Warehouse = default, long StockRevision = 0 );
-internal record BagView( Bag Bag, Guid Warehouse, Bag Stock, Item[] Nearby, string Message, bool Automatic = false );
+	long Revision = 0, Guid Warehouse = default, long StockRevision = 0, string Unit = null, bool Inspect = false, bool Hand = false );
+internal record BagView( Bag Bag, Guid Warehouse, Bag Stock, Item[] Nearby, string Message, bool Automatic = false,
+	string Unit = null, string Title = null, bool Manage = false, long Capacity = 0, bool Inspect = false, string[] Journal = null, int Offset = 0, bool Carry = false );
 
 public sealed partial class CharacterLab
 {
 	[Property] public bool SampleStock { get; set; } = true;
-	[Property] public float WarehouseRange { get; set; } = 410;
 	InventoryStore stock;
 	readonly Dictionary<Guid, GameObject> parcels = new();
 	internal event Action<BagView> InventoryChanged;
 
-	bool AtWarehouse( Actor actor ) => sessions.Values.Any( s => s.Character == actor.Character && Current( s )
+	bool AtWarehouse( Actor actor, string unit ) => sessions.Values.Any( s => s.Character == actor.Character && Current( s )
 		&& s.Pawn.IsValid() && s.Pawn.Life == Life.Alive && !s.Pawn.Unconscious
-		&& s.Pawn.WorldPosition.Distance( WorldPosition ) <= WarehouseRange );
+		&& !s.Pawn.DatapadOpen && Scene.GetAllComponents<UnitWarehouse>().Any( w => w.UnitId == unit && w.InReach( s.Pawn ) ) );
 
 	static void ApplyBag( CharacterMovement pawn, Bag bag )
 	{
-		pawn.Overloaded = bag.Mass() > Items.Capacity;
+		pawn.Carrying = bag.Hand != null;
+		pawn.Overloaded = pawn.Carrying || bag.Mass() > Items.Capacity;
 		pawn.InventoryOutfit = bag.WornGarments();
 	}
 
@@ -30,6 +31,7 @@ public sealed partial class CharacterLab
 		if ( stock == null || units == null || session.Guest ) return;
 		var pawn = session.Pawn;
 		var id = session.Character;
+		pawn.Armory = this;
 		if ( SampleStock && !Application.IsDedicatedServer && !stock.Current.Bags.ContainsKey( id ) )
 		{
 			units.ChangeBag( id, 0, (_, bag) =>
@@ -38,6 +40,7 @@ public sealed partial class CharacterLab
 				bag.Receive( new( Guid.NewGuid(), "pack", 1, new( Pocket.Grid ), new() ) );
 			} );
 		}
+		if ( SampleStock && !Application.IsDedicatedServer ) IssueWeapons( id );
 		ApplyBag( pawn, stock.Current.Read( id ) );
 		pawn.Died = () =>
 		{
@@ -83,8 +86,18 @@ public sealed partial class CharacterLab
 			go.WorldPosition = new Vector3( p.X, p.Y, p.Z + 4 );
 			go.WorldScale = new Vector3( 0.3f, 0.23f, 0.16f );
 			var renderer = go.Components.Create<ModelRenderer>();
-			renderer.Model = Model.Cube;
-			renderer.Tint = new Color( 0.85f, 0.52f, 0.17f );
+			if ( drop.Item.Type is "dc15s" or "z6" )
+			{
+				var weapon = drop.Item.Type == "dc15s" ? CloneWeapon.DC15S : CloneWeapon.Z6;
+				go.WorldScale = Vector3.One;
+				go.WorldRotation = Rotation.FromRoll( 90 );
+				renderer.Model = Model.Load( CloneWeaponCatalog.Get( weapon ).Path );
+			}
+			else
+			{
+				renderer.Model = Model.Cube;
+				renderer.Tint = new Color( 0.85f, 0.52f, 0.17f );
+			}
 			go.Enabled = true;
 			if ( Networking.IsActive ) go.NetworkSpawn();
 			parcels[id] = go;
@@ -114,7 +127,7 @@ public sealed partial class CharacterLab
 		var pawn = session.Pawn;
 		if ( !pawn.IsValid() || pawn.Life != Life.Alive || pawn.Unconscious ) return;
 		bool automatic = request.Action == "nearby";
-		if ( automatic || request.Action == "read" )
+		if ( automatic || request.Action is "read" or "stock" or "factory.read" )
 		{
 			if ( RealTime.NowDouble < session.NextNearby ) return;
 			session.NextNearby = RealTime.NowDouble + 0.25;
@@ -124,6 +137,12 @@ public sealed partial class CharacterLab
 			if ( RealTime.NowDouble < session.NextInventory ) return;
 			session.NextInventory = RealTime.NowDouble + 0.06;
 		}
+		if ( pawn.Seat != Occupancy.OnFoot ) return;
+		if ( request.Action?.StartsWith( "factory.", StringComparison.Ordinal ) == true )
+		{
+			Produce( peer, actor, pawn, request );
+			return;
+		}
 		bool Near( Spot point )
 		{
 			var end = new Vector3( point.X, point.Y, point.Z + 5 );
@@ -131,20 +150,34 @@ public sealed partial class CharacterLab
 				.IgnoreGameObjectHierarchy( pawn.GameObject ).Run().Hit;
 		}
 		var id = actor.Character;
-		var desk = automatic ? Guid.Empty : units.Warehouse( actor );
+		var unit = request.Action is "stock" or "journal" or "deposit" or "withdraw" ? request.Unit : null;
+		var desk = unit == null ? Guid.Empty : units.Warehouse( actor, unit );
+		if ( request.Action == "stock" && desk != default && request.Warehouse == desk &&
+			request.StockRevision == stock.Current.Read( desk ).Revision && request.Revision == stock.Current.Read( id ).Revision &&
+			request.Count == (units.CanManage( actor, unit ) ? 1 : 0) && request.Inspect == units.CanInspect( actor ) &&
+			request.Hand == units.CanCarry( actor, unit ) ) return;
 		string message = null;
 		try
 		{
 			switch ( request.Action )
 			{
+				case "unload":
+					var unload = units.Unload( actor, request.Unit );
+					if ( unload.Code != "OK" ) throw new UnitError( unload.Code );
+					break;
+				case "journal":
+					if ( desk == default || !units.CanInspect( actor ) || request.Count < 0 ) return;
+					break;
+				case "stock":
 				case "nearby":
 				case "read": break;
 				case "deposit":
 				case "withdraw":
+					if ( request.Count <= 0 ) throw new UnitError( "InvalidQuantity" );
 					if ( desk == default || request.Warehouse != desk ) throw new UnitError( "InvalidTerminal" );
 					bool deposit = request.Action == "deposit";
 					var result = units.Execute( actor, new( Guid.NewGuid(), deposit ? Units.Operation.Deposit : Units.Operation.Withdraw,
-						request.Id, Terminal: desk, SourceRevision: deposit ? request.Revision : request.StockRevision,
+						request.Id, Value: request.Hand ? "hand" : null, Terminal: desk, Delta: request.Count, SourceRevision: deposit ? request.Revision : request.StockRevision,
 						DestinationRevision: deposit ? request.StockRevision : request.Revision, Destination: request.To ) );
 					if ( result.Code != "OK" ) throw new UnitError( result.Code );
 					break;
@@ -169,21 +202,35 @@ public sealed partial class CharacterLab
 		{
 			message = e.Message switch
 			{
+				"HandsFull" => "Сначала разгрузите ящик",
 				"NoSpace" => "Предмет не помещается",
 				"Stale" or "ItemNotFound" => "Содержимое изменилось. Повторите действие",
+				"PermissionDenied" => "Нет полномочий или операция выполняется слишком часто",
+				"InvalidQuantity" => "Проверьте количество предметов",
 				"OverCapacity" => "Склад заполнен",
+				"Equipped" => "Сначала снимите предмет",
 				"OutOfRange" or "InvalidTerminal" => "Слишком далеко",
 				_ => "Операция недоступна · " + e.Message
 			};
 		}
 		var current = stock.Current;
+		if ( request.Action == "unload" )
+		{
+			ApplyBag( pawn, current.Read( id ) );
+			using ( Rpc.FilterInclude( peer ) ) pawn.UnloadNotice( message ?? "Ящик сдан на склад" );
+			return;
+		}
 		var nearby = current.Ground.Values.Where( d => Near( d.Position ) ).Take( Items.Columns * Items.GroundRows )
 			.Select( d => d.Item ).ToArray();
 		if ( automatic && session.NearbyIds.SequenceEqual( nearby.Select( i => i.Id ) ) ) return;
 		session.NearbyIds = nearby.Select( i => i.Id ).ToArray();
 		var bag = current.Read( id );
 		ApplyBag( pawn, bag );
-		var view = new BagView( bag, desk, desk == default ? null : current.Read( desk ), nearby, message, automatic );
+		var view = new BagView( bag, desk, desk == default ? null : current.Read( desk ), nearby, message, automatic,
+			unit, desk == default ? null : personnelConfig.Units[unit], desk != default && units.CanManage( actor, unit ),
+			desk == default ? 0 : units.Capacity( unit ), desk != default && units.CanInspect( actor ),
+			request.Action == "journal" ? JournalLines( units.Report( actor, request.Count, unit ) ) : null,
+			request.Action == "journal" ? request.Count : 0, desk != default && units.CanCarry( actor, unit ) );
 		if ( peer == Connection.Local ) InventoryChanged?.Invoke( view );
 		else using ( Rpc.FilterInclude( peer ) ) ShowBag( Json.Serialize( view ) );
 	}

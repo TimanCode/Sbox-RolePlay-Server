@@ -1,0 +1,284 @@
+{
+  "RootObject": {
+    "__guid": "4b318ae2-e615-4a3a-b0f2-130b353a94fb",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Unit Warehouse",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "Components": [
+      {
+        "__type": "Roleplay.UnitWarehouse",
+        "__guid": "d8daf676-f3ce-42e8-b908-13fc26fa1d4e",
+        "__enabled": true,
+        "UnitId": "ct",
+        "Range": 100
+      },
+      {
+        "__type": "Sandbox.BoxCollider",
+        "__guid": "7d514299-2817-4b08-9e96-8fad75386aea",
+        "__enabled": true,
+        "Center": "0,0,40",
+        "Scale": "26,46,80",
+        "Static": true
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "b7cf6cf0-f54d-4fd1-aaab-803f28d4db86",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Cabinet",
+        "Position": "0,0,40",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.5,0.92,1.6",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "47acd650-6f48-4eda-a029-b4cec80601d6",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.13,0.19,0.25,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "a357f975-4d0c-4250-97e3-32ab8c5f0eed",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Door",
+        "Position": "12.6,-11,41",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.02,0.42,1.48",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "898c5924-06e9-40b2-bff7-7600f112fcc8",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.31,0.41,0.48,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "ff5997d1-931c-46f3-b383-6712e830842b",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Handle",
+        "Position": "13.7,-2.75,41",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.03,0.03,0.2",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "66ec078e-42a9-4643-a617-d5451b1ec4ed",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.07,0.09,0.11,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "8d53300c-2851-457c-a891-e177282b431a",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent",
+        "Position": "13.2,-11,65",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.008,0.28,0.02",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "1395e01c-9a56-4065-a549-2535d39298bf",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.06,0.08,0.1,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "7309986d-dc09-48b8-b93c-88e88feeaecc",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent",
+        "Position": "13.2,-11,68",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.008,0.28,0.02",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "681881ff-aba3-4e08-bb28-b3dffdba2f8b",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.06,0.08,0.1,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "738b221d-7348-49d8-a58d-ce0b8b6dc795",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent",
+        "Position": "13.2,-11,71",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.008,0.28,0.02",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "dcc8a121-7cfb-492a-a220-15d063d7bf8b",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.06,0.08,0.1,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "d512a5b0-982c-4a16-af63-2be2fcc8d21b",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Door",
+        "Position": "12.6,11,41",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.02,0.42,1.48",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "7a15cd71-ddb4-430a-ba1a-84ff1a0a2d82",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.31,0.41,0.48,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "8b58284d-f3fe-4d15-8477-ec720d06325b",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Handle",
+        "Position": "13.7,2.75,41",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.03,0.03,0.2",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "8c1c72f1-c11c-4037-b00c-027bd048c5d7",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.07,0.09,0.11,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "82912fb2-28d6-4872-88d3-7907d437dffd",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent",
+        "Position": "13.2,11,65",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.008,0.28,0.02",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "3ca94735-9281-491f-9552-2483efb85092",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.06,0.08,0.1,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "7b6541ca-6c21-46f5-b840-52fc202d00b9",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent",
+        "Position": "13.2,11,68",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.008,0.28,0.02",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "7abc6b3f-e17c-4516-afc4-1a090a2d7a4d",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.06,0.08,0.1,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "1250e4ec-3161-44c7-a0f5-7085feab41eb",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent",
+        "Position": "13.2,11,71",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.008,0.28,0.02",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "ad5d937b-18ce-41a8-9796-f3882c872a5b",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.06,0.08,0.1,1"
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "537457e2-e776-45ae-befc-01445ca13b84",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Panel",
+        "Position": "14,0,53",
+        "Rotation": "0,0,0,1",
+        "Scale": "0.04,0.14,0.08",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "d21c2cb2-55c2-4cac-ac2e-024457da3209",
+            "__enabled": true,
+            "Model": "models/dev/box.vmdl",
+            "Tint": "0.12,0.8,1,1"
+          }
+        ],
+        "Children": []
+      }
+    ]
+  }
+}

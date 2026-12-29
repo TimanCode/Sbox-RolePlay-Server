@@ -8,7 +8,7 @@ public enum Locomotion { Grounded, Airborne, Ladder, Ragdoll }
 public enum Combat { Unarmed, Aiming }
 public enum Gait { Idle, Walk, Run, Crouch }
 
-public sealed class CharacterMovement : Component
+public sealed partial class CharacterMovement : Component
 {
 	[Property] public float WalkSpeed { get; set; } = 60;
 	[Property] public float RunSpeed { get; set; } = 185;
@@ -36,7 +36,7 @@ public sealed class CharacterMovement : Component
 	[Sync( SyncFlags.FromHost )] public Gait Gait { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool Duck { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool DatapadOpen { get; private set; }
-	public bool CanReadDatapad => Life == Life.Alive && !Unconscious && !Invisible
+	public bool CanReadDatapad => !Carrying && Seat == Occupancy.OnFoot && Life == Life.Alive && !Unconscious && !Invisible
 		&& Mode is not (Locomotion.Ragdoll or Locomotion.Ladder);
 
 	public void SetDatapad( bool open )
@@ -73,7 +73,7 @@ public sealed class CharacterMovement : Component
 	Activity lastActivity;
 	double elapsed, lastSpeed;
 	CharacterController motor;
-	public const int Run = 1, Crouch = 4, Jump = 8, AimButton = 16, Ascend = 32;
+	public const int Run = 1, Crouch = 4, Jump = 8, AimButton = 16, Ascend = 32, Trigger = 64;
 
 	internal void Bind( Connection connection, Physiology physiology, CharacterController controller )
 	{
@@ -117,24 +117,28 @@ public sealed class CharacterMovement : Component
 		jump = false;
 	}
 
-	public void Send( Vector3 move, Angles view, int flags )
+	Vector2 cameraOffset;
+
+	public void Send( Vector3 move, Angles view, int flags, Vector2 offset = default )
 	{
 		if ( !Local ) return;
-		if ( CharacterLab.Authority ) Receive( Connection.Local, ++sequence, move, view, flags );
-		else Submit( ++sequence, move, view, flags );
+		if ( CharacterLab.Authority ) Receive( Connection.Local, ++sequence, move, view, flags, offset );
+		else Submit( ++sequence, move, view, flags, offset );
 	}
 
 	[Rpc.Host( NetFlags.Unreliable )]
-	void Submit( uint id, Vector3 move, Angles view, int flags ) => Receive( Rpc.Caller, id, move, view, flags );
+	void Submit( uint id, Vector3 move, Angles view, int flags, Vector2 offset ) => Receive( Rpc.Caller, id, move, view, flags, offset );
 
-	void Receive( Connection caller, uint id, Vector3 move, Angles view, int flags )
+	void Receive( Connection caller, uint id, Vector3 move, Angles view, int flags, Vector2 offset )
 	{
 		if ( !CharacterLab.Authority || caller == null || caller != peer || caller.Id != Driver || budget < 1 ) return;
 		budget--;
-		if ( id <= accepted || id - accepted > 4096 || (flags & ~(Run | Crouch | Jump | AimButton | Ascend)) != 0 ||
+		if ( id <= accepted || id - accepted > 4096 || (flags & ~(Run | Crouch | Jump | AimButton | Ascend | Trigger)) != 0 ||
 			!float.IsFinite( move.LengthSquared ) || move.LengthSquared > 1.001f || move.z != 0 ||
 			!float.IsFinite( view.yaw ) || Math.Abs( view.yaw ) > 180 ||
 			!float.IsFinite( view.pitch ) || Math.Abs( view.pitch ) > 89 || view.roll != 0 ) return;
+		if ( !float.IsFinite( offset.x ) || !float.IsFinite( offset.y ) ) return;
+		cameraOffset = new( Math.Clamp( offset.x, 0, 240 ), Math.Clamp( offset.y, 0, 38 ) );
 		accepted = id;
 		age = 0;
 		axes = move;
@@ -188,7 +192,18 @@ public sealed class CharacterMovement : Component
 		Invisible = AdminMode( "hide" ) && b.Alive && recovery == 0;
 		var jail = Administration.DedicatedAdministration.Restriction( peer, "jail" );
 		JailSeconds = jail == null ? 0 : Math.Max( 0, (int)Math.Ceiling( (jail.Until - DateTime.UtcNow).TotalSeconds ) );
-		bool fly = jail == null && AdminMode( "fly" ) && b.Alive && Seat == Occupancy.OnFoot && locks.Count == 0 && recovery == 0;
+		if ( loader.IsValid() && (Seat != Occupancy.Seated || jail != null || locks.Count > 0) ) LeaveLoader();
+		if ( loader.IsValid() )
+		{
+			DriveLoader( age > 0.25f ? default : axes, dt );
+			Ack = accepted;
+			elapsed += dt;
+			if ( elapsed >= 0.25f ) { simulation.Tick( elapsed, Activity.Idle ); elapsed = 0; }
+			return;
+		}
+		if ( Seat == Occupancy.Seated ) LeaveLoader();
+		if ( Carrying ) jump = false;
+		bool fly = !Carrying && jail == null && AdminMode( "fly" ) && b.Alive && Seat == Occupancy.OnFoot && locks.Count == 0 && recovery == 0;
 		if ( fly != flying )
 		{
 			if ( fly ) origin = WorldPosition;
@@ -232,17 +247,21 @@ public sealed class CharacterMovement : Component
 		Combat = b.CanFight && (buttons & AimButton) != 0 ? Combat.Aiming : Combat.Unarmed;
 		Duck = !b.Alive || (buttons & Crouch) != 0 || Duck && Scene.Trace.Sphere( 16, WorldPosition + Vector3.Up * 32,
 			WorldPosition + Vector3.Up * 56 ).IgnoreGameObjectHierarchy( GameObject ).Run().Hit;
+		UpdateGun( !blocked && b.CanFight && CanReadDatapad && !DatapadOpen, dt );
 		motor.Height = !b.Alive ? 34 : Duck ? 48 : 72;
 
 		var dir = Rotation.FromYaw( Aim.yaw ) * axes;
 		Gait = dir.IsNearlyZero() ? Gait.Idle : Duck ? Gait.Crouch :
 			Combat != Combat.Aiming && (buttons & Run) != 0 && !Overloaded && simulation.CanRun ? Gait.Run : Gait.Walk;
 		Wish = dir * (Gait switch { Gait.Run => RunSpeed, Gait.Crouch => WalkSpeed * 0.65f, _ => WalkSpeed });
+		if ( HeavyGun ) Wish *= .75f;
 		Wish *= b.Down ? 0.35f : simulation.Speed * (Gait == Gait.Run ? simulation.Effort : 1);
 		var targetVelocity = Wish;
-		if ( !inJump && !climbing && (Combat == Combat.Aiming || Gait != Gait.Idle) )
+		if ( !climbing && (Combat == Combat.Aiming || GunRaised) )
+			WorldRotation = Rotation.FromYaw( Aim.yaw );
+		else if ( !inJump && !climbing && Gait != Gait.Idle )
 		{
-			float target = Combat == Combat.Aiming ? Aim.yaw : dir.EulerAngles.yaw;
+			float target = dir.EulerAngles.yaw;
 			float yaw = WorldRotation.Angles().yaw;
 			float delta = new Angles( 0, target - yaw, 0 ).Normal.yaw;
 			float step = TurnRate * dt;
@@ -263,7 +282,7 @@ public sealed class CharacterMovement : Component
 		float response = MathF.Max( 35, change.Length * 16 );
 		flat += change.Normal * Math.Min( change.Length, Math.Min( response, rate ) * dt );
 		float z = motor.IsOnGround ? 0 : motor.Velocity.z;
-		bool onLadder = simulation.CanRun && !inJump && !blocked && !Duck && !jump && (climbing || axes.x > 0) && TouchingLadder();
+		bool onLadder = !Carrying && simulation.CanRun && !inJump && !blocked && !Duck && !jump && (climbing || axes.x > 0) && TouchingLadder();
 		if ( jump && (motor.IsOnGround || climbing) && !Duck )
 		{
 			z = JumpSpeed * simulation.Effort;

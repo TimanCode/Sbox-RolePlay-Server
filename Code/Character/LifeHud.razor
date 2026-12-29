@@ -5,11 +5,26 @@
 @inherits PanelComponent
 
 <root>
+	@if ( Pawn.IsValid() && Pawn.CanReadDatapad && !Pawn.DatapadOpen && Pawn.GetComponent<CharacterPresentation>() is { Weapon: CloneWeapon.DC15S or CloneWeapon.Z6 } gun )
+	{
+		@if ( Reticle )
+		{
+			<div class="reticle"></div>
+		}
+		<div class="ammo">
+			<label>@(gun.Weapon == CloneWeapon.Z6 ? "Z-6" : "DC-15S") · @Pawn.Rounds / @(gun.Weapon == CloneWeapon.Z6 ? 120 : 40)</label>
+			<label>@(Pawn.Reloading ? "Перезарядка…" : Pawn.Rounds == 0 ? Pawn.Cells > 0 ? "R · Перезарядить" : "Нет боеприпасов" : $"Энергоячейки · {Pawn.Cells}")</label>
+		</div>
+	}
 	@if ( Pawn.IsValid() && Pawn.JailSeconds > 0 )
 	{
 		<label class="notice" style="top: 76px;">@($"Джайл · осталось {TimeSpan.FromSeconds( Pawn.JailSeconds )}")</label>
 	}
-	@if ( Pawn.IsValid() && Pawn.GetComponent<Administration.AdminEndpoint>() is { } endpoint && endpoint.NoticeUntil > RealTime.NowDouble )
+	@if ( Pawn.IsValid() && Pawn.CargoMessageUntil > RealTime.NowDouble )
+	{
+		<label class="notice">@Pawn.CargoMessage</label>
+	}
+	else if ( Pawn.IsValid() && Pawn.GetComponent<Administration.AdminEndpoint>() is { } endpoint && endpoint.NoticeUntil > RealTime.NowDouble )
 	{
 		<label class="notice">@endpoint.Notice</label>
 	}
@@ -73,5 +88,6 @@
 	bool HasValues => Array.TrueForAll( fields, id => Stats.TryGetOwnerValue( id, out _ ) );
 	int Read( StatId id ) => Stats.TryGetOwnerValue( id, out var v ) ? (int)Math.Round( v ) : -1;
 	int Energy => (int)Math.Clamp( Read( StatId.Stamina ) * 100 / Stats.Status.Capacity, 0, 100 );
-	protected override int BuildHash() => HashCode.Combine( Stats?.Status, Pawn?.Life, Pawn?.Unconscious, (int)(Time.Now * 5) );
+	internal bool Reticle { get; set; }
+	protected override int BuildHash() => HashCode.Combine( Reticle, Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Stats?.Status, Pawn?.Life, Pawn?.Unconscious, (int)(Time.Now * 5) );
 }

@@ -1,0 +1,13 @@
+{
+  "Key": "l501_chest",
+  "Name": "Нагрудник 501-го",
+  "Description": "Нагрудник с синей разметкой 501-го легиона. Надевается вместе с бронёй рук и плеч.",
+  "IconPath": "ui/gear/l501_chest.png",
+  "Width": 3,
+  "Height": 3,
+  "Grams": 4200,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Chest",
+  "Garment": "l501_chest"
+}

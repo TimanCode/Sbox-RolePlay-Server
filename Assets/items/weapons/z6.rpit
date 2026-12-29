@@ -1,0 +1,11 @@
+{
+  "Key": "z6",
+  "Name": "Z-6",
+  "Description": "Роторный бластер. Перед выстрелом требуется раскрутка.",
+  "IconPath": "ui/gear/z6.png",
+  "Width": 5,
+  "Height": 2,
+  "Grams": 9200,
+  "Limit": 1,
+  "Kind": "Weapon"
+}

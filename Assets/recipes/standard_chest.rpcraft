@@ -1,0 +1,9 @@
+{
+  "Product": "standard_chest",
+  "Station": "Armor",
+  "Unit": "",
+  "Technical": 30,
+  "Weapons": 10,
+  "Medical": 0,
+  "Seconds": 30
+}

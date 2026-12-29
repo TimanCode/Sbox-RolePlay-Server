@@ -1,0 +1,9 @@
+{
+  "Product": "chip",
+  "Station": "Workshop",
+  "Unit": "",
+  "Technical": 5,
+  "Weapons": 0,
+  "Medical": 0,
+  "Seconds": 15
+}

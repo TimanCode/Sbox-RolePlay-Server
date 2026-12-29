@@ -1,0 +1,15 @@
+{
+  "Key": "pack",
+  "Name": "Полевой рюкзак",
+  "Description": "Добавляет {columns} × {rows} ячейки. При снятии рюкзака все вещи остаются внутри.",
+  "IconPath": "ui/gear/phase2_standard_backpack.png",
+  "Width": 2,
+  "Height": 3,
+  "Grams": 1500,
+  "Limit": 1,
+  "Kind": "Backpack",
+  "Equipment": "Backpack",
+  "Garment": "phase2_standard_backpack",
+  "Columns": 8,
+  "Rows": 4
+}

@@ -1,0 +1,9 @@
+{
+  "Product": "l501_helmet",
+  "Station": "Armor",
+  "Unit": "501",
+  "Technical": 15,
+  "Weapons": 5,
+  "Medical": 0,
+  "Seconds": 30
+}

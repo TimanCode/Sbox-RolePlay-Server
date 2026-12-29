@@ -1,0 +1,11 @@
+{
+  "Key": "medkit",
+  "Name": "Аптечка",
+  "Description": "Медицинское снабжение",
+  "IconPath": "ui/gear/case.png",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 250,
+  "Limit": 1,
+  "Kind": "Medicine"
+}

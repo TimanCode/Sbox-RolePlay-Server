@@ -8,7 +8,7 @@ internal record StaffRow( Guid Id, string Number, string Callsign, string Grade,
 internal record StaffRequest( string Id, string Title, bool Invitation, bool Own );
 internal record StaffPage( string Identity, string Service, string Position, string Unit, StaffRow[] Roster,
 	StaffRequest[] Requests, string[] History, string[] Actions, Grade[] Grades, Dictionary<string,string> Units,
-	string Notice, string Confirmation, long Revision );
+	string Notice, string Confirmation, long Revision, StockReport Stock, string[] Journal );
 
 public sealed partial class CharacterLab
 {
@@ -28,7 +28,7 @@ public sealed partial class CharacterLab
 	{
 		if ( !Authority || units == null || personnel == null || ResolveUnitActor( peer ) is not { } actor ||
 			action is not { Length: <= 24 } || target is not { Length: <= 36 } || value is not { Length: <= 32 } ||
-			reason is not { Length: <= 160 } || offset is < 0 or > 100000 ) return;
+			reason is not { Length: <= 160 } || offset < 0 ) return;
 		var session = sessions[peer];
 		if ( RealTime.NowDouble < session.NextPersonnel ) return;
 		try
@@ -40,7 +40,10 @@ public sealed partial class CharacterLab
 				if ( revision != page.Revision || selected != Guid.Empty && registry.Find( target )?.Card.Id != selected ) notice = "Данные изменились. Проверьте выбор и повторите действие";
 				else
 				{
-					notice = PersonnelAction( actor, session, action, target, value, reason );
+					notice = action is ("warehouse" or "craft" or "crate") && value is "0" or "1"
+						? units.Execute( actor, new( Guid.NewGuid(), Units.Operation.WarehouseAccess,
+							Value: target, Reason: action, Delta: value == "1" ? 1 : 0, SourceRevision: revision ) ).Code
+						: PersonnelAction( actor, session, action, target, value, reason );
 					if ( session.PendingPersonnel is { } pending && notice.EndsWith( $"confirm {pending.Request}" ) )
 					{
 						confirmation = pending.Request.ToString();
@@ -80,15 +83,24 @@ public sealed partial class CharacterLab
 				$"Приглашение · {personnelConfig.Units[i.Unit]}", true, true ) ).Concat( page.Requests.Select( r =>
 				new StaffRequest( r.Id.ToString(), $"{registry.Active( r.Character )?.Card.Number} · {r.Source} → {r.Destination ?? "Увольнение в CT"} {r.RequestedRank}",
 					false, actor.Character == r.Character ) ) ).ToArray();
+			var report = units.Report( actor, offset );
+			var journal = JournalLines( report );
 			var result = new StaffPage( $"{session.Pawn.CharacterNumber}   {session.Pawn.Callsign}", ServiceLabel( actor.Character ),
 				PositionName( record.Position ), record.Unit, rows, requests, units.ServiceHistory( actor.Character, offset ).Select( HistoryLine ).ToArray(),
-				actions.ToArray(), personnelConfig.Grades.Skip( 1 ).ToArray(), personnelConfig.Units, notice, confirmation, page.Revision );
+				actions.ToArray(), personnelConfig.Grades.Skip( 1 ).ToArray(), personnelConfig.Units, notice, confirmation, page.Revision, report, journal );
 			units.SubscribeStaff( actor, () => ClearStaff( peer ) );
 			if ( peer == Connection.Local ) StaffChanged?.Invoke( result );
 			else using ( Rpc.FilterInclude( peer ) ) ReceiveStaff( Json.Serialize( result ) );
 		}
 		catch ( Exception error ) { Log.Error( error ); ClearStaff( peer ); }
 	}
+
+	string[] JournalLines( StockReport report ) => report?.Journal.Select( e =>
+	{
+		var card = registry.Active( e.Character )?.Card;
+		var name = card == null ? e.Character.ToString() : $"{card.Number} {card.Callsign}";
+		return $"{e.Utc:dd.MM.yyyy HH:mm} UTC   /   {(e.Admin ? "[Админ] " : "")}{name}   /   {(e.Deposit ? "Сдал" : "Забрал")}   /   {e.Name}{(e.Count > 0 ? $" × {e.Count}" : "")}";
+	} ).ToArray();
 
 	void ClearStaff( Connection peer )
 	{

@@ -1,0 +1,9 @@
+{
+  "Product": "l501_chest",
+  "Station": "Armor",
+  "Unit": "501",
+  "Technical": 30,
+  "Weapons": 10,
+  "Medical": 0,
+  "Seconds": 30
+}

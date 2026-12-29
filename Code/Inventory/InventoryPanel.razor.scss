@@ -1,56 +1,57 @@
+@import "/UI/Palette.scss";
+
 InventoryPanel {
 	position: absolute;
 	width: 100%;
 	height: 100%;
 	align-items: center;
 	justify-content: center;
-	backdrop-filter: blur(10px);
 	background-color: #080b1433;
 	pointer-events: all;
-	font-family: Roboto;
-	color: #e8e9eb;
+	font-family: $rp-font;
+	color: $rp-text;
 	font-size: 16px;
 	.console {
 		width: 1138px;
 		height: 776px;
 		flex-shrink: 0;
 		flex-direction: column;
-		background-color: #151619ee;
-		border: 1px solid #383a40;
+		background-color: $rp-panel; backdrop-filter: blur(20px);
+		border: 1px solid $rp-edge;
 		border-radius: 7px;
 		box-shadow: 0 18px 60px #000b;
 		overflow: hidden;
 	}
 	.columns, .space { flex-grow: 1; }
 	.environment, .character, .inventory { flex-direction: column; padding: 14px; flex-shrink: 0; }
-	.environment { width: 381px; border-right: 1px solid #383a40; }
-	.character { width: 375px; border-right: 1px solid #383a40; }
+	.environment { width: 381px; border-right: 1px solid $rp-line; }
+	.character { width: 375px; border-right: 1px solid $rp-line; }
 	.inventory { width: 380px; }
 	.heading, .section, .footer, .bar { align-items: center; }
-	.heading, .section { justify-content: space-between; font-weight: 600; height: 36px; flex-shrink: 0; }
-	.heading { font-size: 19px; margin-bottom: 8px; }
-	.section { margin-top: 8px; }
-	.hint, .footer { color: #aaabb1; font-size: 14px; font-weight: 400; }
+	.heading, .section { text-transform: uppercase; justify-content: space-between; font-weight: 600; height: 36px; flex-shrink: 0; }
+	.heading { text-transform: uppercase; font-size: 19px; margin-bottom: 8px; }
+	.section { text-transform: uppercase; margin-top: 8px; }
+	.hint, .footer { color: $rp-muted; font-size: 14px; font-weight: 400; }
 	.character > .bar { margin-bottom: 12px; }
-	.footer { height: 42px; padding: 0 16px; border-top: 1px solid #303137; gap: 20px; }
-	.red { color: #ff9988; }
+	.footer { height: 42px; padding: 0 16px; border-top: 1px solid $rp-line; gap: 20px; }
+	.red { color: $rp-danger; }
 	button, .slot, .quick, .cell { cursor: pointer; flex-shrink: 0; }
 	button {
 		padding: 7px 12px;
-		background-color: #28292d;
-		border: 1px solid #44464d;
+		background-color: $rp-control;
+		border: 1px solid $rp-line;
 		border-radius: 4px;
 		align-items: center;
 		justify-content: center;
-		&:hover { background-color: #383b45; border-color: #9b9eaa; }
+		&:hover { background-color: $rp-hover; border-color: $rp-edge; }
 	}
-	.grid { position: relative; flex-shrink: 0; background-color: #191a1e; }
-	.cell, .ground-cell { position: absolute; border: 1px solid #32343b; background-color: #25262ab0; }
-	.cell:hover { background-color: #41434a; }
+	.grid { position: relative; flex-shrink: 0; background-color: $rp-field; }
+	.cell, .ground-cell { position: absolute; border: 1px solid #32343b; background-color: $rp-tile; }
+	.cell:hover { background-color: $rp-hover; }
 	.object, .ground-item {
 		position: absolute;
-		background-color: #383943;
-		border: 1px solid #747784;
+		background-color: $rp-control;
+		border: 1px solid $rp-edge;
 		border-radius: 3px;
 		align-items: center;
 		justify-content: center;
@@ -59,18 +60,18 @@ InventoryPanel {
 		gap: 3px;
 	}
 	.ground-item { left: 1px; top: 1px; width: 40px; height: 40px; padding: 0; }
-	.object { overflow: hidden; pointer-events: none; background-color: #383943cc; }
-	.ground-item:hover, .object.active { border-color: #d0af7b; background-color: #4b4850; }
+	.object { overflow: hidden; pointer-events: none; background-color: $rp-row; }
+	.ground-item:hover, .object.active { border-color: $rp-accent; background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow; }
 	.qty { position: absolute; right: 3px; bottom: 1px; font-size: 13px; font-weight: 600; text-shadow: 1px 1px 2px #000; }
 	.actions, .equipment { flex-direction: column; }
-	.actions { height: 166px; flex-shrink: 0; border: 1px solid #35373d; padding: 12px; gap: 6px; }
+	.actions { height: 166px; flex-shrink: 0; border: 1px solid $rp-line; padding: 12px; gap: 6px; }
 	.name { font-size: 18px; font-weight: 600; }
 	.layout { flex-grow: 1; align-items: center; justify-content: space-between; }
 	.equipment { width: 24%; height: 100%; justify-content: space-around; }
 	.character-silhouette { width: 47%; align-items: center; flex-direction: column; opacity: .75; }
-	.silhouette-head { width: 48px; height: 48px; border-radius: 50%; background-color: #0d0e11; }
-	.silhouette-body { width: 105px; height: 130px; margin-top: 4px; border-radius: 30px 30px 12px 12px; background-color: #0d0e11; }
-	.silhouette-legs { width: 72px; height: 104px; margin-top: 4px; background-color: #0d0e11; }
+	.silhouette-head { width: 48px; height: 48px; border-radius: 50%; background-color: $rp-field; }
+	.silhouette-body { width: 105px; height: 130px; margin-top: 4px; border-radius: 30px 30px 12px 12px; background-color: $rp-field; }
+	.silhouette-legs { width: 72px; height: 104px; margin-top: 4px; background-color: $rp-field; }
 	.slot, .quick {
 		position: relative;
 		height: 70px;
@@ -78,22 +79,46 @@ InventoryPanel {
 		justify-content: center;
 		flex-direction: column;
 		gap: 4px;
-		background-color: #28292dcc;
-		border: 1px solid #44464d;
+		background-color: $rp-tile;
+		border: 1px solid $rp-line;
 		border-radius: 4px;
-		color: #a9abb4;
+		color: $rp-muted;
 		font-size: 13px;
-		&.filled { border-color: #6a8ebe; background-color: #283342; color: #e8e9eb; }
-		&:hover { background-color: #383b45; border-color: #9b9eaa; }
+		&.filled { border-color: $rp-accent; background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow; color: $rp-text; }
+		&:hover { background-color: $rp-hover; border-color: $rp-edge; }
 	}
-	.gear-icon { width: 28px; height: 28px; background-size: contain; background-repeat: no-repeat; background-position: center; background-image-tint: #979daa; }
+	.gear-icon { width: 28px; height: 28px; background-size: contain; background-repeat: no-repeat; background-position: center; background-image-tint: $rp-muted; }
 	.preview { flex-shrink: 0; width: 90%; height: 90%; background-size: contain; background-repeat: no-repeat; background-position: center; }
 	.slot .preview { width: 44px; height: 44px; }
 	.quick .preview { width: 48px; height: 48px; }
 	.bar { gap: 6px; }
-	.quick { flex-grow: 1; flex-basis: 0; background-color: #24262d; }
-	.key { position: absolute; left: 5px; top: 3px; color: #e6ca90; }
+	.quick { flex-grow: 1; flex-basis: 0; background-color: $rp-tile; }
+	.key { position: absolute; left: 5px; top: 3px; color: $rp-accent; }
 	.object *, .slot *, .quick *, .ground-item * { pointer-events: none; }
+	.menu-backdrop {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 31;
+		pointer-events: all;
+	}
+	.item-menu {
+		position: absolute;
+		z-index: 32;
+		pointer-events: all;
+		flex-direction: column;
+		padding: 7px;
+		gap: 4px;
+		background-color: $rp-inset;
+		border: 1px solid $rp-line;
+		border-radius: 6px;
+		box-shadow: 0 8px 26px #0009;
+		button { height: 40px; width: 100%; justify-content: flex-start; }
+		.unavailable { opacity: 0.4; pointer-events: none; }
+		.red:hover { background-color: #54272d; border-color: #bb5555; }
+	}
 	.item-info {
 		position: absolute;
 		z-index: 30;
@@ -101,20 +126,20 @@ InventoryPanel {
 		* { pointer-events: none; }
 		flex-direction: column;
 		padding: 14px 16px;
-		background-color: #111215fa;
-		border: 1px solid #393b42;
+		background-color: $rp-inset;
+		border: 1px solid $rp-line;
 		border-radius: 6px;
 		box-shadow: 0 8px 26px #0009;
 		font-size: 14px;
-		color: #bec0c7;
+		color: $rp-body;
 		.info-title { font-size: 18px; font-weight: 700; color: white; }
-		.info-caption { margin-top: 9px; color: #a7a9b2; font-size: 13px; }
+		.info-caption { margin-top: 9px; color: $rp-muted; font-size: 13px; }
 		.info-serial {
 			margin: 5px 0 10px;
 			padding: 6px 9px;
-			background-color: #282a30;
+			background-color: $rp-row;
 			border-radius: 3px;
-			color: #f3f4f6;
+			color: $rp-text;
 			font-weight: 600;
 			letter-spacing: 1px;
 		}
@@ -122,11 +147,11 @@ InventoryPanel {
 		.info-stats {
 			align-items: center;
 			justify-content: space-between;
-			border-top: 1px solid #33353b;
+			border-top: 1px solid $rp-line;
 			padding-top: 8px;
 			font-weight: 600;
 		}
-		.info-weight { color: #f0c578; }
+		.info-weight { color: $rp-accent; }
 	}
 	.drag-preview {
 		position: absolute;
@@ -134,14 +159,14 @@ InventoryPanel {
 		align-items: center;
 		justify-content: center;
 		pointer-events: none;
-		background-color: #202c3cc9;
-		border: 1px solid #aacbef;
+		background-color: $rp-selected;
+		border: 1px solid $rp-accent;
 		border-radius: 4px;
 		box-shadow: 0 5px 16px #0008;
 		opacity: .92;
 		* { pointer-events: none; }
 	}
-	.empty { height: 220px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #a8aab3; }
+	.empty { height: 220px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: $rp-muted; }
 	.slot.valid, .quick.valid, .cell.valid { background-color: #264534; border-color: #63c995; }
 	.slot.invalid, .quick.invalid, .cell.invalid { background-color: #67323d; border-color: #ff8080; }
 }

@@ -1,0 +1,13 @@
+{
+  "Key": "standard_helmet",
+  "Name": "Белый шлем",
+  "Description": "Белый шлем клона с тёмным Т-образным визором. Часть стандартного комплекта брони.",
+  "IconPath": "ui/gear/standard_helmet.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 1200,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Helmet",
+  "Garment": "standard_helmet"
+}

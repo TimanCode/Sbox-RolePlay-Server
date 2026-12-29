@@ -1,0 +1,11 @@
+{
+  "Key": "dc15s_cell",
+  "Name": "Энергоячейка DC-15S",
+  "Description": "40 выстрелов",
+  "IconPath": "ui/gear/dc15s_cell.svg",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 200,
+  "Limit": 10,
+  "Kind": "Ammo"
+}

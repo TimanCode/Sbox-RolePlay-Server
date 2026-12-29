@@ -585,7 +585,14 @@
             "go": "d00ad3b2-c7c0-446e-8c11-2e727686dd19",
             "component_type": "SkinnedModelRenderer"
           },
-          "Clothing": [],
+          "Clothing": [
+            {
+              "Clothing": {
+                "Id": "82370508-337e-4b80-8399-ffc63811a84c",
+                "Path": "models/clone_attachments/arc_pauldron_test/test_arc_pauldron_212th.clothing"
+              }
+            }
+          ],
           "EyeColor": 0,
           "ManualAge": 0.5,
           "ManualTint": 0.5,
@@ -596,7 +603,7 @@
           "OnComponentStart": null,
           "OnComponentUpdate": null,
           "RemoveUnownedItems": true,
-          "Source": "OwnerConnection",
+          "Source": "Manual",
           "WorkshopItems": []
         }
       ],

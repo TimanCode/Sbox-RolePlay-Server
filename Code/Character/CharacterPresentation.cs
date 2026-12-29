@@ -52,46 +52,21 @@ public sealed class CharacterPresentation : Component
 			if ( p.pawn.IsValid() && p.pawn.Local ) p.SetWeaponSafe( safe );
 	}
 
-	public void Fire() => RequestAction( false );
-	public void Reload() => RequestAction( true );
+	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
+	void BroadcastAction( bool isReload ) => QueueAction( isReload );
 
-	void RequestAction( bool isReload )
+	internal void GunAction( bool isReload )
 	{
-		if ( Weapon == CloneWeapon.None ) return;
-		if ( CharacterLab.Authority ) PlayAction( isReload );
-		else if ( pawn.Local ) SubmitAction( isReload );
-	}
-
-	[Rpc.Host]
-	void SubmitAction( bool isReload )
-	{
-		if ( Rpc.Caller?.Id == GetComponent<CharacterMovement>().Driver ) PlayAction( isReload );
-	}
-
-	TimeUntil nextAction;
-	void PlayAction( bool isReload )
-	{
-		var actor = GetComponent<CharacterMovement>();
-		if ( !actor.CanReadDatapad || actor.DatapadOpen || actor.Seat != Occupancy.OnFoot ||
-			Weapon == CloneWeapon.None || nextAction > 0 ) return;
-		nextAction = CloneWeaponCatalog.Get( Weapon ).Hold switch
-		{
-			CloneHold.Throw => .82f,
-			CloneHold.HeavyHip when isReload => 2.7f,
-			CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.Pistol or CloneHold.DualPistol when isReload => 2.4f,
-			CloneHold.Launcher when isReload => 1.5f,
-			CloneHold.Tool => 1.02f,
-			_ => .38f
-		};
 		if ( Networking.IsActive ) BroadcastAction( isReload );
 		else QueueAction( isReload );
 	}
 
-	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
-	void BroadcastAction( bool isReload ) => QueueAction( isReload );
+	TimeUntil shotVisible;
+	internal bool Shooting => shotVisible > 0;
 
 	void QueueAction( bool isReload )
 	{
+		shotVisible = isReload ? 0f : .16f;
 		reload = isReload;
 		fire = !isReload;
 		if ( !viewmodel.IsValid() ) return;
@@ -112,7 +87,7 @@ public sealed class CharacterPresentation : Component
 			go.NetworkMode = NetworkMode.Never;
 			viewmodel = go.Components.Create<CloneViewmodelRig>();
 		}
-		viewmodel.Present( target, Weapon, pawn.Combat == Combat.Aiming, pawn.Velocity.WithZ( 0 ).Length );
+		viewmodel.Present( target, Weapon, pawn.Combat == Combat.Aiming, pawn.Velocity.WithZ( 0 ).Length, WeaponSafe );
 	}
 
 	Locomotion previousMode;
@@ -153,9 +128,27 @@ public sealed class CharacterPresentation : Component
 		return [.. items.Where( item => !slots.Contains( CloneWardrobe.Slot( item ) ) ), .. worn];
 	}
 
+	GameObject heldBox;
+
 	protected override void OnUpdate()
 	{
 		if ( !body.IsValid() ) return;
+		if ( pawn.Carrying && !pawn.Invisible && pawn.Life == Life.Alive )
+		{
+			if ( !heldBox.IsValid() )
+			{
+				heldBox = new GameObject( false, "Cargo" );
+				heldBox.NetworkMode = NetworkMode.Never;
+				heldBox.WorldScale = new Vector3( 0.4f, 0.55f, 0.36f );
+				var model = heldBox.Components.Create<ModelRenderer>();
+				model.Model = Model.Cube;
+				model.Tint = new Color( 0.62f, 0.39f, 0.18f );
+				heldBox.Enabled = true;
+			}
+			heldBox.WorldPosition = WorldPosition + WorldRotation.Forward * 23 + Vector3.Up * (pawn.Duck ? 25 : 39);
+			heldBox.WorldRotation = WorldRotation;
+		}
+		else if ( heldBox.IsValid() ) heldBox.Destroy();
 		if ( applied != Outfit || appliedInventory != pawn.InventoryOutfit )
 		{
 			applied = Outfit;
@@ -203,11 +196,27 @@ public sealed class CharacterPresentation : Component
 		if ( body.UseAnimGraph && body.PlaybackRate != 1 ) body.PlaybackRate = 1;
 	}
 
+	internal Vector3? Muzzle()
+	{
+		var gun = viewmodel.IsValid() ? viewmodel.Weapon : null;
+		if ( !gun.IsValid() || !gun.Enabled ) gun = weapons?.Weapon;
+		if ( !gun.IsValid() || !gun.Enabled ) return null;
+		return CloneWeaponCatalog.Get( Weapon ).SocketWorld( gun.Model, gun.WorldTransform, "muzzle" );
+	}
+
+	internal (Vector3 Start, Vector3 End, bool Hit)? PendingShot;
+
 	protected override void OnPreRender()
 	{
 		if ( !body.IsValid() ) return;
 		if ( !pawn.CanReadDatapad || pawn.Seat != Occupancy.OnFoot ) weapons.Reset();
 		else weapons.Update( Time.Delta, pawn.DatapadOpen );
+		if ( PendingShot is { } shot )
+		{
+			PendingShot = null;
+			var start = shot.Start == shot.End ? shot.Start : Muzzle() ?? shot.Start;
+			PlasmaBolt.Fire( start, shot.End, shot.Hit );
+		}
 		if ( weapons.HasFinalPose ) uniform.MergeFinalPose();
 	}
 
@@ -311,6 +320,7 @@ public sealed class CharacterPresentation : Component
 
 	protected override void OnDestroy()
 	{
+		if ( heldBox.IsValid() ) heldBox.Destroy();
 		if ( ragdoll.IsValid() ) ragdoll.GameObject.Destroy();
 	}
 }

@@ -90,22 +90,29 @@ def frame(scene, points, view):
     camera.data.ortho_scale = 2.12 * max(max(abs(p.x), abs(p.y)) for p in projected)
 
 
-def render(name, item):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    source = MODELS / item["material"]
+def load_material(source, item):
     match = re.search(r'TextureColor\s+"([^"]+)"', source.read_text(encoding="utf-8"))
     if not match:
         raise ValueError(f"{source}: missing TextureColor")
-    bpy.ops.import_scene.fbx(filepath=str(MODELS / item["model"]))
+    return stylize(ASSETS / match[1], item.get("accent", [.025, .205, .48]))
+
+
+def render(name, item):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    model = MODELS / item["model"]
+    if model.suffix == ".obj":
+        bpy.ops.wm.obj_import(filepath=str(model))
+    else:
+        bpy.ops.import_scene.fbx(filepath=str(model))
     scene = bpy.context.scene
     meshes = [obj for obj in scene.objects if obj.type == "MESH"]
     if not meshes or any(not obj.data.uv_layers for obj in meshes):
         raise ValueError(f"{name}: expected mesh with UVs")
-    material = stylize(ASSETS / match[1], item.get("accent", [.025, .205, .48]))
+    material = load_material(MODELS / item["material"], item) if "material" in item else None
     points = []
     for obj in meshes:
         obj.data.materials.clear()
-        obj.data.materials.append(material)
+        obj.data.materials.append(material or load_material(model.parent / f"{obj.name}.vmat", item))
         points.extend(obj.matrix_world @ v.co for v in obj.data.vertices)
     frame(scene, points, item.get("view", [.47, -1, .23]))
     scene.render.engine = "CYCLES"

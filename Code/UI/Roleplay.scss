@@ -1,0 +1,107 @@
+@import "/UI/Palette.scss";
+
+.rp-ui {
+	color: $rp-text;
+	font-family: $rp-font;
+	font-size: 17px;
+
+	.surface {
+		background-color: $rp-panel;
+		backdrop-filter: blur(20px);
+		border: 2px solid $rp-edge;
+		border-radius: 9px;
+	}
+	.inset { background-color: $rp-inset; border: 1px solid $rp-edge; border-radius: 7px; }
+	.title { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 20px; font-weight: bold; text-transform: uppercase; }
+	.subtitle { font-size: 13px; font-weight: normal; color: $rp-muted; }
+	.name { font-size: 23px; font-weight: bold; text-transform: uppercase; }
+	.description { font-size: 15px; color: $rp-body; margin-bottom: 6px; }
+	.stat { background-color: $rp-row; border-radius: 2px; padding: 5px 9px; font-size: 13px; text-transform: uppercase; }
+	.notice { color: $rp-notice; }
+
+	button, textentry {
+		height: 36px;
+		padding: 0 12px;
+		background-color: $rp-control;
+		color: $rp-text;
+		align-items: center;
+		border-radius: 3px;
+	}
+	button { cursor: pointer; justify-content: center; font-size: 14px; font-weight: bold; text-transform: uppercase; }
+	textentry { flex-grow: 1; font-size: 16px; background-color: #202227; border: 1px solid #51545c; }
+	textentry .placeholder { color: #abb0ba; }
+	textentry:focus { border-color: $rp-accent; }
+	.search { width: 100%; margin-top: 8px; align-items: center; background-color: $rp-field; border-left: 1px solid #838b91; }
+	.search textentry {
+		padding-left: 4px;
+		background-color: $rp-field;
+		border: 0;
+		border-radius: 0;
+		border-right: 1px solid #838b91;
+		color: #edf2f5;
+	}
+	.search textentry:focus {
+		background-color: #1c303e;
+		border-color: $rp-accent;
+		box-shadow: 0 0 6px rgba(62, 187, 255, 0.25);
+	}
+	.magnifier {
+		margin: 0 7px 0 10px;
+		font-family: Material Icons;
+		font-size: 21px;
+		color: #a0a9af;
+		pointer-events: none;
+	}
+	button.on { color: $rp-ink; background-color: $rp-text; }
+	button:hover, button:focus { color: #fff; background-color: $rp-hover; }
+
+	.tabs button {
+		flex-grow: 1;
+		height: 36px;
+		background-color: $rp-field;
+		border: 0;
+		border-radius: 0;
+		border-left: 1px solid #838b91;
+		border-right: 1px solid #838b91;
+		color: #a0a9af;
+		font-size: 18px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+	.tabs button:hover, .tabs button:focus { color: #fff; background-color: #292b2e; }
+	.tabs button.on {
+		color: #edf2f5;
+		background-color: #36383b;
+		border-color: $rp-silver;
+		font-weight: bold;
+	}
+
+	.entry {
+		padding: 6px 7px;
+		background-color: $rp-tile;
+		border: 1px solid $rp-line;
+		border-radius: 5px;
+	}
+	.entry:hover, .entry:focus { color: $rp-text; background-color: #3b3e46; border-color: #828893; }
+	.entry.on {
+		color: #e5f7ff;
+		background-color: $rp-selected;
+		border-color: $rp-accent;
+		box-shadow: 0 0 8px $rp-glow;
+	}
+
+	.close {
+		margin-left: 10px;
+		width: 36px;
+		padding: 0;
+		background-color: transparent;
+		color: $rp-silver;
+		border: 0;
+	}
+	.close:hover, .close:focus {
+		color: $rp-accent;
+		background-color: transparent;
+		text-shadow: 0 0 6px rgba(62, 187, 255, 0.55);
+	}
+	.close icon { font-family: Material Icons; font-size: 25px; text-transform: none; }
+}

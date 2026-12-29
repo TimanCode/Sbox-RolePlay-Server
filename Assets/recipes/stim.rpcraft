@@ -1,0 +1,9 @@
+{
+  "Product": "stim",
+  "Station": "Medicine",
+  "Unit": "",
+  "Technical": 0,
+  "Weapons": 0,
+  "Medical": 5,
+  "Seconds": 15
+}

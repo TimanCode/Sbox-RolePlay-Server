@@ -7,50 +7,35 @@
 
 <root>
 	<div class="terminal" style="@ScaleStyle">
-		<div class="rail">
-			<button class="nav" onclick="@Home" title="Главная"><icon>home</icon></button>
-			<button class="nav" onclick="@(() => Launch(2))" title="Заявки"><icon>mail_outline</icon></button>
-			<button class="nav" onclick="@Refresh" title="Обновить"><icon>refresh</icon></button>
-			<div class="space"></div>
-			<label class="clock">@DateTime.Now.ToString("HH:mm")</label>
-		</div>
 		@if ( home )
 		{
-			<div class="apps">
-				@foreach ( var app in apps )
-				{
-					<button class="tile" onclick="@(() => Launch(app.Index))">
-						<icon>@app.Icon</icon>
-						<label class="title">@app.Name</label>
-						<label class="detail">@app.Detail</label>
+			<div class="desk desktop">
+				<div class="bar">
+					<label class="brand">ГАР   /   ДАТАПАД</label>
+					<div class="space"></div>
+					<label class="clock">@DateTime.Now.ToString("HH:mm")</label>
+				</div>
+				<label class="heading">Приложения</label>
+				<div class="apps">
+					<button class="tile" onclick="@OpenUnit">
+						<icon>groups</icon>
+						<label class="title">Подразделение</label>
 					</button>
-				}
-			</div>
-			<div class="profile">
-				<label class="name">@(data?.Identity ?? status)</label>
-				<label>@data?.Service</label>
-				<label>@data?.Position</label>
-			</div>
-			<div class="inbox" onclick="@(() => Launch(2))">
-				<div class="bar"><icon>mail_outline</icon><label>Заявки и приглашения</label></div>
-				@if ( data == null || data.Requests.Length == 0 )
-				{
-					<label class="empty">@(data == null ? status : "Новых заявок нет")</label>
-				}
-				else
-				{
-					@foreach ( var item in data.Requests.Take(3) )
-					{
-						<label class="entry">@item.Title</label>
-					}
-				}
+				</div>
 			</div>
 		}
 		else
 		{
+		<div class="rail">
+			<button class="nav" onclick="@Home" title="Главная"><icon>home</icon></button>
+			<button class="nav" onclick="@(() => Switch(tabs[2]))" title="Заявки"><icon>mail_outline</icon></button>
+			<button class="nav" onclick="@Refresh" title="Обновить"><icon>refresh</icon></button>
+			<div class="space"></div>
+			<label class="clock">@DateTime.Now.ToString("HH:mm")</label>
+		</div>
 		<div class="desk">
 			<div class="bar">
-				<label class="brand">ГАР   /   КАДРОВАЯ СЛУЖБА</label>
+				<label class="brand">ГАР   /   ПОДРАЗДЕЛЕНИЕ</label>
 				<div class="space"></div>
 				<button onclick="@Home">Приложения</button>
 				<button onclick="@Refresh">Обновить</button>
@@ -62,6 +47,7 @@
 			<div class="bar tabs">
 				@foreach ( var item in tabs )
 				{
+					@if ( item == tabs[6] && data.Stock?.Allowed == null || (item == tabs[4] || item == tabs[5]) && data.Stock == null ) { continue; }
 					<button class="@(tab == item ? "active" : "")" onclick="@(() => Switch(item))">@item</button>
 				}
 			</div>
@@ -129,7 +115,36 @@
 						</div>
 					}
 				}
-				else
+				else if ( tab == tabs[4] && data.Stock is { } stock )
+				{
+					<div class="sub">@($"Занято {stock.Mass / 1000d:0.###} из {stock.Capacity / 1000d:0.###} кг. Выдача только у шкафа")</div>
+					@if ( stock.Lines.Length == 0 ) { <label>Нет позиций</label> }
+					@foreach ( var line in stock.Lines )
+					{
+						<div class="row"><label>@line.Name</label><div class="space"></div><label>@($"{line.Quantity} шт. / {line.Mass / 1000d:0.###} кг")</label></div>
+					}
+				}
+				else if ( tab == tabs[5] && data.Journal != null )
+				{
+					@if ( data.Journal.Length == 0 ) { <label>Нет операций</label> }
+					@foreach ( var line in data.Journal ) { <div class="row">@line</div> }
+				}
+				else if ( tab == tabs[6] && data.Stock?.Allowed != null )
+				{
+					<div class="sub">Права по званию. Выдача ящиков требует доступа к складу. Командир имеет все права.</div>
+					@foreach ( var rank in data.Grades )
+					{
+						var craft = data.Stock.Craft.Contains( rank.Id );
+						var crate = data.Stock.Crates.Contains( rank.Id );
+						var enabled = data.Stock.Allowed.Contains( rank.Id );
+						<div class="row"><label>@rank.Name</label><div class="space"></div>
+							<button class="@(enabled ? "active" : "")" onclick="@(() => Send("warehouse", rank.Id, enabled ? "0" : "1"))">@(enabled ? "✓ Склад" : "Склад")</button>
+							<button class="@(craft ? "active" : "")" onclick="@(() => Send("craft", rank.Id, craft ? "0" : "1"))">@(craft ? "✓ Производство" : "Производство")</button>
+							<button class="@(crate ? "active" : "")" onclick="@(() => Send("crate", rank.Id, crate ? "0" : "1"))">@(crate ? "✓ Ящики" : "Ящики")</button>
+						</div>
+					}
+				}
+				else if ( tab == tabs[3] )
 				{
 					@if ( data.Actions.Length == 0 ) { <label>Нет доступных кадровых действий</label> }
 					else
@@ -174,7 +189,7 @@
 				else
 				{
 					<label>@status</label><div class="space"></div>
-					@if (tab != tabs[3])
+					@if (tab != tabs[3] && tab != tabs[6])
 					{
 						@if (offset > 0) { <button onclick="@Prev">Назад</button> }
 						<label>@($"Стр. {offset / Size + 1}")</label>
@@ -191,7 +206,7 @@
 
 @code {
 	internal CharacterLab Lab { get; set; }
-	readonly string[] tabs = ["Личное дело","Состав","Заявки","Управление"];
+	readonly string[] tabs = ["Личное дело","Состав","Заявки","Управление","Складской учёт","Журнал склада","Полномочия"];
 	readonly Dictionary<string,string> titles = new()
 	{
 		["invite"]="Пригласить", ["promote"]="Повысить", ["demote"]="Понизить", ["kick"]="Уволить в CT",
@@ -208,15 +223,14 @@
 	bool refreshPending;
 	bool NeedsGrade => op is "promote" or "demote" or "setrank";
 	int Size => tab == tabs[0] ? 10 : 25;
-	bool More => tab == tabs[0] ? data.History.Length == Size : tab == tabs[1] ? data.Roster.Length == Size : data.Requests.Length >= Size;
+	bool More => tab == tabs[4] ? data.Stock?.Lines.Length == Size : tab == tabs[5] ? data.Journal?.Length == Size : tab == tabs[0] ? data.History.Length == Size : tab == tabs[1] ? data.Roster.Length == Size : data.Requests.Length >= Size;
 
 	protected override void OnStart()
 	{
 		base.OnStart();
-		tab = tabs[0];
+		tab = tabs[1];
 		if ( !Lab.IsValid() ) return;
 		Lab.StaffChanged += Receive;
-		Refresh();
 	}
 
 	protected override void OnDisabled()
@@ -229,27 +243,23 @@
 	float Zoom => Math.Min( Screen.Width / 1664f, Screen.Height / 1000f ) * Panel.ScaleFromScreen;
 	string ScaleStyle => FormattableString.Invariant( $"transform: scale({Zoom});" );
 	bool home = true;
-	readonly (int Index, string Icon, string Name, string Detail)[] apps = [
-		(1, "groups", "Подразделение", "Состав и управление"),
-		(0, "badge", "Личное дело", "История службы"),
-		(2, "inbox", "Заявки", "Приглашения и переводы")
-	];
 
 	void Home()
 	{
 		home = true;
 		Cancel();
-		if ( offset != 0 || data == null ) { offset = 0; Refresh(); }
+		offset = 0;
 		selected = Guid.Empty;
 		target = selectedNumber = "";
 		serial++;
 	}
 
-	void Launch( int index )
+	void OpenUnit()
 	{
 		home = false;
 		serial++;
-		Switch( tabs[index] );
+		Switch( tabs[1] );
+		Refresh();
 	}
 
 	void Receive( StaffPage page )
@@ -260,9 +270,11 @@
 		{
 			confirm = "";
 			status = "Данные изменились. Обновите список";
+			if ( !home && (tab == tabs[4] || tab == tabs[5] || tab == tabs[6]) ) refreshPending = true;
 			serial++;
 			return;
 		}
+		if ( tab == tabs[6] && data.Stock?.Allowed == null || (tab == tabs[4] || tab == tabs[5]) && data.Stock == null ) tab = tabs[1];
 		if ( tab == tabs[2] && unit == data.Unit )
 			unit = data.Units.Keys.FirstOrDefault( u => u != data.Unit ) ?? "";
 		confirm = page.Confirmation;

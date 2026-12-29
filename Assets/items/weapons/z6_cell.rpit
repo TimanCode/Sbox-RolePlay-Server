@@ -1,0 +1,11 @@
+{
+  "Key": "z6_cell",
+  "Name": "Энергоячейка Z-6",
+  "Description": "120 выстрелов",
+  "IconPath": "ui/gear/z6_cell.svg",
+  "Width": 2,
+  "Height": 1,
+  "Grams": 500,
+  "Limit": 6,
+  "Kind": "Ammo"
+}

@@ -1,8 +1,10 @@
+@import "/UI/Palette.scss";
+
 CloneWardrobeTestPanel {
 	position: absolute;
 	inset: 0;
-	font-family: Roboto;
-	color: #e8f0f8;
+	font-family: $rp-font;
+	color: $rp-text;
 	font-size: 14px;
 	pointer-events: none;
 
@@ -12,10 +14,10 @@ CloneWardrobeTestPanel {
 		left: 50%;
 		transform: translateX(-50%);
 		padding: 7px 16px;
-		background-color: #0d1724dd;
-		border: 1px solid #2b4564;
-		border-radius: 20px;
-		color: #9ec0e0;
+		background-color: $rp-inset;
+		border: 1px solid $rp-edge;
+		border-radius: 9px;
+		color: $rp-body;
 		font-size: 13px;
 		pointer-events: none;
 	}
@@ -27,9 +29,9 @@ CloneWardrobeTestPanel {
 		flex-direction: column;
 		padding: 14px;
 		gap: 10px;
-		background-color: #0d1622e8;
-		border: 1px solid #2b4564;
-		border-radius: 12px;
+		background-color: $rp-panel; backdrop-filter: blur(20px);
+		border: 1px solid $rp-edge;
+		border-radius: 9px;
 		pointer-events: all;
 	}
 
@@ -49,21 +51,21 @@ CloneWardrobeTestPanel {
 		align-items: center;
 		flex-shrink: 0;
 		padding-bottom: 6px;
-		border-bottom: 1px solid #20364f;
+		border-bottom: 1px solid $rp-line;
 	}
 
 	.title {
 		font-size: 18px;
 		font-weight: bold;
 		letter-spacing: 0.6px;
-		color: #ffffff;
+		color: $rp-text;
 	}
 
 	.badge {
 		padding: 3px 9px;
 		border-radius: 10px;
-		background-color: #19324d;
-		color: #7cc0ff;
+		background-color: $rp-row;
+		color: $rp-accent;
 		font-size: 12px;
 		font-weight: bold;
 	}
@@ -71,7 +73,7 @@ CloneWardrobeTestPanel {
 	.section-label {
 		font-size: 12px;
 		font-weight: bold;
-		color: #7e9bb8;
+		color: $rp-muted;
 		text-transform: uppercase;
 		letter-spacing: 0.5px;
 		flex-shrink: 0;
@@ -88,9 +90,9 @@ CloneWardrobeTestPanel {
 		min-height: 36px;
 		padding: 8px 12px;
 		border-radius: 6px;
-		background-color: #070e16;
-		border: 1px solid #26405e;
-		color: #f0f6fc;
+		background-color: $rp-field;
+		border: 1px solid $rp-line;
+		color: $rp-text;
 		font-size: 14px;
 	}
 
@@ -103,22 +105,22 @@ CloneWardrobeTestPanel {
 	.pill {
 		padding: 5px 9px;
 		border-radius: 5px;
-		background-color: #162638;
-		border: 1px solid #27405d;
-		color: #c7d9ea;
+		background-color: $rp-control;
+		border: 1px solid $rp-line;
+		color: $rp-body;
 		font-size: 12px;
 		cursor: pointer;
 	}
 
 	.pill:hover {
-		background-color: #213a56;
-		color: #ffffff;
+		background-color: $rp-hover;
+		color: $rp-text;
 	}
 
 	.pill.active {
-		background-color: #1c62ad;
-		border-color: #4aa3ff;
-		color: #ffffff;
+		background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow;
+		border-color: $rp-accent;
+		color: $rp-text;
 		font-weight: bold;
 	}
 
@@ -146,20 +148,20 @@ CloneWardrobeTestPanel {
 		padding: 8px 10px;
 		gap: 2px;
 		border-radius: 6px;
-		background-color: #132131;
-		border: 1px solid #213750;
+		background-color: $rp-tile;
+		border: 1px solid $rp-line;
 		cursor: pointer;
 		flex-shrink: 0;
 	}
 
 	.item:hover {
-		background-color: #1c3149;
-		border-color: #3a6491;
+		background-color: $rp-hover;
+		border-color: $rp-line;
 	}
 
 	.item.worn {
-		background-color: #12365c;
-		border-color: #47a3ff;
+		background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow;
+		border-color: $rp-accent;
 	}
 
 	.item-top {
@@ -171,7 +173,7 @@ CloneWardrobeTestPanel {
 	.item-title {
 		font-size: 13px;
 		font-weight: bold;
-		color: #f2f7fc;
+		color: $rp-text;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -180,15 +182,15 @@ CloneWardrobeTestPanel {
 	.slot-tag {
 		padding: 2px 6px;
 		border-radius: 4px;
-		background-color: #0b1622;
-		color: #6ab4ff;
+		background-color: $rp-field;
+		color: $rp-accent;
 		font-size: 11px;
 		flex-shrink: 0;
 	}
 
 	.item-id {
 		font-size: 11px;
-		color: #82a0bc;
+		color: $rp-muted;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -200,8 +202,8 @@ CloneWardrobeTestPanel {
 		gap: 8px;
 		padding: 7px 9px;
 		border-radius: 6px;
-		background-color: #132539;
-		border: 1px solid #27476a;
+		background-color: $rp-row;
+		border: 1px solid $rp-line;
 		flex-shrink: 0;
 	}
 
@@ -216,28 +218,28 @@ CloneWardrobeTestPanel {
 		padding: 14px;
 		gap: 4px;
 		border-radius: 8px;
-		background-color: #101d2c;
-		border: 1px dashed #2d4968;
+		background-color: $rp-tile;
+		border: 1px dashed $rp-line;
 	}
 
 	.empty-title {
 		font-size: 14px;
 		font-weight: bold;
-		color: #7cc0ff;
+		color: $rp-accent;
 	}
 
 	.empty-sub {
 		font-size: 12px;
-		color: #8aa7c4;
+		color: $rp-muted;
 		white-space: normal;
 	}
 
 	.btn, .mini {
 		padding: 8px 12px;
 		border-radius: 6px;
-		background-color: #203752;
-		border: 1px solid #355880;
-		color: #ffffff;
+		background-color: $rp-control;
+		border: 1px solid $rp-line;
+		color: $rp-text;
 		font-size: 13px;
 		font-weight: bold;
 		cursor: pointer;
@@ -255,7 +257,7 @@ CloneWardrobeTestPanel {
 	}
 
 	.btn:hover, .mini:hover {
-		background-color: #2d4e73;
+		background-color: $rp-hover;
 	}
 
 	.danger {
@@ -268,11 +270,12 @@ CloneWardrobeTestPanel {
 	}
 
 	.accent {
-		background-color: #1a5da3;
-		border-color: #469cf5;
+		background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow;
+		border-color: $rp-accent;
 	}
 
 	.accent:hover {
-		background-color: #2374c9;
+		background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow;
 	}
+	textentry:focus { border-color: $rp-accent; box-shadow: 0 0 6px $rp-glow; }
 }

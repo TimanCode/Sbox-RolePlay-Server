@@ -1,0 +1,13 @@
+{
+  "Key": "standard_chest",
+  "Name": "Белый нагрудник",
+  "Description": "Белая броня клона. В комплект входят нагрудник, наплечники и пластины для рук.",
+  "IconPath": "ui/gear/standard_chest.png",
+  "Width": 3,
+  "Height": 3,
+  "Grams": 4200,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Chest",
+  "Garment": "standard_chest"
+}

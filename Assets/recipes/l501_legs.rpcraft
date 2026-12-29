@@ -1,0 +1,9 @@
+{
+  "Product": "l501_legs",
+  "Station": "Armor",
+  "Unit": "501",
+  "Technical": 20,
+  "Weapons": 5,
+  "Medical": 0,
+  "Seconds": 30
+}

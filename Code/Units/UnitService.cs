@@ -94,8 +94,11 @@ internal sealed partial class UnitService
 
 	bool Can( Snapshot s, Guid who, string unit, string permission )
 	{
-		return s.Members.TryGetValue( who, out var m ) && m.Unit == unit &&
-			access.Evaluate( who, personnel.Rank( s.Data, who ), m.Position, definitions[unit], permission );
+		if ( !s.Members.TryGetValue( who, out var m ) || m.Unit != unit ) return false;
+		var rank = personnel.Rank( s.Data, who );
+		if ( inventory is InventoryStore && permission is ("unit.warehouse.deposit" or "unit.warehouse.withdraw") )
+			return m.Position == Position.Commander || s.Units[unit].WarehouseRanks?.Contains( rank ) == true;
+		return access.Evaluate( who, rank, m.Position, definitions[unit], permission );
 	}
 
 	public Result Execute( Actor actor, Command c )

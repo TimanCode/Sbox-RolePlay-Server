@@ -1,34 +1,38 @@
+@import "/UI/Palette.scss";
+
 LifeHud {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	font-family: Inter;
-	color: #f5f8fc;
+	font-family: $rp-font;
+	color: $rp-text;
 	font-size: 16px;
 	align-items: center;
 	justify-content: center;
-	.notice { position: absolute; top: 24px; padding: 10px 18px; border-radius: 6px; background-color: #102535ee; color: #85ffdb; }
+	.reticle { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; transform: translate(-50%, -50%); border-radius: 50%; background-color: white; }
+	.ammo { position: absolute; bottom: 32px; right: 32px; flex-direction: column; padding: 12px 18px; background-color: $rp-inset; color: $rp-accent; border-radius: 4px; }
+	.notice { position: absolute; top: 24px; padding: 10px 18px; border-radius: 6px; background-color: $rp-inset; color: $rp-accent; }
 	.shade { position: absolute; inset: 0; background-color: #050910ef; }
 	.meters, .state {
 		flex-direction: column;
 		padding: 16px;
-		background-color: #101923ed;
-		border-left: 4px solid #498eef;
+		background-color: $rp-inset;
+		border: 1px solid $rp-edge;
 		gap: 8px;
 		border-radius: 4px;
 	}
 	.meters { position: absolute; bottom: 32px; left: 32px; width: 376px; }
-	.row { align-items: center; justify-content: space-between; color: #bfcfde; }
+	.row { align-items: center; justify-content: space-between; color: $rp-body; }
 	.pair { align-items: center; gap: 8px; }
-	.value { color: #f5f8fc; font-weight: 600; }
+	.value { color: $rp-text; font-weight: 600; }
 	.primary { font-size: 18px; }
 	.primary .value { font-size: 24px; }
-	.track { height: 4px; background-color: #384b61; }
-	.energy { background-color: #79b5ff; }
-	.medical { border-top: 1px solid #354354; padding-top: 8px; }
-	.red { color: #ff998f; }
+	.track { height: 4px; background-color: $rp-row; }
+	.energy { background-color: $rp-accent; }
+	.medical { border-top: 1px solid $rp-line; padding-top: 8px; }
+	.red { color: $rp-danger; }
 	.state { font-size: 18px; align-items: center; padding: 24px; gap: 12px; }
-	.title { font-size: 24px; font-weight: 600; }
-	button { pointer-events: all; cursor: pointer; background-color: #245aa7; padding: 12px 24px; border-radius: 4px; }
-	button:hover { background-color: #306dc2; }
+	.title { text-transform: uppercase; font-size: 24px; font-weight: 600; }
+	button { text-transform: uppercase; font-size: 14px; pointer-events: all; cursor: pointer; background-color: $rp-control; padding: 12px 24px; border-radius: 4px; }
+	button:hover, button:focus { background-color: $rp-hover; }
 }

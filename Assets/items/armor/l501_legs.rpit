@@ -1,0 +1,13 @@
+{
+  "Key": "l501_legs",
+  "Name": "Поножи 501-го",
+  "Description": "Поножи бойца 501-го легиона. На белых наколенниках нанесены синие метки.",
+  "IconPath": "ui/gear/l501_legs.png",
+  "Width": 2,
+  "Height": 3,
+  "Grams": 3100,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Legs",
+  "Garment": "l501_legs"
+}

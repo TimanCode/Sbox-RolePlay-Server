@@ -1,0 +1,11 @@
+{
+  "Key": "plate",
+  "Name": "Лист дюрастали",
+  "Description": "Тяжёлый лист дюрастали. Материал для обшивки техники и корпусных деталей.",
+  "IconPath": "ui/gear/plate.png",
+  "Width": 3,
+  "Height": 2,
+  "Grams": 16000,
+  "Limit": 1,
+  "Kind": "Ordinary"
+}

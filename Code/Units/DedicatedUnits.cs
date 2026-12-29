@@ -74,8 +74,11 @@ public sealed partial class CharacterLab
 		return new( context, session.Character );
 	}
 
-	sealed class ServerAccess( CharacterLab lab ) : IAccess
+	sealed class ServerAccess( CharacterLab lab ) : IAccess, IWarehouseAccess
 	{
+		public bool OverrideWarehouse( Actor actor, bool manage ) =>
+			DedicatedAdministration.Access?.Evaluate( actor.Account, manage ? AdminAction.WarehouseManage : AdminAction.WarehouseInspect ).Allowed == true;
+
 		public Actor Online( Guid character ) => lab.ResolveUnitActor( lab.sessions.FirstOrDefault( p => p.Value.Character == character ).Key );
 		public bool Current( Actor actor ) => actor != null && Online( actor.Character ) == actor;
 		public bool KnownPolicy( string policy ) => lab.unitPolicy.Known( policy );
@@ -102,6 +105,8 @@ public sealed partial class CharacterLab
 		try
 		{
 			var intent = Json.Deserialize<UnitIntent>( raw );
+			// Inventory transfers must update the pawn and return a fresh bag through HandleBag.
+			if ( stock != null && intent.Command?.Action is Units.Operation.Deposit or Units.Operation.Withdraw ) return;
 			if ( intent.Command != null ) reply = new( units.Execute( actor, intent.Command ), null );
 			else
 			{

@@ -1,0 +1,11 @@
+{
+  "Key": "chip",
+  "Name": "Микросхема",
+  "Description": "Компактная микросхема для электронных устройств. В одной стопке до 10 штук.",
+  "IconPath": "ui/gear/chip.png",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 80,
+  "Limit": 10,
+  "Kind": "Ordinary"
+}

@@ -1,0 +1,11 @@
+{
+  "Key": "case",
+  "Name": "Футляр",
+  "Description": "Жёсткий футляр с защёлками. Для размещения в узком отделении поверните его клавишей R.",
+  "IconPath": "ui/gear/case.png",
+  "Width": 4,
+  "Height": 1,
+  "Grams": 1200,
+  "Limit": 1,
+  "Kind": "Ordinary"
+}

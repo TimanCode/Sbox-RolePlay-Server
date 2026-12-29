@@ -1,0 +1,60 @@
+@import "../UI/Roleplay.scss";
+
+WarehousePanel {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(6, 10, 14, 0.28);
+	
+	pointer-events: all;
+
+	.locker, .catalog, .detail, .list, .identity, .entry { flex-direction: column; }
+	.stage { width: 1520px; height: 846px; flex-shrink: 0; flex-direction: row-reverse; justify-content: space-between; align-items: center; padding-right: 35px; }
+	.panels {
+		width: 876px;
+		height: 784px;
+		flex-direction: row-reverse;
+		align-items: flex-end;
+		transform-origin: 621px 50%;
+		transform: perspective(1900px) rotateY(-11deg);
+	}
+	.locker {
+		width: 510px;
+		height: 784px;
+		flex-shrink: 0;
+	}
+	.heading, .mast, .tools, .entry, .instance, .capacity { align-items: center; flex-shrink: 0; }
+	.heading { height: 76px; padding: 0 22px; border-bottom: 1px solid #596168; }
+	.capacity { margin: 20px 22px; border: 1px solid #586066; height: 36px; color: #d3dce1; }
+	.capacity icon { font-family: Material Icons; font-size: 21px; margin: 0 9px; }
+	.capacity label { flex-shrink: 0; white-space: nowrap; font-size: 15px; margin: 0 10px; }
+	.meter { flex-grow: 1; padding: 4px; gap: 3px; border-left: 1px solid #586066; border-right: 1px solid #586066; }
+	.segment { width: 0; flex-grow: 1; height: 24px; background-color: #363e44; }
+	.fill { background-color: #d3dce1; }
+	.locker > .tools { padding: 0 16px; }
+	.name { border-bottom: 1px solid #68737a; padding-bottom: 10px; }
+	.space { flex-grow: 1; }
+	.content { height: 622px; flex-direction: row-reverse; }
+	.catalog { width: 100%; padding: 0 22px 18px; flex-shrink: 0; }
+	.tools { gap: 8px; height: 42px; }
+	.catalog .tools { flex-wrap: wrap; height: 80px; gap: 0; margin-bottom: 14px; }
+	.list { overflow-y: scroll; flex-grow: 1; }
+	.list > *, .detail > * { flex-shrink: 0; }
+	.tiles { flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 10px; }
+	.detail { align-self: center; margin-right: 28px; width: 338px; max-height: 610px; padding: 16px; flex-shrink: 0; gap: 8px; overflow-y: scroll; }
+	.tabs button { width: 50%; }
+	.entry { width: 106px; height: 114px; justify-content: flex-start; }
+	.itemtitle { font-size: 12px; width: 100%; text-align: left; height: 30px; overflow: hidden; }
+	img { width: 48px; height: 40px; flex-shrink: 0; background-size: contain; background-position: center; background-repeat: no-repeat; }
+	.entry img { width: 86px; height: 50px; }
+	.itemstats { width: 100%; justify-content: space-between; margin-top: 3px; font-size: 11px; color: #c4cad3; text-transform: none; }
+	.blank { margin: 28px auto; color: #b9bdc6; }
+	.empty { font-size: 24px; text-transform: uppercase; font-weight: bold; }
+	.instance { gap: 12px; padding: 8px; border-top: 1px solid #454850; }
+	.identity { flex-grow: 1; font-size: 15px; }
+	.journal label { padding: 13px 18px; border-bottom: 1px solid #454850; }
+	.heading button { flex-shrink: 0; }
+	.close icon { transform: rotate(-3deg); }
+}

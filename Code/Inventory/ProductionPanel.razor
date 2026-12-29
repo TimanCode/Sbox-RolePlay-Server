@@ -1,0 +1,323 @@
+@using System
+@using System.Linq
+@using Sandbox
+@using Sandbox.UI
+@using Roleplay.Units
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	<div class="@(Crafting ? "stage rp-ui" : "legacy")" style="@ScaleStyle">
+	<div class="@(Crafting ? "craft surface" : "console")">
+		<div class="bar">
+			<div class="title"><label>@Heading</label>
+			@if ( view != null && !IsLoader )
+			{
+				<label class="subtitle">@(view.Truck == null ? "Погрузчик вне зоны" : "Погрузчик подключён")</label>
+			}
+			</div><div class="space"></div>
+			@if ( IsLoader )
+			{
+				<label>WASD управление / E выход</label>
+				<button class="primary" onclick="@(() => Send("drive"))">За руль</button>
+			}
+			@if ( Crafting ) { <button class="close" onclick="@Close"><icon>close</icon></button> }
+			else { <button onclick="@Close">×</button> }
+		</div>
+		@if ( view == null ) { <label>@(requested > 1 ? "Для доступа требуется подразделение" : "Подключение…")</label> }
+		else
+		{
+			@if ( Crafting )
+			{
+				<div class="bar stocks">
+					@foreach ( var k in Freight.Materials )
+					{
+						<div class="stock">
+							<img src="@($"/ui/material-{k}.svg")" />
+							<label class="total">@Available(k)</label>
+						</div>
+					}
+				</div>
+			}
+			else
+			{
+				<div class="bar">
+					<label>Количество</label>
+					<button onclick="@(() => amount = Math.Max(1, Count - 1).ToString())">−</button>
+					<TextEntry Value:bind="@amount" MaxLength=@(9) />
+					<button onclick="@(() => amount = (Count + 1).ToString())">+</button>
+					@if ( view.Hand != null )
+					{
+						<label>@($"В руках / {view.Hand.Title()} × {view.Hand.Count}")</label>
+						@if ( IsLoader )
+						{
+							<button onclick="@(() => amount = view.Hand.Count.ToString())">Всё</button>
+							<button onclick="@(() => Send("store"))">Погрузить</button>
+						}
+					}
+				</div>
+			}
+			@if ( Crafting )
+			{
+				<div class="tabs">
+					<button class="@(!orders ? "on" : "")" onclick="@(() => orders = false)">Рецепты</button>
+					<button class="@(orders ? "on" : "")" onclick="@(() => orders = true)">Заказы (@(view.Queue.Length + view.Local.Length))</button>
+				</div>
+				@if ( !orders )
+				{
+					<div class="search"><icon class="magnifier">search</icon>
+						<TextEntry Value:bind="@query" placeholder="Поиск рецептов" MaxLength=@(48) />
+					</div>
+				}
+			}
+			<div class="layout">
+				@if ( !Crafting || !orders )
+				{
+				<div class="column">
+					@if ( IsLoader )
+					{
+						<label class="title">Мой инвентарь</label>
+						@foreach ( var i in view.Personal )
+						{
+							<div class="line"><label>@($"{i.Title()} × {i.Count}")</label><div class="space"></div>
+								<button onclick="@(() => amount = i.Count.ToString())">Всё</button>
+								<button onclick="@(() => Send("load", i.Id))">Погрузить</button></div>
+						}
+					}
+					else if ( Supply )
+					{
+						<label class="title">Компоненты</label>
+						@foreach ( var k in Freight.Materials )
+						{
+							<div class="line"><img src="@Items.Types[k].IconPath" /><label>@Items.Types[k].Name</label></div>
+							<div class="line">
+								<button onclick="@(() => Send("give", key:k))">В инвентарь</button>
+								@if ( view.Truck != null ) { <button class="primary" onclick="@(() => Send("fill", key:k))">В погрузчик</button> }
+							</div>
+						}
+					}
+					else
+					{
+						var recipes = view.Recipes.Where( Matches ).ToArray();
+						var active = Selected;
+						@if ( recipes.Length == 0 ) { <label class="subtitle">Рецепты не найдены</label> }
+						<div class="recipes">
+							@foreach ( var r in recipes )
+							{
+								var item = Items.Types[r.Type];
+								<button class="entry @(active == r ? "on" : "")" onclick="@(() => selected = r.Type)">
+									<label class="itemtitle">@item.Name</label>
+									<img src="@item.IconPath" />
+									<div class="price">
+										@for ( int i = 0; i < r.Costs.Length; i++ )
+										{
+											if ( r.Costs[i] == 0 ) continue;
+											<div class="cost">
+												<img src="@($"/ui/material-{Freight.Materials[i]}.svg")" />
+												<label>@r.Costs[i]</label>
+											</div>
+										}
+										<div class="space"></div>
+										<label>@($"{item.Grams * (long)item.Limit / 1000d:0.###} кг")</label>
+									</div>
+								</button>
+							}
+						</div>
+					}
+				</div>
+				}
+				@if ( !Crafting || orders )
+				{
+				<div class="column">
+					@if ( Supply )
+					{
+						<label class="title">Запасы</label>
+						<label>При себе / в погрузчике / на станции</label>
+						@foreach ( var k in Freight.Materials )
+						{
+							<div class="line"><label>@Items.Types[k].Name</label><div class="space"></div>
+								<label>@($"{Freight.Total(view.Personal,k)} / {Freight.Total(view.Truck ?? [],k)} / {Freight.Total(view.Local,k)}")</label></div>
+						}
+					}
+					@if ( !IsLoader && !Supply )
+					{
+						<div class="section"><label>Очередь производства</label><div class="space"></div><label>@view.Queue.Length</label></div>
+						@if ( view.Queue.Length == 0 ) { <label class="muted">Нет активных заказов</label> }
+						@foreach ( var job in view.Queue )
+						{
+							var remaining = Math.Max(0, (job.Until - view.Now).TotalSeconds);
+							var progress = (int)Math.Clamp(100 * (1 - remaining / job.Seconds), 0, 100);
+							<div class="ticket">
+								<div class="line">
+									<img src="@Items.Types[job.Type].IconPath" />
+									<label class="product">@($"{Items.Types[job.Type].Name} × {job.Count}")</label>
+									<div class="space"></div>
+									<label class="notice">@($"{Math.Ceiling(remaining)} с")</label>
+									@if ( view.Allowed ) { <button onclick="@(() => Send("cancel", job.Id))">Отменить</button> }
+								</div>
+								<div class="track"><div class="progress" style="@($"width: {progress}%;")"></div></div>
+							</div>
+						}
+						<div class="section ready"><label>Готовые заказы и возвраты</label><div class="space"></div><label>@view.Local.Length</label></div>
+						@if ( view.Hand != null ) { <label class="muted">@($"В руках / {view.Hand.Title()} × {view.Hand.Count}")</label> }
+						@if ( view.Local.Length == 0 ) { <label class="muted">Нет предметов для выдачи</label> }
+						@foreach ( var i in view.Local )
+						{
+							var field = PickupFor( i.Id );
+							<div class="ticket">
+								<div class="line">
+									<img src="@i.Preview()" />
+									<label class="product">@($"{i.Title()} × {i.Count}")</label>
+									<div class="space"></div><label class="muted">@($"{i.Mass()/1000d:0.###} кг")</label>
+								</div>
+								<div class="line actions">
+									<label class="muted">Кол-во</label>
+									<TextEntry Value:bind="@field.Value" MaxLength=@(9) />
+									<button onclick="@(() => field.Value = i.Count.ToString())">Всё</button>
+									<div class="space"></div>
+									<button class="on" onclick="@(() => Send("take", i.Id))">@(i.Packed ? "В руки" : "В инвентарь")</button>
+									@if ( view.Truck != null ) { <button onclick="@(() => Send("ship", i.Id))">В погрузчик</button> }
+								</div>
+							</div>
+						}
+					}
+					@if ( IsLoader )
+					{
+						<label class="title">Багажник подразделения</label>
+						@if ( view.Local.Length == 0 ) { <label>Пусто</label> }
+						@foreach ( var i in view.Local )
+						{
+							<div class="line"><img src="@i.Preview()" /><label>@($"{i.Title()} × {i.Count}")</label>
+								<div class="space"></div><label>@($"{i.Mass()/1000d:0.###} кг")</label></div>
+							<div class="line">
+								<button onclick="@(() => amount = i.Count.ToString())">Всё</button>
+								<button onclick="@(() => Send("take", i.Id))">@(i.Packed ? "В руки" : "В инвентарь")</button>
+								@if ( view.Truck != null ) { <button onclick="@(() => Send("ship", i.Id))">В погрузчик</button> }
+							</div>
+						}
+					}
+				</div>
+				}
+			</div>
+			<label class="warn">@notice</label>
+			@if ( Crafting && !orders && Selected is {} recipe )
+			{
+				<div class="order inset">
+					<label class="name">@Items.Types[recipe.Type].Name</label>
+					<div class="line quantity">
+						<label>Упаковок</label>
+						<button onclick="@(() => amount = Math.Max(1, Count - 1).ToString())">−</button>
+						<TextEntry Value:bind="@amount" MaxLength=@(9) />
+						<button onclick="@(() => amount = (Count + 1).ToString())">+</button>
+						<button onclick="@Maximum">Макс</button>
+					</div>
+					<div class="line">
+						<label class="muted">Расход</label>
+						@for ( int i = 0; i < recipe.Costs.Length; i++ )
+						{
+							if ( recipe.Costs[i] == 0 ) continue;
+							var k = Freight.Materials[i];
+							long price = (long)Count * recipe.Costs[i];
+							<div class="material">
+								<img src="@($"/ui/material-{k}.svg")" />
+								<label class="@(price > Available(k) ? "warn" : "")">@price</label>
+							</div>
+						}
+					</div>
+					<div class="line">
+						<label class="muted">@($"Время  {recipe.Seconds} с")</label>
+						<div class="space"></div>
+						@if ( view.Allowed )
+						{
+							<button class="on" onclick="@(() => Send("start", key:recipe.Type))">Произвести</button>
+						}
+					</div>
+					@if ( !view.Allowed ) { <label class="warn">Командир не выдал право на производство</label> }
+					else if ( recipe.Costs.Where( (cost,i) => (long)Count * cost > Available( Freight.Materials[i] ) ).Any() )
+					{
+						<label class="warn">Недостаточно материалов</label>
+					}
+				</div>
+			}
+		}
+	</div>
+	</div>
+</root>
+
+@code {
+	internal CharacterLab Lab { get; set; }
+	internal ProductionPoint Point { get; set; }
+	internal CharacterMovement Pawn { get; set; }
+	ProductionView view;
+	sealed class Pickup { public string Value { get; set; } = "1"; }
+	readonly System.Collections.Generic.Dictionary<Guid, Pickup> pickups = new();
+	Pickup PickupFor( Guid id )
+	{
+		if ( !pickups.TryGetValue( id, out var field ) ) pickups[id] = field = new();
+		return field;
+	}
+	bool orders;
+	string query = "";
+	string amount = "1", selected, notice;
+	double next;
+	int requested;
+	string ScaleStyle => FormattableString.Invariant( $"transform: scale({Math.Min( Screen.Width / (Crafting ? 1600f : 1450f), Screen.Height / 900f ) * Panel.ScaleFromScreen});" );
+	bool IsLoader => Point.Kind == StationKind.Loader;
+	internal bool Crafting => !IsLoader && !Supply;
+	bool Supply => Point.Kind == StationKind.Supply;
+	string Heading => Point.Kind switch
+	{
+		StationKind.Loader => "Погрузчик",
+		StationKind.Supply => "Выдача материалов",
+		StationKind.Armor => "Броневой цех",
+		StationKind.Arms => "Оружейный цех",
+		StationKind.Medicine => "Медицинская лаборатория",
+		_ => "Техническая мастерская"
+	};
+	int Count => int.TryParse( amount, out var n ) && n > 0 ? n : 0;
+	bool Matches( Blueprint r ) => Items.Types[r.Type].Name.Contains( query ?? "", StringComparison.OrdinalIgnoreCase );
+	Blueprint Selected => view.Recipes.FirstOrDefault( r => r.Type == selected && Matches( r ) ) ?? view.Recipes.FirstOrDefault( Matches );
+	int Available( string k ) => Freight.Total( view.Personal, k ) + Freight.Total( view.Local, k ) + Freight.Total( view.Truck ?? [], k );
+	void Maximum() => amount = Selected.Costs.Select( (c,i) => c > 0 ? Available( Freight.Materials[i] ) / c : int.MaxValue ).Min().ToString();
+	void Close() => GameObject.Destroy();
+	protected override void OnStart()
+	{
+		base.OnStart();
+		if ( Lab.IsValid() ) Lab.ProductionChanged += Receive;
+	}
+	protected override void OnDestroy()
+	{
+		if ( Lab.IsValid() ) Lab.ProductionChanged -= Receive;
+		base.OnDestroy();
+	}
+	void Receive( ProductionView data )
+	{
+		if ( !Point.IsValid() || data.Point != Point.GameObject.Id ) return;
+		foreach ( var id in pickups.Keys.Where( id => !data.Local.Any( i => i.Id == id ) ).ToArray() ) pickups.Remove( id );
+		view = data;
+		if ( data.Notice != null ) notice = data.Notice;
+	}
+	void Send( string action, Guid id = default, string key = null )
+	{
+		int count = Count;
+		if ( Crafting && action is ("take" or "ship") )
+			int.TryParse( PickupFor( id ).Value, out count );
+		if ( action != "read" )
+		{
+			notice = "";
+			if ( action is not ("drive" or "cancel") && count <= 0 ) { notice = "Введите количество"; return; }
+		}
+		Lab.InventoryAction( new( "factory." + action, id, Count: action is "read" or "cancel" ? 1 : count,
+			Revision: view?.Revision ?? 0, Warehouse: Point.GameObject.Id, Unit: key ) );
+	}
+	protected override void OnUpdate()
+	{
+		base.OnUpdate();
+		if ( !Lab.IsValid() || !Point.IsValid() || !Point.Near( Pawn ) || Pawn.Seat != Occupancy.OnFoot ) { Close(); return; }
+		if ( RealTime.NowDouble < next ) return;
+		next = RealTime.NowDouble + 0.8;
+		requested++;
+		Send( "read" );
+	}
+	protected override int BuildHash() => HashCode.Combine( view, amount, selected, notice, requested > 1, ScaleStyle, orders, HashCode.Combine( query, string.Join( ",", pickups.Values.Select( x => x.Value ) ) ) );
+}

@@ -100,7 +100,7 @@ internal sealed partial class UnitService
 				.Skip( offset ).Take( size ).Select( e => new HistoryEntry( e.Revision, e.Utc, e.Command.Action, e.Subject ) ).ToArray() : null;
 			var stock = unit == null ? null : state.Units[unit];
 			return new( state.Revision, unit, unit == null ? null : definitions[unit].Name, roster, requests,
-				View( "materials.view" ) ? stock with { Container = Guid.Empty } : null,
+				inventory is not InventoryStore && View( "materials.view" ) ? stock with { Container = Guid.Empty } : null,
 				View( "warehouse.view" ) ? inventory?.Page( state.Data, actor, stock.Container, offset, size ) : null,
 				history, invitations );
 		}

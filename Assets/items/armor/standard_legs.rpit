@@ -1,0 +1,13 @@
+{
+  "Key": "standard_legs",
+  "Name": "Белые поножи",
+  "Description": "Белые бронепластины для бёдер, коленей и голеней. Надеваются поверх комбинезона.",
+  "IconPath": "ui/gear/standard_legs.png",
+  "Width": 2,
+  "Height": 3,
+  "Grams": 3100,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Legs",
+  "Garment": "standard_legs"
+}

@@ -11,7 +11,7 @@ internal enum Operation
 	Invite, Accept, Decline, CancelInvite, Deputy, RemoveDeputy, Promote, Demote, Kick,
 	Discharge, Transfer, Approve, Reject, Cancel,
 	Deposit, Withdraw, Credit, Extract,
-	AssignCommander, RemoveCommander, Enroll, Expel, SetRank, Adjust, AdjustWarehouse
+	AssignCommander, RemoveCommander, Enroll, Expel, SetRank, Adjust, AdjustWarehouse, WarehouseAccess
 }
 
 internal record Definition( string Id, string Name, long MaxMass, int Deputies, string[] Ranks, string Policy );
@@ -25,7 +25,7 @@ internal record Invitation( Guid Id, Actor From, Actor To, string Unit );
 internal record Petition( Guid Id, Guid Character, string Source, string Destination, string Reason,
 	DateTime Created, Guid From = default, Guid To = default, bool Consent = false, string Status = "Pending",
 	string RequestedRank = null, string OriginalRank = null );
-internal record UnitData( Guid Container, long Technical = 0, long Weapons = 0, long Medical = 0 )
+internal record UnitData( Guid Container, long Technical = 0, long Weapons = 0, long Medical = 0, string[] WarehouseRanks = null, string[] CraftRanks = null, string[] CrateRanks = null )
 {
 	public long Balance( Material kind ) => kind switch
 	{
@@ -47,7 +47,7 @@ internal record UnitData( Guid Container, long Technical = 0, long Weapons = 0, 
 	}
 }
 internal record Audit( long Revision, Guid Commit, DateTime Utc, Actor Actor, Command Command,
-	string Scope, Guid Subject, string Before, string After, Result Result, string Destination );
+	string Scope, Guid Subject, string Before, string After, Result Result, string Destination, Cargo Shipment = null, bool Override = false );
 internal sealed class Snapshot
 {
 	public int Schema { get; set; }
@@ -75,6 +75,11 @@ internal interface IPersonnel
 	string EntryRank( Participants data, Guid character, Definition unit );
 	void SetRank( Participants data, Guid character, string rank );
 }
+internal interface IWarehouseAccess
+{
+	bool OverrideWarehouse( Actor actor, bool manage );
+}
+
 internal interface IAccess
 {
 	Actor Online( Guid character );

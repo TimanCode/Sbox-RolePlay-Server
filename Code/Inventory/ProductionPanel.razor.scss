@@ -1,0 +1,71 @@
+@import "../UI/Roleplay.scss";
+
+ProductionPanel {
+	position: absolute;
+	width: 100%; height: 100%; align-items: center; justify-content: center;
+	background-color: rgba(6, 10, 14, 0.28); pointer-events: all;
+	color: $rp-text; font-family: $rp-font; font-size: 19px;
+	.legacy { flex-shrink: 0;
+	.title { flex-direction: column; }
+	.subtitle { font-size: 15px; }
+	.console, .column { flex-direction: column; gap: 14px; padding: 26px; }
+	.console { width: 1360px; height: 824px; flex-shrink: 0; background-color: $rp-panel; backdrop-filter: blur(20px); border: 2px solid $rp-line; border-radius: 9px; }
+	.layout { height: 608px; gap: 22px; }
+	.column { width: 640px; background-color: $rp-tile; overflow-y: scroll; }
+	.column > * { flex-shrink: 0; }
+	.line, .bar, button { gap: 14px; align-items: center; }
+	.bar { border-bottom: 1px solid $rp-line; padding-bottom: 12px; }
+	.space { flex-grow: 1; }
+	.title { text-transform: uppercase; font-size: 24px; font-weight: bold; color: $rp-text; }
+	button, textentry { background-color: $rp-control; padding: 10px 16px; border-radius: 5px; }
+	button { text-transform: uppercase; font-size: 14px; cursor: pointer; font-weight: bold; }
+	textentry { background-color: $rp-field; width: 150px; color: white; }
+	button:hover, button:focus { background-color: $rp-hover; }
+	button.primary:hover { background-color: $rp-accent; }
+	button.primary { background-color: $rp-text; color: $rp-ink; }
+	img { width: 48px; height: 42px; background-size: contain; background-position: center; background-repeat: no-repeat; }
+	.warn { color: #ffd28b; }
+	.muted { color: $rp-muted; }
+	}
+	.stage { width: 1520px; height: 846px; flex-shrink: 0; align-items: center; justify-content: flex-end; padding-right: 35px; }
+	.craft {
+		position: relative; width: 510px; height: 784px; flex-direction: column; padding: 0 22px 14px;
+		transform: perspective(1900px) rotateY(-11deg);
+		.bar, .stock, .line, .cost, .material { align-items: center; }
+		.bar { height: 76px; margin: 0 -22px; padding: 0 22px; border-bottom: 1px solid $rp-line; }
+		.stocks { height: 36px; margin: 20px 0; padding: 0; border: 1px solid $rp-line; }
+		.stock { width: 33.33%; justify-content: center; gap: 9px; }
+		.stock + .stock { border-left: 1px solid $rp-line; }
+		.space { flex-grow: 1; }
+		img { width: 22px; height: 22px; background-size: contain; background-position: center; background-repeat: no-repeat; }
+		.tabs button { width: 50%; }
+		.layout { margin-top: 16px; flex-grow: 1; height: 0; }
+		.column { width: 100%; flex-direction: column; overflow-y: scroll; gap: 10px; }
+		.column > *, .order > * { flex-shrink: 0; }
+		.recipes { flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+		.entry { width: 106px; height: 114px; padding: 6px 5px; flex-direction: column; justify-content: space-between; }
+		.itemtitle { width: 100%; height: 30px; font-size: 12px; overflow: hidden; }
+		.entry > img { width: 86px; height: 50px; }
+		.price { width: 100%; align-items: center; font-size: 10px; text-transform: none; color: $rp-silver; white-space: nowrap; }
+		.price > label { flex-shrink: 0; }
+		.cost { gap: 1px; margin-right: 3px; }
+		.cost img { width: 12px; height: 12px; }
+		.order { position: absolute; left: -378px; top: 50%; transform: translateY(-50%); width: 350px; flex-direction: column; padding: 16px; gap: 12px; }
+		.name { border-bottom: 1px solid $rp-line; padding-bottom: 10px; }
+		.line { gap: 8px; font-size: 15px; flex-wrap: wrap; }
+		.line > img { width: 48px; height: 40px; }
+		.section { align-items: center; padding-bottom: 8px; border-bottom: 1px solid $rp-line; font-size: 17px; font-weight: bold; text-transform: uppercase; }
+		.ready { margin-top: 14px; }
+		.ticket { flex-direction: column; padding: 10px 12px; gap: 9px; border: 1px solid $rp-line; border-radius: 5px; background-color: $rp-tile; }
+		.product { font-weight: bold; max-width: 215px; }
+		.track { height: 3px; background-color: $rp-row; }
+		.progress { background-color: $rp-accent; height: 100%; }
+		.actions { border-top: 1px solid $rp-row; padding-top: 10px; }
+		.ticket button, .actions textentry { height: 32px; padding: 0 9px; font-size: 13px; }
+		.actions textentry { width: 82px; flex-grow: 0; }
+		.quantity textentry { width: 76px; }
+		.material { gap: 5px; }
+		.muted { color: $rp-muted; }
+		.warn { color: #ffd28b; font-size: 14px; }
+	}
+}

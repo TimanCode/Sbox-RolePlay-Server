@@ -1,0 +1,263 @@
+@using System
+@using System.Linq
+@using Sandbox
+@using Sandbox.UI
+@using Roleplay.Units
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	<div class="stage rp-ui" style="@ScaleStyle">
+	@{ var active = view?.Stock != null && view.Journal == null ? Selected : null; }
+	<div class="panels">
+	<div class="locker surface">
+		<div class="heading">
+			<div class="summary">
+				<div class="mast title">
+					<label>Склад подразделения</label>
+					@if ( !string.IsNullOrWhiteSpace( view?.Title ) ) { <label class="subtitle">@($"({view.Title})")</label> }
+				</div>
+			</div>
+			<div class="space"></div>
+			@if ( view?.Inspect == true ) { <button onclick="@(() => LogPage(0))">Журнал</button> }
+			<button class="close" onclick="@Close"><icon>close</icon></button>
+		</div>
+		@if ( view?.Stock != null )
+		{
+			var mass = view.Stock.Mass();
+			var fill = Math.Clamp( mass * 12d / Math.Max( 1L, view.Capacity ), 0, 12 );
+			<div class="capacity">
+				<icon>scale</icon>
+				<div class="meter">
+					@for ( int i = 0; i < 12; i++ )
+					{
+						<div class="segment"><div class="fill" style="@(FormattableString.Invariant($"width: {Math.Clamp(fill - i, 0, 1) * 100}%;"))"></div></div>
+					}
+				</div>
+				<label>@($"{mass / 1000d:0.###} / {view.Capacity / 1000d:0.###} кг")</label>
+			</div>
+		}
+		@if ( view?.Stock == null )
+		{
+			<label class="notice">@(view == null ? "Подключение…" : "Нет доступа к шкафу подразделения")</label>
+		}
+		else if ( view.Journal != null )
+		{
+			<div class="tools">
+				<button onclick="@(() => Switch(false))">К предметам</button>
+				@if ( view.Offset > 0 ) { <button onclick="@(() => LogPage(view.Offset - 25))">Назад</button> }
+				<label>@($"Стр. {view.Offset / 25 + 1}")</label>
+				@if ( view.Journal.Length == 25 ) { <button onclick="@(() => LogPage(view.Offset + 25))">Далее</button> }
+			</div>
+			<div class="list journal">
+				@if ( view.Journal.Length == 0 ) { <label>Нет операций</label> }
+				@foreach ( var line in view.Journal ) { <label>@line</label> }
+			</div>
+		}
+		else
+		{
+			<div class="content">
+				<div class="catalog">
+					<div class="tools tabs">
+						<button class="@(!deposit ? "on" : "")" onclick="@(() => Switch(false))">Склад</button>
+						@if ( view.Manage ) { <button class="@(deposit ? "on" : "")" onclick="@(() => Switch(true))">Мой инвентарь</button> }
+						<div class="search">
+							<icon class="magnifier">search</icon>
+							<TextEntry Value:bind="@query" placeholder="Поиск предметов" MaxLength=@(48) />
+						</div>
+					</div>
+					<div class="list tiles">
+						@foreach ( var item in Filtered )
+						{
+							<button class="entry @(item.First.Id == active?.First.Id ? "on" : "")" onclick="@(() => Select(item))">
+								<label class="itemtitle">@item.First.Title()</label>
+								<img src="@item.First.Preview()" />
+								<div class="itemstats">
+									<label>@($"{item.Count} {(item.First.Packed ? "уп." : "шт.")}")</label>
+									<label>@($"{item.Mass / 1000d:0.###} кг")</label>
+								</div>
+							</button>
+						}
+						@if ( !Filtered.Any() ) { <label class="blank">@(string.IsNullOrWhiteSpace(query) ? "Список пуст" : "Ничего не найдено")</label> }
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+		@if ( view?.Stock != null && view.Journal == null && (active != null || !string.IsNullOrEmpty(notice)) )
+		{
+				<div class="detail inset">
+					@if ( active is { } current )
+					{
+						<label class="name">@current.First.Title()</label>
+						<label class="description">@current.First.Info().Tooltip</label>
+						var info = current.First.Info();
+						<label class="stat">@($"Категория / {Category(info.Kind)}")</label>
+						<label class="stat">@($"В инвентаре / {info.Width} × {info.Height} яч.")</label>
+						@if ( info.Equipment != EquipmentSlot.None )
+						{
+							<label class="stat">@($"Слот / {Items.EquipmentSlots[info.Slot].Name}")</label>
+						}
+						@if ( info.Kind == ItemKind.Backpack )
+						{
+							<label class="stat">@($"Вместимость / {info.Columns * info.Rows} яч.")</label>
+						}
+						else if ( info.Limit > 1 && !current.First.Packed )
+						{
+							<label class="stat">@($"В стопке / до {info.Limit} шт.")</label>
+						}
+						@if ( !deposit && current.First.Packed )
+						{
+							<label>@($"В упаковке {current.First.Info().Limit} шт. / Всего {current.First.Units()} шт.")</label>
+							@if ( view.Manage )
+							{
+								<button class="on" onclick="@(() => Send(current.First.Id, 1))">@(current.First.Info().Limit == 1 ? "Взять один предмет" : "Взять одну упаковку")</button>
+								@if ( view.Carry && view.Bag.Hand == null )
+								{
+									<div class="tools"><TextEntry Value:bind="@amount" MaxLength=@(10) />
+										<button onclick="@(() => amount = current.Count.ToString())">Всё</button></div>
+									<button onclick="@Transfer">Взять ящик в руки</button>
+								}
+							}
+						}
+						else if ( !deposit && current.First.Info().Limit == 1 )
+						{
+							@foreach ( var instance in view.Stock.List.Where( i => !i.Packed && i.Type == current.First.Type ) )
+							{
+								<div class="instance">
+									<img src="@instance.Preview()" />
+									<div class="identity">
+										<label>@($"№ {instance.Id.ToString("N")[..8].ToUpperInvariant()}")</label>
+									</div>
+									@if ( view.Manage )
+									{
+										<button class="on" onclick="@(() => Send(instance.Id, 1))">Забрать</button>
+									}
+								</div>
+							}
+						}
+						else if ( view.Manage )
+						{
+							@if ( current.Count > 1 )
+							{
+								<div class="tools">
+									<TextEntry Value:bind="@amount" MaxLength=@(10) />
+									<button onclick="@(() => amount = current.Count.ToString())">Всё</button>
+								</div>
+							}
+							<button class="on" onclick="@Transfer">@(deposit ? "Положить на склад" : "Забрать")</button>
+						}
+					}
+					<label class="notice">@notice</label>
+				</div>
+		}
+	</div>
+	</div>
+</root>
+
+@code {
+	internal CharacterLab Lab { get; set; }
+	internal UnitWarehouse Cabinet { get; set; }
+	internal CharacterMovement Pawn { get; set; }
+	BagView view;
+	bool deposit;
+	Guid selection;
+	string query = "", amount = "", notice = "";
+	double next;
+	string ScaleStyle => FormattableString.Invariant( $"transform: scale({Math.Min( Screen.Width / 1600f, Screen.Height / 900f ) * Panel.ScaleFromScreen});" );
+	record Row( Item First, int Count, long Mass );
+	static string Category( ItemKind kind ) => kind switch
+	{
+		ItemKind.Ammo => "Боеприпасы",
+		ItemKind.Weapon => "Оружие",
+		ItemKind.Armor => "Броня",
+		ItemKind.Clothing => "Одежда",
+		ItemKind.Backpack => "Рюкзак",
+		ItemKind.Medicine => "Медикаменты",
+		ItemKind.Document => "Документы",
+		_ => "Прочее"
+	};
+	IEnumerable<Row> Filtered => (deposit
+		? view.Bag.Visible().Where( i => i.At.Area != Pocket.Wear ).Concat( view.Bag.Hand == null ? [] : new[] { view.Bag.Hand } ).Select( i => new Row( i, i.Count, i.Mass() ) )
+		: view.Stock.List.GroupBy( i => (i.Type, i.Packed) ).Select( g => new Row( g.First(), g.Sum( i => i.Count ), g.Sum( i => i.Mass() ) ) ))
+		.Where( row => row.First.Title().Contains( query ?? "", StringComparison.OrdinalIgnoreCase ) )
+		.OrderBy( row => row.First.Title() );
+	Row Selected => Filtered.FirstOrDefault( row => row.First.Id == selection );
+
+	protected override void OnStart()
+	{
+		base.OnStart();
+		if ( Lab.IsValid() ) Lab.InventoryChanged += Receive;
+	}
+
+	protected override void OnDestroy()
+	{
+		if ( Lab.IsValid() ) Lab.InventoryChanged -= Receive;
+		base.OnDestroy();
+	}
+
+	void Close() => GameObject.Destroy();
+
+	protected override void OnUpdate()
+	{
+		base.OnUpdate();
+		if ( !Lab.IsValid() || !Cabinet.IsValid() || !Cabinet.InReach( Pawn ) ) { Close(); return; }
+		if ( RealTime.NowDouble < next ) return;
+		next = RealTime.NowDouble + 0.6;
+		Lab.InventoryAction( new( "stock", Count: view?.Manage == true ? 1 : 0, Revision: view?.Bag.Revision ?? 0,
+			Warehouse: view?.Warehouse ?? default, StockRevision: view?.Stock?.Revision ?? 0, Unit: Cabinet.UnitId, Inspect: view?.Inspect == true, Hand: view?.Carry == true ) );
+	}
+
+	void Receive( BagView data )
+	{
+		if ( !Cabinet.IsValid() || data.Unit != Cabinet.UnitId ) return;
+		if ( view?.Stock != null && data.Stock == null ) { Close(); return; }
+		var previous = selection != default && view?.Stock != null ? Selected?.First : null;
+		bool wasDeposit = deposit;
+		view = data;
+		if ( !view.Manage ) deposit = false;
+		if ( previous == null || wasDeposit != deposit ) selection = default;
+		else if ( !deposit )
+			selection = data.Stock?.List.FirstOrDefault( i => i.Packed == previous.Packed && i.Type == previous.Type )?.Id ?? default;
+		else if ( Selected == null ) selection = default;
+		notice = data.Message ?? (data.Manage ? "" : "Только просмотр");
+	}
+
+	void LogPage( int offset ) => Lab.InventoryAction( new( "journal", Count: offset, Unit: Cabinet.UnitId ) );
+
+	void Switch( bool personal )
+	{
+		view = view with { Journal = null };
+		deposit = personal;
+		query = notice = "";
+		selection = default;
+	}
+
+	void Select( Row item )
+	{
+		selection = item.First.Id;
+		amount = item.First.Count.ToString();
+		notice = "";
+	}
+
+	void Transfer()
+	{
+		var item = Selected;
+		if ( item == null || !view.Manage ) return;
+		if ( !int.TryParse( amount, out var count ) || count < 1 || count > item.Count )
+		{
+			notice = $"Введите количество от 1 до {item.Count}";
+			return;
+		}
+		Send( item.First.Id, count, item.First.Packed );
+	}
+
+	void Send( Guid id, int count, bool hand = false )
+	{
+		if ( !view.Manage ) return;
+		Lab.InventoryAction( new( deposit ? "deposit" : "withdraw", id, Count: count, Revision: view.Bag.Revision,
+			Warehouse: view.Warehouse, StockRevision: view.Stock.Revision, Unit: Cabinet.UnitId, Hand: hand ) );
+	}
+
+	protected override int BuildHash() => HashCode.Combine( view, deposit, query, amount, selection, notice, ScaleStyle );
+}

@@ -1,4 +1,6 @@
 {
+  "dc15s": {"model": "weapons/dc15a_carbine/dc15a_carbine.obj", "view": [0.18, -1, 0.08]},
+  "z6": {"model": "weapons/z6_rotary_blaster/z6_rotary_blaster.obj", "view": [0.38, -1, 0.12]},
   "standard_helmet": {"model": "legion501/l501_helmet.fbx", "material": "standard_trooper/helmet.vmat"},
   "standard_chest":  {"model": "legion501/l501_chest.fbx",  "material": "standard_trooper/chest.vmat"},
   "standard_legs":   {"model": "legion501/l501_legs.fbx",   "material": "standard_trooper/legs.vmat"},

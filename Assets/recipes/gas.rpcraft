@@ -1,0 +1,9 @@
+{
+  "Product": "gas",
+  "Station": "Arms",
+  "Unit": "",
+  "Technical": 0,
+  "Weapons": 5,
+  "Medical": 0,
+  "Seconds": 15
+}

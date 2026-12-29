@@ -5,9 +5,6 @@ using System.Linq;
 namespace Roleplay.Units;
 
 internal enum Pocket { Grid, Quick, Wear, Pack, Stock, Ground }
-internal enum ItemKind { Ordinary, Ammo, Weapon, Armor, Clothing, Backpack, Medicine, Document }
-internal record ItemType( string Name, int Width, int Height, int Grams,
-	int Limit = 1, ItemKind Kind = ItemKind.Ordinary, int Slot = -1, int Columns = 0, int Rows = 0, string Garment = null );
 
 internal static class Items
 {
@@ -22,31 +19,38 @@ internal static class Items
 		("Рюкзак", "ui/gear/pack.png"),
 		("Другое", "ui/gear/datapad.png")
 	];
-	public static IReadOnlyDictionary<string, ItemType> Types { get; } = new Dictionary<string, ItemType>()
+#if SANDBOX
+	[Sandbox.SkipHotload]
+#endif
+	static IReadOnlyDictionary<string, ItemDefinition> types;
+	internal static void Invalidate() => types = null;
+	public static IReadOnlyDictionary<string, ItemDefinition> Types => types ??= LoadTypes();
+
+	static Dictionary<string, ItemDefinition> LoadTypes()
 	{
-		["gas"] = new( "Газ тибанна", 1, 2, 2, 250, ItemKind.Ammo ),
-		["plate"] = new( "Лист дюрастали", 3, 2, 16000 ),
-		["chip"] = new( "Микросхема", 1, 1, 80, 10 ),
-		["case"] = new( "Футляр", 4, 1, 1200 ),
-		["pack"] = new( "Полевой рюкзак", 2, 3, 1500, 1, ItemKind.Backpack, 5, 8, 4, "phase2_standard_backpack" ),
-		["standard_helmet"] = new( "Белый шлем", 2, 2, 1200, 1, ItemKind.Armor, 0, Garment: "standard_helmet" ),
-		["standard_chest"] = new( "Белый нагрудник", 3, 3, 4200, 1, ItemKind.Armor, 1, Garment: "standard_chest" ),
-		["standard_legs"] = new( "Белые поножи", 2, 3, 3100, 1, ItemKind.Armor, 3, Garment: "standard_legs" ),
-		["l501_helmet"] = new( "Шлем 501-го", 2, 2, 1200, 1, ItemKind.Armor, 0, Garment: "l501_helmet" ),
-		["l501_chest"] = new( "Нагрудник 501-го", 3, 3, 4200, 1, ItemKind.Armor, 1, Garment: "l501_chest" ),
-		["l501_legs"] = new( "Поножи 501-го", 2, 3, 3100, 1, ItemKind.Armor, 3, Garment: "l501_legs" )
-	};
+		var result = new Dictionary<string, ItemDefinition>();
+		foreach ( var item in ItemDefinition.LoadCatalog() )
+		{
+			if ( string.IsNullOrWhiteSpace( item.Key ) || item.Width < 1 || item.Height < 1 || item.Grams < 0 ||
+				item.Limit < 1 || (item.Kind == ItemKind.Backpack && (item.Columns < 1 || item.Rows < 1)) )
+				throw new InvalidOperationException( $"Invalid inventory item '{item.Key}'" );
+			result.Add( item.Key, item );
+		}
+		return result;
+	}
 
 	public static IEnumerable<Item> SampleArmor() => Types.Where( pair => pair.Value.Kind == ItemKind.Armor )
 		.Select( pair => new Item( Guid.NewGuid(), pair.Key, 1, new( Pocket.Stock ) ) );
 }
 
 internal record Place( Pocket Area, int X = 0, int Y = 0, bool Turn = false );
-internal record Item( Guid Id, string Type, int Count, Place At, List<Item> Contents = null )
+internal record Item( Guid Id, string Type, int Count, Place At, List<Item> Contents = null, bool Packed = false )
 {
-	public ItemType Info() => Items.Types[Type];
-	public string Preview() => $"ui/gear/{Info().Garment ?? Type}.png";
-	public long Mass() => (long)Info().Grams * Count + (Contents?.Sum( i => i.Mass() ) ?? 0);
+	public ItemDefinition Info() => Items.Types[Type];
+	public string Preview() => Info().IconPath;
+	public string Title() => Packed ? $"Ящик / {Info().Name}" : Info().Name;
+	public long Units() => (long)Count * (Packed ? Info().Limit : 1);
+	public long Mass() => Info().Grams * Units() + (Contents?.Sum( i => i.Mass() ) ?? 0);
 	public int Width() => At.Turn ? Info().Height : Info().Width;
 	public int Height() => At.Turn ? Info().Width : Info().Height;
 	public bool Covers( Place p ) => At.Area == p.Area && (p.Area is Pocket.Quick or Pocket.Wear
@@ -56,6 +60,8 @@ internal record Item( Guid Id, string Type, int Count, Place At, List<Item> Cont
 internal sealed class Bag
 {
 	public long Revision { get; set; }
+	public Item Hand { get; set; }
+	public bool WeaponsIssued { get; set; }
 	public bool ArmorStocked { get; set; }
 	public string WornGarments() => string.Join( "|", List.Where( i => i.At.Area == Pocket.Wear )
 		.OrderBy( i => i.At.X ).Select( i => i.Info().Garment ).Where( name => name != null ) );
@@ -124,6 +130,7 @@ internal sealed class Bag
 
 	public void Receive( Item item, Place destination = null )
 	{
+		if ( item.Packed ) throw new UnitError( "InvalidTarget" );
 		if ( destination != null )
 		{
 			if ( !Fits( item, destination, false ) ) throw new UnitError( "NoSpace" );

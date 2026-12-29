@@ -1,0 +1,11 @@
+{
+  "Key": "stim",
+  "Name": "Стимулятор",
+  "Description": "Медицинское снабжение",
+  "IconPath": "ui/gear/gas.png",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 250,
+  "Limit": 1,
+  "Kind": "Medicine"
+}

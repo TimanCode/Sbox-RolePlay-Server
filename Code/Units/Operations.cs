@@ -10,6 +10,8 @@ internal sealed partial class UnitService
 	Audit Apply( Snapshot s, Dictionary<Guid, Invitation> pending, Actor actor, Command c )
 	{
 		var now = DateTime.UtcNow;
+		Cargo shipment = null;
+		bool elevated = false;
 		var who = actor.Character;
 		var me = s.Members.GetValueOrDefault( who );
 		var unit = me?.Unit;
@@ -79,12 +81,34 @@ internal sealed partial class UnitService
 		else
 		{
 			Require( who != Guid.Empty, "NoActiveCharacter" );
-			if ( c.Action is not (Accept or Decline) ) Require( me != null, "NotMember" );
+			if ( c.Action is not (Accept or Decline or Deposit or Withdraw) ) Require( me != null, "NotMember" );
 			if ( c.Action != Transfer ) Require( c.Unit == null );
 		}
 
 		switch ( c.Action )
 		{
+			case WarehouseAccess:
+				Require( me.Position == Position.Commander && inventory is InventoryStore );
+				Require( definitions[unit].Ranks.Contains( c.Value ) && c.Delta is 0 or 1, "InvalidRank" );
+				Require( c.SourceRevision == s.Revision - 1, "Stale" );
+				var matrix = s.Units[unit];
+				var allowed = ((c.Reason switch
+				{
+					"craft" => matrix.CraftRanks,
+					"crate" => matrix.CrateRanks,
+					_ => matrix.WarehouseRanks
+				}) ?? []).ToHashSet();
+				before = allowed.Contains( c.Value ).ToString();
+				if ( c.Delta == 1 ) allowed.Add( c.Value );
+				else allowed.Remove( c.Value );
+				s.Units[unit] = c.Reason switch
+				{
+					"craft" => matrix with { CraftRanks = allowed.ToArray() },
+					"crate" => matrix with { CrateRanks = allowed.ToArray() },
+					_ => matrix with { WarehouseRanks = allowed.ToArray() }
+				};
+				after = allowed.Contains( c.Value ).ToString();
+				break;
 			case Invite:
 				Check( "invite" );
 				var recipient = access.Online( target );
@@ -219,6 +243,7 @@ internal sealed partial class UnitService
 				after = request.Status;
 				break;
 			case Adjust:
+				Require( inventory is not InventoryStore, "MaterialsDisabled" );
 				Require( c.Delta != 0 && Enum.IsDefined( c.Kind ), "InvalidQuantity" );
 				before = s.Units[unit].Balance( c.Kind ).ToString();
 				s.Units[unit] = s.Units[unit].Change( c.Kind, c.Delta );
@@ -236,16 +261,29 @@ internal sealed partial class UnitService
 			case Withdraw:
 			case Credit:
 			case Extract:
-				Check( c.Action switch { Deposit => "warehouse.deposit", Withdraw => "warehouse.withdraw",
-					Credit => "materials.deposit", _ => "materials.withdraw" } );
 				Require( inventory != null && !projectionPending, "DependencyUnavailable" );
 				var world = inventory.World;
 				Require( world != null, "DependencyUnavailable" );
 				var binding = world.ResolveTerminal( c.Terminal );
+				if ( c.Action is Deposit or Withdraw )
+				{
+					var right = c.Action == Deposit ? "unit.warehouse.deposit" : "unit.warehouse.withdraw";
+					if ( binding?.Unit != unit || !Can( s, who, unit, right ) )
+					{
+						Require( binding != null && definitions.ContainsKey( binding.Unit ) &&
+							access is IWarehouseAccess rights && rights.OverrideWarehouse( actor, true ),
+							binding?.Unit != unit ? "InvalidTerminal" : "PermissionDenied" );
+						unit = binding.Unit;
+						elevated = true;
+					}
+				}
+				else Check( c.Action == Credit ? "materials.deposit" : "materials.withdraw" );
 				Require( c.Terminal != Guid.Empty && binding is { Enabled: true } && binding.WorldId == c.Terminal
 					&& binding.Unit == unit && (c.Action is Deposit or Withdraw ? binding.Warehouse : binding.Materials), "InvalidTerminal" );
 				Require( world.CanInteract( actor, c.Terminal ), "OutOfRange" );
 				var stock = s.Units[unit];
+				if ( c.Action == Withdraw && c.Value == "hand" && !elevated )
+					Require( me.Position == Position.Commander || stock.CrateRanks?.Contains( Rank( who ) ) == true );
 				var cargo = c.Action switch
 				{
 					Credit => inventory.ConsumeCrate( s.Data, actor, target, c.Terminal, c.SourceRevision ),
@@ -253,9 +291,10 @@ internal sealed partial class UnitService
 					_ => inventory.MoveItem( s.Data, actor, c, stock.Container, definitions[unit].MaxMass )
 				};
 				Require( cargo != null && cargo.Item != Guid.Empty && (c.Action == Extract || cargo.Item == target)
-					&& cargo.Quantity > 0 && cargo.Mass > 0, "ItemNotFound" );
+					&& cargo.Quantity > 0 && (cargo.Mass > 0 || inventory is InventoryStore && cargo.Mass == 0), "ItemNotFound" );
 				if ( c.Action == Deposit ) Require( cargo.Destination == stock.Container && cargo.Source != stock.Container );
 				if ( c.Action == Withdraw ) Require( cargo.Source == stock.Container && cargo.Destination != stock.Container );
+				shipment = cargo;
 				before = $"{cargo.Source}/{cargo}";
 				after = $"{cargo.Destination}/{cargo}";
 				if ( c.Action is Credit or Extract )
@@ -272,6 +311,6 @@ internal sealed partial class UnitService
 		}
 		return new( s.Revision, Guid.NewGuid(), now, actor, c, unit, target,
 			before ?? Describe( state, target ), after == null ? Describe( s, target ) :
-			before == null ? $"{after}/{Describe( s, target )}" : after, result, destination );
+			before == null ? $"{after}/{Describe( s, target )}" : after, result, destination, shipment, elevated );
 	}
 }

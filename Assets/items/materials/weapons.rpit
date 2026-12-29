@@ -1,0 +1,11 @@
+{
+  "Key": "weapons",
+  "Name": "Оружейные компоненты",
+  "Description": "Материалы для производственных станций",
+  "IconPath": "ui/gear/plate.png",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 20,
+  "Limit": 500,
+  "Kind": "Ordinary"
+}
