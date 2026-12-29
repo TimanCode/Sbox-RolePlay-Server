@@ -654,6 +654,8 @@ def braced_clips():
     retargeter = Bf2Retargeter(BONES)
     for gun in ("dc15s", "z6"):
         actions = ["ready", "walk", "run", "aim", "kick", "crouch"]
+        if gun == "dc15s":
+            actions.append("sprint")
         if gun == "z6":
             actions.append("crouch_ads")
         for action in actions:
@@ -1008,12 +1010,23 @@ def build_graph():
             # Stationary knees still need clearance, with the ADS handle angle.
             carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), hold_time, 0))
             ready = ("&", ready, upright)
+        if gun == "dc15s":
+            # Replace standard DC-15S run (both combat & safety) with tight-to-chest BF2 Sprint;
+            # smoothly snap to braced forward dc15s_run while actively firing on the run!
+            firing = ("!", ("&", ("!", "b_fire"), ("!", ("<", "burst_age", 0.34))))
+            sprinting_combat = ("&", ready, ("!", slow), upright, ("!", walking), ("!", firing))
+            sprinting_safe = ("&", selected, "b_safe", ("!", "b_aim"), ("!", slow), upright, ("!", walking))
+            carry.append(("dc15s_sprint", "dc15s_sprint", sprinting_combat, hold_time, 0))
+            carry.append(("dc15s_safe_sprint", "dc15s_sprint", sprinting_safe, hold_time, 0))
+            run_expr = ("&", ready, ("!", slow), upright, ("!", walking), firing)
+        else:
+            run_expr = ("&", ready, ("!", slow), upright, ("!", walking))
         for action, expr in [
             ("aim", aim),
             ("ready", ("&", ready, slow)),
             ("crouch", crouch),
             ("walk", ("&", ready, ("!", slow), upright, walking)),
-            ("run", ("&", ready, ("!", slow), upright, ("!", walking))),
+            ("run", run_expr),
         ]:
             name = gun + "_" + action
             carry.append((name, name, expr, hold_time, 0))
