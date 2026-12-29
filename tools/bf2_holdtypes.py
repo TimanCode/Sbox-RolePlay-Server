@@ -1266,6 +1266,110 @@ class Bf2Retargeter:
                         local = R.from_quat(self.human_bones[self.h_idx[name]][3])
                         f[name] = (_rot(roll=twist * amount) * local).as_quat()
 
+    def braced_clip(self, heavy, action):
+        """Model-space upper body. Keep Citizen's pelvis translation and foot timing."""
+        kind = "heavy_hip" if heavy else "rifle"
+        aimed = action == "aim"
+        crouching = action in ("crouch", "crouch_ads")
+        pose = "aim" if aimed else "idle"
+        spec = CLIP_SPECS[kind, pose]
+        adds = [(self._load_clip(spec["add"]), 1, 1)] if aimed and not heavy else []
+        source = self._walrus_fk(self._load_clip(spec["base"]), 0, adds)
+        neutral = self._pose_from_walrus(source, kind, action=pose)
+        count = 32 if crouching else {"ready": 90, "aim": 90, "walk": 26, "run": 19, "kick": 15 if heavy else 3}[action]
+        frames = []
+        for i in range(count + 1):
+            phase = 2 * np.pi * i / count
+            stride = .7 if crouching else {"walk": 1, "run": 1.65}.get(action, 0)
+            breath = np.sin(phase) * (.35 if aimed else 1) if action in ("ready", "aim") else 0
+            sway = stride * np.sin(phase)
+            lift = stride * np.sin(2 * phase - .4)
+            # A DC-15S impulse is weighted at runtime for each round. The rotary
+            # loop cycles five times per half second and never restarts between shots.
+            kick = 0
+            if action == "kick":
+                kick = .5 - .5 * np.cos(5 * phase) if heavy else float(i > 0)
+            out = neutral.copy()
+            world = {}
+
+            def joint(name, rotation=None):
+                index = self.h_idx[name]
+                _, parent, offset, bind = self.human_bones[index]
+                p, r = world.get(parent, self.h_rest[parent])
+                if rotation is None:
+                    rotation = r * R.from_quat(out.get(name, bind))
+                else:
+                    out[name] = (r.inv() * rotation).as_quat()
+                world[index] = p + r.apply(offset), rotation
+                return world[index]
+
+            for name in ("spine_0", "spine_1", "spine_2"):
+                chest, r = joint(name)
+                lean = .16 * breath + .21 * lift + (.9 if action == "run" else 0)
+                if heavy:
+                    # Hinge at the waist, retaining the calibrated shoulder frame.
+                    lean += {"spine_0": 8, "spine_1": 0, "spine_2": -8}[name]
+                joint(name, _rot(lean, -.65 * sway, .23 * sway) * r)
+            # Keep the visor looking downrange instead of inheriting the
+            # gunner's sideways glance or the full cant of the shoulder pocket.
+            joint("neck_0", _rot(8, -18, 2 if heavy else -2) * self.h_rest_name["neck_0"][1])
+            joint("head", _rot((6 if aimed else 4) + .23 * lift + .15 * breath, -.3 * sway,
+                               (1 if heavy else 5) + .3 * sway) * self.h_rest_name["head"][1])
+
+            # Trigger and carry handle contacts measured in bore space (inches).
+            # Keep the barrel above the advancing thigh, including a crouched stride.
+            if heavy:
+                wrist = V([3.65, -12.1, -9.1 if not aimed else -9.3])
+                if crouching:
+                    wrist = V([5.3, -13.6, -1.35])
+                contact, span = [3.65, -.43, -1.54], [11.464, 0, 7.209]
+                support = _rot(10, -64, 174) if action in ("crouch", "run") else _rot(*SUPPORT_ORIENT[kind])
+                pitch, roll, travel = -.18 * kick, -20 if crouching else -22, .09
+            else:
+                wrist = V([9.65, -10.8, 2.4] if aimed else [9.4, -10.4, 1.5])
+                if action == "run":
+                    wrist += [-.65, -.1, -1.1]
+                contact, span = [3.65, 0, -1.47], [10.011, 0, 4.322]
+                support = _rot(*SUPPORT_ORIENT[kind])
+                pitch, roll, travel = (4 if action == "run" else 0) - 1.35 * kick, -2, .52
+            bore = _rot(pitch + .38 * lift + .28 * breath, .55 * sway + .22 * breath, roll + .8 * sway)
+            right = bore * _rot(*WRIST_CALIB[kind])
+            left = bore * support
+            trigger = chest + wrist + [-travel * kick + .09 * lift, .23 * sway, .19 * lift + .11 * breath]
+            palm = trigger + right.apply(contact) + bore.apply(span)
+            for side, hand, target in (("R", right, trigger), ("L", left, palm - left.apply([3.65, 0, 1.85]))):
+                _, clav = joint("clavicle_" + side)
+                upper, lower = "arm_upper_" + side, "arm_lower_" + side
+                shoulder, _ = joint(upper)
+                u, v = [np.linalg.norm(self.human_bones[self.h_idx[n]][2]) for n in (lower, "hand_" + side)]
+                axis = _unit(target - shoulder)
+                d = np.linalg.norm(target - shoulder)
+                if d > u + v - .05:
+                    raise ValueError(f"{kind} {action} {i} {side} beyond reach: {d}")
+                # Choose the elbow plane closest to a straight wrist, without
+                # translating the shoulder or scaling either segment.
+                forward = hand.apply([1, 0, 0])
+                if heavy and side == "L" and action == "crouch":
+                    # The rig returns to its standing handle orientation as
+                    # the knees extend. Leave elbow room for both grips.
+                    forward = (bore * _rot(25, -47, 174)).apply([1, 0, 0])
+                pole = _unit(axis * np.dot(forward, axis) - forward)
+                along = (u*u - v*v + d*d) / (2*d)
+                elbow = shoulder + axis * along + pole * np.sqrt(u*u - along*along)
+                arm = _frame(elbow - shoulder, axis)
+                fore = _frame(target - elbow, shoulder - elbow)
+                joint(upper, arm)
+                joint(lower, fore)
+                joint("hand_" + side, hand)
+                for segment, relative, factors in ((upper, clav.inv() * arm, (-.36, -.16)),
+                                                    (lower, fore.inv() * hand, (0, .54))):
+                    x, _, _, w = relative.as_quat()
+                    twist = (np.degrees(2 * np.arctan2(x, w)) + 180) % 360 - 180
+                    for j, factor in enumerate(factors):
+                        out[segment + "_twist" + str(j)] = _rot(roll=twist * factor).as_quat()
+            frames.append(out)
+        return frames
+
     def build_clip(self, holdtype, action, upper_frames=None):
         spec = CLIP_SPECS[(holdtype, action)]
         base_clip = self._load_clip(spec["base"])

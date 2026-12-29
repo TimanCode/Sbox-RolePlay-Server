@@ -127,7 +127,7 @@ try
 			(original.ToLocal( raw ).Position - hand.ToLocal( finger ).Position).Length < .01f, "finger changed" );
 	}
 	// The boot mesh is rigid below the instep. Measure heel and toe in their respective bone spaces.
-	var legs = Model.Load( "models/legion501/l501_legs.vmdl" );
+	var legs = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "l501_legs" ).Model;
 	var soles = legs.GetVertices().Select( v => v.Position ).Where( v => v.z < .15f )
 		.GroupBy( v => (v.x < 0 ? "ankle_" : "ball_") + (v.y > 0 ? "L" : "R") )
 		.ToDictionary( g => g.Key, g => {

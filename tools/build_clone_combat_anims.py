@@ -14,7 +14,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial.transform import Rotation as R
 
-from bf2_holdtypes import BF2_FIRE_TIMEOUTS, BF2_HOLDTYPES, BF2_RELOAD_TIMEOUTS, export_all_bf2
+from bf2_holdtypes import BF2_FIRE_TIMEOUTS, BF2_HOLDTYPES, BF2_RELOAD_TIMEOUTS, Bf2Retargeter, export_all_bf2
 
 TOOLS = Path(__file__).resolve().parent
 ASSETS = TOOLS.parent / "Assets"
@@ -650,14 +650,23 @@ def clips(bf2_only=False):
     export_all_bf2(BONES, export)
 
 
+def braced_clips():
+    retargeter = Bf2Retargeter(BONES)
+    for gun in ("dc15s", "z6"):
+        actions = ["ready", "walk", "run", "aim", "kick", "crouch"]
+        if gun == "z6":
+            actions.append("crouch_ads")
+        for action in actions:
+            name = gun + "_" + action
+            export(name, retargeter.braced_clip(gun == "z6", action))
+            if action == "kick":
+                recoil = (OUT / (name + ".anim")).read_text().replace(
+                    'm_additiveType = "None"', 'm_additiveType = "RelativeToFrame"\n\tm_nAdditiveBaseFrameIdx = 0'
+                )
+                asset(OUT / ("heavy_hip_recoil.anim" if gun == "z6" else "dc15s_recoil.anim"), recoil)
+
+
 def build_graph():
-    # Import the Sentry fire loop as recoil relative to its neutral last key.
-    # Leave the source clips available as ordinary poses for sequence previews.
-    recoil_clip = (OUT / "heavy_hip_fire_upper.anim").read_text().replace(
-        'm_additiveType = "None"', 'm_additiveType = "RelativeToFrame"\n\tm_nAdditiveBaseFrameIdx = 15\n\tm_bSmoothLoop = true\n\t'
-        'm_nSmoothLoopFramesFromStart = 2\n\tm_nSmoothLoopFramesFromEnd = 3'
-    )
-    asset(OUT / "heavy_hip_recoil.anim", recoil_clip)
 
     # Keep TiMaN's state machine intact as the final layer, including all timed events.
     from copy import deepcopy
@@ -675,6 +684,8 @@ def build_graph():
         ("strafe_aim_weight", "aim_body_weight"),
         ("b_landing", "datapad_open"),
         ("burst_age", "move_z"),
+        ("shot_impulse", "aim_body_weight"),
+        ("b_carbine", "datapad_open"),
         ("b_fire", "datapad_open"),
         ("b_aim", "datapad_open"),
         ("b_safe", "datapad_open"),
@@ -686,7 +697,7 @@ def build_graph():
     ]:
         p = deepcopy(params[template])
         p.update(Name=name, Identifier=guid(name), Group="Clone Combat")
-        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight", "combat_intent_speed"):
+        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight", "combat_intent_speed", "shot_impulse"):
             p.update(DefaultFloat=0, RuntimeDefaultFloat=0)
         if name == "burst_age":
             p.update(DefaultFloat=1, RuntimeDefaultFloat=1)
@@ -751,8 +762,7 @@ def build_graph():
 
     graph["nodes"] = [base]
     blend["Layers"] = []
-    carries = {"rifle_safe", "rifle_safe_walk", "heavy_hip_safe", "heavy_hip_safe_walk",
-               "heavy_hip_idle", "heavy_hip_walk"}
+    carries = {"rifle_safe", "rifle_safe_walk", "heavy_hip_safe", "heavy_hip_safe_walk"}
     hold_time = .28
     aim_time = .22  # See HumanAnimation.StrafeAim.
     slow = ("&", ("<", "move_groundspeed", 12), ("<", "combat_intent_speed", 12))
@@ -816,7 +826,7 @@ def build_graph():
                 anim, output = state["Graph"]["nodes"]
                 anim.update(
                     Identifier=guid(key + "clip"),
-                    Loop=label == "recoil" or (not timeout and name not in ("jump", "rise") and not name.startswith("land")),
+                    Loop=clip == "heavy_hip_recoil" or (not timeout and name not in ("jump", "rise") and not name.startswith("land")),
                 )
                 output.update(Identifier=guid(key + "result"), Pose=link(anim))
                 if clip.startswith("human/"):
@@ -834,13 +844,13 @@ def build_graph():
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
-                if label == "recoil" or (name not in carries and name.endswith(("_walk", "_run"))):
+                if label not in ("carry", "recoil") and name not in carries and name.endswith(("_walk", "_run")):
                     masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
-                if label == "recoil":
-                    strength = node("ConstFloatNode", key + "strength", "0,160", Value=.5)
-                    masks[-1]["LayerWeight"] = link(strength)
-                    masks.insert(1, strength)
+                if clip == "dc15s_recoil":
+                    strength = []
+                    masks[-1]["LayerWeight"] = condition("shot_impulse", strength, key + "strength", 1)
+                    masks[1:1] = strength
             sm["States"].append(state)
             nodes = []
             tr = deepcopy(pad["GlobalGraph"]["nodes"][0])
@@ -967,6 +977,9 @@ def build_graph():
             fire_timeout = BF2_FIRE_TIMEOUTS.get(kind, {"toss": .71, "use": .91}.get(special, .18))
             if kind == "heavy_hip":
                 recoil.append((name, "heavy_hip_recoil", ("&", choice, trigger), .055, fire_timeout))
+            elif kind == "rifle":
+                recoil.append((name, "dc15s_recoil", ("&", choice, "b_carbine", trigger), .033, fire_timeout))
+                actions.append((name, name, ("&", choice, ("!", "b_carbine"), trigger), .055, fire_timeout))
             else:
                 actions.append((name, name, ("&", choice, trigger), .024 if special else .055, fire_timeout))
         if not special:
@@ -978,6 +991,32 @@ def build_graph():
     # Mirror both endpoints here. The original layers still control legs and tags
     # and keep the pose continuous when this correction fades out into run or ADS.
     carry = [row for row in holds + safes if row[0] in carries]
+    # Keep one upper-body frame across standing and moving ADS. The original
+    # hold layer continues to provide the planted legs and gameplay tags.
+    for gun, selected, threshold in (("dc15s", ("&", ("=", "holdtype", "rifle"), "b_carbine"), 155),
+                                     ("z6", ("=", "holdtype", "heavy_hip"), 105)):
+        ready = ("&", selected, ("!", "b_safe"), ("!", "b_aim"))
+        upright = ("<", "duck", .25)
+        walking = ("<", "move_groundspeed", threshold)
+        aim = ("&", selected, "b_aim")
+        crouch = ("&", ready, ("!", slow), ("!", upright))
+        if gun == "z6":
+            # Lift the drum above the leading knee even when crouching in ADS.
+            carry.append(("z6_crouch_ads", "z6_crouch_ads", ("&", aim, ("!", upright)), hold_time, 0))
+            aim = ("&", aim, upright)
+            # Match the rig's grip switch when the crouched stride stops.
+            # Stationary knees still need clearance, with the ADS handle angle.
+            carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), hold_time, 0))
+            ready = ("&", ready, upright)
+        for action, expr in [
+            ("aim", aim),
+            ("ready", ("&", ready, slow)),
+            ("crouch", crouch),
+            ("walk", ("&", ready, ("!", slow), upright, walking)),
+            ("run", ("&", ready, ("!", slow), upright, ("!", walking))),
+        ]:
+            name = gun + "_" + action
+            carry.append((name, name, expr, hold_time, 0))
     carry_off = ("&", *(("!", row[2]) for row in carry))
     carry.insert(0, ("Off", None, carry_off, hold_time, 0))
     layer("hold", holds, True, 520)
@@ -1062,5 +1101,7 @@ def build_graph():
 
 
 if __name__ == "__main__":
-    clips(bf2_only="--bf2-only" in sys.argv)
+    if "--braced-only" not in sys.argv:
+        clips(bf2_only="--bf2-only" in sys.argv)
+    braced_clips()
     build_graph()

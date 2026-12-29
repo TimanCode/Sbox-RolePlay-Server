@@ -14,6 +14,7 @@ internal static class HumanAnimation
 	{
 		p.Set( "holdtype", CloneWeaponCatalog.Get( weapon ).HoldType );
 		p.Set( "b_aim", aim );
+		p.Set( "b_carbine", weapon == CloneWeapon.DC15S );
 		p.Set( "b_safe", safe && !aim && !fire && !reload && !pad );
 		p.Set( "b_bandage", weapon == CloneWeapon.BactaBandage );
 		p.Set( "b_spray", weapon == CloneWeapon.BactaSpray );
@@ -36,7 +37,7 @@ internal static class HumanAnimation
 	internal struct StrafeState
 	{
 		public CloneWeapon Weapon;
-		public float Yaw, Weight, Previous, PlantedYaw, PlantBlend;
+		public float Yaw, Weight, Previous, PlantedYaw, PlantBlend, Impulse;
 	}
 
 	// Call after Motion, Air and Weapon so the gate matches the hold layer's planted condition.
@@ -44,18 +45,48 @@ internal static class HumanAnimation
 	{
 		var anim = body.Animation;
 		var p = anim.Parameters;
-		if ( weapon != state.Weapon ) state = default;
+		bool changed = weapon != state.Weapon;
+		if ( changed ) state = default;
 		// GunAction is a one-update pulse. Keep time since the last round on the
 		// graph so switching between hip fire and ADS cannot reset a burst.
-		float age = Math.Min( 1f, p.GetFloat( "burst_age" ) + dt );
-		if ( weapon != CloneWeapon.Z6 || p.GetBool( "b_reload" ) || p.GetBool( "b_safe" ) || p.GetBool( "datapad_open" ) )
+		bool braced = weapon is CloneWeapon.DC15S or CloneWeapon.Z6;
+		bool blocked = p.GetBool( "b_reload" ) || p.GetBool( "b_safe" ) || p.GetBool( "datapad_open" );
+		float age = changed ? 1f : Math.Min( 1f, p.GetFloat( "burst_age" ) + dt );
+		if ( !braced || blocked )
 			age = 1f;
 		else if ( p.GetBool( "b_fire" ) )
 			age = 0f;
 		p.Set( "burst_age", age );
+		// The rifle additive is a single back-and-up displacement. A new pulse
+		// loads the shoulder from its current deflection, without restarting a clip.
+		float impulse = weapon == CloneWeapon.DC15S && age < .035f ? 1 : 0;
+		state.Impulse += (impulse - state.Impulse) * (1 - MathF.Exp( -(impulse > 0 ? 48 : 25) * dt ));
+		p.Set( "shot_impulse", state.Impulse );
+
+		if ( braced )
+		{
+			// The model-space layer already cancels pelvis yaw in this evaluation.
+			// Trim only the residual sway of the authored grip. Sampling the hips
+			// again here would double the correction during a strafe reversal.
+			bool steady = !blocked && !anim.IsTagActive( "weapon_reloading" )
+				&& (p.GetBool( "b_aim" ) || age < (weapon == CloneWeapon.Z6 ? .42f : .34f));
+			float error = 0;
+			if ( steady && body.SceneModel != null )
+			{
+				var hand = body.SceneModel.GetBoneWorldTransform( "hand_R" );
+				var grip = weapon == CloneWeapon.Z6 ? Rotation.From( 16, 13, 87 ) : Rotation.From( 3, 10, 90 );
+				var bore = body.WorldRotation.Inverse * hand.Rotation * grip.Inverse;
+				float sight = p.GetFloat( "aim_body_yaw" ) * p.GetFloat( "combat_look" ) * .5f;
+				error = Math.Clamp( sight - bore.Angles().yaw + state.Weight * state.Yaw, -4, 4 );
+			}
+			float lead = Math.Clamp( (error - state.Previous) * .025f / Math.Max( dt, .001f ), -.6f, .6f );
+			state.Previous = error;
+			state.Yaw += (error + lead - state.Yaw) * (1 - MathF.Exp( -16 * dt ));
+			state.Weight += ((steady ? 1 : 0) - state.Weight) * (1 - MathF.Exp( -18 * dt ));
+		}
 
 		// Tools and thrown items only have use/toss poses, even if aim is held.
-		if ( !p.GetBool( "b_aim" ) || p.GetBool( "datapad_open" ) || p.GetBool( "b_reload" )
+		else if ( !p.GetBool( "b_aim" ) || p.GetBool( "datapad_open" ) || p.GetBool( "b_reload" )
 			|| CloneWeaponCatalog.Get( weapon ).Hold is CloneHold.None or CloneHold.Tool or CloneHold.Throw
 			|| anim.IsTagActive( "weapon_reloading" ) || body.SceneModel == null )
 		{
@@ -112,6 +143,52 @@ internal static class HumanAnimation
 		}
 		if ( body.Animation.Graph != graph ) body.Animation.Graph = graph;
 		body.UseAnimGraph = true;
+	}
+
+	internal struct MotionState
+	{
+		public float Yaw, TurnRate, Speed, Hold, Duck;
+		public bool Initialized;
+	}
+
+	internal static void GroundMotion( GraphParameters p, Rotation basis, Vector3 velocity, Vector3 wish,
+		float dt, ref MotionState state )
+	{
+		// Filter heading in character space. Passing a near-zero signed vector to
+		// the eight-way blend would still flip the feet in one evaluation.
+		var local = basis.Inverse * velocity.WithZ( 0 );
+		var intent = basis.Inverse * wish.WithZ( 0 );
+		float speed = local.Length;
+		state.Hold = speed >= 24 ? .14f : Math.Max( 0, state.Hold - dt );
+		if ( state.Hold > 0 && speed < 24 )
+		{
+			// Short taps share a step. No sustained walking against a wall.
+			if ( intent.Length >= 12 ) speed = Math.Min( intent.Length, Math.Max( 24, state.Speed ) );
+			else if ( state.Hold > .06f ) speed = Math.Min( 40, state.Speed );
+		}
+		var target = intent.Length >= 12 ? intent : local;
+		if ( target.Length > 10 )
+		{
+			float facing = target.EulerAngles.yaw;
+			if ( state.Speed < 10 ) state.Yaw = facing;
+			float delta = new Angles( 0, facing - state.Yaw, 0 ).Normal.yaw;
+			// Resolve the ambiguous half-turn consistently even with input noise.
+			if ( Math.Abs( delta ) > 165 )
+				delta = (Math.Abs( state.TurnRate ) > 100 ? MathF.Sign( state.TurnRate ) : 1) * Math.Abs( delta );
+			float rate = Math.Clamp( delta * 16, -440, 440 );
+			state.TurnRate += (rate - state.TurnRate) * (1 - MathF.Exp( -34 * dt ));
+			state.Yaw = new Angles( 0, state.Yaw + state.TurnRate * Math.Min( dt, .06f ), 0 ).Normal.yaw;
+		}
+		else state.TurnRate = 0;
+		state.Speed += (speed - state.Speed) * (1 - MathF.Exp( -19 * dt ));
+		var planar = basis * Rotation.FromYaw( state.Yaw ).Forward * state.Speed;
+		Motion( p, basis, planar.WithZ( velocity.z ), planar );
+		p.Set( "combat_intent_speed", state.Speed );
+
+		float duck = p.GetFloat( "duck" );
+		state.Duck = state.Initialized ? state.Duck + (duck - state.Duck) * (1 - MathF.Exp( -12 * dt )) : duck;
+		state.Initialized = true;
+		p.Set( "duck", state.Duck );
 	}
 
 	internal static void Motion( GraphParameters parameters, Rotation basis, Vector3 velocity, Vector3 wish )
