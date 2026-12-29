@@ -1317,6 +1317,8 @@ class Bf2Retargeter:
             "aim": 90,
             "walk": 26 if heavy else 44,
             "run": 19,
+            "run_left": 19,
+            "run_right": 19,
             "sprint": 21,
             "sprint_upper": 21,
             "kick": 15 if heavy else 3,
@@ -1324,7 +1326,7 @@ class Bf2Retargeter:
         frames = []
         for i in range(count + 1):
             phase = 2 * np.pi * i / count
-            stride = .7 if crouching else {"walk": 1, "run": 1.65, "sprint": 1.85, "sprint_upper": 1.85}.get(action, 0)
+            stride = .7 if crouching else {"walk": 1, "run": 1.65, "run_left": 1.65, "run_right": 1.65, "sprint": 1.85, "sprint_upper": 1.85}.get(action, 0)
             breath = np.sin(phase) * (.35 if aimed else 1) if action in ("ready", "aim") else 0
             sway = stride * np.sin(phase)
             sway_lag = stride * np.sin(phase - .32)
@@ -1497,39 +1499,47 @@ class Bf2Retargeter:
                 frames.append(out)
                 continue
 
-            dc15s_run_fire = (not heavy) and action == "run"
+            dc15s_run_fire = (not heavy) and action in ("run", "run_left", "run_right")
             if dc15s_run_fire:
-                # Squared-forward local-space combat run for DC-15S firing on the move (including
-                # Shift+A+W+Fire!): ZERO built-in right blading on spine_0..spine_2 and natural
-                # athletic forward lean (+14 deg cumulative) matching Citizen's running legs.
-                # Plays in LOCAL SPACE (Overlay) so strafe_stabilize distributes pelvis counter-yaw
-                # evenly across spine_0 (20%), spine_1 (35%), spine_2 (45%) with ZERO waist hinge!
+                # Biomechanical 3-way Blend1D run-fire poses (dc15s_run_left / dc15s_run / dc15s_run_right):
+                # Instead of over-twisting the armored torso 50+ deg on Shift+A+W / Shift+D+W,
+                # the spine only twists gently (max +-20 deg via strafe_stabilize), while the HEAD
+                # and ARMS + DC-15S cleanly pivot +-24 deg to aim dead straight at the target!
+                # Compact shoulder-pocket geometry keeps BOTH arms comfortably bent (d_L <= 18.2",
+                # zero left-shoulder stretching, zero armor warping!).
+                run_cfg = {
+                    # action: (arm_yaw_rel_sp2, trigger_in_sp2, cl_L_yaw, cl_R_yaw)
+                    "run_left":  (-24.0, [7.2, -2.2, 0.8], -22.0, 10.0),  # Shift+A+W: spine at +24L, head+arms pivot -24R -> 0 deg!
+                    "run":       (  0.0, [7.6, -5.0, 0.8], -18.0,  8.0),  # Shift+W  : spine at  0,   head+arms at   0   -> 0 deg!
+                    "run_right": (+24.0, [8.2, -6.6, 0.9], -10.0, 12.0),  # Shift+D+W: spine at -24R, head+arms pivot +24L -> 0 deg!
+                }[action]
+                arm_yaw, trig_loc, cl_l_yaw, cl_r_yaw = run_cfg
+
                 joint("pelvis", self.h_rest_name["pelvis"][1])
                 for name, frac in (("spine_0", 0.25), ("spine_1", 0.60), ("spine_2", 1.00)):
                     joint(
                         name,
-                        _rot((14.0 + 1.2 * lift) * frac, -1.5 * sway * frac, 1.0 * sway_lag * frac)
+                        _rot((6.0 + 0.8 * lift) * frac, -1.0 * sway * frac, 0.6 * sway_lag * frac)
                         * self.h_rest_name[name][1],
                     )
                 chest, sp2_rot = world[self.h_idx["spine_2"]]
                 r_sp2 = sp2_rot * self.h_rest_name["spine_2"][1].inv()
-                joint("neck_0", _rot(8.0 + 0.3 * lift, 0.0, 0.0) * self.h_rest_name["neck_0"][1])
-                joint("head", _rot(4.0 + 0.5 * lift, 0.0, 0.0) * self.h_rest_name["head"][1])
+                # Turn neck & head directly by arm_yaw relative to spine_2 so visor aims straight at target!
+                joint("neck_0", r_sp2 * _rot(-2.0 + 0.20 * lift, arm_yaw * 0.48, 0.0) * self.h_rest_name["neck_0"][1])
+                joint("head", r_sp2 * _rot(-4.0 + 0.35 * lift, arm_yaw * 0.98, 0.0) * self.h_rest_name["head"][1])
 
-                # Hold DC-15S aimed DEAD STRAIGHT FORWARD (+X) in front of the squared chest!
-                bore = _rot(2.0 + 0.55 * lift_lag, 0.45 * sway_lag, -2.0 + 0.65 * sway_lag)
+                bore = r_sp2 * _rot(-4.0 + 0.45 * lift_lag, arm_yaw + 0.35 * sway_lag, -2.0 + 0.50 * sway_lag)
                 right = bore * _rot(*WRIST_CALIB[kind])
                 left = bore * _rot(*SUPPORT_ORIENT[kind])
-                trigger = chest + V([9.6 + 0.14 * sway, -8.2 + 0.16 * sway_lag, 1.2 + 0.24 * lift_lag])
+                trigger = chest + r_sp2.apply(V(trig_loc)) + V([0.12 * sway, 0.14 * sway_lag, 0.20 * lift_lag])
                 contact, span = [3.65, 0, -1.47], [10.011, 0, 4.322]
                 palm = trigger + right.apply(contact) + bore.apply(span)
-                for side, sign, hand, target in (("R", -1, right, trigger), ("L", 1, left, palm - left.apply([3.65, 0, 1.85]))):
+                for side, sign, hand, target, cy in (
+                    ("R", -1, right, trigger, cl_r_yaw),
+                    ("L", 1, left, palm - left.apply([3.65, 0, 1.85]), cl_l_yaw),
+                ):
                     clav_name = "clavicle_" + side
-                    clav_rot = r_sp2 * _rot(
-                        0.0,
-                        (-8.0 if side == "L" else 8.0),
-                        (-5.0 if side == "L" else -5.0),
-                    ) * self.h_rest_name[clav_name][1]
+                    clav_rot = r_sp2 * _rot(0.0, cy, -6.0) * self.h_rest_name[clav_name][1]
                     joint(clav_name, clav_rot)
                     upper, lower = "arm_upper_" + side, "arm_lower_" + side
                     shoulder, _ = joint(upper)

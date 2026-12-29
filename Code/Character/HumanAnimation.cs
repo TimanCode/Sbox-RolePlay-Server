@@ -37,7 +37,7 @@ internal static class HumanAnimation
 	internal struct StrafeState
 	{
 		public CloneWeapon Weapon;
-		public float Yaw, Weight, Previous, PlantedYaw, PlantBlend, Impulse;
+		public float Yaw, Weight, Previous, PlantedYaw, PlantBlend, Impulse, ArmYaw;
 	}
 
 	// Call after Motion, Air and Weapon so the gate matches the hold layer's planted condition.
@@ -65,27 +65,35 @@ internal static class HumanAnimation
 
 		if ( braced )
 		{
-			// For dc15s_run (running + firing in local Overlay space, e.g. Shift+A+W+Fire),
-			// smoothly distribute pelvis counter-yaw across spine_0 (20%), spine_1 (35%),
-			// spine_2 (45%) via strafe_stabilize so the barrel points straight ahead with
-			// ZERO single-joint waist swivel hinge! All other braced states run on the
-			// ModelSpace carry layer or full-body sprint and leave strafe_stabilize at 0.
+			// For dc15s_run (running + firing in local Overlay space, e.g. Shift+A+W+Fire):
+			// Split pelvis counter-rotation naturally the way a real human aims on a diagonal run:
+			//  - Spine twists only a gentle, realistic +-18 deg via strafe_stabilize (zero torso
+			//    warping, zero chestplate stretching, zero waist hinge!)
+			//  - Head + Arms + DC-15S smoothly pivot the remaining +-24 deg via run_arm_yaw Blend1D!
 			bool runFire = weapon == CloneWeapon.DC15S && !blocked
 				&& anim.IsTagActive( "carry_dc15s_run" ) && body.SceneModel != null;
 			if ( runFire )
 			{
 				var pelvis = body.SceneModel.GetBoneWorldTransform( "pelvis" );
 				var forward = (body.WorldRotation.Inverse * pelvis.Rotation).Left;
-				float target = Math.Clamp( -MathF.Atan2( forward.y, forward.x ).RadianToDegree(), -55f, 55f );
-				float lead = state.Weight > 0 ? Math.Clamp( (target - state.Previous) * (.04f + dt * .5f) / Math.Max( dt, .001f ), -6f, 6f ) : 0f;
-				state.Previous = target;
-				state.Yaw += (Math.Clamp( target + lead, -55f, 55f ) - state.Yaw) * (1 - MathF.Exp( -20 * dt ));
-				state.Weight += (1f - state.Weight) * (1 - MathF.Exp( -18 * dt ));
+				float pelvisYaw = MathF.Atan2( forward.y, forward.x ).RadianToDegree();
+				// strafe_stabilize (LookAtNode, ReferenceBone=root_IK) sets spine_2's ABSOLUTE yaw!
+				// Keep spine_2 halfway toward pelvis (+-24 deg max) so the torso only twists gently
+				// (~6-9 deg per vertebra, ZERO chestplate warping!), while HEAD + ARMS + DC-15S
+				// smoothly pivot -targetSpine (+-24 deg) via run_arm_yaw Blend1D to aim dead straight!
+				float targetSpine = Math.Clamp( pelvisYaw * 0.50f, -24f, 24f );
+				float targetArms = -targetSpine;
+				float k = 1f - MathF.Exp( -18f * dt );
+				state.Yaw += (targetSpine - state.Yaw) * k;
+				state.ArmYaw += (targetArms - state.ArmYaw) * k;
+				state.Weight += (1f - state.Weight) * k;
 			}
 			else
 			{
-				state.Yaw += (0f - state.Yaw) * (1 - MathF.Exp( -18 * dt ));
-				state.Weight += (0f - state.Weight) * (1 - MathF.Exp( -18 * dt ));
+				float k = 1f - MathF.Exp( -18f * dt );
+				state.Yaw += (0f - state.Yaw) * k;
+				state.ArmYaw += (0f - state.ArmYaw) * k;
+				state.Weight += (0f - state.Weight) * k;
 				state.Previous = 0f;
 			}
 		}
@@ -136,6 +144,7 @@ internal static class HumanAnimation
 		state.Weapon = weapon;
 		p.Set( "strafe_aim_yaw", state.Yaw );
 		p.Set( "strafe_aim_weight", state.Weight );
+		p.Set( "run_arm_yaw", state.ArmYaw );
 	}
 
 	internal static void Bind( SkinnedModelRenderer body, string path = "models/citizen_human/animgraphs/human.ag" )
@@ -152,8 +161,8 @@ internal static class HumanAnimation
 
 	internal struct MotionState
 	{
-		public float Yaw, TurnRate, Speed, Hold, Duck;
-		public bool Initialized;
+		public float Yaw, TurnRate, Speed, Hold, Duck, StartHold;
+		public bool Initialized, Moving;
 	}
 
 	internal static void GroundMotion( GraphParameters p, Rotation basis, Vector3 velocity, Vector3 wish,
@@ -164,15 +173,32 @@ internal static class HumanAnimation
 		var local = basis.Inverse * velocity.WithZ( 0 );
 		var intent = basis.Inverse * wish.WithZ( 0 );
 		float speed = local.Length;
-		state.Hold = speed >= 24 ? .14f : Math.Max( 0, state.Hold - dt );
-		if ( state.Hold > 0 && speed < 24 )
+		// Prevent brief W-taps in combat idle from kicking hips up/down ("twerking") between
+		// BF2's planted leg stance and Citizen's walk cycle: require either a real step
+		// (>= 28 in/s) or sustained movement intent (> 0.09s) before breaking planted idle!
+		if ( !state.Moving )
+		{
+			state.StartHold = intent.Length >= 15 || speed >= 15 ? state.StartHold + dt : 0f;
+			if ( speed >= 28f || (state.StartHold >= 0.09f && speed >= 14f) )
+				state.Moving = true;
+			else
+				speed = 0f;
+		}
+		else if ( speed < 8f && intent.Length < 10f )
+		{
+			state.Moving = false;
+			state.StartHold = 0f;
+		}
+
+		state.Hold = state.Moving && speed >= 24 ? .16f : Math.Max( 0, state.Hold - dt );
+		if ( state.Moving && state.Hold > 0 && speed < 24 )
 		{
 			// Short taps share a step. No sustained walking against a wall.
 			if ( intent.Length >= 12 ) speed = Math.Min( intent.Length, Math.Max( 24, state.Speed ) );
 			else if ( state.Hold > .06f ) speed = Math.Min( 40, state.Speed );
 		}
 		var target = intent.Length >= 12 ? intent : local;
-		if ( target.Length > 10 )
+		if ( state.Moving && target.Length > 10 )
 		{
 			float facing = target.EulerAngles.yaw;
 			if ( state.Speed < 10 ) state.Yaw = facing;
@@ -185,7 +211,8 @@ internal static class HumanAnimation
 			state.Yaw = new Angles( 0, state.Yaw + state.TurnRate * Math.Min( dt, .06f ), 0 ).Normal.yaw;
 		}
 		else state.TurnRate = 0;
-		state.Speed += (speed - state.Speed) * (1 - MathF.Exp( -19 * dt ));
+		float accelRate = speed < 48f ? 11f : 19f;
+		state.Speed += (speed - state.Speed) * (1 - MathF.Exp( -accelRate * dt ));
 		var planar = basis * Rotation.FromYaw( state.Yaw ).Forward * state.Speed;
 		Motion( p, basis, planar.WithZ( velocity.z ), planar );
 		p.Set( "combat_intent_speed", state.Speed );

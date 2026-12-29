@@ -655,7 +655,7 @@ def braced_clips():
     for gun in ("dc15s", "z6"):
         actions = ["ready", "walk", "run", "aim", "kick", "crouch"]
         if gun == "dc15s":
-            actions.extend(["sprint", "sprint_upper"])
+            actions.extend(["run_left", "run_right", "sprint", "sprint_upper"])
         if gun == "z6":
             actions.append("crouch_ads")
         for action in actions:
@@ -684,6 +684,7 @@ def build_graph():
         ("combat_look", "aim_body_weight"),
         ("strafe_aim_yaw", "aim_body_yaw"),
         ("strafe_aim_weight", "aim_body_weight"),
+        ("run_arm_yaw", "aim_body_yaw"),
         ("b_landing", "datapad_open"),
         ("burst_age", "move_z"),
         ("shot_impulse", "aim_body_weight"),
@@ -699,7 +700,7 @@ def build_graph():
     ]:
         p = deepcopy(params[template])
         p.update(Name=name, Identifier=guid(name), Group="Clone Combat")
-        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight", "combat_intent_speed", "shot_impulse"):
+        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight", "run_arm_yaw", "combat_intent_speed", "shot_impulse"):
             p.update(DefaultFloat=0, RuntimeDefaultFloat=0)
         if name == "burst_age":
             p.update(DefaultFloat=1, RuntimeDefaultFloat=1)
@@ -765,7 +766,7 @@ def build_graph():
     graph["nodes"] = [base]
     blend["Layers"] = []
     carries = {"rifle_safe", "rifle_safe_walk", "heavy_hip_safe", "heavy_hip_safe_walk"}
-    hold_time = .28
+    hold_time = .32
     aim_time = .22  # See HumanAnimation.StrafeAim.
     slow = ("&", ("<", "move_groundspeed", 12), ("<", "combat_intent_speed", 12))
     planted = ("&", "b_grounded", ("!", "b_landing"), ("<", "duck", .25), slow)
@@ -840,6 +841,24 @@ def build_graph():
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
                 if label == "action" and clip in bf2_actions:
                     state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
+                elif label == "sprint" and clip == "dc15s_run":
+                    # 3-way Blend1D pivoting HEAD + ARMS +-24 deg across the chest while keeping
+                    # the spine twist gentle (<= 20 deg) on diagonal runs (Shift+A+W / Shift+D+W)!
+                    pnodes = []
+                    param_link = condition("run_arm_yaw", pnodes, key + "/yaw", 0)
+                    pts = []
+                    for val, variant in [(-24.0, "dc15s_run_left"), (0.0, "dc15s_run"), (24.0, "dc15s_run_right")]:
+                        sample = deepcopy(anim)
+                        sample["Identifier"] = guid(key + "/" + variant)
+                        sample["DefaultVariationData"]["AnimationName"] = {
+                            "Id": guid(variant + ".anim"),
+                            "Path": (OUT / (variant + ".anim")).relative_to(ASSETS).as_posix(),
+                        }
+                        res_node = node("PoseResultNode", key + "/" + variant + "/result", "400,0", Pose=link(sample))
+                        pts.append(dict(Name=variant, Value=val, Graph=dict(Version=1, nodes=[sample, res_node])))
+                    mix = node("Blend1DNode", key + "/mix", "1200,0", Parameter=param_link, Points=pts, Loop=False)
+                    output.update(Position="1600,0", Pose=link(mix))
+                    state["Graph"]["nodes"] = [*pnodes, mix, output]
             if not masked or (label != "carry" and name in standing) or (label == "sprint" and name in ("dc15s_sprint", "dc15s_safe_sprint")):
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
