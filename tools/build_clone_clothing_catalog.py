@@ -41,8 +41,6 @@ UNITS = {
     "commander_rex": "501st", "commander_bly": "327th", "commander_cody": "212th",
     "commander_wolffe": "104th",
 }
-RANKS = {"al": "Admiral", "chief": "Chief", "cmd": "Commander", "ens": "Ensign",
-         "fal": "Fleet Admiral", "ltcmd": "Lieutenant Commander", "val": "Vice Admiral"}
 WORDS = {"arc": "ARC", "arf": "ARF", "jt12": "JT-12", "dc17": "DC-17", "phase2": "Phase II",
          "501st": "501st", "41st": "41st", "104th": "104th", "212th": "212th", "327th": "327th",
          "2nd": "2nd"}
@@ -73,11 +71,9 @@ def describe(p):
             "clone_undersuit_legs": ("base_legs", "Undersuit", "Compression Trousers", ""),
         }[stem]
     if parent == "clone_officer":
-        variant = stem.removeprefix(parent).lstrip("_")
-        if variant in ("cap", "holster"):
-            return variant, "Officer " + label(variant), "Standard", ""
-        rank = RANKS[variant[5:]] if variant.startswith("rank_") else label(variant)
-        return "uniform", "Officer Uniform", rank or "Standard", ""
+        slot = stem.removeprefix("clone_officer_")
+        title = {"chest": "Tunic", "legs": "Trousers", "cap": "Cap", "holster": "Holster"}[slot]
+        return slot, "Officer " + title, "Standard", ""
     if parent == "clone_cadet":
         if stem.endswith("_helmet"):
             return "helmet", "Cadet Helmet", "Training", ""
@@ -112,12 +108,17 @@ def resource(p):
 def inventory():
     for root in ROOTS:
         for path in sorted((ASSETS / "models" / root).rglob("*.vmdl")):
-            # The cadet exporter also writes unnumbered aliases for skin 1.
+            # CloneWardrobe.Resolve maps these aliases to the first numbered skin.
             if re.fullmatch("clone_cadet_(red|yellow|green)", path.stem):
-                if path.read_bytes() != path.with_stem(path.stem + "_1").read_bytes():
-                    raise ValueError(f"Cadet alias is no longer identical: {path}")
                 continue
-            yield path.relative_to(ASSETS)
+            model = path.relative_to(ASSETS)
+            yield model.with_suffix(".clothing"), resource(model)
+            # Packed skins share the default model. Each named material group is one item.
+            for name in re.findall(r'_class\s*=\s*"MaterialGroup"\s+name\s*=\s*"([^"]+)"', path.read_text("utf-8-sig")):
+                variant = model.with_stem(name)
+                item = resource(variant)
+                item.update(Model=model.as_posix(), HumanAltModel=model.as_posix(), MaterialGroup=name)
+                yield variant.with_suffix(".clothing"), item
 
 
 def main():
@@ -125,7 +126,11 @@ def main():
     parser.add_argument("--check", action="store_true", help="validate without writing")
     parser.add_argument("--compiled", action="store_true", help="also require compiled resources")
     args = parser.parse_args()
-    expected = {p.with_suffix(".clothing"): resource(p) for p in inventory()}
+    expected = {}
+    for path, item in inventory():
+        if path in expected:
+            raise ValueError(f"Duplicate model or material group: {path}")
+        expected[path] = item
     errors, records, labels, names = [], [], set(), set()
     changed = 0
     for p, obj in expected.items():
@@ -148,7 +153,7 @@ def main():
             errors.append(f"Unexpected resource or schema drift: {p}")
             continue
         model = ASSETS / obj["Model"]
-        if not model.is_file() or model != path.with_suffix(".vmdl"):
+        if not model.is_file() or model.parent != path.parent:
             errors.append(f"Broken reference: {p}")
         doc = model.read_text("utf-8-sig")
         for ref in re.findall(r'(?:filename|to)\s*=\s*"([^"]+)"', doc):

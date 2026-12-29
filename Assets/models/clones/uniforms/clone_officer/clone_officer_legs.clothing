@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Trousers - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Trousers",
+  "Tags": "clone,slot:legs,item:clone_officer_legs",
+  "Model": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl",
+  "HumanAltModel": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Groin",
+  "HideBody": "Legs, Feet",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

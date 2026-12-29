@@ -1,0 +1,14 @@
+{
+  "Title": "Clone Officer Tunic - Standard",
+  "Subtitle": "Standard",
+  "Type": "Clothing",
+  "Category": "Tops",
+  "Tags": "clone,slot:chest,item:clone_officer_chest",
+  "Model": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl",
+  "HumanAltModel": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl",
+  "SlotsUnder": "None",
+  "SlotsOver": "Chest",
+  "HideBody": "Chest, Hands",
+  "DeformationMode": "None",
+  "AllowTintSelect": false
+}

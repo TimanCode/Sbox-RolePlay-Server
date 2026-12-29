@@ -30853,8 +30853,8 @@
                   "MaterialOverride": null,
                   "Materials": null,
                   "Model": {
-                    "Id": "21cf6fb2-c3b7-402d-9411-095e5af013c8",
-                    "Path": "models/clones/uniforms/clone_officer/clone_officer.vmdl"
+                    "Id": "75cc95a8-13ac-48b7-8ee5-2f3fa32da8a3",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -30973,6 +30973,106 @@
                 }
               ],
               "Children": []
+            },
+            {
+              "__guid": "2ad31ae4-3aba-4cc0-83c7-f38979114b05",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Legs",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "5155afee-cd67-40be-a22a-d9cb6bce04c6",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "6775956c-d275-409a-b7ed-480fda8891bb",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "5d460ca0-9158-4151-919e-db7520560e7c",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Head",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "57677432-c8e3-402d-a0fa-d352e2ce595a",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 4,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "3187f7d2-1b05-4696-a439-cc9bbe0184aa",
+                    "Path": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
             }
           ]
         },
@@ -30980,7 +31080,7 @@
           "__guid": "72d7ff8d-dc00-46a4-bc1e-e6803c1d5f66",
           "__version": 2,
           "Flags": 0,
-          "Name": "NavyOfficer_02_Ensign",
+          "Name": "NavyOfficer_02_Lieutenant",
           "Position": "216,0,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
@@ -31032,12 +31132,12 @@
                   "CreateAttachments": false,
                   "LightmapOffset": null,
                   "LodOverride": null,
-                  "MaterialGroup": "clone_officer_rank_ens",
+                  "MaterialGroup": null,
                   "MaterialOverride": null,
                   "Materials": null,
                   "Model": {
-                    "Id": "21cf6fb2-c3b7-402d-9411-095e5af013c8",
-                    "Path": "models/clones/uniforms/clone_officer/clone_officer.vmdl"
+                    "Id": "75cc95a8-13ac-48b7-8ee5-2f3fa32da8a3",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -31156,6 +31256,156 @@
                 }
               ],
               "Children": []
+            },
+            {
+              "__guid": "c5dab9ba-9262-4c13-aa71-b80cea5f754a",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Legs",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "8db60dc2-03dd-46e8-84df-b7a2c4e3f5d0",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "6775956c-d275-409a-b7ed-480fda8891bb",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "ed6e9da7-c1f6-485b-88b1-7711384eeea4",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Head",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "0a649b37-26d4-421d-813f-55b05a43faca",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 4,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "3187f7d2-1b05-4696-a439-cc9bbe0184aa",
+                    "Path": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "5f9e1da0-1bf5-4612-ab94-a975244b4f00",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "RankPlaque",
+              "Position": "1.31563425,3.35555768,0.252227783",
+              "Rotation": "-0.00378091633,-0.0446102321,0.195505932,0.979680002",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "1f2bb420-2fb2-4043-b8e0-51240de13dc7",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": "rank_plaque_lieutenant",
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "4617a374-16c3-4a51-b0d7-2af31b7a9f1e",
+                    "Path": "models/clones/gear/rank_plaque/rank_plaque.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
             }
           ]
         },
@@ -31163,7 +31413,7 @@
           "__guid": "d5b01e1d-7c35-49ec-b7b5-aa50cf4c9ac7",
           "__version": 2,
           "Flags": 0,
-          "Name": "NavyOfficer_03_LtCommander_NoCap",
+          "Name": "NavyOfficer_03_NoCap",
           "Position": "288,0,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
@@ -31215,12 +31465,12 @@
                   "CreateAttachments": false,
                   "LightmapOffset": null,
                   "LodOverride": null,
-                  "MaterialGroup": "clone_officer_rank_ltcmd",
+                  "MaterialGroup": null,
                   "MaterialOverride": null,
                   "Materials": null,
                   "Model": {
-                    "Id": "21cf6fb2-c3b7-402d-9411-095e5af013c8",
-                    "Path": "models/clones/uniforms/clone_officer/clone_officer.vmdl"
+                    "Id": "75cc95a8-13ac-48b7-8ee5-2f3fa32da8a3",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -31271,6 +31521,106 @@
                   "Model": {
                     "Id": "b573055a-2072-4d47-a1b1-1368414bf4fe",
                     "Path": "models/clones/uniforms/clone_officer/clone_officer_holster.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "c07172df-426f-4be2-b3c6-7b7b01e9983d",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Legs",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "c8055c43-133b-44ca-b690-5c24a8a971da",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "6775956c-d275-409a-b7ed-480fda8891bb",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "82adf48e-db36-43a8-9dde-1e04f10a445f",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Head",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "a970d4ae-9f30-4baf-a8dc-798d5ae207f7",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 4,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "3187f7d2-1b05-4696-a439-cc9bbe0184aa",
+                    "Path": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -31348,12 +31698,12 @@
                   "CreateAttachments": false,
                   "LightmapOffset": null,
                   "LodOverride": null,
-                  "MaterialGroup": "clone_officer_rank_cmd",
+                  "MaterialGroup": null,
                   "MaterialOverride": null,
                   "Materials": null,
                   "Model": {
-                    "Id": "21cf6fb2-c3b7-402d-9411-095e5af013c8",
-                    "Path": "models/clones/uniforms/clone_officer/clone_officer.vmdl"
+                    "Id": "75cc95a8-13ac-48b7-8ee5-2f3fa32da8a3",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -31472,6 +31822,156 @@
                 }
               ],
               "Children": []
+            },
+            {
+              "__guid": "0fbdcb42-c006-4d65-8e14-f14b7ff0c815",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Legs",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "796e388d-ccf9-4a51-af53-793dd5e20aeb",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "6775956c-d275-409a-b7ed-480fda8891bb",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "e50620df-3cca-48cd-8f61-b43aa78a8df5",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Head",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "9d8e9123-6765-4c1d-b1bc-4d3c3ef5feb1",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 4,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "3187f7d2-1b05-4696-a439-cc9bbe0184aa",
+                    "Path": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "20ec87a3-4642-4700-b2e1-1377d283b781",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "RankPlaque",
+              "Position": "1.31563425,3.35555768,0.252227783",
+              "Rotation": "-0.00378091633,-0.0446102321,0.195505932,0.979680002",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "4fd615d9-ea80-4d74-97e2-4478224da497",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": "rank_plaque_commander",
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "4617a374-16c3-4a51-b0d7-2af31b7a9f1e",
+                    "Path": "models/clones/gear/rank_plaque/rank_plaque.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
             }
           ]
         },
@@ -31479,7 +31979,7 @@
           "__guid": "1f02d901-c175-418a-9be7-1f2ccecd4e91",
           "__version": 2,
           "Flags": 0,
-          "Name": "NavyOfficer_05_Admiral",
+          "Name": "NavyOfficer_05_Captain",
           "Position": "432,0,0",
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
@@ -31531,12 +32031,12 @@
                   "CreateAttachments": false,
                   "LightmapOffset": null,
                   "LodOverride": null,
-                  "MaterialGroup": "clone_officer_rank_al",
+                  "MaterialGroup": null,
                   "MaterialOverride": null,
                   "Materials": null,
                   "Model": {
-                    "Id": "21cf6fb2-c3b7-402d-9411-095e5af013c8",
-                    "Path": "models/clones/uniforms/clone_officer/clone_officer.vmdl"
+                    "Id": "75cc95a8-13ac-48b7-8ee5-2f3fa32da8a3",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -31655,6 +32155,156 @@
                 }
               ],
               "Children": []
+            },
+            {
+              "__guid": "7f78b7db-fc8d-4389-a120-a98126f479c9",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Legs",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "3c54f7ba-9b16-4b65-aeef-b2f29e25fd03",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "6775956c-d275-409a-b7ed-480fda8891bb",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "9f993f56-6ea9-4b73-a888-6f103774b50a",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Head",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "7d338c01-19e5-4bb9-bd6f-27557c682f70",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 4,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "3187f7d2-1b05-4696-a439-cc9bbe0184aa",
+                    "Path": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "f11a31a2-b1ef-4277-bf1d-f3ea693d8610",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "RankPlaque",
+              "Position": "1.31563425,3.35555768,0.252227783",
+              "Rotation": "-0.00378091633,-0.0446102321,0.195505932,0.979680002",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "814ae527-da19-4454-8d04-12d52d78d159",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": "rank_plaque_captain",
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "4617a374-16c3-4a51-b0d7-2af31b7a9f1e",
+                    "Path": "models/clones/gear/rank_plaque/rank_plaque.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
             }
           ]
         },
@@ -31662,7 +32312,7 @@
           "__guid": "f900b4f4-4083-49a3-b1d8-4871bf3c36cd",
           "__version": 2,
           "Flags": 0,
-          "Name": "NavyOfficer_06_FleetAdmiral_Back",
+          "Name": "NavyOfficer_06_Back",
           "Position": "504,0,0",
           "Rotation": "0,0,1,0",
           "Scale": "1,1,1",
@@ -31714,12 +32364,12 @@
                   "CreateAttachments": false,
                   "LightmapOffset": null,
                   "LodOverride": null,
-                  "MaterialGroup": "clone_officer_rank_fal",
+                  "MaterialGroup": null,
                   "MaterialOverride": null,
                   "Materials": null,
                   "Model": {
-                    "Id": "21cf6fb2-c3b7-402d-9411-095e5af013c8",
-                    "Path": "models/clones/uniforms/clone_officer/clone_officer.vmdl"
+                    "Id": "75cc95a8-13ac-48b7-8ee5-2f3fa32da8a3",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_chest.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,
@@ -31820,6 +32470,106 @@
                   "Model": {
                     "Id": "b573055a-2072-4d47-a1b1-1368414bf4fe",
                     "Path": "models/clones/uniforms/clone_officer/clone_officer_holster.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "98e4164e-ccc9-45be-8b9a-33b877ca65e7",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Legs",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "cf81148f-4720-435f-958c-a54f9d35e07b",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 18446744073709551615,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "6775956c-d275-409a-b7ed-480fda8891bb",
+                    "Path": "models/clones/uniforms/clone_officer/clone_officer_legs.vmdl"
+                  },
+                  "OnComponentDestroy": null,
+                  "OnComponentDisabled": null,
+                  "OnComponentEnabled": null,
+                  "OnComponentFixedUpdate": null,
+                  "OnComponentStart": null,
+                  "OnComponentUpdate": null,
+                  "RenderOptions": {
+                    "GameLayer": true,
+                    "OverlayLayer": false,
+                    "BloomLayer": false,
+                    "AfterUILayer": false
+                  },
+                  "RenderType": "On",
+                  "Tint": "1,1,1,1"
+                }
+              ],
+              "Children": []
+            },
+            {
+              "__guid": "3dfac2f2-f2ad-47a6-bd31-319c47107cdc",
+              "__version": 2,
+              "Flags": 0,
+              "Name": "Head",
+              "Position": "0,0,0",
+              "Rotation": "0,0,0,1",
+              "Scale": "1,1,1",
+              "Tags": "",
+              "Enabled": true,
+              "NetworkMode": 2,
+              "NetworkFlags": 0,
+              "NetworkOrphaned": 0,
+              "NetworkTransmit": true,
+              "OwnerTransfer": 1,
+              "Components": [
+                {
+                  "__type": "Sandbox.ModelRenderer",
+                  "__guid": "9aef1f1f-a003-4695-aa0e-3808a5fd1e5e",
+                  "__enabled": true,
+                  "Flags": 0,
+                  "BodyGroups": 4,
+                  "CreateAttachments": false,
+                  "LightmapOffset": null,
+                  "LodOverride": null,
+                  "MaterialGroup": null,
+                  "MaterialOverride": null,
+                  "Materials": null,
+                  "Model": {
+                    "Id": "3187f7d2-1b05-4696-a439-cc9bbe0184aa",
+                    "Path": "models/clones/shared/clone_undersuit/clone_undersuit.vmdl"
                   },
                   "OnComponentDestroy": null,
                   "OnComponentDisabled": null,

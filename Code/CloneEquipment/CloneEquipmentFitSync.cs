@@ -114,7 +114,7 @@ public sealed class CloneEquipmentFitSync : Component, Component.ExecuteInEditor
 		var name = renderer.Model.ResourceName;
 		if ( name == "dc17_holster_rig" )
 			renderer.SetBodyGroup( KamaFitBodyGroup, hasKama ? 1 : 0 );
-		else if ( syncBelt && name.EndsWith( "_legs" ) && name != "clone_undersuit_legs" )
+		else if ( syncBelt && name.EndsWith( "_legs" ) && renderer.Model.Parts.Get( BeltBodyGroup ) != null )
 			renderer.SetBodyGroup( BeltBodyGroup, hideBuiltInBelt ? 1 : 0 );
 	}
 

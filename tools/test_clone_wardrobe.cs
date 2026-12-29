@@ -56,7 +56,7 @@ try
 	Check( w.GetEquipped().Length == names.Length && names.All( n => Part( n ).BoneMergeTarget == Part( "human" ) ), "Mixed renderers" );
 	Check( Part( "standard_legs" ).GetBodyGroup( "Belt" ) == 1 && Part( "dc17_holster_rig" ).GetBodyGroup( "KamaFit" ) == 1, "Fit enabled" );
 	var before = w.Outfit;
-	Check( !w.LoadPreset( new[] { "clone_officer", "models/citizen_human/human.vmdl" } ) && w.Outfit == before, "Atomic invalid preset" );
+	Check( !w.LoadPreset( new[] { "clone_officer_chest", "models/citizen_human/human.vmdl" } ) && w.Outfit == before, "Atomic invalid preset" );
 	Mode( Roleplay.Locomotion.Ragdoll );
 	Update();
 	Check( scene.GetAllComponents<ModelPhysics>().Count() == 1 && Visible().Length == names.Length + 3 &&
@@ -73,14 +73,48 @@ try
 	Check( Visible().Length == names.Length + 1, "Third-person visibility" );
 	Check( w.Equip( "models/legion501/l501_chest.clothing" ) && w.GetEquipped().Length == names.Length - 2 &&
 		!w.Outfit.Contains( "rex_chest" ), "Only chest replaced" );
-	Check( w.LoadPreset( "clone_officer_rank_al,clone_officer_cap,clone_officer_holster,rank_plaque,arc_kama,belt_pouches,officer_pauldron".Split( ',' ) ), "Officer preset" );
+	void CheckOfficer( string preset, params string[] layers )
+	{
+		var selected = preset.Split( ',' );
+		Check( w.LoadPreset( selected ) && w.GetEquipped().Length == selected.Length, preset );
+		Update();
+		var expected = selected.Concat( layers ).Append( "clone_undersuit" ).ToArray();
+		Check( Visible().Length == expected.Length + 1 && Part( "clone_undersuit" ).GetBodyGroup( "Suit" ) == 1 &&
+			expected.All( n => Part( n ).BoneMergeTarget == Part( "human" ) ), $"Officer layers: {preset}" );
+	}
+	CheckOfficer( "clone_officer_chest", "clone_undersuit_legs" );
+	Check( Part( "clone_undersuit_legs" ).GetBodyGroup( "Fit" ) == 0 &&
+		Part( "clone_officer_chest" ).Morphs.Get( "tuck" ) == 1, "Tunic with bare legs" );
+	CheckOfficer( "clone_officer_legs", "clone_undersuit_chest" );
+	Check( Part( "clone_undersuit_chest" ).GetBodyGroup( "Fit" ) == 0 &&
+		Part( "clone_officer_legs" ).Morphs.Get( "waist" ) == 1, "Trousers with bare hands" );
+	CheckOfficer( "clone_officer_chest,l501_legs,clone_officer_cap", "clone_undersuit_legs" );
+	Check( Part( "clone_undersuit_legs" ).GetBodyGroup( "Fit" ) == 1 &&
+		Part( "clone_officer_chest" ).Morphs.Get( "tuck" ) == 1, "Tunic with leg plates" );
+	CheckOfficer( "l501_chest,clone_officer_legs,clone_officer_cap", "clone_undersuit_chest" );
+	Check( Part( "clone_undersuit_chest" ).GetBodyGroup( "Fit" ) == 1 &&
+		Part( "clone_officer_legs" ).Morphs.Get( "armor_waist" ) == 1, "Trousers with chest plates" );
+	CheckOfficer( "clone_officer_chest,clone_officer_legs,clone_officer_cap" );
+	var tunic = Part( "clone_officer_chest" );
+	Check( tunic.Model.Parts.Get( "Rank" ) == null && tunic.Morphs.Get( "tuck" ) == 0 &&
+		tunic.GameObject.GetComponent<CloneWars.Equipment.CloneTunicDrape>().IsValid(), "Unranked tunic" );
+	CheckOfficer( "clone_officer_chest,clone_officer_legs,clone_officer_cap,officer_pauldron_501st,rank_plaque_captain,belt_pouches,arc_kama_501st" );
+	Check( Part( "clone_officer_chest" ).Morphs.Get( "tuck" ) == 1 &&
+		Part( "clone_officer_legs" ).Morphs.Get( "kama_fit" ) == 1, "Officer kama clearance" );
+	var plaque = Part( "rank_plaque_captain" );
+	Call( plaque.GameObject.GetComponent<CloneWars.Equipment.CloneOfficerPlaqueFit>(), "OnPreRender" );
+	var spine = Part( "human" ).SceneModel.GetBoneWorldTransform( "spine_2" );
+	var mount = spine.ToLocal( plaque.SceneModel.GetBoneWorldTransform( "spine_2" ) );
+	Check( plaque.MaterialGroup == "rank_plaque_captain" && mount.Position.y < -2 && mount.Position.z > 2,
+		"Captain plaque moved from armor to tunic" );
+	Check( w.Equip( "clone_officer_holster" ) && w.UnequipSlot( "rank_plaque" ), "Separate holster and plaque" );
 	Update();
-	var officer = Part( "clone_officer_rank_al" );
-	Check( Visible().Length == 8 && officer.GetBodyGroup( "Rank" ) == 1 && officer.GetBodyGroup( "Holster" ) == 1 &&
-		officer.GetBodyGroup( "Cap" ) == 1 && officer.GetBodyGroup( "Head" ) == 0, "Officer overrides" );
+	Check( Part( "clone_officer_holster" ).Enabled && Part( "clone_officer_chest" ).Enabled &&
+		!w.Outfit.Contains( "rank_plaque" ), "Remove rank without losing tunic" );
 	w.Equip( "l501_helmet" );
 	Update();
-	Check( Part( "clone_officer_rank_al" ).GetBodyGroup( "Head" ) == 1 && !w.Outfit.Contains( "clone_officer_cap" ), "Officer helmet" );
+	Check( Part( "l501_helmet" ).Enabled && !w.Outfit.Contains( "clone_officer_cap" ) &&
+		!Visible().Any( x => x.Model.ResourceName == "clone_undersuit" ), "Officer helmet" );
 	w.Equip( "clone_cadet_red" );
 	Update();
 	Check( Part( "clone_cadet_red_1" ).Materials.HasOverride( 1 ), "Opaque cadet helmet" );
@@ -101,7 +135,7 @@ try
 		Check( renderer.Model.Name == c.HumanAltModel && renderer.BoneMergeTarget == Part( "human" ) &&
 			(renderer.MaterialGroup ?? "") == (c.MaterialGroup ?? "") &&
 			renderer.DeformationMode == SkinnedModelRenderer.DeformationModeType.None, c.ResourceName );
-		if ( Roleplay.CloneWardrobe.Slot( c ) == "legs" )
+		if ( Roleplay.CloneWardrobe.Slot( c ) == "legs" && c.ResourceName != "clone_officer_legs" )
 			Check( renderer.GetBodyGroup( "Belt" ) == 1, $"Bare waist on {c.ResourceName}" );
 		if ( Roleplay.CloneWardrobe.Slot( c ) == "kama" )
 		{

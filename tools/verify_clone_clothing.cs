@@ -1,7 +1,6 @@
 // Run from the project with sbox-cli --call run_csharp using this file's absolute path.
 // Compile and deserialize every source independently of the editor's hotload cache.
-var anchor = Editor.AssetSystem.FindByPath( "models/legion501/l501_chest.clothing" );
-var root = System.IO.Path.GetFullPath( System.IO.Path.Combine( anchor.AbsolutePath, "../../.." ) );
+var root = System.IO.Path.Combine( Project.Current.RootDirectory.FullName, "Assets" );
 var errors = new List<string>();
 var catalog = new List<Clothing>();
 var paths = System.IO.Directory.GetFiles( root, "*.clothing", System.IO.SearchOption.AllDirectories );
@@ -13,7 +12,14 @@ foreach ( var file in paths )
 	cancellationToken.ThrowIfCancellationRequested();
 	var path = System.IO.Path.GetRelativePath( root, file ).Replace( '\\', '/' );
 	var asset = Editor.AssetSystem.FindByPath( path );
-	if ( asset == null || !asset.Compile( true ) || asset.IsCompileFailed )
+	var built = asset != null && asset.Compile( true );
+	// A hotload can still own the compiler immediately after the ModelDoc build.
+	if ( asset != null && !built && !asset.IsCompileFailed )
+	{
+		await Task.Delay( 100, cancellationToken );
+		built = asset.Compile( true );
+	}
+	if ( !built || asset.IsCompileFailed )
 	{
 		errors.Add( $"Compilation failed: {path}" );
 		continue;
@@ -60,10 +66,30 @@ foreach ( var a in catalog )
 		pairs++;
 	}
 }
+if ( catalog.Count != paths.Length )
+	throw new Exception( string.Join( "\n", errors.Take( 20 ) ) );
 var core = new[] { "l501_helmet", "rex_chest", "standard_legs", "clone_undersuit_chest", "clone_undersuit_legs" };
 foreach ( var id in core ) stack.Add( catalog.Single( c => c.ResourceName == id ) );
 stack.Normalize();
 foreach ( var c in catalog.Where( c => core.Contains( c.ResourceName ) || (c.SlotsUnder == 0 && c.SlotsOver == 0) ) )
 	if ( !stack.Has( c ) ) errors.Add( $"Container removed {c.ResourceName}" );
+var officer = new ClothingContainer();
+var pieces = new[] { "clone_officer_chest", "clone_officer_legs", "clone_officer_cap", "clone_officer_holster" };
+if ( !catalog.Where( c => c.ResourcePath.Contains( "/uniforms/clone_officer/" ) )
+	.Select( c => c.ResourceName ).ToHashSet().SetEquals( pieces ) )
+	errors.Add( "Expected only the modular officer pieces" );
+foreach ( var id in pieces.Append( "rank_plaque_captain" ) )
+	officer.Add( catalog.Single( c => c.ResourceName == id ) );
+officer.Normalize();
+if ( officer.Clothing.Count != 5 ) errors.Add( "Officer garments and standalone plaque must stack" );
+foreach ( var slot in new[] { "chest", "legs" } )
+{
+	var piece = catalog.Single( c => c.ResourceName == "clone_officer_" + slot );
+	var armor = catalog.Single( c => c.ResourceName == "l501_" + slot );
+	if ( piece.Tags != $"clone,slot:{slot},item:{piece.ResourceName}" || piece.Category != armor.Category ||
+		piece.SlotsOver != armor.SlotsOver || piece.SlotsUnder != armor.SlotsUnder || piece.HideBody != armor.HideBody ||
+		!string.IsNullOrEmpty( piece.MaterialGroup ) )
+		errors.Add( $"Unexpected officer slot or variant: {piece.ResourceName}" );
+}
 return new { sources = paths.Length, compiled, loaded = catalog.Count, pairs, stacked = stack.Clothing.Count,
 	errorCount = errors.Count, failures = errors.Take( 20 ).ToArray() };
