@@ -1,8 +1,0 @@
-Layer0
-{
-    shader "shaders/complex.shader"
-    TextureColor "models/environment/geonosis_showcase/strata.png"
-    TextureNormal "models/environment/geonosis_showcase/strata_n.png"
-    TextureRoughness "models/environment/geonosis_showcase/strata_rough.png"
-    g_flMetalness "0"
-}
