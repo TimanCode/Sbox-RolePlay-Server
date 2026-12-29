@@ -842,12 +842,12 @@ def build_graph():
                 if label == "action" and clip in bf2_actions:
                     state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
                 elif label == "sprint" and clip == "dc15s_run":
-                    # 3-way Blend1D pivoting HEAD + ARMS +-24 deg across the chest while keeping
-                    # the spine twist gentle (<= 20 deg) on diagonal runs (Shift+A+W / Shift+D+W)!
+                    # 3-way Blend1D pivoting HEAD + ARMS -14..+16 deg across the chest while keeping
+                    # shoulder pauldrons 100% seated and spine twist gentle on diagonal runs!
                     pnodes = []
                     param_link = condition("run_arm_yaw", pnodes, key + "/yaw", 0)
                     pts = []
-                    for val, variant in [(-24.0, "dc15s_run_left"), (0.0, "dc15s_run"), (24.0, "dc15s_run_right")]:
+                    for val, variant in [(-14.0, "dc15s_run_left"), (0.0, "dc15s_run"), (16.0, "dc15s_run_right")]:
                         sample = deepcopy(anim)
                         sample["Identifier"] = guid(key + "/" + variant)
                         sample["DefaultVariationData"]["AnimationName"] = {
@@ -984,11 +984,13 @@ def build_graph():
                 for suffix, speed in [("walk", ("&", ("!", slow), jog)), ("run", ("!", jog))]:
                     state = kind + "_" + suffix
                     cond = ("&", move_choice, speed, not_duck) if kind == "heavy_hip" else ("&", move_choice, speed)
-                    holds.append((state, state, cond, hold_time, 0))
+                    # Crisp 0.16s leg release into walk eliminates A/D foot sliding on start!
+                    move_dur = 0.16 if suffix == "walk" else hold_time
+                    holds.append((state, state, cond, move_dur, 0))
                     if kind in BF2_HOLDTYPES:
                         safe_state = kind + "_safe_" + suffix
                         safe_cond = ("&", choice, "b_safe", speed, not_duck) if kind == "heavy_hip" else ("&", choice, "b_safe", speed)
-                        safes.append((safe_state, safe_state, safe_cond, hold_time, 0))
+                        safes.append((safe_state, safe_state, safe_cond, move_dur, 0))
                 if kind == "heavy_hip":
                     crouch_move = ("&", ("!", slow), ("!", not_duck))
                     holds.append((kind + "_crouch_walk", kind + "_crouch_walk", ("&", move_choice, crouch_move), hold_time, 0))
@@ -1088,7 +1090,7 @@ def build_graph():
         pose = node("TwoBoneIKNode", "boot_" + side, f"{1000 + 380*i},0",
                     Input=link(pose), EffectorTarget=link(target, "Target"), Enable=enabled, Weight=null,
                     BlendMode="Effector", IsTargetInWorldSpace=False, ReferencePoseTwistWeight=0,
-                    DefaultVariationData=dict(EffectorBone="ankle_" + side, BlendTime=.21), Overrides=[])
+                    DefaultVariationData=dict(EffectorBone="ankle_" + side, BlendTime=.08), Overrides=[])
         locks.extend([target, pose])
     # Aim the assembled weapon and shoulders as a unit. The pad is composited last.
     aim = []

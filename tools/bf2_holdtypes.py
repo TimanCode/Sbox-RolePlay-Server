@@ -1501,44 +1501,45 @@ class Bf2Retargeter:
             dc15s_run_fire = (not heavy) and action in ("run", "run_left", "run_right")
             if dc15s_run_fire:
                 # Biomechanical 3-way Blend1D run-fire poses (dc15s_run_left / dc15s_run / dc15s_run_right):
-                # Instead of over-twisting the armored torso 50+ deg on Shift+A+W / Shift+D+W,
-                # the spine only twists gently (max +-20 deg via strafe_stabilize), while the HEAD
-                # and ARMS + DC-15S cleanly pivot +-24 deg to aim dead straight at the target!
-                # Compact shoulder-pocket geometry keeps BOTH arms comfortably bent (d_L <= 18.2",
-                # zero left-shoulder stretching, zero armor warping!).
+                # Strict seated-pauldron clavicles (identical to none_idle & z6_combat: L yaw=-4.5
+                # roll=-3.0, R yaw=+4.5 roll=+3.0) so Clone shoulder bells NEVER detach or gap!
+                # Natural tactical bladed chest (-28 deg, matching dc15s_walk) + chest-local trigger
+                # pocket keeps BOTH wrists < 25 deg and BOTH elbows clear of the torso across the full
+                # -14..+16 deg arm/head pivot range!
                 run_cfg = {
-                    # action: (arm_yaw_rel_sp2, trigger_in_sp2, cl_L_yaw, cl_R_yaw)
-                    "run_left":  (-24.0, [7.2, -2.2, 0.8], -22.0, 10.0),  # Shift+A+W: spine at +24L, head+arms pivot -24R -> 0 deg!
-                    "run":       (  0.0, [7.6, -5.0, 0.8], -18.0,  8.0),  # Shift+W  : spine at  0,   head+arms at   0   -> 0 deg!
-                    "run_right": (+24.0, [8.2, -6.6, 0.9], -10.0, 12.0),  # Shift+D+W: spine at -24R, head+arms pivot +24L -> 0 deg!
+                    # action: (arm_yaw, chest_local_trigger_offset)
+                    "run_left":  (-14.0, [ 6.2, -9.2, 1.0]),  # Shift+A+W -> arms & head pivot -14R
+                    "run":       (  0.0, [ 8.6, -8.4, 1.2]),  # Shift+W   -> straight ahead
+                    "run_right": (+16.0, [11.0, -7.2, 1.2]),  # Shift+D+W -> arms & head pivot +16L
                 }[action]
-                arm_yaw, trig_loc, cl_l_yaw, cl_r_yaw = run_cfg
+                arm_yaw, chest_loc = run_cfg
 
                 joint("pelvis", self.h_rest_name["pelvis"][1])
                 for name, frac in (("spine_0", 0.25), ("spine_1", 0.60), ("spine_2", 1.00)):
                     joint(
                         name,
-                        _rot((6.0 + 0.8 * lift) * frac, -1.0 * sway * frac, 0.6 * sway_lag * frac)
+                        _rot((6.5 + 0.8 * lift) * frac, (-28.0 - 1.0 * sway) * frac, 0.6 * sway_lag * frac)
                         * self.h_rest_name[name][1],
                     )
                 chest, sp2_rot = world[self.h_idx["spine_2"]]
                 r_sp2 = sp2_rot * self.h_rest_name["spine_2"][1].inv()
-                # Turn neck & head directly by arm_yaw relative to spine_2 so visor aims straight at target!
-                joint("neck_0", r_sp2 * _rot(-2.0 + 0.20 * lift, arm_yaw * 0.48, 0.0) * self.h_rest_name["neck_0"][1])
-                joint("head", r_sp2 * _rot(-4.0 + 0.35 * lift, arm_yaw * 0.98, 0.0) * self.h_rest_name["head"][1])
+                # Turn neck & head directly toward arm_yaw so the Clone looks straight downrange!
+                joint("neck_0", _rot(5.0 + 0.20 * lift, -10.0 + arm_yaw * 0.45, 0.0) * self.h_rest_name["neck_0"][1])
+                joint("head", _rot(2.5 + 0.35 * lift, arm_yaw * 0.98, 0.0) * self.h_rest_name["head"][1])
 
-                bore = r_sp2 * _rot(-4.0 + 0.45 * lift_lag, arm_yaw + 0.35 * sway_lag, -2.0 + 0.50 * sway_lag)
+                bore = _rot(3.0 + 0.45 * lift_lag, arm_yaw + 0.35 * sway_lag, -2.0 + 0.50 * sway_lag)
                 right = bore * _rot(*WRIST_CALIB[kind])
                 left = bore * _rot(*SUPPORT_ORIENT[kind])
-                trigger = chest + r_sp2.apply(V(trig_loc)) + V([0.12 * sway, 0.14 * sway_lag, 0.20 * lift_lag])
+                trigger = chest + r_sp2.apply(chest_loc) + V([0.10 * sway, 0.12 * sway_lag, 0.16 * lift_lag])
                 contact, span = [3.65, 0, -1.47], [10.011, 0, 4.322]
                 palm = trigger + right.apply(contact) + bore.apply(span)
-                for side, sign, hand, target, cy in (
-                    ("R", -1, right, trigger, cl_r_yaw),
-                    ("L", 1, left, palm - left.apply([3.65, 0, 1.85]), cl_l_yaw),
+                for side, sign, hand, target in (
+                    ("R", -1, right, trigger),
+                    ("L", 1, left, palm - left.apply([3.65, 0, 1.85])),
                 ):
                     clav_name = "clavicle_" + side
-                    clav_rot = r_sp2 * _rot(0.0, cy, -6.0) * self.h_rest_name[clav_name][1]
+                    # STRICT seated-pauldron clavicle (exact none_idle/z6_combat sign: zero gap!)
+                    clav_rot = r_sp2 * _rot(0.0, -sign * 4.5, -sign * 3.0) * self.h_rest_name[clav_name][1]
                     joint(clav_name, clav_rot)
                     upper, lower = "arm_upper_" + side, "arm_lower_" + side
                     shoulder, _ = joint(upper)
@@ -1547,6 +1548,10 @@ class Bf2Retargeter:
                     d = float(np.clip(np.linalg.norm(target - shoulder), 6.2, u + v - 0.14))
                     forward = hand.apply([1, 0, 0])
                     pole = _unit(axis * np.dot(forward, axis) - forward)
+                    if side == "R":
+                        # Subtle tactical downward tuck so right elbow stays naturally below shoulder
+                        pole = _unit(pole + V([0.0, 0.0, -0.45]))
+                        pole = _unit(pole - axis * np.dot(pole, axis))
                     along = (u * u - v * v + d * d) / (2 * d)
                     elbow = shoulder + axis * along + pole * np.sqrt(max(1e-6, u * u - along * along))
                     arm = _frame(elbow - shoulder, axis)

@@ -75,15 +75,19 @@ internal static class HumanAnimation
 			if ( runFire )
 			{
 				var pelvis = body.SceneModel.GetBoneWorldTransform( "pelvis" );
-				var forward = (body.WorldRotation.Inverse * pelvis.Rotation).Left;
-				float pelvisYaw = MathF.Atan2( forward.y, forward.x ).RadianToDegree();
-				// strafe_stabilize (LookAtNode, ReferenceBone=root_IK) sets spine_2's ABSOLUTE yaw!
-				// Keep spine_2 halfway toward pelvis (+-24 deg max) so the torso only twists gently
-				// (~6-9 deg per vertebra, ZERO chestplate warping!), while HEAD + ARMS + DC-15S
-				// smoothly pivot -targetSpine (+-24 deg) via run_arm_yaw Blend1D to aim dead straight!
-				float targetSpine = Math.Clamp( pelvisYaw * 0.50f, -24f, 24f );
-				float targetArms = -targetSpine;
-				float k = 1f - MathF.Exp( -18f * dt );
+				var rootIK = body.SceneModel.GetBoneWorldTransform( "root_IK" );
+				var pelFwd = (body.WorldRotation.Inverse * pelvis.Rotation).Left;
+				var rootFwd = (body.WorldRotation.Inverse * rootIK.Rotation).Forward;
+				float pelvisYaw = MathF.Atan2( pelFwd.y, pelFwd.x ).RadianToDegree();
+				float rootYaw = MathF.Atan2( rootFwd.y, rootFwd.x ).RadianToDegree();
+				// strafe_stabilize (LookAtNode, ReferenceBone=root_IK) contributes (strafe_aim_yaw - rootYaw)
+				// to spine_2, while run_arm_yaw Blend1D pivots HEAD + ARMS + DC-15S cleanly (-14..+16 deg)
+				// with 100% seated shoulder pauldrons and straight wrists.
+				// Together: boreErr = (pelvisYaw - rootYaw) + strafe_aim_yaw + run_arm_yaw == 0 across ALL 8 directions!
+				float residual = pelvisYaw - rootYaw;
+				float targetArms = Math.Clamp( -pelvisYaw * 0.45f, -14f, 16f );
+				float targetSpine = Math.Clamp( -residual - targetArms, -45f, 45f );
+				float k = 1f - MathF.Exp( -20f * dt );
 				state.Yaw += (targetSpine - state.Yaw) * k;
 				state.ArmYaw += (targetArms - state.ArmYaw) * k;
 				state.Weight += (1f - state.Weight) * k;
@@ -161,61 +165,44 @@ internal static class HumanAnimation
 
 	internal struct MotionState
 	{
-		public float Yaw, TurnRate, Speed, Hold, Duck, StartHold;
-		public bool Initialized, Moving;
+		public float Yaw, TurnRate, Speed, Hold, Duck;
+		public bool Initialized;
 	}
 
 	internal static void GroundMotion( GraphParameters p, Rotation basis, Vector3 velocity, Vector3 wish,
 		float dt, ref MotionState state )
 	{
-		// Filter heading in character space. Passing a near-zero signed vector to
-		// the eight-way blend would still flip the feet in one evaluation.
+		// Couple animation speed & heading tightly to real ground velocity so feet NEVER
+		// skate across the floor on A<->D taps (physical weight/inertia is handled cleanly
+		// in CharacterMovement.OnFixedUpdate!).
 		var local = basis.Inverse * velocity.WithZ( 0 );
 		var intent = basis.Inverse * wish.WithZ( 0 );
 		float speed = local.Length;
-		// Prevent brief W-taps in combat idle from kicking hips up/down ("twerking") between
-		// BF2's planted leg stance and Citizen's walk cycle: require either a real step
-		// (>= 28 in/s) or sustained movement intent (> 0.09s) before breaking planted idle!
-		if ( !state.Moving )
-		{
-			state.StartHold = intent.Length >= 15 || speed >= 15 ? state.StartHold + dt : 0f;
-			if ( speed >= 28f || (state.StartHold >= 0.09f && speed >= 14f) )
-				state.Moving = true;
-			else
-				speed = 0f;
-		}
-		else if ( speed < 8f && intent.Length < 10f )
-		{
-			state.Moving = false;
-			state.StartHold = 0f;
-		}
+		state.Hold = speed >= 20f ? .10f : Math.Max( 0, state.Hold - dt );
+		if ( state.Hold > 0 && speed < 20f && intent.Length >= 10f )
+			speed = Math.Min( intent.Length, Math.Max( 16f, state.Speed ) );
 
-		state.Hold = state.Moving && speed >= 24 ? .16f : Math.Max( 0, state.Hold - dt );
-		if ( state.Moving && state.Hold > 0 && speed < 24 )
-		{
-			// Short taps share a step. No sustained walking against a wall.
-			if ( intent.Length >= 12 ) speed = Math.Min( intent.Length, Math.Max( 24, state.Speed ) );
-			else if ( state.Hold > .06f ) speed = Math.Min( 40, state.Speed );
-		}
-		var target = intent.Length >= 12 ? intent : local;
-		if ( state.Moving && target.Length > 10 )
+		var target = speed >= 6f ? local : intent;
+		if ( target.Length > 6f )
 		{
 			float facing = target.EulerAngles.yaw;
-			if ( state.Speed < 10 ) state.Yaw = facing;
+			if ( state.Speed < 10f ) state.Yaw = facing;
 			float delta = new Angles( 0, facing - state.Yaw, 0 ).Normal.yaw;
-			// Resolve the ambiguous half-turn consistently even with input noise.
-			if ( Math.Abs( delta ) > 165 )
-				delta = (Math.Abs( state.TurnRate ) > 100 ? MathF.Sign( state.TurnRate ) : 1) * Math.Abs( delta );
-			float rate = Math.Clamp( delta * 16, -440, 440 );
-			state.TurnRate += (rate - state.TurnRate) * (1 - MathF.Exp( -34 * dt ));
+			if ( Math.Abs( delta ) > 165f )
+				delta = (Math.Abs( state.TurnRate ) > 100f ? MathF.Sign( state.TurnRate ) : 1f) * Math.Abs( delta );
+			// Faster foot-direction tracking at walking speeds so A<->D taps step in the exact
+			// physical direction without sideways skating!
+			float maxTurn = speed < 95f ? 760f : 480f;
+			float rate = Math.Clamp( delta * 22f, -maxTurn, maxTurn );
+			state.TurnRate += (rate - state.TurnRate) * (1 - MathF.Exp( -42f * dt ));
 			state.Yaw = new Angles( 0, state.Yaw + state.TurnRate * Math.Min( dt, .06f ), 0 ).Normal.yaw;
 		}
 		else state.TurnRate = 0;
-		float accelRate = speed < 48f ? 11f : 19f;
-		state.Speed += (speed - state.Speed) * (1 - MathF.Exp( -accelRate * dt ));
+
+		state.Speed += (speed - state.Speed) * (1 - MathF.Exp( -24f * dt ));
 		var planar = basis * Rotation.FromYaw( state.Yaw ).Forward * state.Speed;
 		Motion( p, basis, planar.WithZ( velocity.z ), planar );
-		p.Set( "combat_intent_speed", state.Speed );
+		p.Set( "combat_intent_speed", MathF.Max( state.Speed, intent.Length ) );
 
 		float duck = p.GetFloat( "duck" );
 		state.Duck = state.Initialized ? state.Duck + (duck - state.Duck) * (1 - MathF.Exp( -12 * dt )) : duck;

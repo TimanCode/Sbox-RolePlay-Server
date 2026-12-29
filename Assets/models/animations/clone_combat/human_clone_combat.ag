@@ -7884,10 +7884,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -9670,10 +9670,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -11456,10 +11456,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -13242,10 +13242,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -15059,10 +15059,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -16613,10 +16613,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -17291,10 +17291,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -18017,10 +18017,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -18713,10 +18713,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -19351,10 +19351,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -19989,10 +19989,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -24093,10 +24093,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -25283,10 +25283,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -26473,10 +26473,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -27663,10 +27663,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -28884,10 +28884,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -35275,10 +35275,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -35903,10 +35903,10 @@
               "Output": null
             },
             "TransitionName": "Transition",
-            "Duration": 0.32,
+            "Duration": 0.16,
             "TimeMatch": "None",
             "TimeOffset": 0,
-            "BlendWeightEasing": "InOutSine",
+            "BlendWeightEasing": "InOutCubic",
             "RootMotionBlend": "Blend",
             "ClampDurationToSource": false,
             "CanBeForced": false,
@@ -39175,7 +39175,7 @@
                 "Points": [
                   {
                     "Name": "dc15s_run_left",
-                    "Value": -24.0,
+                    "Value": -14.0,
                     "Graph": {
                       "Version": 1,
                       "nodes": [
@@ -39265,7 +39265,7 @@
                   },
                   {
                     "Name": "dc15s_run_right",
-                    "Value": 24.0,
+                    "Value": 16.0,
                     "Graph": {
                       "Version": 1,
                       "nodes": [
@@ -58023,7 +58023,7 @@
       "ReferencePoseTwistWeight": 0,
       "DefaultVariationData": {
         "EffectorBone": "ankle_L",
-        "BlendTime": 0.21
+        "BlendTime": 0.08
       },
       "Overrides": []
     },
@@ -58060,7 +58060,7 @@
       "ReferencePoseTwistWeight": 0,
       "DefaultVariationData": {
         "EffectorBone": "ankle_R",
-        "BlendTime": 0.21
+        "BlendTime": 0.08
       },
       "Overrides": []
     },

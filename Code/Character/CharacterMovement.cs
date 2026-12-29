@@ -276,10 +276,17 @@ public sealed partial class CharacterMovement : Component
 		// Retain the motor's collision response without adding steering or braking in flight.
 		var change = inJump ? Vector3.Zero : targetVelocity - flat;
 		bool slowing = flat.Dot( change ) < 0;
-		float rate = slowing ? Braking : Acceleration;
+		bool reversing = motor.IsOnGround && flat.Length > 10f && targetVelocity.Length > 10f
+			&& flat.Normal.Dot( targetVelocity.Normal ) < -0.25f;
+		// AAA weighted ground locomotion: armored troopers build step momentum smoothly on
+		// walk starts & A<->D reversals instead of arcade-snapping across the floor like ice skates,
+		// while keeping full responsive acceleration when sprinting.
+		float accelRate = Gait == Gait.Run ? Acceleration : 290f;
+		float brakeRate = reversing ? Braking * 0.78f : Braking;
+		float rate = slowing ? brakeRate : accelRate;
 		if ( !motor.IsOnGround ) rate *= 0.22f;
 		// Ease the last part of each step without leaving a residual slide.
-		float response = MathF.Max( 35, change.Length * 16 );
+		float response = MathF.Max( 28f, change.Length * (Gait == Gait.Run ? 16f : 11f) );
 		flat += change.Normal * Math.Min( change.Length, Math.Min( response, rate ) * dt );
 		float z = motor.IsOnGround ? 0 : motor.Velocity.z;
 		bool onLadder = !Carrying && simulation.CanRun && !inJump && !blocked && !Duck && !jump && (climbing || axes.x > 0) && TouchingLadder();
