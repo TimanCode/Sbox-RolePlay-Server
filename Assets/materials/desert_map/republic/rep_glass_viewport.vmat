@@ -1,0 +1,10 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	F_TRANSLUCENT "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "materials/desert_map/republic/textures/rep_glass_viewport_baseColor.png"
+	TextureNormal "materials/desert_map/republic/textures/rep_glass_viewport_normal.png"
+	TextureRoughness "materials/desert_map/republic/textures/rep_glass_viewport_roughness.png"
+	TextureTranslucency "materials/desert_map/republic/textures/rep_glass_viewport_opacity.png"
+}

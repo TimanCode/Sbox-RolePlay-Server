@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_vTexCoordScrollSpeed "[0.008 -0.013]"
+	F_TRANSLUCENT "1"
+	F_RENDER_BACKFACES "1"
+	TextureColor "materials/desert_map/desert/textures/oasis_water_baseColor.png"
+	TextureNormal "materials/desert_map/desert/textures/oasis_water_normal.png"
+	TextureRoughness "materials/desert_map/desert/textures/oasis_water_roughness.png"
+	TextureTranslucency "materials/desert_map/desert/textures/oasis_water_opacity.png"
+}
