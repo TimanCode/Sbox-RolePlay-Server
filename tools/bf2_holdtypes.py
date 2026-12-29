@@ -1432,18 +1432,17 @@ class Bf2Retargeter:
                         joint(hn, r_delta * self.h_rest_name[hn][1])
                 else:
                     # Upper-body Overlay for diagonal running (Shift+A+W / Shift+D+W):
-                    # Apply BF2's athletic forward sprint lean relative to pelvis (~24 deg above
-                    # Citizen's forward-pitched Run pelvis -> ~35 deg total lean) with ZERO yaw
-                    # offset so the torso leans naturally into the diagonal legs with zero waist hinge!
+                    # Match dc15s_sprint's exact ~40 deg forward athletic lean & chest height
+                    # so switching Shift+W <-> Shift+A+W <-> Shift+D+W NEVER pops the torso or
+                    # rifle upward!
                     joint("pelvis", self.h_rest_name["pelvis"][1])
-                    for wn, hn, p_frac in (("Spine", "spine_0", 0.35), ("Spine1", "spine_1", 0.70), ("Spine2", "spine_2", 1.00)):
+                    for wn, hn, p_frac in (("Spine", "spine_0", 0.30), ("Spine1", "spine_1", 0.65), ("Spine2", "spine_2", 1.00)):
                         _, wr = interp_w(wn)
                         r_rel = hip_delta_r.inv() * (wr * self.w_rest[wn][1].inv())
-                        # Add smooth cumulative forward sprint pitch (+18 deg total over Citizen's Run pelvis).
-                        joint(hn, _rot(18.0 * p_frac, 0.0, 0.0) * r_rel * self.h_rest_name[hn][1])
+                        joint(hn, _rot(28.0 * p_frac, 0.0, 0.0) * r_rel * self.h_rest_name[hn][1])
                     # Lift neck & head so visor stays focused straight ahead downrange!
-                    joint("neck_0", _rot(16.0, 0.0, 0.0) * self.h_rest_name["neck_0"][1])
-                    joint("head", _rot(8.0, 0.0, 0.0) * self.h_rest_name["head"][1])
+                    joint("neck_0", _rot(22.0, 0.0, 0.0) * self.h_rest_name["neck_0"][1])
+                    joint("head", _rot(10.0, 0.0, 0.0) * self.h_rest_name["head"][1])
 
                 chest, sp2_rot = world[self.h_idx["spine_2"]]
                 r_sp2 = sp2_rot * self.h_rest_name["spine_2"][1].inv()

@@ -880,7 +880,7 @@ def build_graph():
                 StateName=name,
                 Duration=duration,
                 # Sine reduces peak speed at mid-stride while retaining zero end velocities.
-                BlendWeightEasing="InOutSine" if duration == hold_time else "InOutCubic",
+                BlendWeightEasing="InOutSine" if duration >= hold_time else "InOutCubic",
                 Position=f"2650,{i * 220}",
                 Condition=condition(expr, nodes, key, i),
             )
@@ -1015,11 +1015,11 @@ def build_graph():
     # Keep one upper-body frame across standing and moving ADS. The original
     # hold layer continues to provide the planted legs and gameplay tags.
     sprint_rows = []
-    for gun, selected, threshold in (("dc15s", ("&", ("=", "holdtype", "rifle"), "b_carbine"), 155),
+    for gun, selected, threshold in (("dc15s", ("&", ("=", "holdtype", "rifle"), "b_carbine"), 110),
                                      ("z6", ("=", "holdtype", "heavy_hip"), 105)):
         ready = ("&", selected, ("!", "b_safe"), ("!", "b_aim"))
         upright = ("<", "duck", .25)
-        walking = ("<", "move_groundspeed", threshold)
+        walking = ("&", ("<", "move_groundspeed", threshold), ("<", "combat_intent_speed", threshold)) if gun == "dc15s" else ("<", "move_groundspeed", threshold)
         aim = ("&", selected, "b_aim")
         crouch = ("&", ready, ("!", slow), ("!", upright))
         if gun == "z6":
@@ -1032,21 +1032,21 @@ def build_graph():
             ready = ("&", ready, upright)
         if gun == "dc15s":
             # Put ALL DC-15S sprint & run-fire states on a LOCAL-SPACE (Overlay) layer so:
-            # 1) Full-body forward sprint (dc15s_sprint) applies 100% of BF2's 40-deg forward
-            #    lean & sprinting legs unmasked.
-            # 2) Diagonal sprint (dc15s_sprint_upper) leans forward smoothly WITH Citizen's
-            #    diagonal legs (zero 63-deg waist swivel hinge!).
-            # 3) Running + firing (dc15s_run, including Shift+A+W+Fire!) plays squared-forward
-            #    in local space while strafe_stabilize distributes pelvis counter-twist smoothly
-            #    across spine_0 (20%) / spine_1 (35%) / spine_2 (45%) — ZERO waist hinge!
+            # 1) Lower threshold (110 in/s, well above WalkSpeed=60 & below RunSpeed=185) +
+            #    intent hysteresis ensures changing direction Shift+W -> Shift+A+W -> Shift+D+W
+            #    NEVER dips out of sprint into walk and NEVER pops the rifle up for a few frames!
+            # 2) Smooth 0.36s InOutSine transitions glide effortlessly between idle/walk stances
+            #    and tight-to-chest sprint!
+            # 3) Running + firing (dc15s_run) snaps briskly (0.14s) with Blend1D arm/head aim!
             firing = ("!", ("&", ("!", "b_fire"), ("!", ("<", "burst_age", 0.85))))
             fwd_sprint = ("&", "b_grounded", ("!", "b_landing"), ("!", ("<", "move_x", 110)), ("<", "move_y", 115), ("!", ("<", "move_y", -115)))
             running_combat = ("&", ready, ("!", slow), upright, ("!", walking), ("!", firing))
             running_safe = ("&", selected, "b_safe", ("!", "b_aim"), ("!", slow), upright, ("!", walking))
-            sprint_rows.append(("dc15s_sprint", "dc15s_sprint", ("&", running_combat, fwd_sprint), 0.22, 0))
-            sprint_rows.append(("dc15s_safe_sprint", "dc15s_sprint", ("&", running_safe, fwd_sprint), 0.22, 0))
-            sprint_rows.append(("dc15s_sprint_diag", "dc15s_sprint_upper", ("&", running_combat, ("!", fwd_sprint)), 0.22, 0))
-            sprint_rows.append(("dc15s_safe_sprint_diag", "dc15s_sprint_upper", ("&", running_safe, ("!", fwd_sprint)), 0.22, 0))
+            sprint_time = 0.36
+            sprint_rows.append(("dc15s_sprint", "dc15s_sprint", ("&", running_combat, fwd_sprint), sprint_time, 0))
+            sprint_rows.append(("dc15s_safe_sprint", "dc15s_sprint", ("&", running_safe, fwd_sprint), sprint_time, 0))
+            sprint_rows.append(("dc15s_sprint_diag", "dc15s_sprint_upper", ("&", running_combat, ("!", fwd_sprint)), sprint_time, 0))
+            sprint_rows.append(("dc15s_safe_sprint_diag", "dc15s_sprint_upper", ("&", running_safe, ("!", fwd_sprint)), sprint_time, 0))
             sprint_rows.append(("dc15s_run", "dc15s_run", ("&", ready, ("!", slow), upright, ("!", walking), firing), 0.14, 0))
             carry_actions = [
                 ("aim", aim),
@@ -1068,7 +1068,7 @@ def build_graph():
     carry_off = ("&", *(("!", row[2]) for row in carry))
     carry.insert(0, ("Off", None, carry_off, hold_time, 0))
     sprint_off = ("&", *(("!", row[2]) for row in sprint_rows))
-    sprint_rows.insert(0, ("Off", None, sprint_off, 0.22, 0))
+    sprint_rows.insert(0, ("Off", None, sprint_off, 0.34, 0))
     layer("hold", holds, True, 520)
     layer("safe", safes, True, 790, tag_prefix="hold")
     layer("carry", carry, True, 1060, mode="ModelSpace")
