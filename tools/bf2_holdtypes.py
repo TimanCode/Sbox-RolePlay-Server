@@ -1363,10 +1363,11 @@ class Bf2Retargeter:
                     p1, r1 = w1[bname]
                     return p0 * (1.0 - frac) + p1 * frac, _slerp_two(r0, r1, frac)
 
+                w_hip_p, w_hip_r = interp_w("Hips")
+                hip_delta_r = w_hip_r * self.w_rest["Hips"][1].inv()
+
                 if sprint_full_body:
                     # Retarget full-body BF2 sprint pelvis + both athletic sprinting legs onto human.skel!
-                    w_hip_p, w_hip_r = interp_w("Hips")
-                    hip_delta_r = w_hip_r * self.w_rest["Hips"][1].inv()
                     pelvis_rot = hip_delta_r * self.h_rest_name["pelvis"][1]
                     hip_pos = V([
                         self.h_rest_name["pelvis"][0][0] + (w_hip_p[0] - self.w_rest["Hips"][0][0]) * sprint_leg_scale,
@@ -1420,35 +1421,44 @@ class Bf2Retargeter:
                                 local = R.from_quat(self.human_bones[self.h_idx[tname]][3])
                                 out[tname] = (_rot(roll=twist * amount) * local).as_quat()
 
-                e_cur = sprint_sp_delta[k0] * (1.0 - frac) + sprint_sp_delta[k1] * frac
-                e_mean = sprint_sp_delta[:-1].mean(axis=0)
-                e_osc = e_cur - e_mean
-                sp_roll = float(np.clip(e_osc[0] * 0.45, -4.8, 4.8))
-                sp_pitch = 23.0 + float(np.clip(e_osc[1] * 0.55, -2.8, 2.8))
-                sp_yaw = float(np.clip(e_osc[2] * 0.65, -8.5, 8.5))
-                for name, w_f in (("spine_0", 0.25), ("spine_1", 0.35), ("spine_2", 0.40)):
-                    chest, r = joint(name)
-                    joint(name, _rot(sp_pitch * w_f, (-6.0 + sp_yaw) * w_f, sp_roll * w_f) * self.h_rest_name[name][1])
+                    # Retarget the REAL BF2 C_HM_Rifle_Sprint_Fwd_01 spine lean (~35-44 deg forward!)
+                    # directly from Walrus Spine/Spine1/Spine2/Neck/Head so the torso bends naturally
+                    # with the sprinting legs 1:1 with wardrobe's bf2_sprint_fwd!
+                    for wn, hn in (("Spine", "spine_0"), ("Spine1", "spine_1"), ("Spine2", "spine_2"), ("Neck", "neck_0"), ("Head", "head")):
+                        _, wr = interp_w(wn)
+                        r_delta = wr * self.w_rest[wn][1].inv()
+                        joint(hn, r_delta * self.h_rest_name[hn][1])
+                else:
+                    # Upper-body Overlay for diagonal running (Shift+A+W / Shift+D+W):
+                    # Apply BF2's athletic forward sprint lean relative to pelvis (~24 deg above
+                    # Citizen's forward-pitched Run pelvis -> ~35 deg total lean) with ZERO yaw
+                    # offset so the torso leans naturally into the diagonal legs with zero waist hinge!
+                    joint("pelvis", self.h_rest_name["pelvis"][1])
+                    for wn, hn, p_frac in (("Spine", "spine_0", 0.35), ("Spine1", "spine_1", 0.70), ("Spine2", "spine_2", 1.00)):
+                        _, wr = interp_w(wn)
+                        r_rel = hip_delta_r.inv() * (wr * self.w_rest[wn][1].inv())
+                        # Add smooth cumulative forward sprint pitch (+18 deg total over Citizen's Run pelvis).
+                        joint(hn, _rot(18.0 * p_frac, 0.0, 0.0) * r_rel * self.h_rest_name[hn][1])
+                    # Lift neck & head so visor stays focused straight ahead downrange!
+                    joint("neck_0", _rot(16.0, 0.0, 0.0) * self.h_rest_name["neck_0"][1])
+                    joint("head", _rot(8.0, 0.0, 0.0) * self.h_rest_name["head"][1])
+
                 chest, sp2_rot = world[self.h_idx["spine_2"]]
                 r_sp2 = sp2_rot * self.h_rest_name["spine_2"][1].inv()
-                # Keep helmet/visor lifted & focused straight ahead downrange while sprinting!
-                joint("neck_0", _rot(9.0, -0.30 * sp_yaw, -0.25 * sp_roll) * self.h_rest_name["neck_0"][1])
-                joint("head", _rot(3.2 + 0.55 * lift, -0.15 * sp_yaw, -0.20 * sp_roll) * self.h_rest_name["head"][1])
 
-                # Hug the DC-15S tight & diagonally right across the chestplate:
-                # Receiver pressed closely against the white plastoid chest armor (zero clipping),
-                # right hand tucked near right pectoral, left hand cradling the barrel across
-                # left upper chest with comfortable forearm alignment (wristL & wristR < 28 deg!).
-                wep_pitch = 11.0 + 1.2 * lift_lag - 0.15 * sp_pitch
-                wep_yaw = 50.0 + 0.30 * sp_yaw + 1.3 * sway_lag
-                wep_roll = 14.0 + 0.25 * sp_roll + 1.2 * sway
+                # Hug the DC-15S tight & diagonally right across the forward-leaning chestplate!
+                # Expressed directly in spine_2 frame so the rifle hugs flush against the chest
+                # throughout the entire 40-degree athletic sprint lean (zero chest/arm clipping!).
+                wep_pitch = 4.0 + 1.0 * lift_lag
+                wep_yaw = 52.0 + 1.4 * sway_lag
+                wep_roll = 16.0 + 1.2 * sway
                 bore = r_sp2 * _rot(wep_pitch, wep_yaw, wep_roll)
                 right = bore * _rot(*WRIST_CALIB[kind])
                 left = bore * _rot(*SUPPORT_ORIENT[kind])
                 carry_loc = V([
-                    8.25 + 0.22 * sway,
-                    -5.80 + 0.40 * sway_lag,
-                    -0.20 + 0.42 * lift_lag,
+                    8.35 + 0.20 * sway,
+                    -5.75 + 0.35 * sway_lag,
+                    -0.35 + 0.38 * lift_lag,
                 ])
                 trigger = chest + r_sp2.apply(carry_loc)
                 contact, span = [3.65, 0, -1.47], [10.011, 0, 4.322]
@@ -1457,8 +1467,8 @@ class Bf2Retargeter:
                     clav_name = "clavicle_" + side
                     clav_rot = r_sp2 * _rot(
                         0.0,
-                        (-10.0 if side == "L" else 12.0) - sign * 1.8 * sway,
-                        (-6.0 if side == "L" else -6.0) + sign * 1.0 * lift,
+                        (-10.0 if side == "L" else 12.0) - sign * 1.5 * sway,
+                        (-6.0 if side == "L" else -6.0) + sign * 0.8 * lift,
                     ) * self.h_rest_name[clav_name][1]
                     joint(clav_name, clav_rot)
                     upper, lower = "arm_upper_" + side, "arm_lower_" + side
@@ -1471,6 +1481,63 @@ class Bf2Retargeter:
                     tuck_bias = r_sp2.apply(V([-0.25, -0.35, -0.90]) if side == "R" else V([0.10, 0.30, -0.92]))
                     tuck_bias = tuck_bias - axis * np.dot(tuck_bias, axis)
                     pole = _unit(_unit(wrist_pole) * 0.85 + _unit(tuck_bias) * 0.15)
+                    along = (u * u - v * v + d * d) / (2 * d)
+                    elbow = shoulder + axis * along + pole * np.sqrt(max(1e-6, u * u - along * along))
+                    arm = _frame(elbow - shoulder, axis)
+                    fore = _frame(shoulder + axis * d - elbow, shoulder - elbow)
+                    joint(upper, arm)
+                    joint(lower, fore)
+                    joint("hand_" + side, hand)
+                    for segment, relative, factors in ((upper, clav_rot.inv() * arm, (-.36, -.16)),
+                                                       (lower, fore.inv() * hand, (0, .54))):
+                        x, _, _, w = relative.as_quat()
+                        twist = (np.degrees(2 * np.arctan2(x, w)) + 180) % 360 - 180
+                        for j, factor in enumerate(factors):
+                            out[segment + "_twist" + str(j)] = _rot(roll=twist * factor).as_quat()
+                frames.append(out)
+                continue
+
+            dc15s_run_fire = (not heavy) and action == "run"
+            if dc15s_run_fire:
+                # Squared-forward local-space combat run for DC-15S firing on the move (including
+                # Shift+A+W+Fire!): ZERO built-in right blading on spine_0..spine_2 and natural
+                # athletic forward lean (+14 deg cumulative) matching Citizen's running legs.
+                # Plays in LOCAL SPACE (Overlay) so strafe_stabilize distributes pelvis counter-yaw
+                # evenly across spine_0 (20%), spine_1 (35%), spine_2 (45%) with ZERO waist hinge!
+                joint("pelvis", self.h_rest_name["pelvis"][1])
+                for name, frac in (("spine_0", 0.25), ("spine_1", 0.60), ("spine_2", 1.00)):
+                    joint(
+                        name,
+                        _rot((14.0 + 1.2 * lift) * frac, -1.5 * sway * frac, 1.0 * sway_lag * frac)
+                        * self.h_rest_name[name][1],
+                    )
+                chest, sp2_rot = world[self.h_idx["spine_2"]]
+                r_sp2 = sp2_rot * self.h_rest_name["spine_2"][1].inv()
+                joint("neck_0", _rot(8.0 + 0.3 * lift, 0.0, 0.0) * self.h_rest_name["neck_0"][1])
+                joint("head", _rot(4.0 + 0.5 * lift, 0.0, 0.0) * self.h_rest_name["head"][1])
+
+                # Hold DC-15S aimed DEAD STRAIGHT FORWARD (+X) in front of the squared chest!
+                bore = _rot(2.0 + 0.55 * lift_lag, 0.45 * sway_lag, -2.0 + 0.65 * sway_lag)
+                right = bore * _rot(*WRIST_CALIB[kind])
+                left = bore * _rot(*SUPPORT_ORIENT[kind])
+                trigger = chest + V([9.6 + 0.14 * sway, -8.2 + 0.16 * sway_lag, 1.2 + 0.24 * lift_lag])
+                contact, span = [3.65, 0, -1.47], [10.011, 0, 4.322]
+                palm = trigger + right.apply(contact) + bore.apply(span)
+                for side, sign, hand, target in (("R", -1, right, trigger), ("L", 1, left, palm - left.apply([3.65, 0, 1.85]))):
+                    clav_name = "clavicle_" + side
+                    clav_rot = r_sp2 * _rot(
+                        0.0,
+                        (-8.0 if side == "L" else 8.0),
+                        (-5.0 if side == "L" else -5.0),
+                    ) * self.h_rest_name[clav_name][1]
+                    joint(clav_name, clav_rot)
+                    upper, lower = "arm_upper_" + side, "arm_lower_" + side
+                    shoulder, _ = joint(upper)
+                    u, v = [np.linalg.norm(self.human_bones[self.h_idx[n]][2]) for n in (lower, "hand_" + side)]
+                    axis = _unit(target - shoulder)
+                    d = float(np.clip(np.linalg.norm(target - shoulder), 6.2, u + v - 0.14))
+                    forward = hand.apply([1, 0, 0])
+                    pole = _unit(axis * np.dot(forward, axis) - forward)
                     along = (u * u - v * v + d * d) / (2 * d)
                     elbow = shoulder + axis * along + pole * np.sqrt(max(1e-6, u * u - along * along))
                     arm = _frame(elbow - shoulder, axis)

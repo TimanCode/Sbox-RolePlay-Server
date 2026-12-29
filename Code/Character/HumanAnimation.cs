@@ -65,14 +65,29 @@ internal static class HumanAnimation
 
 		if ( braced )
 		{
-			// DC-15S and Z-6 run on the ModelSpace carry layer, which already holds the
-			// upper body and barrel locked dead-straight forward across all 8 movement
-			// directions (including Shift+A+W / Shift+D+W diagonal runs). Do NOT engage
-			// strafe_stabilize (LookAtNode relative to root_IK), because root_IK rotates
-			// +-45 deg on diagonal runs and would pull the barrel 42 deg sideways!
-			state.Yaw = 0f;
-			state.Weight = 0f;
-			state.Previous = 0f;
+			// For dc15s_run (running + firing in local Overlay space, e.g. Shift+A+W+Fire),
+			// smoothly distribute pelvis counter-yaw across spine_0 (20%), spine_1 (35%),
+			// spine_2 (45%) via strafe_stabilize so the barrel points straight ahead with
+			// ZERO single-joint waist swivel hinge! All other braced states run on the
+			// ModelSpace carry layer or full-body sprint and leave strafe_stabilize at 0.
+			bool runFire = weapon == CloneWeapon.DC15S && !blocked
+				&& anim.IsTagActive( "carry_dc15s_run" ) && body.SceneModel != null;
+			if ( runFire )
+			{
+				var pelvis = body.SceneModel.GetBoneWorldTransform( "pelvis" );
+				var forward = (body.WorldRotation.Inverse * pelvis.Rotation).Left;
+				float target = Math.Clamp( -MathF.Atan2( forward.y, forward.x ).RadianToDegree(), -55f, 55f );
+				float lead = state.Weight > 0 ? Math.Clamp( (target - state.Previous) * (.04f + dt * .5f) / Math.Max( dt, .001f ), -6f, 6f ) : 0f;
+				state.Previous = target;
+				state.Yaw += (Math.Clamp( target + lead, -55f, 55f ) - state.Yaw) * (1 - MathF.Exp( -20 * dt ));
+				state.Weight += (1f - state.Weight) * (1 - MathF.Exp( -18 * dt ));
+			}
+			else
+			{
+				state.Yaw += (0f - state.Yaw) * (1 - MathF.Exp( -18 * dt ));
+				state.Weight += (0f - state.Weight) * (1 - MathF.Exp( -18 * dt ));
+				state.Previous = 0f;
+			}
 		}
 
 		// Tools and thrown items only have use/toss poses, even if aim is held.

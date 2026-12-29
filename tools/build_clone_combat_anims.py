@@ -840,13 +840,13 @@ def build_graph():
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
                 if label == "action" and clip in bf2_actions:
                     state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
-            if not masked or (label != "carry" and name in standing) or (label == "carry" and name in ("dc15s_sprint", "dc15s_safe_sprint")):
+            if not masked or (label != "carry" and name in standing) or (label == "sprint" and name in ("dc15s_sprint", "dc15s_safe_sprint")):
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
             if len(masks) == 2:
                 masks[0].update(Identifier=guid(key + "mask"))
-                if label not in ("carry", "recoil") and name not in carries and name.endswith(("_walk", "_run")):
+                if label not in ("carry", "sprint", "recoil") and name not in carries and name.endswith(("_walk", "_run")):
                     masks[0]["BoneName"] = "weapon_move"
                 masks[-1]["BoneMask"] = link(masks[0], "Mask")
                 if clip == "dc15s_recoil":
@@ -995,6 +995,7 @@ def build_graph():
     carry = [row for row in holds + safes if row[0] in carries]
     # Keep one upper-body frame across standing and moving ADS. The original
     # hold layer continues to provide the planted legs and gameplay tags.
+    sprint_rows = []
     for gun, selected, threshold in (("dc15s", ("&", ("=", "holdtype", "rifle"), "b_carbine"), 155),
                                      ("z6", ("=", "holdtype", "heavy_hip"), 105)):
         ready = ("&", selected, ("!", "b_safe"), ("!", "b_aim"))
@@ -1011,39 +1012,50 @@ def build_graph():
             carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), hold_time, 0))
             ready = ("&", ready, upright)
         if gun == "dc15s":
-            # Replace DC-15S Run with the real full-body Battlefront II Sprint (tight-to-chest DC-15S!)
-            # when running forward on the ground; use upper-body sprint when running diagonally
-            # (so Citizen's 8-way legs strafe naturally); and snap briskly (0.12s) to braced forward
-            # dc15s_run whenever firing (holding steady for 0.85s after last shot so Shift+A+W+Fire
-            # never thrashes or fights StrafeAim!).
+            # Put ALL DC-15S sprint & run-fire states on a LOCAL-SPACE (Overlay) layer so:
+            # 1) Full-body forward sprint (dc15s_sprint) applies 100% of BF2's 40-deg forward
+            #    lean & sprinting legs unmasked.
+            # 2) Diagonal sprint (dc15s_sprint_upper) leans forward smoothly WITH Citizen's
+            #    diagonal legs (zero 63-deg waist swivel hinge!).
+            # 3) Running + firing (dc15s_run, including Shift+A+W+Fire!) plays squared-forward
+            #    in local space while strafe_stabilize distributes pelvis counter-twist smoothly
+            #    across spine_0 (20%) / spine_1 (35%) / spine_2 (45%) — ZERO waist hinge!
             firing = ("!", ("&", ("!", "b_fire"), ("!", ("<", "burst_age", 0.85))))
             fwd_sprint = ("&", "b_grounded", ("!", "b_landing"), ("!", ("<", "move_x", 110)), ("<", "move_y", 115), ("!", ("<", "move_y", -115)))
             running_combat = ("&", ready, ("!", slow), upright, ("!", walking), ("!", firing))
             running_safe = ("&", selected, "b_safe", ("!", "b_aim"), ("!", slow), upright, ("!", walking))
-            carry.append(("dc15s_sprint", "dc15s_sprint", ("&", running_combat, fwd_sprint), 0.22, 0))
-            carry.append(("dc15s_safe_sprint", "dc15s_sprint", ("&", running_safe, fwd_sprint), 0.22, 0))
-            carry.append(("dc15s_sprint_diag", "dc15s_sprint_upper", ("&", running_combat, ("!", fwd_sprint)), 0.22, 0))
-            carry.append(("dc15s_safe_sprint_diag", "dc15s_sprint_upper", ("&", running_safe, ("!", fwd_sprint)), 0.22, 0))
-            run_expr = ("&", ready, ("!", slow), upright, ("!", walking), firing)
+            sprint_rows.append(("dc15s_sprint", "dc15s_sprint", ("&", running_combat, fwd_sprint), 0.22, 0))
+            sprint_rows.append(("dc15s_safe_sprint", "dc15s_sprint", ("&", running_safe, fwd_sprint), 0.22, 0))
+            sprint_rows.append(("dc15s_sprint_diag", "dc15s_sprint_upper", ("&", running_combat, ("!", fwd_sprint)), 0.22, 0))
+            sprint_rows.append(("dc15s_safe_sprint_diag", "dc15s_sprint_upper", ("&", running_safe, ("!", fwd_sprint)), 0.22, 0))
+            sprint_rows.append(("dc15s_run", "dc15s_run", ("&", ready, ("!", slow), upright, ("!", walking), firing), 0.14, 0))
+            carry_actions = [
+                ("aim", aim),
+                ("ready", ("&", ready, slow)),
+                ("crouch", crouch),
+                ("walk", ("&", ready, ("!", slow), upright, walking)),
+            ]
         else:
-            run_expr = ("&", ready, ("!", slow), upright, ("!", walking))
-        for action, expr in [
-            ("aim", aim),
-            ("ready", ("&", ready, slow)),
-            ("crouch", crouch),
-            ("walk", ("&", ready, ("!", slow), upright, walking)),
-            ("run", run_expr),
-        ]:
+            carry_actions = [
+                ("aim", aim),
+                ("ready", ("&", ready, slow)),
+                ("crouch", crouch),
+                ("walk", ("&", ready, ("!", slow), upright, walking)),
+                ("run", ("&", ready, ("!", slow), upright, ("!", walking))),
+            ]
+        for action, expr in carry_actions:
             name = gun + "_" + action
-            dur = 0.12 if (gun == "dc15s" and action == "run") else hold_time
-            carry.append((name, name, expr, dur, 0))
+            carry.append((name, name, expr, hold_time, 0))
     carry_off = ("&", *(("!", row[2]) for row in carry))
     carry.insert(0, ("Off", None, carry_off, hold_time, 0))
+    sprint_off = ("&", *(("!", row[2]) for row in sprint_rows))
+    sprint_rows.insert(0, ("Off", None, sprint_off, 0.22, 0))
     layer("hold", holds, True, 520)
     layer("safe", safes, True, 790, tag_prefix="hold")
     layer("carry", carry, True, 1060, mode="ModelSpace")
-    layer("recoil", recoil, True, 1330, tag_prefix="action", mode="Additive")
-    layer("action", actions, True, 1600)
+    layer("sprint", sprint_rows, True, 1200, tag_prefix="carry", mode="Overlay")
+    layer("recoil", recoil, True, 1380, tag_prefix="action", mode="Additive")
+    layer("action", actions, True, 1620)
     pad["Position"], pad_layer["Position"] = "0,1870", "390,1870"
     # Slerping the Gunner and Sentry knees alone dips the rear heel during ADS.
     # Follow the linearly blended sole targets after the pose layers have composed.
