@@ -17,6 +17,7 @@ public sealed class CharacterPresentation : Component
 	string applied;
 	string appliedInventory;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical;
+	HumanAnimation.StrafeState strafe;
 	float impact, landing, landingTime, jumpTime;
 	string landingDirection = "standing";
 	CloneWeaponRig weapons;
@@ -316,6 +317,7 @@ public sealed class CharacterPresentation : Component
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
 		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f, WeaponSafe );
+		HumanAnimation.StrafeAim( body, pawn.Reloading ? CloneWeapon.None : active, dt, ref strafe );
 	}
 
 	protected override void OnDestroy()

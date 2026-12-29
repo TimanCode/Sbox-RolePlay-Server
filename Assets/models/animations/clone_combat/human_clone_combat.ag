@@ -2415,6 +2415,18 @@
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
+            },
+            {
+              "Id": "aim_planted",
+              "IsEntry": false,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planting",
+              "IsEntry": true,
+              "IsFullyInState": false,
+              "IsExit": false
             }
           ],
           "TimedEvents": [],
@@ -2954,6 +2966,18 @@
               "Id": "hold_dual_pistol_aim",
               "IsEntry": true,
               "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planted",
+              "IsEntry": false,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planting",
+              "IsEntry": true,
+              "IsFullyInState": false,
               "IsExit": false
             }
           ],
@@ -3495,6 +3519,18 @@
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
+            },
+            {
+              "Id": "aim_planted",
+              "IsEntry": false,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planting",
+              "IsEntry": true,
+              "IsFullyInState": false,
+              "IsExit": false
             }
           ],
           "TimedEvents": [],
@@ -4034,6 +4070,18 @@
               "Id": "hold_heavy_rifle_aim",
               "IsEntry": true,
               "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planted",
+              "IsEntry": false,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planting",
+              "IsEntry": true,
+              "IsFullyInState": false,
               "IsExit": false
             }
           ],
@@ -4668,6 +4716,18 @@
               "Id": "hold_heavy_hip_aim",
               "IsEntry": true,
               "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planted",
+              "IsEntry": false,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "aim_planting",
+              "IsEntry": true,
+              "IsFullyInState": false,
               "IsExit": false
             }
           ],
@@ -25733,6 +25793,12 @@
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
+            },
+            {
+              "Id": "weapon_reloading",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
             }
           ],
           "TimedEvents": [],
@@ -26609,6 +26675,12 @@
           "Events": [
             {
               "Id": "action_dual_pistol_reload",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "weapon_reloading",
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
@@ -27491,6 +27563,12 @@
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
+            },
+            {
+              "Id": "weapon_reloading",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
             }
           ],
           "TimedEvents": [],
@@ -28367,6 +28445,12 @@
           "Events": [
             {
               "Id": "action_heavy_rifle_reload",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "weapon_reloading",
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
@@ -29249,6 +29333,12 @@
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
+            },
+            {
+              "Id": "weapon_reloading",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
             }
           ],
           "TimedEvents": [],
@@ -29727,6 +29817,12 @@
           "Events": [
             {
               "Id": "action_launcher_reload",
+              "IsEntry": true,
+              "IsFullyInState": true,
+              "IsExit": false
+            },
+            {
+              "Id": "weapon_reloading",
               "IsEntry": true,
               "IsFullyInState": true,
               "IsExit": false
@@ -36386,12 +36482,75 @@
       "ParameterName": "combat_look"
     },
     {
+      "_class": "FloatParameterNode",
+      "Identifier": "fa3e8c76-d17a-526d-a139-60cedff1e1c2",
+      "Position": "840,880",
+      "HandleOffsets": {},
+      "ParameterIdentifier": "0639be56-09a1-5094-9522-4ded6716a29a",
+      "ParameterName": "strafe_aim_yaw"
+    },
+    {
+      "_class": "FloatParameterNode",
+      "Identifier": "80cf38ca-4f99-5d4f-84d5-fd9f323ff5e1",
+      "Position": "1120,1100",
+      "HandleOffsets": {},
+      "ParameterIdentifier": "07de1e11-5089-5545-9703-7a359c69c301",
+      "ParameterName": "strafe_aim_weight"
+    },
+    {
+      "_class": "ConstFloatNode",
+      "Identifier": "c680dd34-763a-5a35-ae8a-c3a9b9d01803",
+      "Position": "1460,500",
+      "HandleOffsets": {},
+      "Value": 0
+    },
+    {
       "_class": "LookAtNode",
-      "Identifier": "846b9aa5-fbe6-5c1a-aaaa-308c0599c0a9",
+      "Identifier": "f9d6b8c9-ffeb-5d4c-aebe-c006857ae281",
       "Position": "1780,0",
       "HandleOffsets": {},
       "Input": {
         "Identifier": "da118549-6cd0-5e62-b376-c27913f05849",
+        "Output": "Result"
+      },
+      "Pitch": {
+        "Identifier": "c680dd34-763a-5a35-ae8a-c3a9b9d01803",
+        "Output": "Result"
+      },
+      "Yaw": {
+        "Identifier": "fa3e8c76-d17a-526d-a139-60cedff1e1c2",
+        "Output": "Value"
+      },
+      "Weight": {
+        "Identifier": "80cf38ca-4f99-5d4f-84d5-fd9f323ff5e1",
+        "Output": "Value"
+      },
+      "ReferenceBone": "root_IK",
+      "ReferenceAngles": "0,0,0",
+      "YawLimit": 60,
+      "PitchLimit": 0,
+      "Bones": [
+        {
+          "Bone": "spine_2",
+          "Weight": 1.0
+        },
+        {
+          "Bone": "spine_1",
+          "Weight": 0.55
+        },
+        {
+          "Bone": "spine_0",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "_class": "LookAtNode",
+      "Identifier": "846b9aa5-fbe6-5c1a-aaaa-308c0599c0a9",
+      "Position": "2190,0",
+      "HandleOffsets": {},
+      "Input": {
+        "Identifier": "f9d6b8c9-ffeb-5d4c-aebe-c006857ae281",
         "Output": "Result"
       },
       "Pitch": {
@@ -37216,7 +37375,7 @@
     {
       "_class": "LayerBlendNode",
       "Identifier": "49e2c1cd-12f8-50aa-a7ea-dddff5f1a963",
-      "Position": "2190,0",
+      "Position": "2600,0",
       "HandleOffsets": {},
       "Base": {
         "Identifier": "846b9aa5-fbe6-5c1a-aaaa-308c0599c0a9",
@@ -37233,7 +37392,7 @@
     {
       "_class": "PoseResultNode",
       "Identifier": "97236d85-075a-440a-a63f-d6b0ba9487af",
-      "Position": "2560,0",
+      "Position": "2970,0",
       "HandleOffsets": {},
       "Pose": {
         "Identifier": "49e2c1cd-12f8-50aa-a7ea-dddff5f1a963",
@@ -39126,6 +39285,50 @@
       "Identifier": "9791be37-a6fa-5ca7-ada8-fe2a132c89fd",
       "Type": "Float",
       "Name": "combat_look",
+      "Group": "Clone Combat",
+      "RuntimeDefaultFloat": 0,
+      "RuntimeDefaultBool": false,
+      "RuntimeDefaultID": "",
+      "RuntimeDefaultVector": "0,0,0",
+      "DefaultFloat": 0,
+      "Min": 0,
+      "Max": 1,
+      "DefaultBool": false,
+      "DefaultID": "",
+      "EnumTypeName": "",
+      "ExpectedValues": [],
+      "ResolvedOptions": [],
+      "DefaultVector": "0,0,0",
+      "PreviewStartTargetIsSet": false,
+      "PreviewStartTargetIsBone": false,
+      "PreviewStartBone": ""
+    },
+    {
+      "Identifier": "0639be56-09a1-5094-9522-4ded6716a29a",
+      "Type": "Float",
+      "Name": "strafe_aim_yaw",
+      "Group": "Clone Combat",
+      "RuntimeDefaultFloat": 0,
+      "RuntimeDefaultBool": false,
+      "RuntimeDefaultID": "",
+      "RuntimeDefaultVector": "0,0,0",
+      "DefaultFloat": 0,
+      "Min": -90,
+      "Max": 90,
+      "DefaultBool": false,
+      "DefaultID": "",
+      "EnumTypeName": "",
+      "ExpectedValues": [],
+      "ResolvedOptions": [],
+      "DefaultVector": "0,0,0",
+      "PreviewStartTargetIsSet": false,
+      "PreviewStartTargetIsBone": false,
+      "PreviewStartBone": ""
+    },
+    {
+      "Identifier": "07de1e11-5089-5545-9703-7a359c69c301",
+      "Type": "Float",
+      "Name": "strafe_aim_weight",
       "Group": "Clone Combat",
       "RuntimeDefaultFloat": 0,
       "RuntimeDefaultBool": false,

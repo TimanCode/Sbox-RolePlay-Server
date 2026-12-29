@@ -48,6 +48,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 	public bool Safe { get; set; }
 	public bool Datapad { get; set; }
 	bool fire, reload;
+	HumanAnimation.StrafeState strafe;
 	float jumpTime = 2;
 	const float Flight = .72f;
 
@@ -154,7 +155,8 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 		bool isBf2Clip = Bf2Sequences.Contains( pose );
 		// Non-rifle weapons (Z-6, DC-17, Dual DC-17, RPS-6, tools) drive directional locomotion &
 		// crouch/jump through human_clone_combat.ag instead of the rifle-only wardrobe_bf2 sequence.
-		bool useBf2Model = isBf2Clip && (IsRifleCompatible( Weapon ) || !IsBf2Locomotion( pose ));
+		bool useBf2Model = isBf2Clip && (!IsBf2Locomotion( pose ) ||
+			(IsRifleCompatible( Weapon ) && (!Aiming || Weapon == CloneWeapon.None)));
 		if ( useBf2Model || inBf2 )
 		{
 			var model = useBf2Model ? (bf2Preview ??= Model.Load( Bf2Model )) : human;
@@ -376,6 +378,7 @@ public sealed class CloneWardrobeTester : Component, Component.ExecuteInEditor
 			horizontal.Length > 0 ? "n" : "standing" );
 		p.Set( "duck", ActivePose is "Crouch" or "bf2_crouch_idle" or "bf2_crouch_run" ? 1f : 0f );
 		HumanAnimation.Weapon( p, Weapon, Aiming, fire, reload, Datapad, safe: Safe );
+		HumanAnimation.StrafeAim( body, Weapon, dt, ref strafe );
 		fire = reload = false;
 		jumpTime = Math.Min( 2, jumpTime + dt );
 	}

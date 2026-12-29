@@ -663,6 +663,8 @@ def build_graph():
         ("airborne_vel_z", "move_z"),
         ("land_type", "holdtype"),
         ("combat_look", "aim_body_weight"),
+        ("strafe_aim_yaw", "aim_body_yaw"),
+        ("strafe_aim_weight", "aim_body_weight"),
         ("b_landing", "datapad_open"),
         ("b_fire", "datapad_open"),
         ("b_aim", "datapad_open"),
@@ -674,7 +676,7 @@ def build_graph():
     ]:
         p = deepcopy(params[template])
         p.update(Name=name, Identifier=guid(name), Group="Clone Combat")
-        if name == "combat_look":
+        if name in ("combat_look", "strafe_aim_yaw", "strafe_aim_weight"):
             p.update(DefaultFloat=0, RuntimeDefaultFloat=0)
         if name == "land_type":
             options = ["standing", "n", "s", "e", "w"]
@@ -780,6 +782,11 @@ def build_graph():
                 state["Events"] = [
                     {"Id": prefix + "_" + name, "IsEntry": True, "IsFullyInState": True, "IsExit": False}
                 ]
+                if label == "hold" and name in standing and name.endswith("_aim"):
+                    state["Events"].append(dict(state["Events"][0], Id="aim_planted", IsEntry=False))
+                    state["Events"].append(dict(state["Events"][0], Id="aim_planting", IsFullyInState=False))
+                if label == "action" and name.endswith("_reload"):
+                    state["Events"].append(dict(state["Events"][0], Id="weapon_reloading"))
                 if clip == "throw_toss":
                     state["TimedEvents"] = [
                         {
@@ -959,11 +966,33 @@ def build_graph():
     ]
     for i, control in enumerate(aim):
         control["Position"] = f"780,{400 + i * 160}"
+    # Cancel locomotion yaw before applying the player's independent sightline.
+    level = node("ConstFloatNode", "strafe_level", "1460,500", Value=0)
+    stabilize = node(
+        "LookAtNode",
+        "strafe_stabilize",
+        "1780,0",
+        Input=link(pose),
+        Pitch=link(level),
+        Yaw=condition("strafe_aim_yaw", aim, "strafe", 4),
+        Weight=condition("strafe_aim_weight", aim, "strafe", 5),
+        ReferenceBone="root_IK",
+        ReferenceAngles="0,0,0",
+        YawLimit=60,
+        PitchLimit=0,
+        # LookAt weights are absolute in reference space. Distribute 20/35/45%
+        # along the chain so the shoulders receive the whole correction.
+        Bones=[
+            {"Bone": "spine_2", "Weight": 1.0},
+            {"Bone": "spine_1", "Weight": 0.55},
+            {"Bone": "spine_0", "Weight": 0.20},
+        ],
+    )
     look = node(
         "LookAtNode",
         "sightline",
-        "1780,0",
-        Input=link(pose),
+        "2190,0",
+        Input=link(stabilize),
         Pitch=pitch,
         Yaw=yaw,
         Weight=weight,
@@ -980,13 +1009,13 @@ def build_graph():
     final = node(
         "LayerBlendNode",
         "tablet",
-        "2190,0",
+        "2600,0",
         Base=link(look),
         Layers=[link(pad_layer, "Layer")],
         OnlySampleBaseRootMotion=True,
     )
-    result.update(Position="2560,0", Pose=link(final))
-    graph["nodes"].extend([blend, *locks, *aim, look, pad, pad_layer, final, result])
+    result.update(Position="2970,0", Pose=link(final))
+    graph["nodes"].extend([blend, *locks, *aim, level, stabilize, look, pad, pad_layer, final, result])
     asset(OUT / "human_clone_combat.ag", json.dumps(graph, indent=2) + "\n")
 
 

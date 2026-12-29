@@ -371,7 +371,7 @@ try
 		}
 	}
 	Tick( 30 );
-	presentation.Fire();
+	presentation.GetType().GetMethod( "GunAction", flags ).Invoke( presentation, new object[] { false } );
 	Tick( 3 );
 	Check( skin.Animation.IsTagActive( "action_heavy_rifle_fire" ), "player fire" );
 	Mode( Roleplay.Locomotion.Airborne );

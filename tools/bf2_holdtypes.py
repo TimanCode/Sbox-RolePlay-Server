@@ -138,7 +138,6 @@ CLIP_SPECS = {
         base_frame=0,
         motion="01_dc15a_dc15s_rifle/C_HM_Rifle_Walk_Fwd_01.json",
         motion_bob=0.75,
-        aim_brace_offset=V([0.6, 0.2, 0.4]),
         frames=58,
         loop=True,
     ),
@@ -147,7 +146,6 @@ CLIP_SPECS = {
         base_frame=0,
         motion="01_dc15a_dc15s_rifle/C_HM_Rifle_Run_Fwd_01.json",
         motion_bob=0.95,
-        aim_brace_offset=V([0.6, 0.2, 0.4]),
         frames=86,
         loop=True,
     ),
@@ -230,7 +228,6 @@ CLIP_SPECS = {
         base_frame=0,
         motion="01_dc15a_dc15s_rifle/C_HM_Lmg_Walk_Fwd_01.json",
         motion_bob=0.75,
-        aim_brace_offset=V([2.0, -0.4, 0.8]),
         frames=64,
         loop=True,
     ),
@@ -239,7 +236,6 @@ CLIP_SPECS = {
         base_frame=0,
         motion="01_dc15a_dc15s_rifle/C_HM_Lmg_Run_Fwd_01.json",
         motion_bob=0.95,
-        aim_brace_offset=V([2.0, -0.4, 0.8]),
         frames=80,
         loop=True,
     ),
@@ -671,6 +667,7 @@ class Bf2Retargeter:
         aim_offset_L=None,
         z6_safe_carry=False,
         z6_move_bob=None,
+        rifle_safe_bob=None,
         z6_cool_u=None,
         z6_crouch_u=None,
         action="idle",
@@ -758,6 +755,7 @@ class Bf2Retargeter:
         w_sp2_pos = w["Spine2"][0]
         dc15a_carry = holdtype == "heavy_rifle" and action in ("idle", "fire")
         rifle_move = holdtype == "rifle" and action in ("walk", "run")
+        safe_move = rifle_safe_bob is not None
         dc15a_move = holdtype == "heavy_rifle" and action in ("walk", "run")
         pistol_move = holdtype == "pistol" and action in ("walk", "run")
         dual_pistol_move = holdtype == "dual_pistol" and action in ("walk", "run")
@@ -788,7 +786,14 @@ class Bf2Retargeter:
             target_L = grip_R + bore_R.apply(V([11.464, 0.0, 7.209])) - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
         else:
             bore_R = w["Wep_Root"][1] * R_SPACE.inv()
-            if rifle_move:
+            if safe_move:
+                # Citizen already drives the moving spine. Keep the relaxed carry
+                # and the recorded hand oscillation in chest space.
+                lateral, rise, travel = rifle_safe_bob
+                carbine = holdtype == "rifle"
+                pitch, yaw, roll = (27.6, 49.4, 46.8) if carbine else (21.8, 41.1, 8.5)
+                bore_R = r_sp2_delta * _rot(pitch - .6 * rise, yaw + .5 * lateral, roll + .4 * travel)
+            elif rifle_move:
                 # The two rifle takes have different wrist centers from the gunner.
                 # Retain their chest-local sway without doubling Citizen's torso lean.
                 walk = action == "walk"
@@ -872,6 +877,9 @@ class Bf2Retargeter:
                 # Keep a quarter of the lateral sway around the armored carry line (inches).
                 sway = target_R[1] - h_sp2_pos[1] + 8.1
                 target_R += V([1.4, -1.6 - 0.75 * sway, -1.25])
+            if safe_move:
+                carry = V([11.71, -3.35, -4.48] if carbine else [11.27, -3.59, -5.69])
+                target_R = h_sp2_pos + r_sp2_delta.apply(carry + [.12 * travel, .13 * lateral, .22 * rise])
             if rifle_move:
                 carry = V([11.28, -5.67, -3.4] if walk else [11.6, -4.28, -3.51])
                 target_R = h_sp2_pos + r_sp2_delta.apply(carry + [0.11 * travel, 0.12 * lateral, 0.23 * rise])
@@ -892,11 +900,11 @@ class Bf2Retargeter:
                 z_base = 0.5 if walk else 1.8
                 target_R = h_sp2_pos + r_sp2_delta.apply([14.8 + 0.65 * bob_x, -6.8, z_base + 0.55 * bob_z])
                 target_L = h_sp2_pos + r_sp2_delta.apply([14.8 - 0.65 * bob_x, 6.8, z_base - 0.55 * bob_z])
-            elif dc15a_carry or dc15a_move or rifle_move:
+            elif dc15a_carry or dc15a_move or rifle_move or safe_move:
                 # Catalog sockets in bore space after legacy conversion and both contact offsets.
                 grip_R = target_R + hand_R_rot.apply(V([3.65, 0.0, -1.47]))
                 # Use the sniper foregrip as the pole reference for runtime support IK.
-                span = [11.223, 0.0, 3.181] if rifle_move else [10.45997, 0.0, 3.169996]
+                span = [11.223, 0.0, 3.181] if holdtype == "rifle" else [10.45997, 0.0, 3.169996]
                 grip_L = grip_R + bore_R.apply(V(span))
                 target_L = grip_L - hand_L_rot.apply(V([3.65, 0.0, 1.85]))
             elif pistol_move:
@@ -966,7 +974,12 @@ class Bf2Retargeter:
                 return base + "_" + side
 
             clav = bone("clavicle")
-            if rifle_move:
+            if safe_move:
+                shrug = _rot(0.0, 7.9, -5.5) if carbine else _rot(0.0, 13.1, -5.9)
+                if side == "L":
+                    shrug = _rot(0.0, -25.0, -6.0)
+                solve(clav, r_sp2_delta * shrug * self.h_rest_name[clav][1])
+            elif rifle_move:
                 # Rotate about the bind sockets, leaving space for the sniper stock.
                 if side == "R":
                     shrug = _rot(0.0, 24.0, -14.0 if walk else -10.15)
@@ -1006,7 +1019,12 @@ class Bf2Retargeter:
             d = float(np.clip(raw_d, 6.2, u + v - 0.16))
             axis = _unit(vec)
 
-            if dc15a_move or rifle_move:
+            if safe_move:
+                pole_dir = [4.75, -1.95, -9.19] if carbine else [3.47, -1.74, -9.8]
+                if side == "L":
+                    pole_dir = [0.2, 0.45, -1.0]
+                w_elbow_vec = r_sp2_delta.apply(pole_dir)
+            elif dc15a_move or rifle_move:
                 pole_dir = [0.50, -0.60, -0.65] if side == "R" else [0.56, 0.25, -0.85]
                 w_elbow_vec = r_sp2_delta.apply(pole_dir)
             elif pistol_move:
@@ -1051,6 +1069,8 @@ class Bf2Retargeter:
 
             arm_rot = _frame(elbow - shoulder, axis)
             fore_rot = _frame(shoulder + axis * d - elbow, shoulder - elbow)
+            if safe_move and side == "R":
+                fore_rot = fore_rot * _rot(roll=30.0)
             if rifle_move and side == "R":
                 # Pronate the sleeve around the forearm, independent of the trigger grip.
                 fore_rot = fore_rot * _rot(roll=77.57 if walk else 63.85)
@@ -1116,6 +1136,20 @@ class Bf2Retargeter:
                             -sign * twist if j == 0 else 0.0,
                         ),
                     )
+        if safe_move:
+            walk = action == "safe_walk"
+            # Local degrees measured against the weapon_move blend. The base
+            # arm swing differs between the two weapon classes and the two gaits.
+            if carbine:
+                lower = (14.05, -15.04, 3.05) if walk else (12.77, -18.04, -0.67)
+            else:
+                lower = (11.49, -1.47, 14.65) if walk else (8.58, -13.45, 3.79)
+            for joint, correction in (
+                ("clavicle_R", (0.8, 0.0, 2.8)),
+                ("arm_upper_R", (-2.0, -0.5, 0.0)),
+                ("arm_lower_R", lower),
+            ):
+                out[joint] = (R.from_quat(out[joint]) * R.from_rotvec(correction, degrees=True)).as_quat()
         if rifle_move:
             # Compensate for Citizen's rifle pose under weapon_move (local degrees).
             for joint, correction in (
@@ -1279,6 +1313,7 @@ class Bf2Retargeter:
                 additives.append((add2_clip, af2, spec.get("add2_scale", 1.0) * taper2))
 
             z6_bob = None
+            rifle_bob = None
             if mot_frames is not None:
                 wm = mot_frames[i]
                 bob_scale = spec.get("motion_bob", 0.85)
@@ -1290,6 +1325,8 @@ class Bf2Retargeter:
                 osc_L_loc = (sp2_m_r.inv().apply(wm["LeftHand"][0] - sp2_m_p) - mean_rel_L) * bob_scale
                 osc_R_w = sp2_m_r.apply(osc_R_loc)
                 osc_L_w = sp2_m_r.apply(osc_L_loc)
+                if holdtype in ("rifle", "heavy_rifle") and action in ("safe_walk", "safe_run"):
+                    rifle_bob = self.arm_scale * osc_R_loc
 
                 w = dict(wm)
                 for bone_key, osc in [
@@ -1358,6 +1395,7 @@ class Bf2Retargeter:
                     aim_offset_L=aim_L,
                     z6_safe_carry=spec.get("z6_safe_carry", False),
                     z6_move_bob=z6_bob,
+                    rifle_safe_bob=rifle_bob,
                     z6_cool_u=(i / float(max(1, n_steps))) if spec.get("z6_cool_reload", False) else None,
                     z6_crouch_u=(i / float(max(1, n_steps))) if spec.get("z6_crouch_stride", False) else None,
                     action=action,
