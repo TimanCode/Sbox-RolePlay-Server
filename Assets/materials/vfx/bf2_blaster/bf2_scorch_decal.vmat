@@ -1,0 +1,24 @@
+// THIS FILE IS AUTO-GENERATED
+Layer0
+{
+	shader "shaders/static_overlay.shader"
+
+	//---- Lit ----
+	F_LIT 1
+
+	//---- Blend Mode ----
+	F_BLEND_MODE 1
+
+	//---- Color ----
+	Color "materials/vfx/bf2_blaster/bf2_scorch_color_rgba.png"
+	ColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	ModelTintAmount "1.000"
+
+	//---- Normal & Roughness ----
+	Normal "materials/vfx/bf2_blaster/bf2_scorch_normal.png"
+	RoughnessScaleFactor "0.450"
+	Metalness "0.180"
+
+	//---- Translucent ----
+	OpacityScale "0.920"
+}

@@ -62,6 +62,7 @@ public sealed partial class CharacterMovement
 	[Sync( SyncFlags.FromHost )] public int Rounds { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int Cells { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool Reloading { get; private set; }
+	[Sync( SyncFlags.FromHost )] public bool SpinningHeavy { get; private set; }
 	bool GunRaised => raised > 0;
 	bool HeavyGun { get; set; }
 
@@ -120,6 +121,7 @@ public sealed partial class CharacterMovement
 		spin = raised = loading = 0;
 		combatReady = false;
 		Reloading = false;
+		SpinningHeavy = false;
 		var visual = GetComponent<CharacterPresentation>();
 		visual.Equip( gun?.Type switch { "dc15s" => CloneWeapon.DC15S, "z6" => CloneWeapon.Z6, _ => CloneWeapon.None } );
 		visual.SetWeaponSafe( true );
@@ -159,12 +161,14 @@ public sealed partial class CharacterMovement
 		if ( !allowed )
 		{
 			Reloading = false;
+			SpinningHeavy = false;
 			spin = raised = 0;
 			visual.SetWeaponSafe( true );
 			return;
 		}
 		if ( Reloading )
 		{
+			SpinningHeavy = false;
 			if ( (loading -= dt) > 0 ) return;
 			Reloading = false;
 			if ( Cells > 0 && Armory.ConsumeCell( this, gun ) )
@@ -175,6 +179,7 @@ public sealed partial class CharacterMovement
 		}
 		bool heavySprint = HeavyGun && (Gait == Gait.Run || Velocity.WithZ( 0 ).Length >= 105f);
 		bool trigger = (buttons & Trigger) != 0 && Rounds > 0 && !heavySprint;
+		SpinningHeavy = HeavyGun && trigger;
 		if ( heavySprint ) raised = 0;
 		spin = trigger ? spin + dt : 0;
 		if ( trigger ) raised = .45f;
@@ -193,17 +198,17 @@ public sealed partial class CharacterMovement
 			var camera = Scene.Trace.Sphere( 5, ShotOrigin, desired ).IgnoreGameObjectHierarchy( GameObject ).Run();
 			eye = camera.StartedSolid ? ShotOrigin : camera.EndPosition;
 		}
-		var target = ShotEnd( eye, forward, out _, out _ );
+		var target = ShotEnd( eye, forward, out _, out _, out _ );
 		// Headless hosts have no animated renderer. Keep the simulated barrel below eye level.
 		var muzzle = visual.Muzzle() ?? ShotOrigin + forward * (HeavyGun ? 35 : 30)
 			+ rotation.Right * 6 + Vector3.Down * (HeavyGun ? 14 : 6);
 		var reach = muzzle - ShotOrigin;
-		var end = ShotEnd( ShotOrigin, reach.Normal, out var victim, out var hit, reach.Length );
+		var end = ShotEnd( ShotOrigin, reach.Normal, out var victim, out var hit, out var hitNormal, reach.Length );
 		if ( hit ) muzzle = end;
 		else
 		{
 			var delta = target - muzzle;
-			end = ShotEnd( muzzle, delta.Dot( forward ) > 0 ? delta.Normal : forward, out victim, out hit );
+			end = ShotEnd( muzzle, delta.Dot( forward ) > 0 ? delta.Normal : forward, out victim, out hit, out hitNormal );
 		}
 		if ( victim.IsValid() )
 		{
@@ -211,17 +216,18 @@ public sealed partial class CharacterMovement
 			var site = height > .82f ? Zone.Head : height < .42f ? Zone.Leg : Zone.Chest;
 			victim.simulation?.Confirm( Guid.NewGuid(), LabAction.Hit, site, (HeavyGun ? 15 : 24) * (site == Zone.Head ? 2 : 1) );
 		}
-		Tracer( muzzle, end, hit );
+		Tracer( muzzle, end, hit, hitNormal, victim.IsValid() );
 	}
 
 	Vector3 ShotOrigin => WorldPosition + Vector3.Up * (Duck ? 42 : 64);
 	float BodyHeight => Life == Life.Incapacitated ? 34 : Duck ? 48 : 72;
 
-	Vector3 ShotEnd( Vector3 origin, Vector3 forward, out CharacterMovement victim, out bool contact, float range = 12000 )
+	Vector3 ShotEnd( Vector3 origin, Vector3 forward, out CharacterMovement victim, out bool contact, out Vector3 normal, float range = 12000 )
 	{
 		var wall = Scene.Trace.Ray( origin, origin + forward * range ).IgnoreGameObjectHierarchy( GameObject ).Run();
 		victim = wall.GameObject.IsValid() ? wall.GameObject.GetComponentInParent<CharacterMovement>() : null;
 		float distance = wall.Hit ? wall.Distance : range;
+		normal = wall.Hit ? wall.Normal : -forward;
 		// CharacterController has no query collider. Limit body hits to the visible segment.
 		var ray = new Ray( origin, forward );
 		foreach ( var other in Scene.GetAllComponents<CharacterMovement>() )
@@ -232,15 +238,16 @@ public sealed partial class CharacterMovement
 			if ( !bounds.Trace( ray, distance, out float hit ) || hit < 0 || hit >= distance ) continue;
 			distance = hit;
 			victim = other;
+			normal = -forward;
 		}
 		contact = wall.Hit || victim.IsValid();
 		return origin + forward * distance;
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Unreliable )]
-	void Tracer( Vector3 origin, Vector3 end, bool hit )
+	void Tracer( Vector3 origin, Vector3 end, bool hit, Vector3 normal, bool struckCharacter )
 	{
 		if ( Application.IsDedicatedServer ) return;
-		GetComponent<CharacterPresentation>().PendingShot = (origin, end, hit);
+		GetComponent<CharacterPresentation>().PendingShot = (origin, end, hit, normal, struckCharacter);
 	}
 }

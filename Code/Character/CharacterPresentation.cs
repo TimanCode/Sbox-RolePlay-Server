@@ -18,10 +18,12 @@ public sealed class CharacterPresentation : Component
 	string appliedInventory;
 	float lastYaw, turnSpeed, lookYaw, lookPitch, aimWeight, crouch, lastVertical, moveHold;
 	HumanAnimation.StrafeState strafe;
+	HumanAnimation.MotionState motion;
 	float impact, landing, landingTime, jumpTime;
 	string landingDirection = "standing";
 	CloneWeaponRig weapons;
 	CloneViewmodelRig viewmodel;
+	readonly CloneAudio audio = new();
 	bool fire, reload;
 	[Sync( SyncFlags.FromHost )] public CloneWeapon Weapon { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool WeaponSafe { get; private set; }
@@ -74,6 +76,7 @@ public sealed class CharacterPresentation : Component
 		shotVisible = isReload ? 0f : .16f;
 		reload = isReload;
 		fire = !isReload;
+		if ( isReload ) CloneAudio.PlayReloadStart( Weapon, WorldPosition + Vector3.Up * 50f );
 		if ( !viewmodel.IsValid() ) return;
 		if ( isReload ) viewmodel.Reload();
 		else viewmodel.Fire();
@@ -199,6 +202,7 @@ public sealed class CharacterPresentation : Component
 		}
 		// Sequence playback and the locomotion graph share the renderer's clock.
 		if ( body.UseAnimGraph && body.PlaybackRate != 1 ) body.PlaybackRate = 1;
+		audio.Update( Scene, GameObject, pawn, Weapon, WeaponSafe, Shooting, Muzzle() ?? WorldPosition + Vector3.Up * 50f, Time.Delta );
 	}
 
 	internal Vector3? Muzzle()
@@ -209,7 +213,7 @@ public sealed class CharacterPresentation : Component
 		return CloneWeaponCatalog.Get( Weapon ).SocketWorld( gun.Model, gun.WorldTransform, "muzzle" );
 	}
 
-	internal (Vector3 Start, Vector3 End, bool Hit)? PendingShot;
+	internal (Vector3 Start, Vector3 End, bool Hit, Vector3 Normal, bool Character)? PendingShot;
 
 	protected override void OnPreRender()
 	{
@@ -220,7 +224,8 @@ public sealed class CharacterPresentation : Component
 		{
 			PendingShot = null;
 			var start = shot.Start == shot.End ? shot.Start : Muzzle() ?? shot.Start;
-			PlasmaBolt.Fire( start, shot.End, shot.Hit );
+			PlasmaBolt.Fire( start, shot.End, shot.Hit, shot.Normal, Weapon, shot.Character );
+			CloneAudio.PlayFire( Weapon, start );
 		}
 		if ( weapons.HasFinalPose ) uniform.MergeFinalPose();
 	}
@@ -257,6 +262,7 @@ public sealed class CharacterPresentation : Component
 		float dt = Time.Delta;
 		if ( dt <= 0 ) return;
 		bool down = pawn.Life == Life.Incapacitated;
+		if ( down || pawn.Mode != Locomotion.Grounded ) motion = default;
 		if ( down || prone > 0 )
 		{
 			prone = Math.Clamp( prone + dt * (down ? 3 : -2), 0, 1 );
@@ -315,20 +321,29 @@ public sealed class CharacterPresentation : Component
 		parameters.Set( "move_rotationspeed", Math.Clamp( turnSpeed * 0.4f, -120, 120 ) );
 		parameters.Set( "duck", Stance );
 		HumanAnimation.Air( parameters, grounded, jumpTime > 0 && !grounded, pawn.Velocity.z, landingTime > 0, landingDirection );
-		// During a pivot the desired direction can reverse before the feet stop.
-		var wish = grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish;
-		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
-		float moveSpeed = pawn.Velocity.WithZ( 0 ).Length;
-		moveHold = moveSpeed >= 12 ? 0.45f : Math.Max( 0, moveHold - dt );
-		parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? pawn.Wish.WithZ( 0 ).Length : moveSpeed );
-		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
+		if ( grounded && active is CloneWeapon.DC15S or CloneWeapon.Z6 )
+		{
+			HumanAnimation.GroundMotion( parameters, WorldRotation, pawn.Velocity, pawn.Wish, dt, ref motion );
+			moveHold = 0;
+		}
+		else
+		{
+			motion = default;
+			var wish = grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish;
+			HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
+			float moveSpeed = pawn.Velocity.WithZ( 0 ).Length;
+			moveHold = moveSpeed >= 12 ? 0.45f : Math.Max( 0, moveHold - dt );
+			parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? pawn.Wish.WithZ( 0 ).Length : moveSpeed );
+		}
+		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
 		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, aimWeight / .65f, WeaponSafe );
 		HumanAnimation.StrafeAim( body, pawn.Reloading ? CloneWeapon.None : active, dt, ref strafe );
 	}
 
 	protected override void OnDestroy()
 	{
+		audio.Dispose();
 		if ( heldBox.IsValid() ) heldBox.Destroy();
 		if ( ragdoll.IsValid() ) ragdoll.GameObject.Destroy();
 	}
