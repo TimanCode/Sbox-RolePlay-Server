@@ -1,0 +1,13 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+
+	F_METALNESS_TEXTURE 1
+
+	TextureAmbientOcclusion "materials/default/default_ao.tga"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureColor "materials/desert_map/bf2_kitbash/moisturevaporator_02_color.png"
+	TextureMetalness "materials/desert_map/bf2_kitbash/moisturevaporator_02_metal.png"
+	TextureNormal "materials/desert_map/bf2_kitbash/moisturevaporator_02_normal.png"
+	TextureRoughness "materials/desert_map/bf2_kitbash/moisturevaporator_02_rough.png"
+}

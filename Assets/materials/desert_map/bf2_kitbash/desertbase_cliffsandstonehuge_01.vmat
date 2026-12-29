@@ -1,0 +1,12 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+
+
+	TextureAmbientOcclusion "materials/default/default_ao.tga"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+	TextureColor "materials/desert_map/bf2_kitbash/desertbase_cliffsandstonehuge_01_color.png"
+	g_flMetalness "0.000"
+	TextureNormal "materials/default/default_normal.tga"
+	TextureRoughness "[0.780000 0.780000 0.780000 0.000000]"
+}
