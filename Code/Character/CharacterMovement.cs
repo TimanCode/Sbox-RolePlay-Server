@@ -247,12 +247,12 @@ public sealed partial class CharacterMovement : Component
 		Combat = b.CanFight && (buttons & AimButton) != 0 ? Combat.Aiming : Combat.Unarmed;
 		Duck = !b.Alive || (buttons & Crouch) != 0 || Duck && Scene.Trace.Sphere( 16, WorldPosition + Vector3.Up * 32,
 			WorldPosition + Vector3.Up * 56 ).IgnoreGameObjectHierarchy( GameObject ).Run().Hit;
-		UpdateGun( !blocked && b.CanFight && CanReadDatapad && !DatapadOpen, dt );
-		motor.Height = !b.Alive ? 34 : Duck ? 48 : 72;
-
 		var dir = Rotation.FromYaw( Aim.yaw ) * axes;
 		Gait = dir.IsNearlyZero() ? Gait.Idle : Duck ? Gait.Crouch :
 			Combat != Combat.Aiming && (buttons & Run) != 0 && !Overloaded && simulation.CanRun ? Gait.Run : Gait.Walk;
+		UpdateGun( !blocked && b.CanFight && CanReadDatapad && !DatapadOpen, dt );
+		motor.Height = !b.Alive ? 34 : Duck ? 48 : 72;
+
 		Wish = dir * (Gait switch { Gait.Run => RunSpeed, Gait.Crouch => WalkSpeed * 0.65f, _ => WalkSpeed });
 		if ( HeavyGun ) Wish *= .75f;
 		Wish *= b.Down ? 0.35f : simulation.Speed * (Gait == Gait.Run ? simulation.Effort : 1);

@@ -173,7 +173,9 @@ public sealed partial class CharacterMovement
 				Cells--;
 			}
 		}
-		bool trigger = (buttons & Trigger) != 0 && Rounds > 0;
+		bool heavySprint = HeavyGun && (Gait == Gait.Run || Velocity.WithZ( 0 ).Length >= 105f);
+		bool trigger = (buttons & Trigger) != 0 && Rounds > 0 && !heavySprint;
+		if ( heavySprint ) raised = 0;
 		spin = trigger ? spin + dt : 0;
 		if ( trigger ) raised = .45f;
 		visual.SetWeaponSafe( !combatReady && !GunRaised && Combat != Combat.Aiming );
