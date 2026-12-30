@@ -293,7 +293,7 @@ public sealed class CharacterPresentation : Component
 		bool aiming = pawn.Combat == Combat.Aiming;
 		float blend = 1 - MathF.Exp( -22 * dt );
 		float yaw = WorldRotation.Angles().yaw;
-		float delta = new Angles( 0, yaw - lastYaw, 0 ).Normal.yaw;
+		float delta = new Angles( 0, lastYaw - yaw, 0 ).Normal.yaw;
 		lastYaw = yaw;
 		bool stationary = grounded && pawn.Gait == Gait.Idle && pawn.Velocity.WithZ( 0 ).Length < 5;
 		turnSpeed = stationary ? turnSpeed + (delta / dt - turnSpeed) * blend : 0;
@@ -310,10 +310,9 @@ public sealed class CharacterPresentation : Component
 		crouch += Math.Clamp( (pawn.Duck ? 1 : 0) - crouch, -4 * dt, 5 * dt );
 		// Relax the neck when the camera moves behind the character.
 		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
-		var activeHold = CloneWeaponCatalog.Get( active ).Hold;
-		bool bf2Blaster = activeHold is CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.HeavyHip or CloneHold.Pistol or CloneHold.DualPistol;
-		bool sprinting = pawn.Sprinting && !aiming && !Shooting && !fire && !pawn.Reloading && !pawn.DatapadOpen;
-		bool sprintTucked = active != CloneWeapon.None && sprinting;
+		bool sprintTucked = active == CloneWeapon.DC15S && !aiming && !Shooting && !fire
+			&& body.UseAnimGraph && body.Animation.IsValid
+			&& (body.Animation.IsTagActive( "carry_dc15s_sprint" ) || body.Animation.IsTagActive( "carry_dc15s_sprint_diag" ));
 		bool combatReadyAim = active != CloneWeapon.None && !pawn.DatapadOpen && !pawn.Reloading && !sprintTucked
 			&& (aiming || !WeaponSafe || Shooting || fire);
 		float relative = new Angles( 0, pawn.Aim.yaw - yaw, 0 ).Normal.yaw;
@@ -329,17 +328,22 @@ public sealed class CharacterPresentation : Component
 		parameters.Set( "move_rotationspeed", Math.Clamp( turnSpeed * 0.4f, -120, 120 ) );
 		parameters.Set( "duck", Stance );
 		HumanAnimation.Air( parameters, grounded, jumpTime > 0 && !grounded, pawn.Velocity.z, landingTime > 0, landingDirection );
-		// Grounded BF2 blasters drive the 6-directional BF2 Blend2DNode directly from true
-		// local velocity (move_x / move_y) so feet match capsule velocity 1:1 with zero skating!
-		motion = default;
-		var wish = grounded ? pawn.Wish.WithZ( 0 ) : pawn.Wish;
-		HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
-		float moveSpeed = pawn.Velocity.WithZ( 0 ).Length;
-		float wishSpeed = wish.WithZ( 0 ).Length;
-		moveHold = moveSpeed >= 12 ? (bf2Blaster ? 0.12f : 0.45f) : Math.Max( 0, moveHold - dt );
-		parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? MathF.Max( moveSpeed, wishSpeed ) : moveSpeed );
+		if ( grounded && active is CloneWeapon.DC15S or CloneWeapon.Z6 )
+		{
+			HumanAnimation.GroundMotion( parameters, WorldRotation, pawn.Velocity, pawn.Wish, dt, ref motion );
+			moveHold = 0;
+		}
+		else
+		{
+			motion = default;
+			var wish = grounded ? pawn.Velocity.WithZ( 0 ) : pawn.Wish;
+			HumanAnimation.Motion( parameters, WorldRotation, pawn.Velocity, wish );
+			float moveSpeed = pawn.Velocity.WithZ( 0 ).Length;
+			moveHold = moveSpeed >= 12 ? 0.45f : Math.Max( 0, moveHold - dt );
+			parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? pawn.Wish.WithZ( 0 ).Length : moveSpeed );
+		}
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
-		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, combatLook, WeaponSafe, sprinting, sprintControlled: bf2Blaster );
+		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, combatLook, WeaponSafe );
 		HumanAnimation.StrafeAim( body, pawn.Reloading ? CloneWeapon.None : active, dt, ref strafe );
 	}
 

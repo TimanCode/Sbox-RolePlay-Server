@@ -603,10 +603,9 @@ class Bf2Retargeter:
             self._clip_cache[rel] = json.loads((self.raw_dir / "anims_json" / rel).read_text())
         return self._clip_cache[rel]
 
-    def _walrus_fk(self, clip=None, f=0, additives=(), *, tracks=None, center=True):
-        """Return model-space inches. A track subset must include all its ancestors."""
+    def _walrus_fk(self, clip=None, f=0, additives=()):
         world = {}
-        for idx, name, p_idx, t_rest, q_rest in self.w_local if tracks is None else tracks:
+        for idx, name, p_idx, t_rest, q_rest in self.w_local:
             t, q = t_rest, q_rest
             if clip is not None:
                 rots = clip["rot"].get(name)
@@ -637,7 +636,7 @@ class Bf2Retargeter:
             for i, (p, r) in world.items()
         }
 
-        if center and hasattr(self, "w_rest"):
+        if hasattr(self, "w_rest"):
             hips_p = out["Hips"][0]
             drift = V([hips_p[0] - self.w_rest["Hips"][0][0], hips_p[1] - self.w_rest["Hips"][0][1], 0.0])
             if np.linalg.norm(drift) > 1e-6:
@@ -1601,9 +1600,7 @@ class Bf2Retargeter:
             if heavy:
                 wrist = V([3.65, -12.1, -9.1 if not aimed else -9.3])
                 if crouching:
-                    # Pass the drum outside the leading thigh, leaving room
-                    # for the shoulder to drop during the support phase.
-                    wrist = V([5.85, -14.75, -.6])
+                    wrist = V([5.3, -13.6, -1.35])
                 contact, span = [3.65, -.43, -1.54], [11.464, 0, 7.209]
                 support = _rot(10, -64, 174) if action in ("crouch", "run") else _rot(*SUPPORT_ORIENT[kind])
                 pitch, roll, travel = -.18 * kick, -20 if crouching else -22, .09
@@ -1645,10 +1642,6 @@ class Bf2Retargeter:
                     # the knees extend. Leave elbow room for both grips.
                     forward = (bore * _rot(25, -47, 174)).apply([1, 0, 0])
                 pole = _unit(axis * np.dot(forward, axis) - forward)
-                if heavy and crouching:
-                    bias = V([-0.25, sign * 0.35, -0.90])
-                    weight = .8 if side == "L" else 1.0
-                    pole = _unit(pole + weight * (bias - axis * np.dot(bias, axis)))
                 along = (u*u - v*v + d*d) / (2*d)
                 elbow = shoulder + axis * along + pole * np.sqrt(u*u - along*along)
                 arm = _frame(elbow - shoulder, axis)

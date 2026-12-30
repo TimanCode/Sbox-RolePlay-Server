@@ -64,7 +64,6 @@ public sealed partial class CharacterMovement
 	[Sync( SyncFlags.FromHost )] public bool Reloading { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool SpinningHeavy { get; private set; }
 	bool GunRaised => raised > 0;
-	bool HasWeapon => equipped != default;
 	bool HeavyGun { get; set; }
 
 	internal void SelectGun( int slot )
@@ -178,14 +177,14 @@ public sealed partial class CharacterMovement
 				Cells--;
 			}
 		}
-		bool heavySprint = HeavyGun && (Sprinting || Velocity.WithZ( 0 ).Length >= 105f);
+		bool heavySprint = HeavyGun && (Gait == Gait.Run || Velocity.WithZ( 0 ).Length >= 105f);
 		bool trigger = (buttons & Trigger) != 0 && Rounds > 0 && !heavySprint;
 		SpinningHeavy = HeavyGun && trigger;
 		if ( heavySprint ) raised = 0;
 		spin = trigger ? spin + dt : 0;
 		if ( trigger ) raised = .45f;
 		visual.SetWeaponSafe( !combatReady && !GunRaised && Combat != Combat.Aiming );
-		if ( !trigger || cooldown > 0 || sprintToFire > 0f || (HeavyGun && spin < .4f) ) return;
+		if ( !trigger || cooldown > 0 || HeavyGun && spin < .4f ) return;
 		cooldown = HeavyGun ? .065f : .115f;
 		Armory.Charges[equipped] = --Rounds;
 		visual.GunAction( false );

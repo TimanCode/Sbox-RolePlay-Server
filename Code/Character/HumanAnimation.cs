@@ -10,14 +10,12 @@ internal static class HumanAnimation
 	internal static void HoldType( GraphParameters p, string holdtype ) =>
 		p.Set( "holdtype", string.IsNullOrEmpty( holdtype ) ? "none" : holdtype );
 
-	internal static void Weapon( GraphParameters p, CloneWeapon weapon, bool aim, bool fire, bool reload, bool pad, float lookWeight = 0, bool safe = false, bool sprint = false, bool sprintControlled = false )
+	internal static void Weapon( GraphParameters p, CloneWeapon weapon, bool aim, bool fire, bool reload, bool pad, float lookWeight = 0, bool safe = false )
 	{
 		p.Set( "holdtype", CloneWeaponCatalog.Get( weapon ).HoldType );
 		p.Set( "b_aim", aim );
 		p.Set( "b_carbine", weapon == CloneWeapon.DC15S );
 		p.Set( "b_safe", safe && !aim && !fire && !reload && !pad );
-		p.Set( "b_sprint", sprint && !aim && !fire && !reload && !pad );
-		p.Set( "b_sprint_controlled", sprintControlled );
 		p.Set( "b_bandage", weapon == CloneWeapon.BactaBandage );
 		p.Set( "b_spray", weapon == CloneWeapon.BactaSpray );
 		p.Set( "b_injector", weapon == CloneWeapon.BactaInjector );
@@ -51,11 +49,10 @@ internal static class HumanAnimation
 		if ( changed ) state = default;
 		// GunAction is a one-update pulse. Keep time since the last round on the
 		// graph so switching between hip fire and ADS cannot reset a burst.
-		var hold = CloneWeaponCatalog.Get( weapon ).Hold;
-		bool bf2Blaster = hold is CloneHold.Rifle or CloneHold.HeavyRifle or CloneHold.HeavyHip or CloneHold.Pistol or CloneHold.DualPistol;
+		bool braced = weapon is CloneWeapon.DC15S or CloneWeapon.Z6;
 		bool blocked = p.GetBool( "b_reload" ) || p.GetBool( "b_safe" ) || p.GetBool( "datapad_open" );
 		float age = changed ? 1f : Math.Min( 1f, p.GetFloat( "burst_age" ) + dt );
-		if ( !bf2Blaster || blocked )
+		if ( !braced || blocked )
 			age = 1f;
 		else if ( p.GetBool( "b_fire" ) )
 			age = 0f;
@@ -66,20 +63,48 @@ internal static class HumanAnimation
 		state.Impulse += (impulse - state.Impulse) * (1 - MathF.Exp( -(impulse > 0 ? 48 : 25) * dt ));
 		p.Set( "shot_impulse", state.Impulse );
 
-		// Grounded BF2 blasters use native 6-directional full-body BF2 locomotion (bf2_loco)
-		// where pelvis, spine, shoulders, and weapon are already unified straight downrange!
-		// Keep strafe_stabilize & run_arm_yaw smoothly zeroed so they never fight bf2_loco.
-		if ( bf2Blaster && p.GetBool( "b_grounded" ) && !p.GetBool( "b_landing" ) )
+		if ( braced )
 		{
-			float k = 1f - MathF.Exp( -18f * dt );
-			state.Yaw += (0f - state.Yaw) * k;
-			state.ArmYaw += (0f - state.ArmYaw) * k;
-			state.Weight += (0f - state.Weight) * k;
-			state.Previous = 0f;
+			// For dc15s_run (running + firing in local Overlay space, e.g. Shift+A+W+Fire):
+			// Split pelvis counter-rotation naturally the way a real human aims on a diagonal run:
+			//  - Spine twists only a gentle, realistic +-18 deg via strafe_stabilize (zero torso
+			//    warping, zero chestplate stretching, zero waist hinge!)
+			//  - Head + Arms + DC-15S smoothly pivot the remaining +-24 deg via run_arm_yaw Blend1D!
+			bool runFire = weapon == CloneWeapon.DC15S && !blocked
+				&& anim.IsTagActive( "carry_dc15s_run" ) && body.SceneModel != null;
+			if ( runFire )
+			{
+				var pelvis = body.SceneModel.GetBoneWorldTransform( "pelvis" );
+				var rootIK = body.SceneModel.GetBoneWorldTransform( "root_IK" );
+				var pelFwd = (body.WorldRotation.Inverse * pelvis.Rotation).Left;
+				var rootFwd = (body.WorldRotation.Inverse * rootIK.Rotation).Forward;
+				float pelvisYaw = MathF.Atan2( pelFwd.y, pelFwd.x ).RadianToDegree();
+				float rootYaw = MathF.Atan2( rootFwd.y, rootFwd.x ).RadianToDegree();
+				// strafe_stabilize (LookAtNode, ReferenceBone=root_IK) contributes (strafe_aim_yaw - rootYaw)
+				// to spine_2, while run_arm_yaw Blend1D pivots HEAD + ARMS + DC-15S cleanly (-14..+16 deg)
+				// with 100% seated shoulder pauldrons and straight wrists.
+				// Together: boreErr = (pelvisYaw - rootYaw) + strafe_aim_yaw + run_arm_yaw == 0 across ALL 8 directions!
+				float residual = pelvisYaw - rootYaw;
+				float targetArms = Math.Clamp( -pelvisYaw * 0.45f, -14f, 16f );
+				float targetSpine = Math.Clamp( -residual - targetArms, -45f, 45f );
+				float k = 1f - MathF.Exp( -20f * dt );
+				state.Yaw += (targetSpine - state.Yaw) * k;
+				state.ArmYaw += (targetArms - state.ArmYaw) * k;
+				state.Weight += (1f - state.Weight) * k;
+			}
+			else
+			{
+				float k = 1f - MathF.Exp( -18f * dt );
+				state.Yaw += (0f - state.Yaw) * k;
+				state.ArmYaw += (0f - state.ArmYaw) * k;
+				state.Weight += (0f - state.Weight) * k;
+				state.Previous = 0f;
+			}
 		}
+
 		// Tools and thrown items only have use/toss poses, even if aim is held.
 		else if ( !p.GetBool( "b_aim" ) || p.GetBool( "datapad_open" ) || p.GetBool( "b_reload" )
-			|| hold is CloneHold.None or CloneHold.Tool or CloneHold.Throw
+			|| CloneWeaponCatalog.Get( weapon ).Hold is CloneHold.None or CloneHold.Tool or CloneHold.Throw
 			|| anim.IsTagActive( "weapon_reloading" ) || body.SceneModel == null )
 		{
 			state = default;

@@ -5,7 +5,6 @@ try
 {
 	var go = new GameObject( true, "Combat preview" );
 	var tester = go.Components.Create<Roleplay.CloneWardrobeTester>();
-	tester.ModelYaw = 0f;
 	var body = scene.GetAllComponents<SkinnedModelRenderer>().First( x => x.Model.ResourceName == "human" );
 	var sm = body.SceneModel;
 	var rig = tester.Rig;
@@ -112,76 +111,6 @@ try
 			++clips;
 		}
 	}
-	// Exercise the imported FBX curves, including the duplicate closing key.
-	// An upper take must not leak pelvis motion. Ground strokes must have
-	// constant support velocity in the same phase in all six blend samples.
-	int groundClips = 0;
-	float minLoopDot = 1, minStepDot = 1;
-	foreach ( string kind in classes.Where( Blaster ) )
-	{
-		var directions = new (string suffix, float x, float y)[] {
-			("fwd", 1, 0), ("left1", .5f, .8660254f), ("left2", -.5f, .8660254f),
-			("bwd", -1, 0), ("right2", -.5f, -.8660254f), ("right1", .5f, -.8660254f)
-		};
-		var takes = new List<(string name, int frames, Vector3 travel)>();
-		foreach ( var (gait, frames, distance) in new[] { ("walk", 28, 58f), ("run", 22, 105f), ("crouch", 22, 38f) } )
-			foreach ( var (suffix, x, y) in directions )
-				takes.Add( (gait + "_" + suffix, frames, new Vector3( x, y, 0 ) * distance) );
-		takes.Add( ("sprint", 22, Vector3.Forward * 136) );
-		takes.Add( ("crouch_idle", 30, default) );
-		takes.Add( ("turn_left", 24, default) );
-		takes.Add( ("turn_right", 24, default) );
-		foreach ( var name in new[] { "safe_move", "tuck", "ads", "ready", "fire", "aim_fire" } )
-		{
-			if ( name == "ready" && kind != "rifle" || kind == "heavy_hip" && name.EndsWith( "fire" ) ) continue;
-			takes.Add( (name + "_upper", name.EndsWith( "fire" ) ? 0 : 28, default) );
-		}
-		foreach ( var (name, frames, travel) in takes )
-		{
-			cancellationToken.ThrowIfCancellationRequested();
-			var filename = folder + "bf2_" + kind + "_" + name + ".anim";
-			var clip = Sandbox.Animation.Clip.Load( filename );
-			Check( !clip.IsError && clip.SkeletonName == skeleton && MathF.Abs( clip.FrameRate - 30 ) < .001f &&
-				clip.FrameCount > 2 && (frames == 0 || clip.FrameCount == frames + 1), filename );
-			bool upper = name.EndsWith( "_upper" );
-			foreach ( var bone in clip.Skeleton.Bones )
-			{
-				var start = clip.GetLocalTransform( 0, bone.Index );
-				var previous = start;
-				bool foot = bone.Name is "foot_L_IK_target" or "foot_R_IK_target";
-				bool fitted = bone.Name is "leg_lower_L" or "leg_lower_R" or "ankle_L" or "ankle_R";
-				for ( int i = 0; i < clip.FrameCount; ++i )
-				{
-					var pose = clip.GetLocalTransform( i / (clip.FrameCount - 1f), bone.Index );
-					float dot = MathF.Abs( (previous.Rotation.Inverse * pose.Rotation).w );
-					minStepDot = Math.Min( minStepDot, dot );
-					if ( !(dot > .9238f) ) throw new Exception( $"{filename} discontinuity {bone.Name} {i}: {dot}" );
-					if ( i == frames && frames > 0 )
-					{
-						float loopDot = MathF.Abs( (start.Rotation.Inverse * pose.Rotation).w );
-						minLoopDot = Math.Min( minLoopDot, loopDot );
-						Check( loopDot > .9999f && (start.Position - pose.Position).Length < .001f, $"{filename} seam {bone.Name}" );
-					}
-					if ( upper || (!foot && bone.Name != "pelvis") )
-					{
-						var delta = pose.Position - bone.LocalTransform.Position;
-						float allowed = !upper && fitted ? .02f * bone.LocalTransform.Position.Length : .05f;
-						if ( delta.Length >= allowed || (pose.Position - start.Position).Length > .05f )
-							throw new Exception( $"{filename} bone fit {bone.Name} {i}" );
-					}
-					if ( foot && !upper )
-					{
-						if ( pose.Position.z < 3.540f ) throw new Exception( $"{filename} sinking {bone.Name} {i}: {pose.Position.z}" );
-					}
-					++checks;
-					previous = pose;
-				}
-			}
-			++groundClips;
-			++clips;
-		}
-	}
-	Check( groundClips == 134, "ground clip coverage" );
 	void Grip()
 	{
 		if ( !Roleplay.CloneWeaponCatalog.Get( tester.Weapon ).Support ) return;
@@ -374,119 +303,6 @@ try
 		Check( unarmed || (Tag( hold ) && rig.Weapon.Enabled), "resume" );
 		Grip();
 	}
-	// Drive the public graph contract after the wardrobe's own Motion update.
-	// Use a controlled run at 185 as well as a sprint at the very same speed.
-	int movementCases = 0;
-	float worstYaw = 0, worstWrist = 0, worstSlip = 0;
-	float Sole( string side )
-	{
-		float height = float.MaxValue;
-		foreach ( string part in new[] { "ankle_", "ball_" } )
-		{
-			var bone = Bone( part + side );
-			foreach ( var vertex in soles[part + side] )
-				height = MathF.Min( height, bone.PointToWorld( vertex ).z );
-		}
-		return height;
-	}
-	var motion = body.Animation.Parameters;
-	void Move( Vector3 velocity, float duck, bool sprint, float turn = 0, bool controlled = true )
-	{
-		tester.AdvancePreview( dt );
-		motion.Set( "move_x", velocity.x );
-		motion.Set( "move_y", -velocity.y );
-		motion.Set( "move_groundspeed", velocity.Length );
-		motion.Set( "combat_intent_speed", velocity.Length );
-		motion.Set( "move_rotationspeed", turn );
-		motion.Set( "b_sprint_controlled", controlled );
-		motion.Set( "b_sprint", sprint );
-		motion.Set( "duck", duck );
-		sm.Update( dt );
-		tester.FinishPose( dt );
-	}
-	tester.Aiming = false;
-	tester.Safe = false;
-	tester.SetPose( "Idle" );
-	var sides = new[] { "L", "R" };
-	foreach ( var id in new[] { Roleplay.CloneWeapon.DC15S, Roleplay.CloneWeapon.DC15A, Roleplay.CloneWeapon.Z6,
-		Roleplay.CloneWeapon.DC17, Roleplay.CloneWeapon.DualDC17 } )
-	{
-		tester.Equip( id );
-		var entry = Roleplay.CloneWeaponCatalog.Get( id );
-		string tag = "bf2_loco_" + entry.HoldType + "_";
-		foreach ( var (mode, speed) in new[] { ("walk", 60), ("run", 185), ("crouch", 40), ("ads", 48),
-			("fire", 185), ("ads_fire", 48), ("sprint", 185), ("safe", 60), ("safe_sprint", 185),
-			("safe_run", 185), ("safe_crouch", 40), ("crouch_ads", 40), ("crouch_fire", 40), ("left", 0), ("right", 0) } )
-		{
-			cancellationToken.ThrowIfCancellationRequested();
-			bool sprint = mode.EndsWith( "sprint" );
-			bool fire = mode.EndsWith( "fire" );
-			bool crouch = mode.Contains( "crouch" );
-			tester.Aiming = mode.Contains( "ads" );
-			tester.Safe = mode.StartsWith( "safe" );
-			float turn = mode == "left" ? 75 : mode == "right" ? -75 : 0;
-			string gait = speed == 0 ? "turn_" + mode : sprint ? "sprint" : crouch ? "crouch" : speed >= 105 ? "run" : "walk";
-			for ( int dir = 0; dir < (speed == 0 || sprint ? 1 : 8); dir++ )
-			{
-				Vector3 velocity = Rotation.FromYaw( dir * 45 ).Forward * speed;
-				var previous = new Vector3[2];
-				for ( int frame = -40; frame < 38; ++frame )
-				{
-					if ( fire && frame % 5 == 0 ) tester.Fire();
-					Move( velocity, crouch ? 1 : 0, sprint, turn );
-					if ( frame < 0 ) continue;
-					Check( Tag( tag + gait ), $"{mode} {dir} gait {gait}" );
-					if ( fire && frame == 2 )
-						Check( Tag( "action_" + entry.HoldType + (tester.Aiming ? "_aim_fire" : "_fire") ), $"{mode} {dir} action" );
-					if ( entry.Support )
-					{
-						var error = (Bone( "hand_L" ).PointToWorld( Roleplay.CloneWeaponRig.Palm ) - rig.SupportTarget).Length;
-						worst = MathF.Max( worst, error );
-						Check( rig.SupportWeight == 1 && error < .0001f, $"{mode} support {error}" );
-					}
-					if ( !sprint && !tester.Safe )
-					{
-						void Bore( ModelRenderer weapon )
-						{
-							var angles = (weapon.WorldRotation * entry.ModelRotation.Inverse).Angles();
-							worstYaw = Math.Max( worstYaw, Math.Abs( angles.yaw ) );
-							Check( Math.Abs( angles.yaw ) < 5 && Math.Abs( angles.pitch ) < 5, $"{mode} dir={dir} frame={frame} bore {angles}" );
-						}
-						Bore( rig.Weapon );
-						if ( entry.Dual ) Bore( rig.Offhand );
-					}
-					float floor = Math.Min( Sole( "L" ), Sole( "R" ) );
-					// Never sink below floor; natural run/sprint may briefly lift during flight phase (< 1.5")
-					float sinkErr = MathF.Max( 0f, -floor );
-					maxFloorError = Math.Max( maxFloorError, sinkErr );
-					Check( floor > -0.05f && floor < (gait == "sprint" ? 8.0f : gait == "run" ? 3.5f : 1.2f), $"{mode} stance floor {floor}" );
-					if ( !crouch && speed > 0 )
-					{
-						float hipZ = Bone( "pelvis" ).Position.z;
-						Check( hipZ >= 31.5f, $"{mode} {dir} upright pelvis {hipZ}" );
-					}
-					for ( int j = 0; j < sides.Length; j++ )
-					{
-						string side = sides[j];
-						var hand = Bone( "hand_" + side );
-						float bend = Vector3.GetAngle( hand.Rotation.Forward, hand.Position - Bone( "arm_lower_" + side ).Position );
-						worstWrist = Math.Max( worstWrist, bend );
-						Check( bend < 32, $"{mode} {side} wrist {bend}" );
-						var ankle = Bone( "ankle_" + side ).Position;
-						previous[j] = ankle;
-					}
-				}
-				++movementCases;
-			}
-			await Task.Yield();
-		}
-		tester.Aiming = tester.Safe = false;
-		for ( int i = 0; i < 32; ++i ) Move( Vector3.Forward * 185, 0, false, controlled: false );
-		Check( Tag( tag + "sprint" ), "forward sprint fallback" );
-		for ( int i = 0; i < 8; ++i ) { tester.Fire(); Move( Vector3.Forward * 185, 0, true ); }
-		Check( Tag( tag + "run" ) && !Tag( tag + "sprint" ), "sprint cancel" );
-		for ( int i = 0; i < 30; ++i ) Move( Vector3.Zero, 0, false );
-	}
 	// Bare Human Citizen (zero clone armor equipped) with BF2 Rifle HoldType on human_clone_combat.ag
 	tester.Wardrobe.ClearAll();
 	tester.RefreshOutfit();
@@ -574,8 +390,6 @@ try
 	typeof(Roleplay.CharacterMovement).GetProperty( "Life" ).SetValue( pawn, Roleplay.Life.Alive );
 	Tick( 25 );
 	Check( skin.UseAnimGraph && skin.Animation.IsTagActive( "hold_heavy_rifle_idle" ), "recovery" );
-	Check( worst < .0001f && maxFloorError < .001f, "grip / planted floor tolerance" );
-	return new { checks, clips, groundClips, movementCases, minLoopDot, minStepDot, worstYaw, worstWrist, worstSlip,
-		weapons = Roleplay.CloneWeaponCatalog.All.Count - 1, classes, maxGripError = worst, maxFloorError };
+	return new { checks, clips, weapons = Roleplay.CloneWeaponCatalog.All.Count - 1, classes, maxGripError = worst, maxFloorError };
 }
 finally { scene.Destroy(); }
