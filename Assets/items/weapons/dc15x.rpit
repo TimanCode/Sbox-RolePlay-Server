@@ -1,0 +1,12 @@
+{
+  "Key": "dc15x",
+  "Name": "DC-15X",
+  "Description": "Снайперская винтовка. Зарядов: 8.",
+  "IconPath": "ui/gear/dc15x.png",
+  "Width": 6,
+  "Height": 2,
+  "Grams": 5300,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "dc15x_cell"
+}

@@ -22,7 +22,7 @@
 						@if ( area == Pocket.Pack )
 						{
 							<div class="heading"><label>Окружение</label></div>
-							<div class="ground-scroll" style="@Size(Items.Columns, Items.GroundRows)">
+							<div @ref="groundScroll" class="ground-scroll" style="@Size(Items.Columns, Items.GroundRows)">
 								<div class="grid" style="@Size(Items.Columns, groundRows)">
 									@for ( var n = 0; n < Items.Columns * groundRows; n++ )
 									{
@@ -226,7 +226,7 @@
 	bool selectedFromLeft;
 	int amount;
 	bool turned, held, moved;
-	Panel ghost, stage, detailPanel;
+	Panel ghost, stage, detailPanel, groundScroll;
 	float hoverLevel, pinnedLevel;
 	Item HoveredItem => held || hover == null || view == null ? null : At( hover );
 	Item[] ground = [];
@@ -256,7 +256,7 @@
 	{
 		get
 		{
-			var type = ActiveWeapon switch { CloneWeapon.DC15S => "dc15s", CloneWeapon.Z6 => "z6", _ => null };
+			var type = CloneWeaponCatalog.FindGun( ActiveWeapon )?.Key;
 			return type == null ? null : view.Bag.List.FirstOrDefault( i => i.QuickSlot().HasValue && i.Type == type );
 		}
 	}
@@ -444,6 +444,7 @@
 	protected override void OnTreeBuilt()
 	{
 		base.OnTreeBuilt();
+		if ( groundScroll.IsValid() ) groundScroll.CanDragScroll = false;
 		PositionDetail();
 		PositionGhost();
 	}

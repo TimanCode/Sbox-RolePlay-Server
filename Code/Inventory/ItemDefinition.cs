@@ -16,6 +16,7 @@ public sealed partial class ItemDefinition
 	public string Key { get; set; }
 	public string Name { get; set; }
 	public string Description { get; set; }
+	public string AmmoKey { get; set; }
 	public string IconPath { get; set; }
 	public int Width { get; set; } = 1;
 	public int Height { get; set; } = 1;

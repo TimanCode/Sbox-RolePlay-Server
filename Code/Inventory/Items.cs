@@ -53,6 +53,14 @@ internal static class Items
 internal record Place( Pocket Area, int X = 0, int Y = 0, bool Turn = false );
 internal record Item( Guid Id, string Type, int Count, Place At, List<Item> Contents = null, bool Packed = false )
 {
+	// Normalize saved model-specific cells, including stacks inside backpacks.
+	public string Type { get; init; } = Type switch
+	{
+		"dc15a_cell" or "dc17m_cell" or "westar_m5_cell" => "dc15s_cell",
+		"dual_dc17_cell" => "dc17_cell",
+		_ => Type
+	};
+
 	public int? Shortcut { get; init; }
 	public int? QuickSlot() => At.Area == Pocket.Quick ? At.X : At.Area == Pocket.Grid ? Shortcut : null;
 	public ItemDefinition Info() => Items.Types[Type];

@@ -1,0 +1,12 @@
+{
+  "Key": "dual_dc17",
+  "Name": "Парные DC-17",
+  "Description": "Два пистолета с поочерёдной стрельбой. Зарядов: 32.",
+  "IconPath": "ui/gear/dual_dc17.png",
+  "Width": 3,
+  "Height": 2,
+  "Grams": 1900,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "dc17_cell"
+}

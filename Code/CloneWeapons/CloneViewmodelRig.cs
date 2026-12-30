@@ -11,6 +11,7 @@ public sealed class CloneViewmodelRig : Component
 	Angles previous, sway;
 	bool visible;
 	internal ModelRenderer Weapon => main;
+	internal ModelRenderer Offhand => second;
 
 	public void Present( CameraComponent camera, CloneWeapon id, bool aiming, float speed, bool safe = false )
 	{

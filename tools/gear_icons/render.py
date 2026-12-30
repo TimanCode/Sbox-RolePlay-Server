@@ -17,7 +17,7 @@ OUTPUT = ROOT / "logs/gear_icons"
 GEAR = ASSETS / "ui/gear"
 
 
-def stylize(texture, accent):
+def stylize(texture, accent, weapon_material):
     material = bpy.data.materials.new("Gear")
     material.use_nodes = True
     nodes = material.node_tree.nodes
@@ -52,6 +52,16 @@ def stylize(texture, accent):
         (.34, (.71, .76, .83)), (1, (.78, .82, .87)),
     ])
 
+    if weapon_material:
+        # Keep the armor palette separate from the blued metal and luminous optics.
+        base = ramp(tex.outputs[0], [
+            (0, (.006, .013, .028)), (.052, (.019, .042, .085)),
+            (.12, (.038, .105, .205)), (.24, (.065, .22, .39)),
+            (.34, (.12, .36, .55)), (1, (.27, .61, .8)),
+        ])
+        if weapon_material in {"emissive_cyan", "scope_lens"}:
+            base = ramp(tex.outputs[0], [(0, (.015, .42, .78)), (1, (.24, 1, 1))])
+
     # Isolate the blue legion markings from neutral armor by B - R.
     channels = nodes.new("ShaderNodeSeparateColor")
     link(tex.outputs[0], channels.inputs[0])
@@ -67,7 +77,7 @@ def stylize(texture, accent):
     multiply = nodes.new("ShaderNodeMixRGB")
     multiply.blend_type = "MULTIPLY"
     multiply.inputs[0].default_value = 1
-    link(paint.outputs[0], multiply.inputs[1])
+    link(base if weapon_material else paint.outputs[0], multiply.inputs[1])
     link(shade, multiply.inputs[2])
     emission = nodes.new("ShaderNodeEmission")
     link(multiply.outputs[0], emission.inputs[0])
@@ -75,7 +85,7 @@ def stylize(texture, accent):
     return material
 
 
-def frame(scene, points, view):
+def frame(scene, points, view, aspect):
     low = Vector([min(p[i] for p in points) for i in range(3)])
     high = Vector([max(p[i] for p in points) for i in range(3)])
     center = (low + high) / 2
@@ -87,14 +97,15 @@ def frame(scene, points, view):
     bpy.context.view_layer.update()
     inverse = camera.matrix_world.inverted()
     projected = [inverse @ p for p in points]
-    camera.data.ortho_scale = 2.12 * max(max(abs(p.x), abs(p.y)) for p in projected)
+    camera.data.ortho_scale = 2.12 * max(max(abs(p.x), abs(p.y) * aspect) for p in projected)
 
 
 def load_material(source, item):
     match = re.search(r'TextureColor\s+"([^"]+)"', source.read_text(encoding="utf-8"))
     if not match:
         raise ValueError(f"{source}: missing TextureColor")
-    return stylize(ASSETS / match[1], item.get("accent", [.025, .205, .48]))
+    weapon = item["model"].startswith("weapons/")
+    return stylize(ASSETS / match[1], item.get("accent", [.025, .205, .48]), source.stem if weapon else None)
 
 
 def render(name, item):
@@ -114,7 +125,20 @@ def render(name, item):
         obj.data.materials.clear()
         obj.data.materials.append(material or load_material(model.parent / f"{obj.name}.vmat", item))
         points.extend(obj.matrix_world @ v.co for v in obj.data.vertices)
-    frame(scene, points, item.get("view", [.47, -1, .23]))
+    if item.get("pair"):
+        height = max(v.z for v in points) - min(v.z for v in points)
+        offset = Vector((-height * .93, 0, height * .64))
+        for obj in meshes:
+            twin = obj.copy()
+            scene.collection.objects.link(twin)
+            twin.location += offset
+        points += [v + offset for v in points]
+    aspect = 1
+    if item["model"].startswith("weapons/"):
+        slot = json.loads((ASSETS / "items/weapons" / f"{name}.rpit").read_text(encoding="utf-8-sig"))
+        # PreviewStyle sizes the square image to the longer side, with 10 px padding.
+        aspect = (44 * slot["Width"] - 10) / (44 * slot["Height"] - 10)
+    frame(scene, points, item.get("view", [.47, -1, .23]), aspect)
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 24
     scene.cycles.use_denoising = False

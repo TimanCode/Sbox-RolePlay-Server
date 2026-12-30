@@ -1,0 +1,11 @@
+{
+  "Key": "rps6_cell",
+  "Name": "Ракета RPS-6",
+  "Description": "Один выстрел",
+  "IconPath": "ui/gear/z6_cell.svg",
+  "Width": 2,
+  "Height": 1,
+  "Grams": 1000,
+  "Limit": 4,
+  "Kind": "Ammo"
+}

@@ -1,7 +1,7 @@
 {
   "Key": "z6_cell",
-  "Name": "Энергоячейка Z-6",
-  "Description": "120 выстрелов",
+  "Name": "Тяжёлая энергоячейка",
+  "Description": "Полная перезарядка. Совместимость: Z-6.",
   "IconPath": "ui/gear/z6_cell.svg",
   "Width": 2,
   "Height": 1,

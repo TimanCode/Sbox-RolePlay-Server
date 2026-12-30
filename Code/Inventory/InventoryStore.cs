@@ -52,7 +52,7 @@ internal sealed class InventoryStore( Func<Actor, string, bool> atDesk, Func<str
 		warehouses[container] = unit;
 		var ledger = Load( data.Inventory );
 		bool existing = ledger.Bags.TryGetValue( container, out var stock );
-		if ( existing && (!samples || stock.ArmorStocked) ) return;
+		if ( existing && (!samples || (stock.ArmorStocked && stock.WeaponsIssued)) ) return;
 		if ( !existing ) ledger.Bags.Add( container, stock = new Bag() );
 		if ( samples && !existing )
 		{
@@ -68,7 +68,17 @@ internal sealed class InventoryStore( Func<Actor, string, bool> atDesk, Func<str
 		}
 		if ( samples )
 		{
-			stock.List.AddRange( Items.SampleArmor() );
+			if ( !stock.ArmorStocked ) stock.List.AddRange( Items.SampleArmor() );
+			if ( !stock.WeaponsIssued )
+			{
+				foreach ( var gun in Items.Types.Values.Where( i => i.Kind == ItemKind.Weapon ) )
+				{
+					if ( gun.AmmoKey == null || !Items.Types.ContainsKey( gun.AmmoKey ) ) continue;
+					stock.List.Add( new( Guid.NewGuid(), gun.Key, 1, new( Pocket.Stock ) ) );
+					stock.List.Add( new( Guid.NewGuid(), gun.AmmoKey, 4, new( Pocket.Stock ) ) );
+				}
+				stock.WeaponsIssued = true;
+			}
 			stock.ArmorStocked = true;
 			if ( existing ) stock.Revision++;
 		}

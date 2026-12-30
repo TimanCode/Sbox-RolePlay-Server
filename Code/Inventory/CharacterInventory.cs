@@ -36,11 +36,11 @@ public sealed partial class CharacterLab
 		{
 			units.ChangeBag( id, 0, (_, bag) =>
 			{
-				foreach ( var item in Items.SampleArmor() ) bag.Receive( item );
+				foreach ( var item in Items.SampleArmor() )
+					if ( !item.Type.StartsWith( "l501_", StringComparison.Ordinal ) ) bag.Receive( item );
 				bag.Receive( new( Guid.NewGuid(), "pack", 1, new( Pocket.Grid ), new() ) );
 			} );
 		}
-		if ( SampleStock && !Application.IsDedicatedServer ) IssueWeapons( id );
 		ApplyBag( pawn, stock.Current.Read( id ) );
 		pawn.Died = () =>
 		{
@@ -86,12 +86,30 @@ public sealed partial class CharacterLab
 			go.WorldPosition = new Vector3( p.X, p.Y, p.Z + 4 );
 			go.WorldScale = new Vector3( 0.3f, 0.23f, 0.16f );
 			var renderer = go.Components.Create<ModelRenderer>();
-			if ( drop.Item.Type is "dc15s" or "z6" )
+			if ( CloneWeaponCatalog.FindGun( drop.Item.Type ) is { } gun )
 			{
-				var weapon = drop.Item.Type == "dc15s" ? CloneWeapon.DC15S : CloneWeapon.Z6;
+				var entry = CloneWeaponCatalog.Get( gun.Id );
+				renderer.Model = Model.Load( entry.Path );
+				var bounds = renderer.Model.Bounds;
 				go.WorldScale = Vector3.One;
-				go.WorldRotation = Rotation.FromRoll( 90 );
-				renderer.Model = Model.Load( CloneWeaponCatalog.Get( weapon ).Path );
+				go.WorldRotation = Rotation.FromRoll( 90 ) * entry.ModelRotation;
+				float thickness = entry.Legacy ? bounds.Size.x : bounds.Size.y;
+				go.WorldPosition = new Vector3( p.X, p.Y, p.Z + thickness * .5f ) - go.WorldRotation * bounds.Center;
+				if ( entry.Dual )
+				{
+					go.WorldPosition -= Vector3.Left * 4;
+					var second = new GameObject( go, true, "DC-17" );
+					second.WorldPosition = go.WorldPosition + Vector3.Left * 8;
+					second.WorldRotation = go.WorldRotation;
+					second.Components.Create<ModelRenderer>().Model = renderer.Model;
+				}
+			}
+			else if ( drop.Item.Info().Kind == ItemKind.Ammo )
+			{
+				renderer.Model = Model.Load( "models/weapons/attachments/mag_standard_cell/mag_standard_cell.vmdl" );
+				go.WorldScale = Vector3.One * 2;
+				var bounds = renderer.Model.Bounds;
+				go.WorldPosition = new Vector3( p.X, p.Y, p.Z + bounds.Size.z ) - bounds.Center * 2;
 			}
 			else
 			{

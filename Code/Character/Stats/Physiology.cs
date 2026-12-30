@@ -120,7 +120,9 @@ internal sealed class Physiology
 			Activity.Walk => 0.45, Activity.Idle => 1, Activity.Sit => 1.4,
 			Activity.Rest or Activity.Sleep => 2, _ => 0
 		};
-		double effort = jumped ? rules.JumpCost : cost * dt;
+		// Running only drains a third of its activity cost from stamina; hunger/fatigue still use the full cost.
+		double staminaCost = activity == Activity.Run ? cost * rules.RunStaminaScale : cost;
+		double effort = jumped ? rules.JumpCost : staminaCost * dt;
 		double energy = effort > 0 ? -effort * Load : b.Down ? 0 : rules.Recovery * rest *
 			Excess( dt, b.RestDelay ) / Load * (Value( Hunger ) < 50 ? 0.6 : 1) * (Value( BloodLoss ) > 15 ? 0.7 : 1);
 		double hunger = Value( Hunger ), water = Value( Thirst ), blood = Value( BloodLoss ), air = Value( Oxygen );

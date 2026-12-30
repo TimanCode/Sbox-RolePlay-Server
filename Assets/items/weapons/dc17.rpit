@@ -1,0 +1,12 @@
+{
+  "Key": "dc17",
+  "Name": "DC-17",
+  "Description": "Бластерный пистолет. Зарядов: 16.",
+  "IconPath": "ui/gear/dc17.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 950,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "dc17_cell"
+}

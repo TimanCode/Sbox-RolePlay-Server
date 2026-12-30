@@ -30,7 +30,7 @@ public sealed partial class CharacterLab
 		else
 		{
 			unitPolicy = policy;
-			units = new( definitions, new PreviewStore(), personnel, new ServerAccess( this ), stock );
+			units = new( definitions, new PreviewStore( PreviewLoadout() ), personnel, new ServerAccess( this ), stock );
 		}
 		UpdateParcels();
 		units.Committed += e =>
@@ -42,9 +42,9 @@ public sealed partial class CharacterLab
 		};
 	}
 
-	sealed class PreviewStore : Persistence.ICommitStore<Units.Snapshot>
+	sealed class PreviewStore( Units.Snapshot initial ) : Persistence.ICommitStore<Units.Snapshot>
 	{
-		public Units.Snapshot Load() => null;
+		public Units.Snapshot Load() => initial;
 		public void Commit( Units.Snapshot snapshot ) { }
 	}
 

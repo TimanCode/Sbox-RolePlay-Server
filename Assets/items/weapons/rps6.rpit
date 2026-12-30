@@ -1,0 +1,12 @@
+{
+  "Key": "rps6",
+  "Name": "RPS-6",
+  "Description": "Ракетомёт с уроном по площади. Зарядов: 1.",
+  "IconPath": "ui/gear/rps6.png",
+  "Width": 5,
+  "Height": 2,
+  "Grams": 7200,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "rps6_cell"
+}

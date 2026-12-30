@@ -1,0 +1,11 @@
+{
+  "Key": "dc17_cell",
+  "Name": "Пистолетная энергоячейка",
+  "Description": "Полная перезарядка. Совместимость: DC-17 и парные DC-17.",
+  "IconPath": "ui/gear/dc15s_cell.svg",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 200,
+  "Limit": 10,
+  "Kind": "Ammo"
+}

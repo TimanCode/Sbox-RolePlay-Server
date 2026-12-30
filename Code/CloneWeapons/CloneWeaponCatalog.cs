@@ -13,6 +13,33 @@ public enum CloneHold
 
 public static class CloneWeaponCatalog
 {
+	public sealed record Gun( CloneWeapon Id, string Key, int Capacity, float Reload, float Interval, int Damage );
+
+	static readonly Gun[] Guns =
+	[
+		new( CloneWeapon.DC15S, "dc15s", 40, 2.4f, .115f, 24 ),
+		new( CloneWeapon.Z6, "z6", 120, 2.7f, .065f, 15 ),
+		new( CloneWeapon.DC15A, "dc15a", 50, 2.6f, .17f, 34 ),
+		new( CloneWeapon.DC15X, "dc15x", 8, 2.9f, 1.15f, 90 ),
+		new( CloneWeapon.DC17, "dc17", 16, 1.5f, .22f, 26 ),
+		new( CloneWeapon.DualDC17, "dual_dc17", 32, 2.3f, .11f, 26 ),
+		new( CloneWeapon.WestarM5, "westar_m5", 45, 2.1f, .09f, 19 ),
+		new( CloneWeapon.DC17m, "dc17m", 36, 2.2f, .135f, 31 ),
+		new( CloneWeapon.RPS6, "rps6", 1, 3.6f, 1f, 120 )
+	];
+
+	public static Gun FindGun( string key )
+	{
+		foreach ( var gun in Guns ) if ( gun.Key == key ) return gun;
+		return null;
+	}
+
+	public static Gun FindGun( CloneWeapon id )
+	{
+		foreach ( var gun in Guns ) if ( gun.Id == id ) return gun;
+		return null;
+	}
+
 	public readonly record struct Entry( CloneWeapon Id, string Title, string Asset, CloneHold Hold,
 		bool Legacy = false, bool Support = false, float SightHeight = 2.5f )
 	{

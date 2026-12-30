@@ -1,0 +1,12 @@
+{
+  "Key": "dc17m",
+  "Name": "DC-17m",
+  "Description": "Модульная винтовка коммандос в режиме бластера. Зарядов: 36.",
+  "IconPath": "ui/gear/dc17m.png",
+  "Width": 4,
+  "Height": 2,
+  "Grams": 3700,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "dc15s_cell"
+}

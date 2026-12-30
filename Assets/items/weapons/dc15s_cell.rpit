@@ -1,7 +1,7 @@
 {
   "Key": "dc15s_cell",
-  "Name": "Энергоячейка DC-15S",
-  "Description": "40 выстрелов",
+  "Name": "Винтовочная энергоячейка",
+  "Description": "Полная перезарядка. Совместимость: DC-15S, DC-15A, DC-17m, WESTAR-M5.",
   "IconPath": "ui/gear/dc15s_cell.svg",
   "Width": 1,
   "Height": 1,

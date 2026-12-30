@@ -86,9 +86,10 @@ public sealed class PlasmaBolt : Component
 		direction = distance > 0.01f ? (to - from).Normal : Vector3.Forward;
 		hitNormal = normal.LengthSquared > 0.01f ? normal.Normal : -direction;
 
-		bool heavy = weapon is CloneWeapon.Z6 or CloneWeapon.DC15A or CloneWeapon.DC15X;
+		bool heavy = weapon is CloneWeapon.RPS6 or CloneWeapon.Z6 or CloneWeapon.DC15A or CloneWeapon.DC15X;
 		scale = weapon switch
 		{
+			CloneWeapon.RPS6 => 2.4f,
 			CloneWeapon.Z6 => 1.28f,
 			CloneWeapon.DC15X => 1.38f,
 			CloneWeapon.DC15A => 1.18f,

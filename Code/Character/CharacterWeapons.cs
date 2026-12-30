@@ -10,26 +10,29 @@ public sealed partial class CharacterLab
 	internal readonly Dictionary<Guid, int> Charges = new();
 	internal Bag Loadout( Guid id ) => stock.Current.Read( id );
 
-	void IssueWeapons( Guid id )
+	Units.Snapshot PreviewLoadout()
 	{
-		var inventory = Loadout( id );
-		if ( inventory.WeaponsIssued ) return;
-		try
+		if ( !SampleStock ) return null;
+		var data = new InventoryData();
+		var start = WorldPosition + new Vector3( -224, -224, 0 );
+		int row = 0;
+		foreach ( var entry in CloneWeaponCatalog.All )
 		{
-			units.ChangeBag( id, inventory.Revision, (_, bag) =>
-			{
-				foreach ( var key in new[] { "dc15s", "z6" } )
-				{
-					var gun = new Item( Guid.NewGuid(), key, 1, new( Pocket.Grid ) );
-					var slot = Enumerable.Range( 0, Items.QuickSlots ).Select( n => new Place( Pocket.Quick, n ) )
-						.FirstOrDefault( p => bag.Fits( gun, p, false ) );
-					bag.Receive( gun, slot );
-					bag.Receive( new( Guid.NewGuid(), key + "_cell", 4, new( Pocket.Grid ) ) );
-				}
-				bag.WeaponsIssued = true;
-			} );
+			if ( CloneWeaponCatalog.FindGun( entry.Id ) is not { } gun ) continue;
+			float y = (row++ - 4) * 18;
+			PlaceSample( gun.Key, 1, start + new Vector3( 58, y, 0 ) );
+			PlaceSample( Items.Types[gun.Key].AmmoKey, 4, start + new Vector3( 23, y, 0 ) );
 		}
-		catch ( UnitError e ) when ( e.Message == "NoSpace" ) { Log.Warning( "Нет места для тестового оружия" ); }
+		return new Units.Snapshot { Schema = 1, Data = new() { Inventory = Json.Serialize( data ) } };
+
+		void PlaceSample( string key, int count, Vector3 point )
+		{
+			var floor = Scene.Trace.Ray( point + Vector3.Up * 80, point - Vector3.Up * 32 ).Run();
+			if ( !floor.Hit || floor.Normal.z < .8f ) return;
+			var p = floor.EndPosition;
+			var item = new Item( Guid.NewGuid(), key, count, new( Pocket.Ground ) );
+			data.Ground.Add( item.Id, new( item, new( p.x, p.y, p.z ) ) );
+		}
 	}
 
 	internal bool ConsumeCell( CharacterMovement pawn, Item gun )
@@ -39,7 +42,7 @@ public sealed partial class CharacterLab
 		{
 			units.ChangeBag( id, Loadout( id ).Revision, (_, bag) =>
 			{
-				var cell = bag.Visible().FirstOrDefault( i => i.Type == gun.Type + "_cell" && i.Count > 0 );
+				var cell = bag.Visible().FirstOrDefault( i => i.Type == gun.Info().AmmoKey && i.Count > 0 );
 				if ( cell == null || !bag.List.Any( i => i.Id == gun.Id && i.At == gun.At ) )
 					throw new UnitError( "ItemNotFound" );
 				bag.Remove( cell );
@@ -64,7 +67,8 @@ public sealed partial class CharacterMovement
 	[Sync( SyncFlags.FromHost )] public bool Reloading { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool SpinningHeavy { get; private set; }
 	bool GunRaised => raised > 0;
-	bool HeavyGun { get; set; }
+	CloneWeaponCatalog.Gun gunSpec;
+	bool HeavyGun => gunSpec?.Id == CloneWeapon.Z6;
 
 	internal void SelectGun( int slot )
 	{
@@ -86,7 +90,7 @@ public sealed partial class CharacterMovement
 			return;
 		}
 		var gun = bag.List.FirstOrDefault( i => i.QuickSlot() == slot );
-		if ( gun?.Type is not ("dc15s" or "z6") ) return;
+		if ( CloneWeaponCatalog.FindGun( gun?.Type ) == null ) return;
 		SetGun( gun.Id == equipped ? null : gun );
 	}
 
@@ -117,13 +121,13 @@ public sealed partial class CharacterMovement
 	void SetGun( Item gun )
 	{
 		equipped = gun?.Id ?? default;
-		HeavyGun = gun?.Type == "z6";
+		gunSpec = CloneWeaponCatalog.FindGun( gun?.Type );
 		spin = raised = loading = 0;
 		combatReady = false;
 		Reloading = false;
 		SpinningHeavy = false;
 		var visual = GetComponent<CharacterPresentation>();
-		visual.Equip( gun?.Type switch { "dc15s" => CloneWeapon.DC15S, "z6" => CloneWeapon.Z6, _ => CloneWeapon.None } );
+		visual.Equip( gunSpec?.Id ?? CloneWeapon.None );
 		visual.SetWeaponSafe( true );
 		Rounds = Armory.Charges.GetValueOrDefault( equipped );
 		Cells = gun == null ? 0 : Reserve( gun );
@@ -134,14 +138,14 @@ public sealed partial class CharacterMovement
 	{
 		var bag = Armory.Loadout( CharacterId );
 		inventoryRevision = bag.Revision;
-		string key = gun.Type + "_cell";
+		string key = gun.Info().AmmoKey;
 		return bag.Visible().Where( i => i.Type == key ).Sum( i => i.Count );
 	}
 
 	void BeginReload( CharacterPresentation visual )
 	{
-		if ( Reloading || Cells == 0 || Rounds >= (HeavyGun ? 120 : 40) ) return;
-		loading = HeavyGun ? 2.7f : 2.4f;
+		if ( Reloading || Cells == 0 || Rounds >= gunSpec.Capacity ) return;
+		loading = gunSpec.Reload;
 		Reloading = true;
 		spin = 0;
 		visual.SetWeaponSafe( false );
@@ -173,7 +177,7 @@ public sealed partial class CharacterMovement
 			Reloading = false;
 			if ( Cells > 0 && Armory.ConsumeCell( this, gun ) )
 			{
-				Rounds = Armory.Charges[equipped] = HeavyGun ? 120 : 40;
+				Rounds = Armory.Charges[equipped] = gunSpec.Capacity;
 				Cells--;
 			}
 		}
@@ -185,7 +189,7 @@ public sealed partial class CharacterMovement
 		if ( trigger ) raised = .45f;
 		visual.SetWeaponSafe( !combatReady && !GunRaised && Combat != Combat.Aiming );
 		if ( !trigger || cooldown > 0 || HeavyGun && spin < .4f ) return;
-		cooldown = HeavyGun ? .065f : .115f;
+		cooldown = gunSpec.Interval;
 		Armory.Charges[equipped] = --Rounds;
 		visual.GunAction( false );
 		var rotation = Aim.ToRotation();
@@ -200,8 +204,9 @@ public sealed partial class CharacterMovement
 		}
 		var target = ShotEnd( eye, forward, out _, out _, out _ );
 		// Headless hosts have no animated renderer. Keep the simulated barrel below eye level.
-		var muzzle = visual.Muzzle() ?? ShotOrigin + forward * (HeavyGun ? 35 : 30)
-			+ rotation.Right * 6 + Vector3.Down * (HeavyGun ? 14 : 6);
+		bool left = gunSpec.Id == CloneWeapon.DualDC17 && Rounds % 2 == 0;
+		var muzzle = visual.Muzzle( left ) ?? ShotOrigin + forward * (HeavyGun ? 35 : 30)
+			+ rotation.Right * (left ? -6 : 6) + Vector3.Down * (HeavyGun ? 14 : 6);
 		var reach = muzzle - ShotOrigin;
 		var end = ShotEnd( ShotOrigin, reach.Normal, out var victim, out var hit, out var hitNormal, reach.Length );
 		if ( hit ) muzzle = end;
@@ -210,13 +215,37 @@ public sealed partial class CharacterMovement
 			var delta = target - muzzle;
 			end = ShotEnd( muzzle, delta.Dot( forward ) > 0 ? delta.Normal : forward, out victim, out hit, out hitNormal );
 		}
-		if ( victim.IsValid() )
+		if ( gunSpec.Id == CloneWeapon.RPS6 )
+		{
+			if ( hit ) Blast( end, hitNormal, victim );
+		}
+		else if ( victim.IsValid() )
 		{
 			float height = (end.z - victim.WorldPosition.z) / victim.BodyHeight;
 			var site = height > .82f ? Zone.Head : height < .42f ? Zone.Leg : Zone.Chest;
-			victim.simulation?.Confirm( Guid.NewGuid(), LabAction.Hit, site, (HeavyGun ? 15 : 24) * (site == Zone.Head ? 2 : 1) );
+			victim.simulation?.Confirm( Guid.NewGuid(), LabAction.Hit, site, gunSpec.Damage * (site == Zone.Head ? 2 : 1) );
 		}
-		Tracer( muzzle, end, hit, hitNormal, victim.IsValid() );
+		Tracer( muzzle, end, hit, hitNormal, victim.IsValid(), gunSpec.Id, left );
+	}
+
+	void Blast( Vector3 end, Vector3 normal, CharacterMovement direct )
+	{
+		const float radius = 180;
+		var origin = end + normal * 2;
+		foreach ( var other in Scene.GetAllComponents<CharacterMovement>() )
+		{
+			if ( other.Invisible || other.Life is Life.Dead or Life.Respawning ) continue;
+			var center = other.WorldPosition + Vector3.Up * (other.BodyHeight * .5f);
+			float distance = other == direct ? 0 : center.Distance( origin );
+			if ( distance >= radius ) continue;
+			if ( other != direct )
+			{
+				var wall = Scene.Trace.Ray( origin, center ).IgnoreGameObjectHierarchy( other.GameObject ).Run();
+				if ( wall.Hit || wall.StartedSolid ) continue;
+			}
+			int damage = (int)(gunSpec.Damage * (1 - distance / radius));
+			if ( damage > 0 ) other.simulation?.Confirm( Guid.NewGuid(), LabAction.Hit, Zone.Chest, damage );
+		}
 	}
 
 	Vector3 ShotOrigin => WorldPosition + Vector3.Up * (Duck ? 42 : 64);
@@ -245,9 +274,9 @@ public sealed partial class CharacterMovement
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Unreliable )]
-	void Tracer( Vector3 origin, Vector3 end, bool hit, Vector3 normal, bool struckCharacter )
+	void Tracer( Vector3 origin, Vector3 end, bool hit, Vector3 normal, bool struckCharacter, CloneWeapon weapon, bool left )
 	{
 		if ( Application.IsDedicatedServer ) return;
-		GetComponent<CharacterPresentation>().PendingShot = (origin, end, hit, normal, struckCharacter);
+		GetComponent<CharacterPresentation>().PendingShot = (origin, end, hit, normal, struckCharacter, weapon, left);
 	}
 }

@@ -7,5 +7,6 @@
   "Height": 2,
   "Grams": 9200,
   "Limit": 1,
-  "Kind": "Weapon"
+  "Kind": "Weapon",
+  "AmmoKey": "z6_cell"
 }

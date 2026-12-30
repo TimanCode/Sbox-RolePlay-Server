@@ -1,0 +1,11 @@
+{
+  "Key": "dc15x_cell",
+  "Name": "Снайперская энергоячейка",
+  "Description": "Полная перезарядка. Совместимость: DC-15X.",
+  "IconPath": "ui/gear/dc15s_cell.svg",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 200,
+  "Limit": 10,
+  "Kind": "Ammo"
+}

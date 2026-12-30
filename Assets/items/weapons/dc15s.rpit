@@ -7,5 +7,6 @@
   "Height": 2,
   "Grams": 3200,
   "Limit": 1,
-  "Kind": "Weapon"
+  "Kind": "Weapon",
+  "AmmoKey": "dc15s_cell"
 }

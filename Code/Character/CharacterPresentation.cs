@@ -205,15 +205,15 @@ public sealed class CharacterPresentation : Component
 		audio.Update( Scene, GameObject, pawn, Weapon, WeaponSafe, Shooting, Muzzle() ?? WorldPosition + Vector3.Up * 50f, Time.Delta );
 	}
 
-	internal Vector3? Muzzle()
+	internal Vector3? Muzzle( bool left = false )
 	{
-		var gun = viewmodel.IsValid() ? viewmodel.Weapon : null;
-		if ( !gun.IsValid() || !gun.Enabled ) gun = weapons?.Weapon;
+		var gun = viewmodel.IsValid() ? (left ? viewmodel.Offhand : viewmodel.Weapon) : null;
+		if ( !gun.IsValid() || !gun.Enabled ) gun = left ? weapons?.Offhand : weapons?.Weapon;
 		if ( !gun.IsValid() || !gun.Enabled ) return null;
 		return CloneWeaponCatalog.Get( Weapon ).SocketWorld( gun.Model, gun.WorldTransform, "muzzle" );
 	}
 
-	internal (Vector3 Start, Vector3 End, bool Hit, Vector3 Normal, bool Character)? PendingShot;
+	internal (Vector3 Start, Vector3 End, bool Hit, Vector3 Normal, bool Character, CloneWeapon Gun, bool Left)? PendingShot;
 
 	protected override void OnPreRender()
 	{
@@ -223,9 +223,9 @@ public sealed class CharacterPresentation : Component
 		if ( PendingShot is { } shot )
 		{
 			PendingShot = null;
-			var start = shot.Start == shot.End ? shot.Start : Muzzle() ?? shot.Start;
-			PlasmaBolt.Fire( start, shot.End, shot.Hit, shot.Normal, Weapon, shot.Character );
-			CloneAudio.PlayFire( Weapon, start );
+			var start = shot.Start == shot.End || Weapon != shot.Gun ? shot.Start : Muzzle( shot.Left ) ?? shot.Start;
+			PlasmaBolt.Fire( start, shot.End, shot.Hit, shot.Normal, shot.Gun, shot.Character );
+			CloneAudio.PlayFire( shot.Gun, start );
 		}
 		if ( weapons.HasFinalPose ) uniform.MergeFinalPose();
 	}

@@ -40,12 +40,13 @@ public record Condition
 
 public sealed record LabRules( double RunCost = 10, double JumpCost = 15, double Recovery = 8, double Delay = 2,
 	double Unlock = 20, double RespawnWait = 5, double VitalityDrain = 2, double NeedGrace = 30,
-	double HungerRate = 0.012, double ThirstRate = 0.02, double CriticalLoss = 45, double CriticalAir = 10 )
+	double HungerRate = 0.012, double ThirstRate = 0.02, double CriticalLoss = 45, double CriticalAir = 10,
+	double RunStaminaScale = 1.0 / 3.0 )
 {
 	internal void Validate()
 	{
 		foreach ( double n in new[] { RunCost, JumpCost, Recovery, Delay, Unlock, RespawnWait, VitalityDrain,
-			NeedGrace, HungerRate, ThirstRate, CriticalLoss, CriticalAir } )
+			NeedGrace, HungerRate, ThirstRate, CriticalLoss, CriticalAir, RunStaminaScale } )
 			Profile.Require( double.IsFinite( n ) && n >= 0 );
 		Profile.Require( Unlock is > 0 and <= 100 && CriticalLoss is > 5 and <= 100 && CriticalAir < 95 &&
 			JumpCost <= 100 && ThirstRate > HungerRate && Recovery > 0 );

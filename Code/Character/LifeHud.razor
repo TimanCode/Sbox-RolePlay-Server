@@ -5,15 +5,15 @@
 @inherits PanelComponent
 
 <root>
-	@if ( Pawn.IsValid() && Pawn.CanReadDatapad && !Pawn.DatapadOpen && Pawn.GetComponent<CharacterPresentation>() is { Weapon: CloneWeapon.DC15S or CloneWeapon.Z6 } gun )
+	@if ( Pawn.IsValid() && Pawn.CanReadDatapad && !Pawn.DatapadOpen && Pawn.GetComponent<CharacterPresentation>() is { } gun && CloneWeaponCatalog.FindGun( gun.Weapon ) is { } spec )
 	{
 		@if ( Reticle )
 		{
 			<div class="reticle"></div>
 		}
 		<div class="ammo">
-			<label>@(gun.Weapon == CloneWeapon.Z6 ? "Z-6" : "DC-15S") · @Pawn.Rounds / @(gun.Weapon == CloneWeapon.Z6 ? 120 : 40)</label>
-			<label>@(Pawn.Reloading ? "Перезарядка…" : Pawn.Rounds == 0 ? Pawn.Cells > 0 ? "R · Перезарядить" : "Нет боеприпасов" : $"Энергоячейки · {Pawn.Cells}")</label>
+			<label>@(CloneWeaponCatalog.Get( gun.Weapon ).Title) · @Pawn.Rounds / @spec.Capacity</label>
+			<label>@(Pawn.Reloading ? "Перезарядка…" : Pawn.Rounds == 0 ? Pawn.Cells > 0 ? "R · Перезарядить" : "Нет боеприпасов" : $"Боезапас · {Pawn.Cells}")</label>
 			<label>@(gun.WeaponSafe ? "Предохранитель · E+R" : "Боевой режим · E+R")</label>
 		</div>
 	}
@@ -90,5 +90,5 @@
 	int Read( StatId id ) => Stats.TryGetOwnerValue( id, out var v ) ? (int)Math.Round( v ) : -1;
 	int Energy => (int)Math.Clamp( Read( StatId.Stamina ) * 100 / Stats.Status.Capacity, 0, 100 );
 	internal bool Reticle { get; set; }
-	protected override int BuildHash() => HashCode.Combine( Reticle, Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Pawn?.GetComponent<CharacterPresentation>()?.WeaponSafe, Stats?.Status, Pawn?.Life, HashCode.Combine( Pawn?.Unconscious, (int)(Time.Now * 5) ) );
+	protected override int BuildHash() => HashCode.Combine( Reticle, Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Pawn?.GetComponent<CharacterPresentation>()?.WeaponSafe, Stats?.Status, Pawn?.Life, HashCode.Combine( Pawn?.GetComponent<CharacterPresentation>()?.Weapon, Pawn?.Unconscious, (int)(Time.Now * 5) ) );
 }

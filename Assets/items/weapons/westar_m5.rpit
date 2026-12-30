@@ -1,0 +1,12 @@
+{
+  "Key": "westar_m5",
+  "Name": "WESTAR-M5",
+  "Description": "Скоростная автоматическая винтовка. Зарядов: 45.",
+  "IconPath": "ui/gear/westar_m5.png",
+  "Width": 4,
+  "Height": 2,
+  "Grams": 3400,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "dc15s_cell"
+}

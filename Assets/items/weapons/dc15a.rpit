@@ -1,0 +1,12 @@
+{
+  "Key": "dc15a",
+  "Name": "DC-15A",
+  "Description": "Тяжёлая бластерная винтовка. Зарядов: 50.",
+  "IconPath": "ui/gear/dc15a.png",
+  "Width": 5,
+  "Height": 2,
+  "Grams": 4500,
+  "Limit": 1,
+  "Kind": "Weapon",
+  "AmmoKey": "dc15s_cell"
+}
