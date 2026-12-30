@@ -16,11 +16,12 @@ public sealed class CharacterCamera : Component
 	int mode;
 	bool jump;
 	Occupancy previous;
+	Rotation previousHeading;
 	public bool FirstPerson => mode == 2;
 	bool shoulderView;
 	float warehouseBlend, inventoryBlend;
 	Vector3 warehouseCenter;
-	public bool HideBody => offset.x < 22 && warehouseBlend < 0.18f && inventoryBlend < 0.18f;
+	public bool HideBody => pawn.Aircraft.IsValid() ? FirstPerson || pawn.StationId >= LaatSpace.Trooper && mode == 0 : offset.x < 22 && warehouseBlend < 0.18f && inventoryBlend < 0.18f;
 
 	protected override void OnStart()
 	{
@@ -103,8 +104,16 @@ public sealed class CharacterCamera : Component
 				inventory.GameObject.Destroy();
 			return;
 		}
-		if ( (!tab && !use) || Watching != 0 || debug.IsValid() || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen || staff.IsValid()
+		bool door = Input.Keyboard.Pressed( "F" );
+		if ( (!tab && !use && !door) || Watching != 0 || debug.IsValid() || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen || staff.IsValid()
 			|| (administration.IsValid() && administration.Open) ) return;
+		if ( (use || door) && (pawn.Aircraft.IsValid() || pawn.Seat == Occupancy.OnFoot && pawn.NearbyAircraft().IsValid()) )
+		{
+			pawn.UseAircraft( door ? -1 : pawn.Aircraft.IsValid() ? 0 : Input.Down( "Run" ) ? LaatSpace.Pilot :
+				Input.Down( "Duck" ) ? LaatSpace.Copilot : LaatSpace.Trooper );
+			return;
+		}
+		if ( door ) return;
 		if ( pawn.Seat == Occupancy.Seated )
 		{
 			if ( use ) pawn.ExitLoader();
@@ -278,6 +287,11 @@ public sealed class CharacterCamera : Component
 		{
 			ResetView();
 			previous = pawn.Seat;
+			if ( pawn.Aircraft.IsValid() )
+			{
+				previousHeading = pawn.Aircraft.RiderRotation( pawn.StationId );
+				view = previousHeading.Angles().WithRoll( 0 );
+			}
 			jump = false;
 		}
 		if ( Watching == 0 && !pawn.DatapadOpen && !pawn.Carrying && pawn.Seat == Occupancy.OnFoot )
@@ -289,6 +303,12 @@ public sealed class CharacterCamera : Component
 				if ( Input.Down( "Use" ) || Input.Keyboard.Down( "E" ) ) pawn.ToggleWeaponSafe();
 				else pawn.SelectGun( -1 );
 			}
+		}
+		if ( pawn.Aircraft.IsValid() )
+		{
+			var heading = pawn.Aircraft.RiderRotation( pawn.StationId );
+			if ( !pawn.HasControls ) view = (heading * previousHeading.Inverse * view.ToRotation()).Angles();
+			previousHeading = heading;
 		}
 		view = (view + Input.AnalogLook).Normal;
 		view.pitch = Math.Clamp( view.pitch, -85, 85 );
@@ -350,6 +370,13 @@ public sealed class CharacterCamera : Component
 				Scene.Camera.WorldRotation = aim;
 				return;
 			}
+		}
+		if ( pawn.Aircraft.IsValid() )
+		{
+			pawn.Aircraft.View( Scene.Camera, pawn.StationId, view, mode );
+			if ( hud.IsValid() ) hud.AimSight( Scene.Camera );
+			GetComponent<CharacterPresentation>()?.PresentViewmodel( Scene.Camera, false );
+			return;
 		}
 		var rotation = view.ToRotation();
 		var eye = WorldPosition + Vector3.Up * (64 - 22 * GetComponent<CharacterPresentation>().Stance);

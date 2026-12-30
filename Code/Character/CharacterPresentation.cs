@@ -186,7 +186,7 @@ public sealed class CharacterPresentation : Component
 			ragdollUniform = null;
 		}
 		uniform.SetVisible( !pawn.Invisible && pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody) );
-		weapons.Equip( Weapon );
+		weapons.Equip( pawn.Aircraft.IsValid() ? CloneWeapon.None : Weapon );
 		AnimateMovement();
 		fire = reload = false;
 		if ( pawn.DatapadOpen && !pad.IsValid() )
@@ -261,6 +261,11 @@ public sealed class CharacterPresentation : Component
 	{
 		float dt = Time.Delta;
 		if ( dt <= 0 ) return;
+		if ( pawn.Aircraft.IsValid() && pawn.StationId is LaatSpace.Pilot or LaatSpace.Copilot )
+		{
+			PlayClip( "SitPose_Default", loop: true );
+			return;
+		}
 		bool down = pawn.Life == Life.Incapacitated;
 		if ( down || pawn.Mode != Locomotion.Grounded ) motion = default;
 		if ( down || prone > 0 )

@@ -83,6 +83,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 			account => sessions.Values.FirstOrDefault( s => s.Account == account && Current( s ) )?.Pawn.CharacterNumber
 				?? registry?.Cards( account ).OrderBy( c => c.Slot ).FirstOrDefault()?.Number );
 		InitializeUnits();
+		LaatSpace.Deploy( this );
 		foreach ( var peer in Connection.All )
 		{
 			Connect( peer );
@@ -284,7 +285,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		{
 			var snapshot = session.Pawn.GetComponent<CharacterStats>().SaveLab();
 			savedStats[session.Character] = snapshot;
-			if ( session.Pawn.Mode == Locomotion.Grounded ) lastPositions[session.Character] = session.Pawn.WorldPosition;
+			if ( session.Pawn.Mode == Locomotion.Grounded && session.Pawn.Seat == Occupancy.OnFoot ) lastPositions[session.Character] = session.Pawn.WorldPosition;
 			if ( Application.IsDedicatedServer )
 				CharacterFiles.Store( session.Account, session.Character, snapshot,
 					lastPositions.TryGetValue( session.Character, out var position ) ? position : null );

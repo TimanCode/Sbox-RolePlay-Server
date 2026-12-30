@@ -9,6 +9,12 @@ LifeHud {
 	font-size: 16px;
 	align-items: center;
 	justify-content: center;
+	.flight { position: absolute; bottom: 32px; right: 32px; min-width: 392px; flex-direction: column; padding: 16px; gap: 8px; background-color: $rp-inset; border: 1px solid $rp-edge; border-radius: 6px; }
+	.flight-title { color: $rp-accent; font-size: 18px; font-weight: 700; }
+	.flight-data { padding: 9px 0; border-top: 1px solid $rp-line; border-bottom: 1px solid $rp-line; justify-content: space-between; }
+	.flight-item { flex-direction: column; color: $rp-muted; gap: 2px; }
+	.flight-item .value { font-size: 22px; }
+	.flight-sight { position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; border: 2px solid $rp-accent; border-radius: 50%; }
 	.reticle { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; transform: translate(-50%, -50%); border-radius: 50%; background-color: white; }
 	.ammo { position: absolute; bottom: 32px; right: 32px; flex-direction: column; padding: 12px 18px; background-color: $rp-inset; color: $rp-accent; border-radius: 4px; }
 	.notice { position: absolute; top: 24px; padding: 10px 18px; border-radius: 6px; background-color: $rp-inset; color: $rp-accent; }

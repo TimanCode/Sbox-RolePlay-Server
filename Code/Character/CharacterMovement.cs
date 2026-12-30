@@ -87,6 +87,7 @@ public sealed partial class CharacterMovement : Component
 
 	internal void Unbind()
 	{
+		LeaveAircraft();
 		simulation.Protected = null;
 		peer = null;
 		ClearInput();
@@ -192,6 +193,19 @@ public sealed partial class CharacterMovement : Component
 		Invisible = AdminMode( "hide" ) && b.Alive && recovery == 0;
 		var jail = Administration.DedicatedAdministration.Restriction( peer, "jail" );
 		JailSeconds = jail == null ? 0 : Math.Max( 0, (int)Math.Ceiling( (jail.Until - DateTime.UtcNow).TotalSeconds ) );
+		if ( StationId != 0 && (!Aircraft.IsValid() || Seat != Occupancy.Seated || jail != null || locks.Count > 0 || recovery > 0) )
+			LeaveAircraft();
+		if ( Aircraft.IsValid() )
+		{
+			Ack = accepted;
+			elapsed += dt;
+			if ( elapsed >= .25f )
+			{
+				simulation.Tick( elapsed, StationId < LaatSpace.Trooper ? Activity.Sit : Activity.Idle );
+				elapsed = 0;
+			}
+			return;
+		}
 		if ( loader.IsValid() && (Seat != Occupancy.Seated || jail != null || locks.Count > 0) ) LeaveLoader();
 		if ( loader.IsValid() )
 		{
