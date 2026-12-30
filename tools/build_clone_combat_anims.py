@@ -863,7 +863,12 @@ def build_graph():
             pose = add("Blend2D", X=math("Divide", x, radius), Y=math("Divide", y, radius),
                        Points=points, Loop=True)
         frames, distance = GAITS[gait]
-        rate = math("Multiply", speed, frames/(FPS*distance))
+        # Z-6 (heavy_hip) moves at 0.75x speed — keep its heavy rhythmic cadence natural (~1.0x)
+        if "heavy_hip" in key:
+            distance *= 0.78
+        raw_rate = math("Multiply", speed, frames/(FPS*distance))
+        # Clamp playback speed to realistic human athletic cadence (0.65x..1.30x) — NEVER cartoon-fast!
+        rate = add("FloatClamp", Value=raw_rate, Min=0.65, Max=1.30)
         scaled = add("SpeedScale", Source=pose, Speed=rate, DefaultSpeed=1)
         output.update(Position=f"{(len(nodes)//3+1)*320},0", Pose=scaled)
         return [*nodes, output]
@@ -1172,36 +1177,16 @@ def build_graph():
             carry.append(("z6_crouch_ads", "z6_crouch_ads", ("&", aim, ("!", upright)), .20, 0))
             carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), .20, 0))
             aim = ("&", aim, upright)
-        for action, expr in (("aim", aim), ("ready", ("&", ready, slow, upright)),
-                             ("crouch", ("&", ready, ("!", upright), moving if gun == "z6" else ("!", "b_aim"))),
-                             ("walk", ("&", ready, moving, walking, upright, ("!", sprint)))):
-            name = gun + "_" + action
-            if gun == "z6" and action == "walk":
-                continue
-            clip = "bf2_heavy_hip_ads_upper" if gun == "z6" and action == "aim" else name
-            if gun == "dc15s" and action != "ready":
-                clip = "bf2_rifle_ads_upper" if action == "aim" else "bf2_rifle_ready_upper"
-            if gun == "dc15s" and action == "ready":
-                expr = ("&", expr, ("!", turning))
-            carry.append((name, clip, expr, .16 if action == "walk" else .20, 0))
-    diagonal = ("|", ("<", "move_y", -50), (">", "move_y", 50))
-    sprint_rows = []
-    for safe in (False, True):
-        for diag in (False, True):
-            name = "dc15s_" + ("safe_" if safe else "") + "sprint" + ("_diag" if diag else "")
-            expr = ("&", ground_pose, carbine, sprint, "b_safe" if safe else ("!", "b_safe"),
-                    diagonal if diag else ("!", diagonal))
-            sprint_rows.append((name, "bf2_rifle_tuck_upper", expr, .28, 0))
-    running = ("&", carbine, ("!", "b_safe"), ("!", "b_aim"), upright, moving, ("!", walking),
-               ("!", ("&", ground_pose, sprint)))
-    sprint_rows.append(("dc15s_run", "dc15s_run", running, .14, 0))
-    for rows, duration in ((carry, .20), (sprint_rows, .14)):
-        rows.insert(0, ("Off", None, ("!", ("|", *(row[2] for row in rows))), duration, 0))
+        # Let bf2_loco own the entire living upper body during walk, run, crouch & sprint!
+        # Only overlay standing ADS and standing ready so real BF2 Spine2 sway is never overwritten.
+        carry.append((gun + "_aim", "bf2_" + ("heavy_hip" if gun == "z6" else "rifle") + "_ads_upper", aim, aim_time, 0))
+        ready_expr = ("&", ready, slow, upright, ("!", turning)) if gun == "dc15s" else ("&", ready, slow, upright)
+        carry.append((gun + "_ready", gun + "_ready", ready_expr, .20, 0))
+    carry.insert(0, ("Off", None, ("!", ("|", *(row[2] for row in carry))), .20, 0))
     layer("hold", holds, True, 520)
     layer("safe", safes, True, 790, tag_prefix="hold")
     layer("bf2_loco", loco, False, 925)
     layer("carry", carry, True, 1060, mode="ModelSpace")
-    layer("sprint", sprint_rows, True, 1200, tag_prefix="carry", mode="ModelSpace")
     layer("recoil", recoil, True, 1380, tag_prefix="action", mode="Additive")
     shots = [r for r in actions if r[1] in bf2_actions and r[0].endswith("_fire")]
     layer("shot", [actions[0], *shots], True, 1500, tag_prefix="action", mode="ModelSpace")
