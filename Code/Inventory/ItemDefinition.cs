@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Roleplay.Units;
 
 public enum ItemKind { Ordinary, Ammo, Weapon, Armor, Clothing, Backpack, Medicine, Document }
-public enum EquipmentSlot { None = -1, Helmet, Chest, Belt, Legs, Accessory, Backpack, Other }
+public enum EquipmentSlot { None = -1, Helmet, Chest, Belt, Legs, Accessory, Backpack, Other, Visor, Rangefinder, Antenna, Pauldron, Rig, Kama, Holster }
 
 #if SANDBOX
 [Sandbox.AssetType( Name = "Inventory Item", Extension = "rpit", Category = "Roleplay" )]

@@ -82,10 +82,10 @@ public sealed partial class CharacterMovement
 		var bag = Armory.Loadout( CharacterId );
 		if ( slot == -1 )
 		{
-			if ( equipped != default && bag.List.Any( i => i.Id == equipped && i.At.Area == Pocket.Quick ) ) BeginReload( GetComponent<CharacterPresentation>() );
+			if ( equipped != default && bag.List.Any( i => i.Id == equipped && i.QuickSlot().HasValue ) ) BeginReload( GetComponent<CharacterPresentation>() );
 			return;
 		}
-		var gun = bag.List.FirstOrDefault( i => i.At.Area == Pocket.Quick && i.At.X == slot );
+		var gun = bag.List.FirstOrDefault( i => i.QuickSlot() == slot );
 		if ( gun?.Type is not ("dc15s" or "z6") ) return;
 		SetGun( gun.Id == equipped ? null : gun );
 	}
@@ -153,7 +153,7 @@ public sealed partial class CharacterMovement
 		cooldown = Math.Max( 0, cooldown - dt );
 		if ( equipped == default ) return;
 		var inventory = Armory.Loadout( CharacterId );
-		var gun = inventory.List.FirstOrDefault( i => i.Id == equipped && i.At.Area == Pocket.Quick );
+		var gun = inventory.List.FirstOrDefault( i => i.Id == equipped && i.QuickSlot().HasValue );
 		if ( gun == null || !simulation.Body.Alive ) { SetGun( null ); return; }
 		var visual = GetComponent<CharacterPresentation>();
 		if ( inventory.Revision != inventoryRevision ) Cells = Reserve( gun );

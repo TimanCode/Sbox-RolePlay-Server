@@ -1,4 +1,4 @@
-@import "/UI/Palette.scss";
+@import "/UI/Roleplay.scss";
 
 InventoryPanel {
 	position: absolute;
@@ -6,34 +6,45 @@ InventoryPanel {
 	height: 100%;
 	align-items: center;
 	justify-content: center;
-	background-color: #080b1433;
+	background-color: rgba(6, 10, 14, 0.28);
 	pointer-events: all;
 	font-family: $rp-font;
 	color: $rp-text;
 	font-size: 16px;
 	.console {
-		width: 1138px;
-		height: 776px;
+		position: relative;
+		width: 1580px;
+		height: 856px;
 		flex-shrink: 0;
 		flex-direction: column;
-		background-color: $rp-panel; backdrop-filter: blur(20px);
-		border: 1px solid $rp-edge;
-		border-radius: 7px;
-		box-shadow: 0 18px 60px #000b;
-		overflow: hidden;
+		gap: 14px;
 	}
-	.columns, .space { flex-grow: 1; }
-	.environment, .character, .inventory { flex-direction: column; padding: 14px; flex-shrink: 0; }
-	.environment { width: 381px; border-right: 1px solid $rp-line; }
-	.character { width: 375px; border-right: 1px solid $rp-line; }
-	.inventory { width: 380px; }
-	.heading, .section, .footer, .bar { align-items: center; }
+	.columns { flex-grow: 1; gap: 12px; }
+	.environment, .character, .inventory { flex-direction: column; padding: 16px; flex-shrink: 0; }
+	.environment, .inventory { width: 388px; }
+	.character { width: 144px; margin-right: auto; }
+	.environment, .character { transform: perspective(1900px) rotateY(11deg); }
+	.environment { transform-origin: 50% 50%; }
+	// Share the environment panel's pivot across the 12px gap.
+	.character { transform-origin: -206px 50%; }
+	.character.extras {
+		margin-right: 0;
+		transform-origin: 350px 50%;
+		transform: perspective(1900px) rotateY(-11deg);
+	}
+	.slot icon { font-family: Material Icons; font-size: 28px; text-transform: none; }
+	.inventory {
+		transform-origin: 50% 50%;
+		transform: perspective(1900px) rotateY(-11deg);
+	}
+	.equipment { flex-grow: 1; justify-content: space-between; }
+	.equipment .slot { height: 96px; }
+	.console > .heading { align-self: center; padding: 0 20px; }
+	.heading, .section, .bar { align-items: center; }
 	.heading, .section { text-transform: uppercase; justify-content: space-between; font-weight: 600; height: 36px; flex-shrink: 0; }
 	.heading { text-transform: uppercase; font-size: 19px; margin-bottom: 8px; }
 	.section { text-transform: uppercase; margin-top: 8px; }
-	.hint, .footer { color: $rp-muted; font-size: 14px; font-weight: 400; }
-	.character > .bar { margin-bottom: 12px; }
-	.footer { height: 42px; padding: 0 16px; border-top: 1px solid $rp-line; gap: 20px; }
+	.hint { color: $rp-muted; font-size: 14px; font-weight: 400; }
 	.red { color: $rp-danger; }
 	button, .slot, .quick, .cell { cursor: pointer; flex-shrink: 0; }
 	button {
@@ -46,9 +57,9 @@ InventoryPanel {
 		&:hover { background-color: $rp-hover; border-color: $rp-edge; }
 	}
 	.grid { position: relative; flex-shrink: 0; background-color: $rp-field; }
-	.cell, .ground-cell { position: absolute; border: 1px solid #32343b; background-color: $rp-tile; }
+	.cell { position: absolute; border: 1px solid #32343b; background-color: $rp-tile; }
 	.cell:hover { background-color: $rp-hover; }
-	.object, .ground-item {
+	.object {
 		position: absolute;
 		background-color: $rp-control;
 		border: 1px solid $rp-edge;
@@ -59,19 +70,34 @@ InventoryPanel {
 		font-size: 14px;
 		gap: 3px;
 	}
-	.ground-item { left: 1px; top: 1px; width: 40px; height: 40px; padding: 0; }
+	.ground-scroll { overflow-y: scroll; flex-shrink: 0; }
 	.object { overflow: hidden; pointer-events: none; background-color: $rp-row; }
-	.ground-item:hover, .object.active { border-color: $rp-accent; background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow; }
+	.object.bound {
+		border-color: $rp-accent;
+		background-color: $rp-selected;
+		.key {
+			left: 0;
+			top: 0;
+			width: 20px;
+			height: 20px;
+			border-bottom-right-radius: 5px;
+			background-color: $rp-accent;
+			color: $rp-ink;
+			font-weight: bold;
+			text-align: center;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+	.object.bound.active { border-color: $rp-text; }
+	.object.active { border-color: $rp-accent; background-color: $rp-selected; box-shadow: 0 0 8px $rp-glow; }
 	.qty { position: absolute; right: 3px; bottom: 1px; font-size: 13px; font-weight: 600; text-shadow: 1px 1px 2px #000; }
-	.actions, .equipment { flex-direction: column; }
-	.actions { height: 166px; flex-shrink: 0; border: 1px solid $rp-line; padding: 12px; gap: 6px; }
-	.name { font-size: 18px; font-weight: 600; }
-	.layout { flex-grow: 1; align-items: center; justify-content: space-between; }
-	.equipment { width: 24%; height: 100%; justify-content: space-around; }
-	.character-silhouette { width: 47%; align-items: center; flex-direction: column; opacity: .75; }
-	.silhouette-head { width: 48px; height: 48px; border-radius: 50%; background-color: $rp-field; }
-	.silhouette-body { width: 105px; height: 130px; margin-top: 4px; border-radius: 30px 30px 12px 12px; background-color: $rp-field; }
-	.silhouette-legs { width: 72px; height: 104px; margin-top: 4px; background-color: $rp-field; }
+	.equipment { flex-direction: column; }
+	.feedback { position: absolute; bottom: -48px; align-self: center; padding: 8px 16px; }
+	.active-item { margin-top: auto; flex-shrink: 0; height: 64px; align-items: center; gap: 14px; padding: 8px 14px; }
+	.active-item .preview { width: 84px; height: 52px; }
+	.active-label { flex-direction: column; gap: 4px; font-weight: 600; }
+	.active-label .subtitle { color: $rp-accent; text-transform: uppercase; }
 	.slot, .quick {
 		position: relative;
 		height: 70px;
@@ -94,64 +120,28 @@ InventoryPanel {
 	.bar { gap: 6px; }
 	.quick { flex-grow: 1; flex-basis: 0; background-color: $rp-tile; }
 	.key { position: absolute; left: 5px; top: 3px; color: $rp-accent; }
-	.object *, .slot *, .quick *, .ground-item * { pointer-events: none; }
-	.menu-backdrop {
+	.object *, .slot *, .quick * { pointer-events: none; }
+	.detail {
 		position: absolute;
-		left: 0;
-		top: 0;
-		width: 100%;
-		height: 100%;
-		z-index: 31;
-		pointer-events: all;
-	}
-	.item-menu {
-		position: absolute;
-		z-index: 32;
-		pointer-events: all;
+		top: 8px;
+		width: 338px;
+		max-height: 610px;
+		padding: 16px;
 		flex-direction: column;
-		padding: 7px;
-		gap: 4px;
-		background-color: $rp-inset;
-		border: 1px solid $rp-line;
-		border-radius: 6px;
-		box-shadow: 0 8px 26px #0009;
-		button { height: 40px; width: 100%; justify-content: flex-start; }
-		.unavailable { opacity: 0.4; pointer-events: none; }
-		.red:hover { background-color: #54272d; border-color: #bb5555; }
-	}
-	.item-info {
-		position: absolute;
-		z-index: 30;
-		pointer-events: none;
-		* { pointer-events: none; }
-		flex-direction: column;
-		padding: 14px 16px;
-		background-color: $rp-inset;
-		border: 1px solid $rp-line;
-		border-radius: 6px;
-		box-shadow: 0 8px 26px #0009;
-		font-size: 14px;
-		color: $rp-body;
-		.info-title { font-size: 18px; font-weight: 700; color: white; }
-		.info-caption { margin-top: 9px; color: $rp-muted; font-size: 13px; }
-		.info-serial {
-			margin: 5px 0 10px;
-			padding: 6px 9px;
-			background-color: $rp-row;
-			border-radius: 3px;
-			color: $rp-text;
-			font-weight: 600;
-			letter-spacing: 1px;
-		}
-		.info-text { white-space: normal; flex-grow: 1; }
-		.info-stats {
-			align-items: center;
-			justify-content: space-between;
-			border-top: 1px solid $rp-line;
-			padding-top: 8px;
-			font-weight: 600;
-		}
-		.info-weight { color: $rp-accent; }
+		gap: 8px;
+		overflow-y: scroll;
+		> * { flex-shrink: 0; }
+		&.passive { pointer-events: none; }
+		&.from-left { left: 572px; transform: perspective(1900px) rotateY(11deg); }
+		&.from-right { left: 670px; transform: perspective(1900px) rotateY(-11deg); }
+		.detail-heading { align-items: center; padding-bottom: 10px; border-bottom: 1px solid $rp-edge; }
+		.name { flex-grow: 1; flex-shrink: 1; }
+		.instance { align-items: center; gap: 12px; padding: 8px; border-top: 1px solid $rp-line; font-size: 15px; }
+		.preview { width: 48px; height: 40px; }
+		.mass { margin-left: auto; color: $rp-accent; }
+		.bar { justify-content: flex-end; }
+		.bar button { padding: 0 9px; }
+		.red { color: $rp-danger; }
 	}
 	.drag-preview {
 		position: absolute;

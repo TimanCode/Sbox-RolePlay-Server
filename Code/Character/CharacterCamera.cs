@@ -18,9 +18,9 @@ public sealed class CharacterCamera : Component
 	Occupancy previous;
 	public bool FirstPerson => mode == 2;
 	bool shoulderView;
-	float warehouseBlend;
+	float warehouseBlend, inventoryBlend;
 	Vector3 warehouseCenter;
-	public bool HideBody => offset.x < 22 && warehouseBlend < 0.18f;
+	public bool HideBody => offset.x < 22 && warehouseBlend < 0.18f && inventoryBlend < 0.18f;
 
 	protected override void OnStart()
 	{
@@ -150,6 +150,7 @@ public sealed class CharacterCamera : Component
 		else
 		{
 			var panel = ui.Components.Create<InventoryPanel>();
+			panel.Presentation = GetComponent<CharacterPresentation>();
 			panel.Lab = lab;
 			inventory = panel;
 		}
@@ -253,7 +254,7 @@ public sealed class CharacterCamera : Component
 			panel.Enabled = true;
 		}
 		UpdateInventory();
-		hud.GameObject.Enabled = !PreviewStation.IsValid();
+		hud.GameObject.Enabled = !PreviewStation.IsValid() && !(inventory.IsValid() && inventory is InventoryPanel);
 		if ( !inventory.IsValid() )
 		{
 			UpdateDatapad();
@@ -361,6 +362,22 @@ public sealed class CharacterCamera : Component
 			var shoulder = eye - toward.Forward * 24 + toward.Right * 24 + Vector3.Up * 7;
 			target = Vector3.Lerp( target, shoulder, t );
 		}
+		bool inspect = inventory.IsValid() && inventory is InventoryPanel;
+		inventoryBlend = pawn.Life == Life.Alive
+			? Math.Clamp( inventoryBlend + Time.Delta * (inspect ? 2f : -3f), 0f, 1f ) : 0f;
+		float orbit = inventoryBlend * inventoryBlend * (3 - 2 * inventoryBlend);
+		if ( orbit > 0 )
+		{
+			var center = WorldPosition + Vector3.Up * (36 - 11 * GetComponent<CharacterPresentation>().Stance);
+			var facing = Rotation.LookAt( -WorldRotation.Forward, Vector3.Up );
+			rotation = Rotation.Slerp( rotation, facing, orbit );
+			var pivot = Vector3.Lerp( eye, center, orbit );
+			var distance = Vector3.DistanceBetween( eye, target );
+			var radius = 46f * Screen.Width / Screen.Height / MathF.Tan( Scene.Camera.FieldOfView * MathF.PI / 360f );
+			var orbitTarget = pivot - rotation.Forward * (distance + (radius - distance) * orbit);
+			target = Vector3.Lerp( target, orbitTarget, Math.Min( 1f, orbit * 4f ) );
+			eye = pivot;
+		}
 		var trace = Scene.Trace.Sphere( 5, eye, target ).IgnoreGameObjectHierarchy( GameObject ).Run();
 		Scene.Camera.WorldPosition = trace.StartedSolid ? eye : trace.EndPosition;
 		if ( t > 0 )
@@ -371,7 +388,7 @@ public sealed class CharacterCamera : Component
 		}
 		Scene.Camera.WorldRotation = rotation;
 		if ( hud.IsValid() )
-			hud.Reticle = shoulderView && t == 0;
+			hud.Reticle = shoulderView && t == 0 && orbit == 0;
 		GetComponent<CharacterPresentation>().PresentViewmodel( Scene.Camera, FirstPerson && HideBody );
 	}
 }

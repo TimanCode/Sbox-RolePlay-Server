@@ -22,7 +22,7 @@ public sealed partial class CharacterLab
 	static void ApplyBag( CharacterMovement pawn, Bag bag )
 	{
 		pawn.Carrying = bag.Hand != null;
-		pawn.Overloaded = pawn.Carrying || bag.Mass() > Items.Capacity;
+		pawn.Overloaded = pawn.Carrying || bag.Mass() > Items.Capacity || bag.PackMass() > Items.PackCapacity;
 		pawn.InventoryOutfit = bag.WornGarments();
 	}
 
@@ -45,13 +45,13 @@ public sealed partial class CharacterLab
 		pawn.Died = () =>
 		{
 			var bag = stock.Current.Read( id );
-			if ( !bag.List.Any( i => i.At.Area == Pocket.Quick ) ) return;
+			if ( !bag.List.Any( i => i.QuickSlot().HasValue ) ) return;
 			try
 			{
 				units.ChangeBag( id, bag.Revision, (data, current) =>
 				{
-					foreach ( var i in current.List.Where( i => i.At.Area == Pocket.Quick ).ToArray() )
-						data.DropItem( current, i, FloorSpot( pawn, i.At.X ) );
+					foreach ( var i in current.List.Where( i => i.QuickSlot().HasValue ).ToArray() )
+						data.DropItem( current, i, FloorSpot( pawn, i.QuickSlot().Value ) );
 				} );
 				ApplyBag( pawn, stock.Current.Read( id ) );
 				UpdateParcels();
@@ -169,8 +169,12 @@ public sealed partial class CharacterLab
 					if ( desk == default || !units.CanInspect( actor ) || request.Count < 0 ) return;
 					break;
 				case "stock":
-				case "nearby":
-				case "read": break;
+				case "nearby": break;
+				case "read":
+					var saved = stock.Current.Read( id );
+					if ( saved.List.Any( i => i.At.Area == Pocket.Quick ) )
+						units.ChangeBag( id, saved.Revision, (_, inventory) => inventory.RestoreShortcuts() );
+					break;
 				case "deposit":
 				case "withdraw":
 					if ( request.Count <= 0 ) throw new UnitError( "InvalidQuantity" );
@@ -192,6 +196,7 @@ public sealed partial class CharacterLab
 						else if ( request.Action == "drop" ) data.DropItem( bag, bag.Find( request.Id ), FloorSpot( pawn, 0 ) );
 						else if ( request.To != null ) bag.Move( request.Id, request.To, request.Count );
 						else throw new UnitError( "InvalidTarget" );
+						bag.RestoreShortcuts();
 					} );
 					UpdateParcels();
 					break;

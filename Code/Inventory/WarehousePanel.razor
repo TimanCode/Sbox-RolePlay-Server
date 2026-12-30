@@ -166,7 +166,7 @@
 	double next;
 	string ScaleStyle => FormattableString.Invariant( $"transform: scale({Math.Min( Screen.Width / 1600f, Screen.Height / 900f ) * Panel.ScaleFromScreen});" );
 	record Row( Item First, int Count, long Mass );
-	static string Category( ItemKind kind ) => kind switch
+	internal static string Category( ItemKind kind ) => kind switch
 	{
 		ItemKind.Ammo => "Боеприпасы",
 		ItemKind.Weapon => "Оружие",
