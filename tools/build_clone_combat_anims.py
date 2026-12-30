@@ -15,6 +15,7 @@ from scipy.interpolate import PchipInterpolator
 from scipy.spatial.transform import Rotation as R
 
 from bf2_holdtypes import BF2_FIRE_TIMEOUTS, BF2_HOLDTYPES, BF2_RELOAD_TIMEOUTS, Bf2Retargeter, export_all_bf2
+from bf2_locomotion import GAITS, POINTS, SIDE, export_locomotion
 
 TOOLS = Path(__file__).resolve().parent
 ASSETS = TOOLS.parent / "Assets"
@@ -692,6 +693,8 @@ def build_graph():
         ("b_fire", "datapad_open"),
         ("b_aim", "datapad_open"),
         ("b_safe", "datapad_open"),
+        ("b_sprint", "datapad_open"),
+        ("b_sprint_controlled", "datapad_open"),
         ("b_bandage", "datapad_open"),
         ("b_spray", "datapad_open"),
         ("b_injector", "datapad_open"),
@@ -742,14 +745,18 @@ def build_graph():
             return add("Not", Value=sub(args[0]))
         if op == "&":
             return add("And", Conditions=[{"Input": sub(a)} for a in args])
+        if op == "|":
+            if len(args) == 2:
+                return add("Or", A=sub(args[0]), B=sub(args[1]))
+            return sub(("!", ("&", *(("!", a) for a in args))))
         if op == "=":
             return add("IDComparison", Id=sub(args[0]), Comparison="Matches", Ids=args[1:])
-        if op == "<":
+        if op in ("<", ">"):
             return add(
                 "FloatComparison",
                 Value=sub(args[0]),
                 Comparand=null,
-                Comparison="LessThan",
+                Comparison="LessThan" if op == "<" else "GreaterThan",
                 ComparisonValue=args[1],
                 Epsilon=0,
             )
@@ -782,7 +789,18 @@ def build_graph():
                       TrueValue=1, FalseValue=0, EaseTime=aim_time if "_aim_" in clip else hold_time,
                       Easing="InOutCubic" if "_aim_" in clip else "InOutSine")
         points = []
-        for value, variant in enumerate((clip + "_upper", clip)):
+        variants = [clip + "_upper", clip]
+        if clip.endswith("_fire"):
+            # Model-space shots on a moving pelvis must use the same weapon
+            # platform as the stride. Preserve original air and planted takes.
+            variants.append("bf2_" + clip + "_upper")
+            ground = condition(("&", ground_pose, ("!", planted)), nodes, key + "/moving", 1)
+            using_stride = node("FloatSwitchNode", key + "/shot", "2300,300", Condition=ground,
+                                TrueValue=2, FalseValue=0, EaseTime=0, Easing="InOutSine")
+            nodes.extend([using_stride, weight])
+            weight = node("FloatMathNode", key + "/select", "2510,0", A=link(weight), B=link(using_stride),
+                          Operator="Add", ValueB=0, AbsoluteResult=False, NegateResult=False)
+        for value, variant in enumerate(variants):
             sample = deepcopy(anim)
             sample["Identifier"] = guid(key + "/" + variant)
             sample["DefaultVariationData"]["AnimationName"] = {
@@ -794,7 +812,65 @@ def build_graph():
         output.update(Position="3040,0", Pose=link(mix))
         return [*nodes, weight, mix, output]
 
+    def gait_graph(key, gait, clip, anim, output):
+        """Project velocity onto the hexagon, scaling time by the same radius.
+
+        For a blended contact stroke to cancel actual displacement, a point
+        midway along an edge needs faster playback than either end point.
+        """
+        nodes = []
+        def add(cls, **fields):
+            i = len(nodes)
+            n = node(cls + "Node", f"{key}/gait/{i}", f"{(i//3)*320},{(i%3)*200}", **fields)
+            nodes.append(n)
+            return link(n)
+
+        def math(op, a, b, absolute=False):
+            constant = not isinstance(b, dict)
+            return add("FloatMath", Operator=op, A=a, B=null if constant else b,
+                       ValueB=float(b) if constant else 0, AbsoluteResult=absolute, NegateResult=False)
+
+        speed = condition("move_groundspeed", nodes, key + "/speed", 0)
+        if gait == "sprint":
+            anim["Position"] = "900,0"
+            nodes.append(anim)
+            pose = link(anim)
+        else:
+            right = condition("move_y", nodes, key + "/side", 1)
+            forward = condition("move_x", nodes, key + "/forward", 2)
+            divisor = add("FloatClamp", Value=speed, Min=1, Max=10000)
+            x = math("Divide", right, divisor)
+            y = math("Divide", forward, divisor)
+            half = math("Multiply", x, .5/SIDE, True)
+            front = math("Multiply", y, 1, True)
+            # max(2*half, front+half) = 2*half + max(0, front-half)
+            tip = add("FloatClamp", Value=math("Subtract", front, half), Min=0, Max=1)
+            radius = math("Add", math("Multiply", half, 2), tip)
+            radius = add("FloatClamp", Value=radius, Min=.001, Max=2)
+            speed = math("Multiply", speed, radius)
+            points = []
+            for direction, (px, py) in POINTS.items():
+                variant = clip + "_" + direction
+                sample = deepcopy(anim)
+                sample["Identifier"] = guid(key + "/" + variant)
+                sample["DefaultVariationData"]["AnimationName"] = {
+                    "Id": guid(variant + ".anim"),
+                    "Path": (OUT / (variant + ".anim")).relative_to(ASSETS).as_posix()
+                }
+                result = node("PoseResultNode", key + "/" + variant + "/result", "400,0", Pose=link(sample))
+                points.append(dict(Name=direction, Position=f"{px:.8g},{py:.8g}",
+                                   Graph=dict(Version=1, nodes=[sample, result]), Input=null))
+            pose = add("Blend2D", X=math("Divide", x, radius), Y=math("Divide", y, radius),
+                       Points=points, Loop=True)
+        frames, distance = GAITS[gait]
+        rate = math("Multiply", speed, frames/(FPS*distance))
+        scaled = add("SpeedScale", Source=pose, Speed=rate, DefaultSpeed=1)
+        output.update(Position=f"{(len(nodes)//3+1)*320},0", Pose=scaled)
+        return [*nodes, output]
+
     def layer(label, rows, masked, y, tag_prefix=None, mode="Overlay"):
+        if len(rows) >= 64:
+            raise ValueError(f"{label} would exceed the native state budget")
         prefix = tag_prefix or label
         sm = deepcopy(pad)
         sm.update(Identifier=guid(label), Position=f"0,{y}", States=[], Conduits=[])
@@ -812,6 +888,8 @@ def build_graph():
                 state["Events"] = [
                     {"Id": prefix + "_" + name, "IsEntry": True, "IsFullyInState": True, "IsExit": False}
                 ]
+                if label == "bf2_loco" and name in ("heavy_hip_walk", "heavy_hip_run"):
+                    state["Events"].append(dict(state["Events"][0], Id="carry_z6_" + name.rsplit("_", 1)[1]))
                 if label == "hold" and name in standing and name.endswith("_aim"):
                     state["Events"].append(dict(state["Events"][0], Id="aim_planted", IsEntry=False))
                     state["Events"].append(dict(state["Events"][0], Id="aim_planting", IsFullyInState=False))
@@ -839,13 +917,33 @@ def build_graph():
                     path = (OUT / (clip + ".anim")).relative_to(ASSETS).as_posix()
                     resource = guid(clip + ".anim")
                 anim["DefaultVariationData"]["AnimationName"] = {"Id": resource, "Path": path}
-                if label == "action" and clip in bf2_actions:
+                gait = name.rsplit("_", 1)[-1]
+                if label == "bf2_loco" and gait in GAITS:
+                    state["Graph"]["nodes"] = gait_graph(key, gait, clip, anim, output)
+                elif label == "bf2_loco" and "_turn_" in name:
+                    # The pivot travels 60 degrees in 24 frames at 30 Hz.
+                    nodes = []
+                    yaw_rate = condition("move_rotationspeed", nodes, key + "/rate", 1)
+                    speed = node("FloatMathNode", key + "/speed", "320,220", A=yaw_rate, B=null,
+                                 Operator="Divide", ValueB=75, AbsoluteResult=True, NegateResult=False)
+                    pivot = node("SpeedScaleNode", key + "/pivot", "640,0",
+                                 Source=link(anim), Speed=link(speed), DefaultSpeed=1)
+                    output.update(Position="960,0", Pose=link(pivot))
+                    state["Graph"]["nodes"] = [anim, *nodes, speed, pivot, output]
+                elif label in ("action", "shot") and clip in bf2_actions:
                     state["Graph"]["nodes"] = action_blend(key, clip, anim, output)
                 elif label == "sprint" and clip == "dc15s_run":
                     # 3-way Blend1D pivoting HEAD + ARMS -14..+16 deg across the chest while keeping
                     # shoulder pauldrons 100% seated and spine twist gentle on diagonal runs!
                     pnodes = []
                     param_link = condition("run_arm_yaw", pnodes, key + "/yaw", 0)
+                    enable = condition(ground_pose, pnodes, key + "/lock", 1)
+                    locked = node("FloatSwitchNode", key + "/locked", "800,0", Condition=enable,
+                                  TrueValue=0, FalseValue=1, EaseTime=.14, Easing="InOutSine")
+                    weight = node("FloatMathNode", key + "/arms", "1020,0", Operator="Multiply",
+                                  A=param_link, B=link(locked), ValueB=0, AbsoluteResult=False, NegateResult=False)
+                    pnodes.extend([locked, weight])
+                    param_link = link(weight)
                     pts = []
                     for val, variant in [(-14.0, "dc15s_run_left"), (0.0, "dc15s_run"), (16.0, "dc15s_run_right")]:
                         sample = deepcopy(anim)
@@ -859,7 +957,7 @@ def build_graph():
                     mix = node("Blend1DNode", key + "/mix", "1200,0", Parameter=param_link, Points=pts, Loop=False)
                     output.update(Position="1600,0", Pose=link(mix))
                     state["Graph"]["nodes"] = [*pnodes, mix, output]
-            if not masked or (label != "carry" and name in standing) or (label == "sprint" and name in ("dc15s_sprint", "dc15s_safe_sprint")):
+            if not masked or (label != "carry" and name in standing):
                 state["LayerGraph"] = deepcopy(pad["States"][0]["LayerGraph"])
             masks = state["LayerGraph"]["nodes"]
             masks[-1].update(Identifier=guid(key + "data"))
@@ -880,10 +978,18 @@ def build_graph():
                 StateName=name,
                 Duration=duration,
                 # Sine reduces peak speed at mid-stride while retaining zero end velocities.
-                BlendWeightEasing="InOutSine" if duration >= hold_time else "InOutCubic",
+                BlendWeightEasing="InOutSine" if label in ("bf2_loco", "sprint") or duration >= hold_time else "InOutCubic",
                 Position=f"2650,{i * 220}",
                 Condition=condition(expr, nodes, key, i),
             )
+            if label == "bf2_loco" and name.endswith(("_walk", "_run", "_crouch", "_sprint")):
+                tr["TimeMatch"] = "MatchSourceSyncEventIndexAndPercentage"
+                if name.endswith(("_walk", "_run")):
+                    fast = condition(("|", "b_fire", ("<", "burst_age", .14)), nodes, key + "/cancel", i)
+                    timing = node("FloatSwitchNode", key + "/duration", f"2210,{i*220}", Condition=fast,
+                                  TrueValue=.14, FalseValue=duration, EaseTime=0, Easing="InOutSine")
+                    nodes.append(timing)
+                    tr["DurationOverride"] = link(timing)
             gl.extend([*nodes, tr])
             if timeout:
                 conduit = deepcopy(pad["Conduits"][0])
@@ -977,7 +1083,7 @@ def build_graph():
             else:
                 holds.append((name, name, ("&", choice, slow), hold_time, 0))
             if not aimed:
-                run_speed = 105 if kind == "heavy_hip" else 155
+                run_speed = 105 if kind in BF2_HOLDTYPES else 155
                 jog = ("&", ("<", "move_groundspeed", run_speed), ("<", "combat_intent_speed", run_speed))
                 not_duck = ("<", "duck", .25)
                 move_choice = ("&", choice, ("!", "b_safe")) if kind in BF2_HOLDTYPES else choice
@@ -1009,80 +1115,102 @@ def build_graph():
             name = kind + "_reload"
             reload_timeout = BF2_RELOAD_TIMEOUTS.get(kind, 1.39)
             actions.append((name, name, ("&", selected, "b_reload"), .14, reload_timeout))
-    # These carries retain their own upper-body frame while Citizen drives the legs.
-    # Model-space rotation blending keeps a strafe reversal out of the spine chain.
-    # Mirror both endpoints here. The original layers still control legs and tags
-    # and keep the pose continuous when this correction fades out into run or ADS.
-    carry = [row for row in holds + safes if row[0] in carries]
-    # Keep one upper-body frame across standing and moving ADS. The original
-    # hold layer continues to provide the planted legs and gameplay tags.
-    sprint_rows = []
-    for gun, selected, threshold in (("dc15s", ("&", ("=", "holdtype", "rifle"), "b_carbine"), 110),
-                                     ("z6", ("=", "holdtype", "heavy_hip"), 105)):
+    # Keep the original hold events (including the distinction between an
+    # upper and planted hold) independently of the full-body ground cycle.
+    primary = ("=", "holdtype", *BF2_HOLDTYPES)
+    ground_pose = ("&", primary, grounded, ("!", landing))
+    upright = ("<", "duck", .25)
+    moving = ("!", slow)
+    left = (">", "move_rotationspeed", 15)
+    right = ("<", "move_rotationspeed", -15)
+    turning = ("&", slow, upright, ("|", left, right))
+    walking = ("&", ("<", "move_groundspeed", 105), ("<", "combat_intent_speed", 105))
+    fallback = ("&", ("!", "b_sprint_controlled"), ("!", ("<", "move_groundspeed", 150)),
+                ("!", ("<", "move_x", 110)))
+    sprint = ("&", upright, moving, (">", "move_x", 0), ("!", "b_aim"), ("!", "b_fire"), ("!", "b_reload"),
+              ("!", "datapad_open"), ("!", ("<", "burst_age", .85)), ("|", "b_sprint", fallback))
+    loco = [("Off", None, ("!", ground_pose), .14, 0)]
+    carry = []
+    for kind in BF2_HOLDTYPES:
+        selected = ("=", "holdtype", kind)
+        active = ("&", ground_pose, selected)
+        still = ("&", slow, upright, ("!", turning))
+        for action, expr in (("idle", ("&", ("!", "b_aim"), ("!", "b_safe"))),
+                             ("aim", "b_aim"), ("safe", safe_active)):
+            clip = kind + "_" + action
+            loco.append((clip, clip, ("&", active, still, expr), aim_time if action == "aim" else .28, 0))
+        for gait, expr, duration in (
+            ("walk", ("&", moving, upright, walking, ("!", sprint)), .16),
+            ("run", ("&", moving, upright, ("!", walking), ("!", sprint)), .26),
+            ("crouch_idle", ("&", slow, ("!", upright)), .20),
+            ("crouch", ("&", moving, ("!", upright)), .20),
+            ("sprint", sprint, .28),
+            ("turn_left", ("&", turning, left), .16),
+            ("turn_right", ("&", turning, right), .16),
+        ):
+            name = kind + "_" + gait
+            loco.append((name, "bf2_" + name, ("&", active, expr), duration, 0))
+        # Model-space layers rotate around the calibrated shoulder frame.
+        # Let the cycle own its entire upper body during ordinary movement.
+        if kind != "heavy_hip":
+            aiming = ("&", selected, "b_aim", ("|", ("!", planted), turning))
+            if kind == "rifle":
+                aiming = ("&", aiming, ("!", "b_carbine"))
+            carry.append((kind + "_ads", "bf2_" + kind + "_ads_upper", aiming, aim_time, 0))
+        safe = ("&", selected, safe_active)
+        carry.extend([
+            (kind + "_safe", "bf2_" + kind + "_safe_move_upper", ("&", safe, slow), .28, 0),
+            (kind + "_safe_walk", "bf2_" + kind + "_safe_move_upper", ("&", safe, moving, walking), .16, 0),
+            (kind + "_safe_run", "bf2_" + kind + "_tuck_upper", ("&", safe, moving, ("!", walking)), .26, 0),
+        ])
+    carbine = ("&", ("=", "holdtype", "rifle"), "b_carbine")
+    z6 = ("=", "holdtype", "heavy_hip")
+    for gun, selected in (("dc15s", carbine), ("z6", z6)):
         ready = ("&", selected, ("!", "b_safe"), ("!", "b_aim"))
-        upright = ("<", "duck", .25)
-        walking = ("&", ("<", "move_groundspeed", threshold), ("<", "combat_intent_speed", threshold)) if gun == "dc15s" else ("<", "move_groundspeed", threshold)
         aim = ("&", selected, "b_aim")
-        crouch = ("&", ready, ("!", slow), ("!", upright))
         if gun == "z6":
-            # Lift the drum above the leading knee even when crouching in ADS.
-            carry.append(("z6_crouch_ads", "z6_crouch_ads", ("&", aim, ("!", upright)), hold_time, 0))
+            carry.append(("z6_crouch_ads", "z6_crouch_ads", ("&", aim, ("!", upright)), .20, 0))
+            carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), .20, 0))
             aim = ("&", aim, upright)
-            # Match the rig's grip switch when the crouched stride stops.
-            # Stationary knees still need clearance, with the ADS handle angle.
-            carry.append(("z6_kneel", "z6_crouch_ads", ("&", ready, slow, ("!", upright)), hold_time, 0))
-            ready = ("&", ready, upright)
-        if gun == "dc15s":
-            # Put ALL DC-15S sprint & run-fire states on a LOCAL-SPACE (Overlay) layer so:
-            # 1) Lower threshold (110 in/s, well above WalkSpeed=60 & below RunSpeed=185) +
-            #    intent hysteresis ensures changing direction Shift+W -> Shift+A+W -> Shift+D+W
-            #    NEVER dips out of sprint into walk and NEVER pops the rifle up for a few frames!
-            # 2) Smooth 0.36s InOutSine transitions glide effortlessly between idle/walk stances
-            #    and tight-to-chest sprint!
-            # 3) Running + firing (dc15s_run) snaps briskly (0.14s) with Blend1D arm/head aim!
-            firing = ("!", ("&", ("!", "b_fire"), ("!", ("<", "burst_age", 0.85))))
-            fwd_sprint = ("&", "b_grounded", ("!", "b_landing"), ("!", ("<", "move_x", 110)), ("<", "move_y", 115), ("!", ("<", "move_y", -115)))
-            running_combat = ("&", ready, ("!", slow), upright, ("!", walking), ("!", firing))
-            running_safe = ("&", selected, "b_safe", ("!", "b_aim"), ("!", slow), upright, ("!", walking))
-            sprint_time = 0.36
-            sprint_rows.append(("dc15s_sprint", "dc15s_sprint", ("&", running_combat, fwd_sprint), sprint_time, 0))
-            sprint_rows.append(("dc15s_safe_sprint", "dc15s_sprint", ("&", running_safe, fwd_sprint), sprint_time, 0))
-            sprint_rows.append(("dc15s_sprint_diag", "dc15s_sprint_upper", ("&", running_combat, ("!", fwd_sprint)), sprint_time, 0))
-            sprint_rows.append(("dc15s_safe_sprint_diag", "dc15s_sprint_upper", ("&", running_safe, ("!", fwd_sprint)), sprint_time, 0))
-            sprint_rows.append(("dc15s_run", "dc15s_run", ("&", ready, ("!", slow), upright, ("!", walking), firing), 0.14, 0))
-            carry_actions = [
-                ("aim", aim),
-                ("ready", ("&", ready, slow)),
-                ("crouch", crouch),
-                ("walk", ("&", ready, ("!", slow), upright, walking)),
-            ]
-        else:
-            carry_actions = [
-                ("aim", aim),
-                ("ready", ("&", ready, slow)),
-                ("crouch", crouch),
-                ("walk", ("&", ready, ("!", slow), upright, walking)),
-                ("run", ("&", ready, ("!", slow), upright, ("!", walking))),
-            ]
-        for action, expr in carry_actions:
+        for action, expr in (("aim", aim), ("ready", ("&", ready, slow, upright)),
+                             ("crouch", ("&", ready, ("!", upright), moving if gun == "z6" else ("!", "b_aim"))),
+                             ("walk", ("&", ready, moving, walking, upright, ("!", sprint)))):
             name = gun + "_" + action
-            carry.append((name, name, expr, hold_time, 0))
-    carry_off = ("&", *(("!", row[2]) for row in carry))
-    carry.insert(0, ("Off", None, carry_off, hold_time, 0))
-    sprint_off = ("&", *(("!", row[2]) for row in sprint_rows))
-    sprint_rows.insert(0, ("Off", None, sprint_off, 0.34, 0))
+            if gun == "z6" and action == "walk":
+                continue
+            clip = "bf2_heavy_hip_ads_upper" if gun == "z6" and action == "aim" else name
+            if gun == "dc15s" and action != "ready":
+                clip = "bf2_rifle_ads_upper" if action == "aim" else "bf2_rifle_ready_upper"
+            if gun == "dc15s" and action == "ready":
+                expr = ("&", expr, ("!", turning))
+            carry.append((name, clip, expr, .16 if action == "walk" else .20, 0))
+    diagonal = ("|", ("<", "move_y", -50), (">", "move_y", 50))
+    sprint_rows = []
+    for safe in (False, True):
+        for diag in (False, True):
+            name = "dc15s_" + ("safe_" if safe else "") + "sprint" + ("_diag" if diag else "")
+            expr = ("&", ground_pose, carbine, sprint, "b_safe" if safe else ("!", "b_safe"),
+                    diagonal if diag else ("!", diagonal))
+            sprint_rows.append((name, "bf2_rifle_tuck_upper", expr, .28, 0))
+    running = ("&", carbine, ("!", "b_safe"), ("!", "b_aim"), upright, moving, ("!", walking),
+               ("!", ("&", ground_pose, sprint)))
+    sprint_rows.append(("dc15s_run", "dc15s_run", running, .14, 0))
+    for rows, duration in ((carry, .20), (sprint_rows, .14)):
+        rows.insert(0, ("Off", None, ("!", ("|", *(row[2] for row in rows))), duration, 0))
     layer("hold", holds, True, 520)
     layer("safe", safes, True, 790, tag_prefix="hold")
+    layer("bf2_loco", loco, False, 925)
     layer("carry", carry, True, 1060, mode="ModelSpace")
-    layer("sprint", sprint_rows, True, 1200, tag_prefix="carry", mode="Overlay")
+    layer("sprint", sprint_rows, True, 1200, tag_prefix="carry", mode="ModelSpace")
     layer("recoil", recoil, True, 1380, tag_prefix="action", mode="Additive")
-    layer("action", actions, True, 1620)
+    shots = [r for r in actions if r[1] in bf2_actions and r[0].endswith("_fire")]
+    layer("shot", [actions[0], *shots], True, 1500, tag_prefix="action", mode="ModelSpace")
+    layer("action", [r for r in actions if r not in shots], True, 1620)
     pad["Position"], pad_layer["Position"] = "0,1870", "390,1870"
     # Slerping the Gunner and Sentry knees alone dips the rear heel during ADS.
     # Follow the linearly blended sole targets after the pose layers have composed.
     locks = []
-    primary = ("=", "holdtype", *BF2_HOLDTYPES)
-    enabled = condition(("&", planted, primary), locks, "boot", 6)
+    enabled = condition(ground_pose, locks, "boot", 6)
     pose = blend
     for i, side in enumerate(("L", "R")):
         target = node("ConstBoneTargetNode", "target_" + side, f"{1000 + 380*i},260",
@@ -1102,6 +1230,15 @@ def build_graph():
         control["Position"] = f"780,{400 + i * 160}"
     # Cancel locomotion yaw before applying the player's independent sightline.
     level = node("ConstFloatNode", "strafe_level", "1460,500", Value=0)
+    # The BF2 ground poses already compensate for pelvis yaw. The legacy
+    # correction remains necessary when airborne over the Citizen base.
+    stabilizer = node("FloatSwitchNode", "legacy_weight", "1220,930",
+                      Condition=condition(ground_pose, aim, "legacy", 7), TrueValue=0, FalseValue=1,
+                      EaseTime=.14, Easing="InOutSine")
+    strength = node("FloatMathNode", "legacy_strength", "1450,930", A=link(stabilizer),
+                    B=condition("strafe_aim_weight", aim, "strafe", 5), Operator="Multiply",
+                    ValueB=0, AbsoluteResult=False, NegateResult=False)
+    aim.extend([stabilizer, strength])
     stabilize = node(
         "LookAtNode",
         "strafe_stabilize",
@@ -1109,7 +1246,7 @@ def build_graph():
         Input=link(pose),
         Pitch=link(level),
         Yaw=condition("strafe_aim_yaw", aim, "strafe", 4),
-        Weight=condition("strafe_aim_weight", aim, "strafe", 5),
+        Weight=link(strength),
         ReferenceBone="root_IK",
         ReferenceAngles="0,0,0",
         YawLimit=60,
@@ -1154,7 +1291,12 @@ def build_graph():
 
 
 if __name__ == "__main__":
-    if "--braced-only" not in sys.argv:
-        clips(bf2_only="--bf2-only" in sys.argv)
-    braced_clips()
-    build_graph()
+    if "--graph-only" not in sys.argv:
+        if "--loco-only" not in sys.argv:
+            if "--braced-only" not in sys.argv:
+                clips(bf2_only="--bf2-only" in sys.argv)
+            braced_clips()
+        if "--braced-only" not in sys.argv:
+            export_locomotion(BONES, export)
+    if "--clips-only" not in sys.argv:
+        build_graph()

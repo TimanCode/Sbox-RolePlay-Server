@@ -35,6 +35,7 @@ public sealed partial class CharacterMovement : Component
 	[Sync( SyncFlags.FromHost )] public Locomotion Mode { get; private set; }
 	[Sync( SyncFlags.FromHost )] public Gait Gait { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool Duck { get; private set; }
+	[Sync( SyncFlags.FromHost )] public bool Sprinting { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool DatapadOpen { get; private set; }
 	public bool CanReadDatapad => !Carrying && Seat == Occupancy.OnFoot && Life == Life.Alive && !Unconscious && !Invisible
 		&& Mode is not (Locomotion.Ragdoll or Locomotion.Ladder);
@@ -151,6 +152,9 @@ public sealed partial class CharacterMovement : Component
 	bool climbing;
 	bool inJump;
 	float jumpCooldown;
+	float sprintToFire;
+	float pivotDamp;
+	bool turningInPlace;
 
 	public void KnockDown( float seconds )
 	{
@@ -189,6 +193,8 @@ public sealed partial class CharacterMovement : Component
 		age += dt;
 		recovery = Math.Max( 0, recovery - dt );
 		jumpCooldown = Math.Max( 0, jumpCooldown - dt );
+		sprintToFire = Math.Max( 0, sprintToFire - dt );
+		pivotDamp = Math.Max( 0, pivotDamp - dt );
 		Invisible = AdminMode( "hide" ) && b.Alive && recovery == 0;
 		var jail = Administration.DedicatedAdministration.Restriction( peer, "jail" );
 		JailSeconds = jail == null ? 0 : Math.Max( 0, (int)Math.Ceiling( (jail.Until - DateTime.UtcNow).TotalSeconds ) );
@@ -248,19 +254,79 @@ public sealed partial class CharacterMovement : Component
 		Duck = !b.Alive || (buttons & Crouch) != 0 || Duck && Scene.Trace.Sphere( 16, WorldPosition + Vector3.Up * 32,
 			WorldPosition + Vector3.Up * 56 ).IgnoreGameObjectHierarchy( GameObject ).Run().Hit;
 		var dir = Rotation.FromYaw( Aim.yaw ) * axes;
-		Gait = dir.IsNearlyZero() ? Gait.Idle : Duck ? Gait.Crouch :
-			Combat != Combat.Aiming && (buttons & Run) != 0 && !Overloaded && simulation.CanRun ? Gait.Run : Gait.Walk;
-		UpdateGun( !blocked && b.CanFight && CanReadDatapad && !DatapadOpen, dt );
+		bool gunAllowed = !blocked && b.CanFight && CanReadDatapad && !DatapadOpen;
+		bool wantsTrigger = gunAllowed && HasWeapon && !Reloading && Rounds > 0 && (buttons & Trigger) != 0;
+		// Authentic Battlefront II sprint rules:
+		// 1) Sprint only inside the forward cone (W, W+A, W+D) — never while strafing sideways or backpedaling.
+		// 2) Pressing fire while sprinting immediately cancels sprint with a crisp 0.14s sprint-to-fire raise.
+		bool inForwardCone = axes.x > 0.35f && MathF.Abs( axes.y ) <= axes.x * 1.18f;
+		if ( Sprinting && wantsTrigger )
+		{
+			Sprinting = false;
+			if ( !HeavyGun )
+			{
+				sprintToFire = 0.14f;
+				raised = MathF.Max( raised, 0.45f );
+			}
+		}
+		bool wantsRun = !dir.IsNearlyZero() && !Duck && Combat != Combat.Aiming && (buttons & Run) != 0 && !Overloaded && simulation.CanRun;
+		bool canSprint = wantsRun && inForwardCone && !wantsTrigger && !SpinningHeavy && sprintToFire <= 0f;
+		if ( HeavyGun && wantsTrigger ) wantsRun = false;
+		Sprinting = canSprint;
+		Gait = dir.IsNearlyZero() ? Gait.Idle : Duck ? Gait.Crouch : wantsRun ? Gait.Run : Gait.Walk;
+		UpdateGun( gunAllowed, dt );
 		motor.Height = !b.Alive ? 34 : Duck ? 48 : 72;
 
-		Wish = dir * (Gait switch { Gait.Run => RunSpeed, Gait.Crouch => WalkSpeed * 0.65f, _ => WalkSpeed });
+		// Directional BF2 speed profile: 100% forward, ~86% strafe, ~76% backpedal.
+		float fwdMag = MathF.Abs( axes.x );
+		float sideMag = MathF.Abs( axes.y );
+		float dirScale = (fwdMag + sideMag) > 1e-4f
+			? (fwdMag * (axes.x >= 0f ? 1.00f : 0.76f) + sideMag * 0.86f) / (fwdMag + sideMag)
+			: 1f;
+		float baseSpeed = Gait switch
+		{
+			Gait.Run => Sprinting ? RunSpeed : RunSpeed * dirScale * 0.82f,
+			Gait.Crouch => WalkSpeed * (Combat == Combat.Aiming ? 0.58f : 0.68f) * dirScale,
+			_ => WalkSpeed * (Combat == Combat.Aiming ? 0.82f : 1.00f) * dirScale
+		};
+		Wish = dir * baseSpeed;
 		if ( HeavyGun ) Wish *= .75f;
 		Wish *= b.Down ? 0.35f : simulation.Speed * (Gait == Gait.Run ? simulation.Effort : 1);
 		var targetVelocity = Wish;
+		bool hasAnyWeapon = HasWeapon || (GetComponent<CharacterPresentation>() is { } vp && vp.Weapon != CloneWeapon.None);
+		bool combatFacing = hasAnyWeapon && (Combat == Combat.Aiming || GunRaised || combatReady) && !Sprinting;
 		if ( !climbing && (Combat == Combat.Aiming || GunRaised) )
+		{
+			turningInPlace = false;
 			WorldRotation = Rotation.FromYaw( Aim.yaw );
+		}
+		else if ( !inJump && !climbing && combatFacing )
+		{
+			float yaw = WorldRotation.Angles().yaw;
+			float delta = new Angles( 0, Aim.yaw - yaw, 0 ).Normal.yaw;
+			if ( Gait != Gait.Idle )
+			{
+				turningInPlace = false;
+				float step = TurnRate * 1.4f * dt;
+				float turn = delta * (1 - MathF.Exp( -22f * dt ));
+				WorldRotation = Rotation.FromYaw( yaw + Math.Clamp( turn, -step, step ) );
+			}
+			else if ( motor.IsOnGround )
+			{
+				// Authentic BF2 stationary Turn-In-Place: head tracks within +-38 deg,
+				// beyond 38 deg the boots step around smoothly via move_rotationspeed.
+				if ( MathF.Abs( delta ) > 38f ) turningInPlace = true;
+				else if ( MathF.Abs( delta ) < 6f ) turningInPlace = false;
+				if ( turningInPlace )
+				{
+					float step = 240f * dt;
+					WorldRotation = Rotation.FromYaw( yaw + Math.Clamp( delta, -step, step ) );
+				}
+			}
+		}
 		else if ( !inJump && !climbing && Gait != Gait.Idle )
 		{
+			turningInPlace = false;
 			float target = dir.EulerAngles.yaw;
 			float yaw = WorldRotation.Angles().yaw;
 			float delta = new Angles( 0, target - yaw, 0 ).Normal.yaw;
@@ -271,22 +337,27 @@ public sealed partial class CharacterMovement : Component
 			if ( Combat != Combat.Aiming && motor.IsOnGround )
 				targetVelocity *= Math.Clamp( 1 + WorldRotation.Forward.Dot( dir.Normal ), 0, 1 );
 		}
+		else
+		{
+			turningInPlace = false;
+		}
 
 		var flat = motor.Velocity.WithZ( 0 );
+		bool reversing = motor.IsOnGround && flat.Length > 12f && targetVelocity.Length > 12f
+			&& flat.Normal.Dot( targetVelocity.Normal ) < -0.25f;
+		if ( reversing && !Sprinting ) pivotDamp = MathF.Max( pivotDamp, 0.08f );
+		if ( pivotDamp > 0f && motor.IsOnGround && !Sprinting )
+			targetVelocity *= 0.60f;
 		// Retain the motor's collision response without adding steering or braking in flight.
 		var change = inJump ? Vector3.Zero : targetVelocity - flat;
 		bool slowing = flat.Dot( change ) < 0;
-		bool reversing = motor.IsOnGround && flat.Length > 10f && targetVelocity.Length > 10f
-			&& flat.Normal.Dot( targetVelocity.Normal ) < -0.25f;
-		// AAA weighted ground locomotion: armored troopers build step momentum smoothly on
-		// walk starts & A<->D reversals instead of arcade-snapping across the floor like ice skates,
-		// while keeping full responsive acceleration when sprinting.
-		float accelRate = Gait == Gait.Run ? Acceleration : 290f;
-		float brakeRate = reversing ? Braking * 0.78f : Braking;
+		// Authentic BF2 weighted ground feel: grounded step momentum on walk starts & A<->D
+		// pivots with zero ice-skating, crisp acceleration on combat run & forward sprint.
+		float accelRate = Sprinting ? Acceleration : Gait == Gait.Run ? 520f : 340f;
+		float brakeRate = reversing ? Braking * 0.92f : Braking;
 		float rate = slowing ? brakeRate : accelRate;
 		if ( !motor.IsOnGround ) rate *= 0.22f;
-		// Ease the last part of each step without leaving a residual slide.
-		float response = MathF.Max( 28f, change.Length * (Gait == Gait.Run ? 16f : 11f) );
+		float response = MathF.Max( 32f, change.Length * (Sprinting ? 16f : Gait == Gait.Run ? 14f : 12f) );
 		flat += change.Normal * Math.Min( change.Length, Math.Min( response, rate ) * dt );
 		float z = motor.IsOnGround ? 0 : motor.Velocity.z;
 		bool onLadder = !Carrying && simulation.CanRun && !inJump && !blocked && !Duck && !jump && (climbing || axes.x > 0) && TouchingLadder();
