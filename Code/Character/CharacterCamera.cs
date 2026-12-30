@@ -68,6 +68,7 @@ public sealed class CharacterCamera : Component
 	}
 
 	LifeHud hud;
+	RpChat chat;
 	Administration.AdminPanel administration;
 
 	[ConCmd( "rp_admin" )]
@@ -228,6 +229,7 @@ public sealed class CharacterCamera : Component
 
 	protected override void OnDisabled()
 	{
+		if ( chat.IsValid() ) chat.Close();
 		CloseStats();
 		if ( inventory.IsValid() ) inventory.GameObject.Destroy();
 		if ( staff.IsValid() ) staff.GameObject.Destroy();
@@ -241,6 +243,14 @@ public sealed class CharacterCamera : Component
 		if ( debug.IsValid() && (!pawn.Local || Networking.IsActive) ) CloseStats();
 		if ( !pawn.Local ) return;
 		shoulderView = false;
+		if ( !chat.IsValid() ) chat = CharacterLab.LocalChat();
+		if ( chat.IsValid() && !debug.IsValid() && !inventory.IsValid() && !staff.IsValid()
+			&& !(administration.IsValid() && administration.Open) && chat.HandleInput() )
+		{
+			UpdateCursor( true );
+			jump = false;
+			return;
+		}
 		if ( !inventory.IsValid() && !staff.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
 		if ( debug.IsValid() ) return;
 		if ( !hud.IsValid() )
@@ -310,7 +320,7 @@ public sealed class CharacterCamera : Component
 	protected override void OnFixedUpdate()
 	{
 		if ( !pawn.Local ) return;
-		if ( Watching != 0 || inventory.IsValid() || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
+		if ( chat.IsValid() && chat.Open || Watching != 0 || inventory.IsValid() || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
 		{
 			pawn.Send( Vector3.Zero, view, 0 );
 			return;

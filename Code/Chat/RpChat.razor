@@ -1,0 +1,185 @@
+@using System
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	<div class="rp-ui">
+		@foreach ( var bubble in bubbles )
+		{
+			<div class="bubble @bubble.Color" style="@bubble.Position"><label>@bubble.Text</label></div>
+		}
+		<div class="chat @(Open ? "active surface" : "")">
+			@if ( Open )
+			{
+				<div class="heading">ЧАТ</div>
+			}
+			<div class="lines" @ref="lines">
+				@foreach ( var line in VisibleLines() )
+				{
+					<label class="line @line.Color @( !Open && Age( line ) >= 8 ? "fade" : "" )">@line.Text</label>
+				}
+			</div>
+			@if ( Open )
+			{
+				<div class="input inset">
+					<ChatEntry @ref="entry" MaxLength="@(ChatCommand.MaxLength)" placeholder="Сообщение или / для списка команд" onsubmit="@Send" oncancel="@Close" />
+				</div>
+				@foreach ( var command in Suggestions() )
+				{
+					<button class="suggestion" onclick="@(() => Complete( command ))">
+						<label class="command">@command.Name</label>
+						<label class="description">@command.Help</label>
+					</button>
+				}
+			}
+		</div>
+	</div>
+</root>
+
+@code {
+	internal CharacterLab Lab { get; set; }
+	internal bool Open { get; private set; }
+	record Line( Guid Actor, string Color, string Text, string OverheadText, double Time );
+	readonly List<Line> history = new();
+	readonly List<string> sent = new();
+	int recallIndex;
+	string draft = "";
+	readonly List<(string Position, string Text, string Color)> bubbles = new();
+	readonly HashSet<Guid> shown = new();
+	readonly ChatLimit limit = new();
+	Panel lines = null;
+	ChatEntry entry;
+	bool focus;
+	ulong closedFrame;
+	int revision;
+
+	internal void Add( Guid actor, string channel, string author, string body )
+	{
+		string text = channel switch
+		{
+			"/me" or "/do" => $"{author} {body}",
+			"/try" => $"[Попытка] {author} {body}",
+			"/w" => $"{author} шепчет: {body}",
+			"/y" => $"{author} кричит: {body}",
+			"/looc" => $"[LOOC] {author}: {body}",
+			"/ooc" => $"[OOC] {author}: {body}",
+			"notice" => body,
+			_ => $"{author}: {body}"
+		};
+		if ( history.Count == 100 ) history.RemoveAt( 0 );
+		history.Add( new( actor, channel.TrimStart( '/' ), text, body, RealTime.NowDouble ) );
+		revision++;
+		lines?.TryScrollToBottom();
+	}
+
+	static double Age( Line line ) => RealTime.NowDouble - line.Time;
+	IEnumerable<Line> VisibleLines() => Open ? history : history.TakeLast( 7 ).Where( l => Age( l ) < 9 );
+
+	IEnumerable<ChatCommand> Suggestions()
+	{
+		string value = entry?.Text ?? "";
+		return value.StartsWith( '/' ) && !value.Contains( ' ' )
+			? ChatCommand.Commands.Where( c => c.Name.StartsWith( value, StringComparison.OrdinalIgnoreCase ) )
+			: Array.Empty<ChatCommand>();
+	}
+
+	void Complete( ChatCommand command )
+	{
+		SetInput( command.Name + " " );
+	}
+
+	void SetInput( string text )
+	{
+		entry.Text = text;
+		entry.CaretPosition = entry.Text.Length;
+		entry.Focus();
+	}
+
+	void Recall( int direction )
+	{
+		int next = Math.Clamp( recallIndex + direction, 0, sent.Count );
+		if ( next == recallIndex ) return;
+		if ( recallIndex == sent.Count ) draft = entry.Text;
+		recallIndex = next;
+		SetInput( next == sent.Count ? draft : sent[next] );
+	}
+
+	internal bool HandleInput()
+	{
+		if ( Application.FrameCount == closedFrame ) return true;
+		if ( !Open )
+		{
+			if ( !Input.Pressed( "Chat" ) ) return false;
+			recallIndex = sent.Count;
+			Open = focus = true;
+		}
+		else if ( Input.EscapePressed || Input.Keyboard.Pressed( "ESCAPE" ) )
+		{
+			Input.EscapePressed = false;
+			Close();
+		}
+		else if ( Input.Keyboard.Pressed( "TAB" ) && Suggestions().FirstOrDefault() is { } command )
+			Complete( command );
+		return true;
+	}
+
+	void Send()
+	{
+		if ( !Open || focus ) return;
+		var text = entry.Text;
+		Close();
+		if ( string.IsNullOrWhiteSpace( text ) ) return;
+		if ( limit.Allow( RealTime.NowDouble ) )
+		{
+			if ( sent.Count == 100 ) sent.RemoveAt( 0 );
+			sent.Add( text );
+			Lab.SubmitChat( text );
+		}
+		else Add( default, "notice", "", "Не более 5 сообщений за 5 секунд." );
+	}
+
+	internal void Close()
+	{
+		if ( !Open ) return;
+		Open = focus = false;
+		closedFrame = Application.FrameCount;
+		entry?.Blur();
+		entry = null;
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( lines != null ) lines.PreferScrollToBottom = true;
+		if ( focus && entry != null )
+		{
+			entry.Recall = Recall;
+			entry.Focus();
+			lines.TryScrollToBottom();
+			focus = !entry.HasFocus;
+		}
+
+		bubbles.Clear();
+		var camera = Scene.Camera;
+		if ( !camera.IsValid() ) return;
+		shown.Clear();
+		for ( int i = history.Count - 1; i >= 0; i-- )
+		{
+			var line = history[i];
+			if ( Age( line ) >= 6 ) break;
+			if ( line.Actor == Guid.Empty || !shown.Add( line.Actor ) ) continue;
+			var actor = Scene.Directory.FindByGuid( line.Actor )?.GetComponent<CharacterMovement>();
+			if ( !actor.IsValid() || actor.Invisible ) continue;
+			var eye = CharacterLab.ChatEye( actor );
+			if ( camera.WorldPosition.Distance( eye ) > 15 / 0.0254f ) continue;
+			var point = camera.PointToScreenPixels( eye + Vector3.Up * 18, out var behind );
+			if ( behind || Scene.Trace.Ray( camera.WorldPosition, eye ).IgnoreGameObjectHierarchy( actor.GameObject )
+				.WithoutTags( "rp-character", "trigger" ).Run().Hit ) continue;
+			bubbles.Add( (FormattableString.Invariant( $"left: {point.x / Screen.Width * 100}%; top: {point.y / Screen.Height * 100}%;" ), line.OverheadText, line.Color) );
+		}
+	}
+
+	protected override int BuildHash() => HashCode.Combine( Open, revision, entry?.Text, bubbles.Count,
+		bubbles.Count > 0 ? RealTime.NowDouble : 0, Open ? 0 : VisibleLines().Count(), Open ? 0 : VisibleLines().Count( l => Age( l ) >= 8 ) );
+}

@@ -1,0 +1,67 @@
+@import "/UI/Roleplay.scss";
+
+RpChat {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+
+	.rp-ui { width: 100%; height: 100%; }
+	.chat {
+		position: absolute;
+		top: 28px;
+		left: 32px;
+		width: 530px;
+		max-width: 46%;
+		padding: 12px;
+		flex-direction: column;
+		&.active { pointer-events: all; }
+	}
+	.heading { color: $rp-accent; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px; }
+	.lines {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 3px;
+		max-height: 310px;
+		overflow: hidden;
+	}
+	.active .lines { height: 310px; overflow-y: scroll; }
+	.line, .bubble {
+		flex-shrink: 0;
+		max-width: 100%;
+		background-color: rgba(12, 17, 24, 0.82);
+		border-radius: 4px;
+		padding: 4px 8px;
+		font-size: 16px;
+		color: #f2f5f7;
+		text-shadow: 1px 1px 2px black;
+		white-space: normal;
+		word-break: break-all;
+	}
+	.line { transition: opacity 0.9s ease; }
+	.fade { opacity: 0; }
+	.active .line { background-color: transparent; }
+	.w { color: #b6c2ce; }
+	.y { color: #ffbc78; }
+	.me, .try { color: #dfbaff; }
+	.do { color: #83e69b; }
+	.looc { color: #8dd9ff; }
+	.ooc { color: #78ebd5; }
+	.notice { color: #ff9a91; }
+	.bubble { position: absolute; transform: translate(-50%, -100%); max-width: 360px; }
+	.bubble label { white-space: normal; word-break: break-all; }
+	.input { margin-top: 10px; padding: 8px; }
+	textentry { width: 100%; color: $rp-text; }
+	.suggestion {
+		width: 100%;
+		height: 30px;
+		margin-top: 3px;
+		padding: 0 10px;
+		justify-content: flex-start;
+		align-items: center;
+		text-transform: none;
+		cursor: pointer;
+		&:hover { background-color: $rp-selected; }
+		.command { width: 72px; flex-shrink: 0; font-weight: 700; color: $rp-accent; }
+		.description { flex-grow: 1; font-weight: 400; color: $rp-text; white-space: nowrap; }
+	}
+}

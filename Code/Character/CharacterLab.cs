@@ -32,6 +32,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		public GameObject VoiceObject;
 		public bool Muted;
 		public double NextVoiceCheck;
+		public readonly ChatLimit ChatLimit = new();
 		public double NextSave;
 	}
 
@@ -124,7 +125,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 
 	void IChatEvent.OnChatMessage( ChatMessageEvent e )
 	{
-		if ( DedicatedAdministration.Restriction( e.Sender, "mute" ) != null ) e.Suppress = true;
+		e.Suppress = true;
 	}
 
 	void Connect( Connection peer )
@@ -198,6 +199,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 
 			session.State = Phase.Loading;
 			var root = new GameObject( false, "Lab Human" );
+			root.Tags.Add( "rp-character" );
 			root.WorldPosition = spawn;
 			var motor = root.Components.Create<CharacterController>();
 			motor.Radius = 16;
@@ -293,6 +295,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 
 	protected override void OnDestroy()
 	{
+		if ( chat.IsValid() ) chat.GameObject.Destroy();
 		CloseTerminal();
 		foreach ( var parcel in parcels.Values )
 			if ( parcel.IsValid() ) parcel.Destroy();
