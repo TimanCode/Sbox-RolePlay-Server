@@ -9,12 +9,39 @@ internal sealed partial class AdminService
 	internal Action<long, string> Kick;
 	internal Func<long, long, bool> Teleport;
 	Penalty[] Penalties => state?.Penalties ?? [];
+	Penalty[] penaltySource;
+	readonly Dictionary<long, List<Penalty>> penaltiesByAccount = new();
+
+	List<Penalty> ForAccount( long account )
+	{
+		// Moderation replaces the array on commit. Expiry is checked at lookup time.
+		var source = Penalties;
+		if ( !ReferenceEquals( penaltySource, source ) )
+		{
+			penaltiesByAccount.Clear();
+			foreach ( var penalty in source )
+			{
+				if ( !penaltiesByAccount.TryGetValue( penalty.Account, out var list ) )
+					penaltiesByAccount[penalty.Account] = list = new();
+				list.Add( penalty );
+			}
+			penaltySource = source;
+		}
+		return penaltiesByAccount.GetValueOrDefault( account );
+	}
+
 	internal Penalty Restriction( long account, string kind )
 	{
-		foreach ( var penalty in Penalties )
-			if ( penalty.Account == account && penalty.Kind == kind && penalty.Until > DateTime.UtcNow ) return penalty;
+		if ( Penalties.Length == 0 ) return null;
+		var penalties = ForAccount( account );
+		if ( penalties == null ) return null;
+		foreach ( var penalty in penalties )
+			if ( penalty.Kind == kind && penalty.Until > DateTime.UtcNow ) return penalty;
 		return null;
 	}
+
+	Penalty[] ActivePenalties( long account ) =>
+		ForAccount( account )?.Where( p => p.Until > DateTime.UtcNow ).ToArray() ?? [];
 
 	void StopWatching( long target )
 	{

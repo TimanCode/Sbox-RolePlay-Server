@@ -5,12 +5,29 @@ namespace Roleplay;
 
 public sealed partial class LaatSpace
 {
-	Vector3 velocity;
-	float yawRate, cooldown, warning;
+	Vector3 velocity, hoverCenter;
+	float hoverTime;
+	float yawRate, rollRate, cooldown, warning;
 	bool left;
+	// Editor and server failure inputs. Only the authority integrates the resulting forces.
+	[Property] public bool LeftEngineFailed { get; set; }
+	[Property] public bool RightEngineFailed { get; set; }
+	[Property] public bool FrontLiftFailed { get; set; }
+	[Property] public bool RearLiftFailed { get; set; }
+	[Property] public bool LeftLiftFailed { get; set; }
+	[Property] public bool RightLiftFailed { get; set; }
+	[Property] public bool StabilizersFailed { get; set; }
+	[Property] public bool PowerFailed { get; set; }
+
+	const float Metre = 1 / .0254f;
+	internal bool LowHover => !Landed && Surface && Clearance <= 48 && Speed < 12 &&
+		Math.Abs( yawRate ) < 3 && Math.Abs( rollRate ) < 3 && WorldRotation.Up.z > .998f && !Obstructed;
+
+	internal void ToggleRamp() => RampOpening = !RampOpening;
+
 	internal void ToggleDoors()
 	{
-		if ( Parked ) Opening = !Opening;
+		Opening = !Opening;
 	}
 
 	// Swept volumes cover the belly, nose, engines and both outboard wing pods.
@@ -53,46 +70,140 @@ public sealed partial class LaatSpace
 
 	static float Approach( float from, float to, float step ) => from + Math.Clamp( to - from, -step, step );
 
-	void Fly( CharacterMovement driver, float dt )
+	// Check support under the fuselage and clearance under both wing pods.
+	bool Ground( out float nearest )
 	{
 		var floor = Scene.Trace.Ray( WorldPosition + Vector3.Up * 4, WorldPosition + Vector3.Down * 10000 )
 			.IgnoreGameObjectHierarchy( GameObject ).Run();
 		Surface = floor.Hit;
-		Clearance = Math.Max( 0, floor.Distance - 4 );
-		bool controlled = driver.IsValid();
-		var move = controlled ? driver.FlightStick : default;
-		bool up = controlled && driver.Held( Ascend );
-		bool down = !controlled || driver.Held( Crouch );
-		if ( up ) Opening = false;
-		if ( Landed && !up && Speed < 5 )
+		Clearance = Surface ? Math.Max( 0, floor.Distance - 4 ) : 10000;
+		nearest = Clearance;
+		bool supported = Surface && floor.Normal.z >= .8f;
+		if ( Clearance > 1500 ) return false;
+		var level = Rotation.FromYaw( WorldRotation.Angles().yaw );
+		foreach ( var offset in probes )
 		{
+			var at = WorldPosition + level * offset;
+			var hit = Scene.Trace.Ray( at + Vector3.Up * 24, at + Vector3.Down * 1600 )
+				.IgnoreGameObjectHierarchy( GameObject ).Run();
+			if ( hit.Hit ) nearest = Math.Min( nearest, Math.Max( 0, hit.Distance - 24 ) );
+			if ( offset.y == 0 && (!hit.Hit || hit.Normal.z < .8f || Math.Abs( hit.Distance - 24 - Clearance ) > 12) )
+				supported = false;
+		}
+		return supported;
+	}
+
+	static readonly Vector3[] probes = { new( 260, 0, 0 ), new( -240, 0, 0 ), new( -90, 361, 0 ), new( -90, -361, 0 ) };
+
+	void Fly( CharacterMovement driver, float dt )
+	{
+		bool supported = Ground( out float nearest );
+		bool controlled = driver.IsValid() && !PowerFailed;
+		var move = controlled ? driver.FlightStick : default;
+		int failures = (FrontLiftFailed ? 1 : 0) + (RearLiftFailed ? 1 : 0) + (LeftLiftFailed ? 1 : 0) + (RightLiftFailed ? 1 : 0);
+		bool up = controlled && failures == 0 && driver.Held( Ascend );
+		bool down = controlled && driver.Held( Crouch );
+		if ( up && Landed ) Opening = RampOpening = false;
+		if ( Landed && (!up || Doors > 0 || Ramp > 0) )
+		{
+			hoverTime = 0;
 			velocity = default;
-			Speed = yawRate = 0;
+			Speed = yawRate = rollRate = 0;
 			return;
 		}
-		if ( Doors > 0 ) return;
-		// Level the long nose and wing tips before touchdown, even with a steep mouse angle.
+
+		// Momentum stays in world space. A heading change only rotates the thrust axes.
 		var angles = WorldRotation.Angles();
+		var level = Rotation.FromYaw( angles.yaw );
+		float rate = 58;
+		float cruise = Math.Clamp( (velocity.Dot( level.Forward ) * .09144f - 60) / 120, 0, 1 );
+		cruise *= cruise * (3 - 2 * cruise);
+		float load = 1 / (1 + TroopCount * .015f);
+		float engines = PowerFailed ? 0 : (LeftEngineFailed ? 0 : .5f) + (RightEngineFailed ? 0 : .5f);
+		float limit = controlled && driver.Held( Run ) ? 620 : 320;
+		float thrust = move.x * (move.x < 0 ? 45 : limit) / .09144f * engines;
+		float strafe = move.y * 70 / .09144f * (1 - .8f * cruise);
+		// Bank redirects existing momentum. Repulsors damp sideslip mainly in hover.
+		float slip = MathF.Atan2( velocity.Dot( level.Left ), velocity.Dot( level.Forward ) ) * (180 / MathF.PI);
+		float bend = cruise * Math.Clamp( .65f * yawRate - .35f * angles.roll - 2 * slip, -rate, rate );
+		velocity = Rotation.FromYaw( bend * dt ) * velocity;
+		float forward = velocity.Dot( level.Forward );
+		float lateral = velocity.Dot( level.Left );
+		bool reverse = move.x < 0 && forward > 0;
+		float drag = controlled && move.x == 0 ? 12 - 9 * cruise : 12;
+		float acceleration = reverse ? 34 : Math.Abs( thrust ) < Math.Abs( forward ) ? drag : 14 * engines;
 		float turn = controlled ? new Angles( 0, driver.Aim.yaw - angles.yaw, 0 ).Normal.yaw : 0;
-		yawRate = Approach( yawRate, Math.Clamp( turn * 2.8f, -62, 62 ), 140 * dt );
-		float bank = Math.Clamp( (Clearance - 30) / 650, 0, 1 );
-		float pitch = controlled && !(down && Clearance < 550) ? Math.Clamp( driver.Aim.pitch, -75, 75 ) * bank : 0;
-		float roll = (-yawRate * .28f - move.y * 10) * bank;
-		var next = new Angles( Approach( angles.pitch, pitch, 42 * dt ), angles.yaw + yawRate * dt,
-			Approach( angles.roll, roll, 52 * dt ) ).ToRotation();
-		var target = next.Forward * move.x * (move.x < 0 ? 380 : controlled && driver.Held( Run ) ? 1900 : 1040)
-			+ Rotation.FromYaw( angles.yaw ).Left * move.y * 460
-			+ Vector3.Up * ((up ? 540 : 0) - (down ? 360 : 0));
-		if ( !controlled ) target = floor.Hit ? Vector3.Down * 150 : Vector3.Zero;
-		// Reserve braking distance for a dive. The last few metres use the landing thrusters.
-		if ( target.z < 0 && floor.Hit )
+		float steering = Math.Clamp( turn * 3.5f, -rate, rate );
+		float bias = ((LeftEngineFailed ? 1 : 0) - (RightEngineFailed ? 1 : 0)) * move.x * 14;
+		yawRate = Approach( yawRate, Math.Clamp( steering + bias, -rate, rate ),
+			(StabilizersFailed ? 32 : 220) * load * dt );
+		float pitch = controlled ? driver.Aim.pitch : 0;
+		float roll = -yawRate / rate * (10 + 45 * cruise) - move.y * 8;
+		pitch += (FrontLiftFailed ? 18 : 0) - (RearLiftFailed ? 18 : 0);
+		roll += (RightLiftFailed ? 18 : 0) - (LeftLiftFailed ? 18 : 0);
+
+		// Hold a fixed point while the repulsors make small, out-of-phase corrections.
+		float heave = 0;
+		if ( controlled && !StabilizersFailed && failures == 0 && !up && !down &&
+			move.x == 0 && move.y == 0 && Math.Abs( turn ) < 2 && Math.Abs( yawRate ) < 3 &&
+			Speed < 12 && nearest > 12 && !Obstructed )
 		{
-			float descent = Math.Min( MathF.Sqrt( 2 * 680 * Clearance ), Clearance * 1.8f );
-			target.z = Math.Max( target.z, -Math.Max( 35, descent ) );
+			if ( hoverTime == 0 || WorldPosition.Distance( hoverCenter ) > 12 ) hoverCenter = WorldPosition;
+			hoverTime += dt;
+			float t = Math.Max( 0, hoverTime - .75f );
+			float blend = Math.Min( 1, t ) * Math.Clamp( (nearest - 12) / 18, 0, 1 );
+			float sway = MathF.Sin( t * 1.12f ) + .25f * MathF.Sin( t * 1.83f );
+			var offset = WorldPosition - hoverCenter;
+			strafe = Math.Clamp( (blend * 6 * sway - offset.Dot( level.Left )) * 2, -9, 9 );
+			// Keep the bob on the same side of the troop boarding threshold.
+			float amplitude = Math.Clamp( Math.Abs( Clearance - offset.z - 48 ) - .1f, 0, 2.4f );
+			heave = Math.Clamp( (blend * amplitude * MathF.Sin( t * 1.58f ) - offset.z) * 2, -4, 4 );
+			roll += blend * .95f * sway;
 		}
-		float accel = target.Dot( velocity ) < velocity.LengthSquared ? 1100 : 680;
-		var delta = target - velocity;
-		velocity += delta.Normal * Math.Min( delta.Length, accel * dt );
+		else hoverTime = 0;
+
+		// Limit tilt by the projected drop of the nose and wing pods near the ground.
+		// Reserve time to level out before a fast descent reaches the terrain.
+		float response = StabilizersFailed ? .35f : 1;
+		float descent = Math.Max( 0, -velocity.z );
+		float room = Math.Max( 0, nearest - 5 - descent * 1.1f / response );
+		float pitchLimit = MathF.Asin( Math.Min( 1, room / 418 ) ) * (180 / MathF.PI);
+		float rollLimit = MathF.Asin( Math.Min( 1, room / 438 ) ) * (180 / MathF.PI);
+		pitch = Math.Clamp( Math.Clamp( pitch, -45, 55 ), -pitchLimit, pitchLimit );
+		roll = Math.Clamp( roll, -rollLimit, rollLimit );
+		float rollError = roll - angles.roll;
+		rollRate = Approach( rollRate, Math.Clamp( rollError * 6, -120, 120 ), 480 * load * response * dt );
+		float rollStep = rollRate * dt;
+		if ( Math.Abs( rollStep ) > Math.Abs( rollError ) && rollStep * rollError > 0 )
+		{
+			rollStep = rollError;
+			rollRate = 0;
+		}
+		var next = new Angles( Approach( angles.pitch, pitch, 60 * response * dt ),
+			angles.yaw + yawRate * dt, angles.roll + rollStep ).ToRotation();
+
+		// Forward drive follows the hull. Braking and reverse stay horizontal.
+		float horizontal = next.Forward.WithZ( 0 ).Length;
+		float target = thrust > 0 ? thrust * horizontal : thrust;
+		float push = Approach( forward, target, acceleration * Metre * load * dt ) - forward;
+		float slide = Approach( lateral, strafe, (10 - 5 * cruise) * Metre * load * dt ) - lateral;
+		velocity += level.Forward * push + level.Left * slide;
+		float drive = thrust > 0 ? Math.Clamp( (forward + push) / horizontal, 0, thrust ) : 0;
+		float vertical = drive * next.Forward.z + heave;
+		// Opposing lift arrests a dive or climb without forcing a change of pitch.
+		if ( up ) vertical = Math.Max( 0, vertical + 25 * Metre );
+		else if ( down ) vertical = Math.Min( 0, vertical - 45 * Metre );
+		if ( !controlled ) vertical = Surface ? -150 : 0;
+		float brake = 48 * Metre * load;
+		if ( vertical < 0 && Surface )
+			vertical = Math.Max( vertical, -Math.Max( 35, Math.Min( MathF.Sqrt( 1.6f * brake * nearest ), Clearance * 1.8f ) ) );
+		if ( failures == 4 ) velocity.z -= 9.81f * Metre * dt;
+		else
+		{
+			if ( failures > 0 ) vertical = Math.Min( vertical, -failures * 55 );
+			bool braking = vertical * velocity.z < 0 || Math.Abs( vertical ) < Math.Abs( velocity.z );
+			velocity.z = Approach( velocity.z, vertical, (braking ? brake : (vertical < 0 ? 32 : 16) * Metre * load) * dt );
+		}
 		var motion = velocity * dt;
 		if ( Sweep( motion, next, out var normal ) )
 		{
@@ -109,14 +220,15 @@ public sealed partial class LaatSpace
 			else velocity -= normal * Math.Min( 0, velocity.Dot( normal ) );
 		}
 		Speed = velocity.Length;
-		bool touch = Clearance < 5 && !up && Speed < 5;
-		if ( !Landed && touch ) Opening = true;
+		bool touch = supported && Clearance < 5 && !up && Speed < 5;
+		if ( !supported && Clearance < 5 ) warning = .8f;
+		if ( !Landed && touch ) Opening = RampOpening = true;
 		Landed = touch;
 	}
 
 	protected override void OnFixedUpdate()
 	{
-		if ( ramp.IsValid() ) ramp.LocalRotation = Rotation.FromPitch( 30 * (1 - Doors) );
+		if ( ramp.IsValid() ) ramp.LocalRotation = Rotation.FromPitch( 30 * (1 - Ramp) );
 		foreach ( var gate in gates )
 			if ( gate.IsValid() ) gate.Enabled = Doors < .95f;
 		if ( CharacterLab.Authority ) Simulate( Time.Delta );
@@ -126,7 +238,8 @@ public sealed partial class LaatSpace
 	{
 		for ( int i = 1; i <= Capacity; i++ )
 			if ( !Free( i ) && !crew[i].IsValid() ) Release( i );
-		Doors = Approach( Doors, Opening ? 1 : 0, dt * 15 / 43 );
+		Doors = Approach( Doors, Opening ? 1 : 0, dt / .55f );
+		Ramp = Approach( Ramp, RampOpening ? 1 : 0, dt / .55f );
 		var pilot = crew[Pilot].IsValid() ? crew[Pilot] : crew[Copilot];
 		var gunner = crew[Copilot].IsValid() ? crew[Copilot] : crew[Pilot];
 		Power = pilot.IsValid() || !Landed;

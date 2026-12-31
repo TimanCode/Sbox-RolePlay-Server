@@ -125,8 +125,12 @@ public sealed partial class CharacterLab
 	internal void InventoryAction( BagRequest request )
 	{
 		if ( Authority ) HandleBag( Connection.Local, request );
+		else if ( request.Action == "nearby" ) AskNearby();
 		else AskBag( Json.Serialize( request ) );
 	}
+
+	[Rpc.Host]
+	void AskNearby() => HandleBag( Rpc.Caller, new( "nearby" ) );
 
 	[Rpc.Host]
 	void AskBag( string raw )
@@ -243,13 +247,20 @@ public sealed partial class CharacterLab
 			using ( Rpc.FilterInclude( peer ) ) pawn.UnloadNotice( message ?? "Ящик сдан на склад" );
 			return;
 		}
+		if ( automatic && current.Ground.Count == 0 && session.NearbyIds.Length == 0 ) return;
 		var nearby = current.Ground.Values.Where( d => Near( d.Position ) ).Take( Items.Columns * Items.GroundRows )
 			.Select( d => d.Item ).ToArray();
 		if ( automatic && session.NearbyIds.SequenceEqual( nearby.Select( i => i.Id ) ) ) return;
 		session.NearbyIds = nearby.Select( i => i.Id ).ToArray();
+		if ( automatic )
+		{
+			if ( peer == Connection.Local ) UpdateNearby( nearby );
+			else using ( Rpc.FilterInclude( peer ) ) ShowNearby( Json.Serialize( nearby ) );
+			return;
+		}
 		var bag = current.Read( id );
 		ApplyBag( pawn, bag );
-		var view = new BagView( bag, desk, desk == default ? null : current.Read( desk ), nearby, message, automatic,
+		var view = new BagView( bag, desk, desk == default ? null : current.Read( desk ), nearby, message, false,
 			unit, desk == default ? null : personnelConfig.Units[unit], desk != default && units.CanManage( actor, unit ),
 			desk == default ? 0 : units.Capacity( unit ), desk != default && units.CanInspect( actor ),
 			request.Action == "journal" ? JournalLines( units.Report( actor, request.Count, unit ) ) : null,
@@ -260,4 +271,9 @@ public sealed partial class CharacterLab
 
 	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
 	void ShowBag( string raw ) => InventoryChanged?.Invoke( Json.Deserialize<BagView>( raw ) );
+
+	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
+	void ShowNearby( string raw ) => UpdateNearby( Json.Deserialize<Item[]>( raw ) );
+
+	void UpdateNearby( Item[] nearby ) => InventoryChanged?.Invoke( new( null, default, null, nearby, null, true ) );
 }

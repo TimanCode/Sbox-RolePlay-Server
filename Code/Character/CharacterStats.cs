@@ -61,19 +61,20 @@ public sealed class CharacterStats : Component
 		var status = new OwnerLife( b.Stage == Transition.Dead ? b.Episode : default, Math.Ceiling( b.Wait ),
 			Math.Ceiling( b.Vitality ), b.Stable, b.Help, b.Bleeding, stamina.Maximum, spawnFailed );
 		if ( !dirty && !full && status == lastStatus ) return;
-		var frame = owner.Build( service, full || status != lastStatus );
+		var local = viewer == Connection.Local;
+		var frame = owner.Build( service, full || status != lastStatus, hudPrecision: !local );
 		lastStatus = status;
 		dirty = full = false;
 		if ( frame == null ) return;
-		if ( viewer == Connection.Local ) Accept( frame, status );
+		if ( local ) Accept( frame, status );
 		else
 		{
-			using ( Rpc.FilterInclude( viewer ) ) Deliver( Json.Serialize( frame ), Json.Serialize( status ) );
+			using ( Rpc.FilterInclude( viewer ) ) Deliver( Json.Serialize( frame ), frame.BaseRevision == 0 ? Json.Serialize( status ) : "" );
 		}
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
-	void Deliver( string payload, string life ) => Accept( Json.Deserialize<StatsFrame>( payload ), Json.Deserialize<OwnerLife>( life ) );
+	void Deliver( string payload, string life ) => Accept( Json.Deserialize<StatsFrame>( payload ), string.IsNullOrEmpty( life ) ? Status : Json.Deserialize<OwnerLife>( life ) );
 
 	bool spawnFailed;
 	OwnerLife lastStatus;

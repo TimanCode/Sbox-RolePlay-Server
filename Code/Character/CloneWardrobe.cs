@@ -17,7 +17,7 @@ public sealed class CloneWardrobe : Component
 		if ( !item.ResourcePath.StartsWith( "models/clones/", StringComparison.Ordinal ) )
 			return false;
 		var model = item.HumanAltModel;
-		if ( string.IsNullOrEmpty( model ) || model != item.Model || !model.EndsWith( ".vmdl", StringComparison.Ordinal ) )
+		if ( string.IsNullOrEmpty( model ) || !model.EndsWith( ".vmdl", StringComparison.Ordinal ) )
 			return false;
 		int clothSlash = item.ResourcePath.LastIndexOf( '/' );
 		int modelSlash = model.LastIndexOf( '/' );

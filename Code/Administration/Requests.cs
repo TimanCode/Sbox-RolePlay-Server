@@ -116,7 +116,7 @@ internal sealed partial class AdminService
 				target, account.Revision, choices ) with
 			{
 				Online = sessions.ContainsKey( target ),
-				Restrictions = Operator( actor ) && manage ? Penalties.Where( p => p.Account == target && p.Until > DateTime.UtcNow ).ToArray() : null
+				Restrictions = Operator( actor ) && manage ? ActivePenalties( target ) : null
 			};
 		}
 		if ( !manage || q.Action is not ("prepare" or "set") || !ValidReason( q.Reason ) ||

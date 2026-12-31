@@ -1,0 +1,29 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+ rootNode = {
+  _class = "RootNode"
+  children = [
+   { _class = "ModelModifierList" children = [ { _class = "ModelModifier_ScaleAndMirror" scale = 39.37 } ] },
+   { _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [
+    { from = "ivory.vmat" to = "models/unit_depot/ivory.vmat" },
+    { from = "wine.vmat" to = "models/unit_depot/wine.vmat" },
+    { from = "rim.vmat" to = "models/unit_depot/rim.vmat" },
+    { from = "steel.vmat" to = "models/unit_depot/steel.vmat" },
+    { from = "black.vmat" to = "models/unit_depot/black.vmat" },
+    { from = "crate.vmat" to = "models/unit_depot/crate.vmat" },
+    { from = "light.vmat" to = "models/unit_depot/light.vmat" },
+    { from = "screen.vmat" to = "models/unit_depot/screen.vmat" },
+    { from = "insignia.vmat" to = "models/unit_depot/insignia.vmat" },
+    { from = "holo.vmat" to = "models/unit_depot/holo.vmat" },
+    { from = "helmet.vmat" to = "models/clones/armor/standard_trooper/base/helmet.vmat" },
+    { from = "chest.vmat" to = "models/clones/armor/standard_trooper/base/chest.vmat" },
+    { from = "metal_gunmetal.vmat" to = "models/weapons/republic/dc15a_blaster/metal_gunmetal.vmat" },
+    { from = "armor_dark.vmat" to = "models/weapons/republic/dc15a_blaster/armor_dark.vmat" },
+    { from = "emissive_cyan.vmat" to = "models/weapons/republic/dc15a_blaster/emissive_cyan.vmat" },
+   ] use_global_default = false } ] },
+   { _class = "RenderMeshList" children = [ { _class = "RenderMeshFile" filename = "models/unit_depot/quartermaster.obj" import_scale = 1.0 } ] },
+   { _class = "PhysicsShapeList" children = [ { _class = "PhysicsShapeBox" surface_prop = "metal" collision_tags = "solid" origin = [ 0.0, 0.0, 1.0 ] dimensions = [ 0.65, 1.6, 2.0 ] } ] },
+  ]
+  model_archetype = "static_prop_model"
+ }
+}

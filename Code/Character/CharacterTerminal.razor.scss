@@ -16,6 +16,7 @@ CharacterTerminal {
 	.eyebrow, .index { color: $rp-accent; font-weight: bold; font-size: 15px; letter-spacing: 2px; }
 	.title { text-transform: uppercase; font-size: 46px; font-weight: bold; margin-bottom: 34px; margin-top: 10px; }
 	.slots, .controls { gap: 14px; }
+	.slot label, button label { pointer-events: none; }
 	.slot {
 		flex-direction: column;
 		flex-grow: 1;

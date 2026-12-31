@@ -165,12 +165,14 @@ internal sealed class InventoryStore( Func<Actor, string, bool> atDesk, Func<str
 	public Cargo CreateCrate( Participants data, Actor actor, Material kind, string package, Guid terminal, long revision ) => throw new UnitError( "MaterialsDisabled" );
 	public Cargo AdjustWarehouse( Participants data, Actor actor, Command c, Guid container, long maxMass ) => throw new UnitError( "AdjustmentDisabled" );
 
-	public string Stage( string raw, Guid character, long revision, Action<InventoryData, Bag> change )
+	public string Stage( string raw, Guid character, long revision, Action<InventoryData, Bag> change, out InventoryData ledger )
 	{
-		var ledger = Load( raw );
+		ledger = Load( raw );
 		change( ledger, ledger.Edit( character, revision ) );
 		return encode( ledger );
 	}
+
+	internal void Publish( InventoryData ledger ) => Current = ledger;
 }
 
 internal record StockLine( string Key, string Name, long Quantity, long Mass );
@@ -257,7 +259,8 @@ internal sealed partial class UnitService
 			busy = true;
 			try
 			{
-				var raw = ((InventoryStore)inventory).Stage( state.Data.Inventory, character, revision, change );
+				var stock = (InventoryStore)inventory;
+				var raw = stock.Stage( state.Data.Inventory, character, revision, change, out var ledger );
 				var previous = state.Data.Inventory;
 				state.Data.Inventory = raw;
 				try { store.Commit( state ); }
@@ -267,7 +270,9 @@ internal sealed partial class UnitService
 					blocked = true;
 					throw new UnitError( "CommitOutcomeUnknown" );
 				}
-				Reconcile();
+				// The staged ledger is isolated from Current until the durable commit succeeds.
+				stock.Publish( ledger );
+				projectionPending = false;
 			}
 			finally { busy = false; }
 		}

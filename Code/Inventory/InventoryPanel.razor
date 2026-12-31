@@ -322,9 +322,9 @@
 
 	void Receive( BagView data )
 	{
-		if ( data.Unit != null ) return;
+		if ( data.Unit != null || (data.Automatic && view == null) ) return;
 		LayoutGround( data.Nearby ?? [] );
-		if ( data.Automatic && view != null )
+		if ( data.Automatic )
 		{
 			view = view with { Nearby = data.Nearby };
 			return;

@@ -1,0 +1,115 @@
+@using System
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	<div class="veil"></div>
+	<div class="radial">
+		<LaatWheel Entries="@Entries" Selected="@Selected" />
+		<div class="hub @(Selected < 0 ? "selected" : "")">
+			<label class="eyebrow">@Title</label>
+			<label class="heading">@(Submenu ? "Свет десанта" : "Взаимодействие")</label>
+			<label class="subtitle">@Subtitle</label>
+			<label class="back">@(Selected < 0 ? "ЛКМ — закрыть" : "ЛКМ — выбрать")</label>
+			<label class="close">@(Submenu ? "ПКМ — назад" : "Отпусти G — закрыть")</label>
+		</div>
+		@if ( Entries != null )
+		{
+			@for ( int i = 0; i < Entries.Length; i++ )
+			{
+				var entry = Entries[i];
+				var angle = (-90f + i * 360f / Entries.Length) * MathF.PI / 180f;
+				var x = (int)MathF.Round( 280 + MathF.Cos( angle ) * 185 );
+				var y = (int)MathF.Round( 280 + MathF.Sin( angle ) * 185 );
+				<div class="slot @entry.Tone" style="left: @(x)px; top: @(y)px;">
+					<div class="item @(entry.Active ? "on" : "") @(Selected == i ? "selected" : "")">
+						@if ( entry.Action is LaatMenuAction.ToggleRamp or LaatMenuAction.ToggleDoors )
+						{
+							<div class="ship-icon"></div>
+						}
+						else
+						{
+							<icon>@ActionIcon( entry.Action )</icon>
+						}
+						<label class="item-label">@entry.Label</label>
+						@if ( !string.IsNullOrEmpty( entry.Status ) )
+						{
+							<label class="item-status">@entry.Status</label>
+						}
+					</div>
+				</div>
+			}
+		}
+	</div>
+</root>
+
+@code {
+	static string ActionIcon( LaatMenuAction action ) => action switch
+	{
+		LaatMenuAction.Exit => "exit_to_app",
+		LaatMenuAction.BoardPilot => "flight",
+		LaatMenuAction.BoardCopilot => "airline_seat_recline_normal",
+		LaatMenuAction.BoardTrooper => "group",
+		LaatMenuAction.CabinOff => "power_settings_new",
+		_ => "lightbulb_outline"
+	};
+
+	internal LaatMenuEntry[] Entries { get; set; } = Array.Empty<LaatMenuEntry>();
+	internal bool Submenu { get; set; }
+	internal string Title { get; set; } = "";
+	internal string Subtitle { get; set; } = "";
+	Vector2 direction;
+	internal int Selected { get; private set; } = -1;
+
+	internal void ResetSelection()
+	{
+		direction = default;
+		Selected = -1;
+	}
+
+	internal void MoveSelection( Vector2 delta )
+	{
+		// Catch fast returns even when a single frame crosses the whole hub.
+		if ( Selected >= 0 && delta.Length > 0f )
+		{
+			float nearest = Math.Clamp( -Vector2.Dot( direction, delta.Normal ), 0f, delta.Length );
+			if ( (direction + delta.Normal * nearest).Length < 42f )
+			{
+				ResetSelection();
+				return;
+			}
+		}
+		direction += delta;
+		if ( direction.Length > 72f ) direction = direction.Normal * 72f;
+		if ( direction.Length < (Selected < 0 ? 46f : 42f) || Entries.Length == 0 )
+		{
+			Selected = -1;
+			return;
+		}
+		float turns = MathF.Atan2( direction.x, -direction.y ) / (2f * MathF.PI);
+		Selected = (int)MathF.Floor( (turns + 1f) * Entries.Length + .5f ) % Entries.Length;
+	}
+
+	protected override int BuildHash()
+	{
+		var hash = new HashCode();
+		hash.Add( Submenu );
+		hash.Add( Selected );
+		hash.Add( Title );
+		hash.Add( Subtitle );
+		if ( Entries != null )
+		{
+			hash.Add( Entries.Length );
+			foreach ( var entry in Entries )
+			{
+				hash.Add( entry.Action );
+				hash.Add( entry.Label );
+				hash.Add( entry.Status );
+				hash.Add( entry.Active );
+			}
+		}
+		return hash.ToHashCode();
+	}
+}

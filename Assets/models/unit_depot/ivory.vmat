@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "shaders/complex.shader"
+ TextureColor "[0.55423 0.5174 0.48195 1.0]"
+ TextureNormal "models/unit_depot/coat_normal.png"
+ TextureRoughness "models/unit_depot/coat_roughness.png"
+ g_flMetalness "0.12"
+}

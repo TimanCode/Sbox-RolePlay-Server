@@ -1,0 +1,11 @@
+Layer0
+{
+ shader "shaders/complex.shader"
+ TextureColor "models/unit_depot/republic.png"
+ F_ALPHA_TEST 1
+ g_vColorTint "[0.30663 0.72992 1.0 1.0]"
+ F_SELF_ILLUM 1
+ g_flSelfIllumBrightness "1.5"
+ g_vSelfIllumTint "[0.30663 0.72992 1.0 1.0]"
+ TextureSelfIllumMask "materials/default/default_color.tga"
+}

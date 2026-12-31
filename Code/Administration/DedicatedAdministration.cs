@@ -5,6 +5,8 @@ using Sandbox.Utility;
 
 namespace Roleplay.Administration;
 
+internal readonly record struct MovementAdminState( bool Hide, bool Fly, Penalty Jail );
+
 public static class DedicatedAdministration
 {
 	static AdminService service;
@@ -16,6 +18,12 @@ public static class DedicatedAdministration
 			? endpoint.Actor : null;
 	internal static bool Active( Connection peer, string mode ) =>
 		Dedicated && service != null && service.Active( ContextFor( peer ), mode );
+	internal static MovementAdminState Movement( Connection peer )
+	{
+		if ( !Dedicated || service == null || peer == null ) return default;
+		service.MovementModes( ContextFor( peer ), out bool hide, out bool fly );
+		return new( hide, fly, service.Restriction( (long)peer.SteamId, "jail" ) );
+	}
 	const string Folder = "administration/";
 	const string PolicyPath = Folder + "policy.json";
 

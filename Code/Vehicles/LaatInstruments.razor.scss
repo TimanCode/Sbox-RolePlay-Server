@@ -1,0 +1,40 @@
+LaatInstruments {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	font-family: Roboto;
+	font-size: 14px;
+	font-weight: 700;
+	color: #99e5f5;
+
+	label { white-space: nowrap; flex-shrink: 0; }
+	.deck {
+		width: 100%;
+		height: 100%;
+		flex-direction: column;
+		background-color: rgba(3, 17, 26, .91);
+		border: 3px solid #4cb5c9;
+		border-radius: 20px;
+		padding: 0 24px;
+	}
+	.strip { height: 49px; flex-shrink: 0; justify-content: space-between; align-items: center; }
+	.bottom { border-top: 2px solid #296579; }
+	.status { color: #80ffcf; }
+	.warning { color: #ff765e; }
+	.amber { color: #ffca78; }
+	.readings { height: 104px; align-items: center; border-top: 2px solid #296579; }
+	.gauge { width: 32%; align-items: center; justify-content: center; gap: 12px; }
+	.digits { font-size: 30px; color: #e0fcff; }
+	.bearing {
+		width: 36%;
+		flex-direction: column;
+		align-items: center;
+		font-size: 18px;
+		border-left: 2px solid #296579;
+		border-right: 2px solid #296579;
+	}
+	.ticks { width: 82%; height: 26px; align-items: center; justify-content: space-between; }
+	.tick, .major, .needle { width: 3px; height: 9px; background-color: #69c5dc; }
+	.major { height: 17px; }
+	.needle { width: 6px; height: 25px; background-color: #ffca78; }
+}

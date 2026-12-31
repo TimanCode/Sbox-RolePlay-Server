@@ -40,7 +40,7 @@ public sealed partial class CharacterLab
 	{
 		var ui = new GameObject( false, "Character selection" );
 		ui.NetworkMode = NetworkMode.Never;
-		ui.Components.Create<ScreenPanel>();
+		ui.Components.Create<ScreenPanel>().ZIndex = 200;
 		terminal = ui.Components.Create<CharacterTerminal>();
 		terminal.Lab = this;
 		priorMouse = Mouse.Visibility;

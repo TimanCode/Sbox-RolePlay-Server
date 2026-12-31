@@ -1334,6 +1334,34 @@
         "2660d306-0910-5b24-841a-4ce70cd50cf7": "a2ff8238-203f-53e9-91b3-217b1417d396",
         "a455666b-be3c-5db2-81e0-803079703e76": "73fe1308-cdaf-5a84-9e01-b48d6b94a342"
       }
+    },
+    {
+      "__guid": "0241d55d-8238-498d-95f6-95a993f343f4",
+      "__version": 2,
+      "__Prefab": {
+        "Id": "e9efb097-ec38-4ab8-8e77-d0bbb5be831c",
+        "Path": "models/unit_depot/quartermaster.prefab"
+      },
+      "__PrefabInstancePatch": {
+        "AddedObjects": [],
+        "RemovedObjects": [],
+        "PropertyOverrides": [
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "315c404c-de3a-582c-831c-25e43c63dcd4"
+            },
+            "Property": "Position",
+            "Value": "-23.539978,194.862793,0"
+          }
+        ],
+        "MovedObjects": []
+      },
+      "__PrefabIdToInstanceId": {
+        "315c404c-de3a-582c-831c-25e43c63dcd4": "0241d55d-8238-498d-95f6-95a993f343f4",
+        "9192ecb4-7e48-50a8-961b-ded752032e47": "6c98858d-5085-442c-9fec-9ffe95a51288",
+        "24f84e1e-9cea-5d26-bc3f-f268fff3ae48": "1dd97093-8602-41a3-8794-ce5a16802708"
+      }
     }
   ],
   "SceneProperties": {

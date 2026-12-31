@@ -68,16 +68,20 @@ internal sealed class CommitStore<T>( Func<string,string> read, Action<string,st
 		var payload = encode( value );
 		var next = checked(sequence + 1);
 		var item = new Envelope( next, checksum( $"{next}:{payload}" ), payload );
+		var raw = wrap( item );
 		if ( journal )
 		{
-			write( "intent.json", wrap( item ) );
-			if ( Verify( read( "intent.json" ), next % 2 ) != item ) throw new InvalidOperationException();
+			write( "intent.json", raw );
+			var intent = read( "intent.json" );
+			if ( intent != raw || Verify( intent, next % 2 ) != item ) throw new InvalidOperationException();
 			write( "initialized", $"redo:{next}" );
 			if ( read( "initialized" ) != $"redo:{next}" ) throw new InvalidOperationException();
 		}
 		else write( "initialized", "pending" );
-		write( Name( next ), wrap( item ) );
-		if ( Verify( read( Name( next ) ), next % 2 ) != item ) throw new InvalidOperationException();
+		write( Name( next ), raw );
+		var saved = read( Name( next ) );
+		// In journal mode the identical envelope already passed decoding and checksum verification.
+		if ( journal ? saved != raw : Verify( saved, next % 2 ) != item ) throw new InvalidOperationException();
 		write( "initialized", next.ToString() );
 		if ( read( "initialized" ) != next.ToString() ) throw new InvalidOperationException();
 		sequence = next;

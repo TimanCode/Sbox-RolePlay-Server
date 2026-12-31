@@ -8,10 +8,30 @@ public sealed partial class LaatSpace : Component
 	const string ModelPath = "models/vehicles/republic/laat_i/smd_import/laatspace.vmdl";
 	internal const int Capacity = 14;
 	internal const int Pilot = 1, Copilot = 2, Trooper = 3;
+	public enum CabinMode { White, Red, Green, Off }
+	[Sync( SyncFlags.FromHost )] public CabinMode Cabin { get; private set; }
+	internal string CabinLabel => Cabin switch
+	{
+		CabinMode.White => "Белый",
+		CabinMode.Red => "Красный",
+		CabinMode.Green => "Зелёный",
+		_ => "Выкл."
+	};
+
+	internal void CycleCabin( int station )
+	{
+		if ( !CanControlCabin( station ) ) return;
+		Cabin = Cabin == CabinMode.Off ? CabinMode.White : Cabin + 1;
+	}
+
 	readonly CharacterMovement[] crew = new CharacterMovement[Capacity + 1];
 	[Sync( SyncFlags.FromHost )] public int Occupied { get; private set; }
 	[Sync( SyncFlags.FromHost )] public float Doors { get; private set; } = 1;
 	[Sync( SyncFlags.FromHost )] public bool Opening { get; private set; } = true;
+	[Sync( SyncFlags.FromHost )] public float Ramp { get; private set; } = 1;
+	[Sync( SyncFlags.FromHost )] public bool RampOpening { get; private set; } = true;
+	bool SideOpen => Opening && Doors >= .99f;
+	bool RearOpen => RampOpening && Ramp >= .99f;
 	[Sync( SyncFlags.FromHost )] public bool Landed { get; private set; } = true;
 	[Sync( SyncFlags.FromHost )] public float Speed { get; private set; }
 	[Sync( SyncFlags.FromHost )] public float Clearance { get; private set; }
@@ -85,12 +105,13 @@ public sealed partial class LaatSpace : Component
 		// Use a single hinged deck plate for the moving ramp instead.
 		ramp = new GameObject( GameObject, true, "LAAT ramp" ) { NetworkMode = NetworkMode.Never };
 		ramp.LocalPosition = new Vector3( -95.45f, 0, 8.19f );
-		ramp.LocalRotation = Rotation.FromPitch( 30 * (1 - Doors) );
+		ramp.LocalRotation = Rotation.FromPitch( 30 * (1 - Ramp) );
 		var plate = ramp.Components.Create<BoxCollider>();
 		plate.Static = true;
 		plate.Center = new Vector3( -82, 0, 0 );
 		plate.Scale = new Vector3( 164, 130, 10 );
 		if ( Application.IsDedicatedServer ) return;
+		CreateCabinLights();
 		var visual = new GameObject( GameObject, true, "LAAT airframe" ) { NetworkMode = NetworkMode.Never };
 		visual.LocalPosition = Vector3.Zero;
 		visual.LocalRotation = Rotation.FromYaw( -90 );
@@ -102,21 +123,30 @@ public sealed partial class LaatSpace : Component
 		hatch.UseAnimGraph = false;
 		PoseDoors();
 		previousOpening = Opening;
-		wasLanded = Landed;
+		previousRampOpening = RampOpening;
 	}
 
-	internal bool Near( CharacterMovement pawn )
+	internal bool Near( CharacterMovement pawn ) => Entrance( pawn, out _, out _, out _ );
+
+	internal bool Entrance( CharacterMovement pawn, out Vector3 threshold, out bool rear, out bool open )
 	{
+		threshold = default;
+		rear = false;
+		open = false;
 		var p = WorldRotation.Inverse * (pawn.WorldPosition - WorldPosition);
-		if ( p.z < -25 || p.z > 55 ) return false;
-		bool rear = p.x is >= -342 and <= -88 && Math.Abs( p.y ) <= 66;
+		if ( p.z < (LowHover ? -52 : -25) || p.z > 55 ) return false;
+		rear = p.x is >= -342 and <= -88 && Math.Abs( p.y ) <= 66;
 		if ( !rear && (Math.Abs( p.x - 12 ) > 99 || Math.Abs( p.y ) > 155) ) return false;
-		var threshold = rear ? Point( new Vector3( -240, 0, 48 ) )
+		open = rear ? RearOpen : SideOpen;
+		threshold = rear ? Point( new Vector3( -240, 0, 48 ) )
 			: Point( new Vector3( Math.Clamp( p.x, -58, 92 ), p.y < 0 ? -56 : 56, 55 ) );
 		var path = Scene.Trace.Ray( pawn.WorldPosition + Vector3.Up * 40, threshold )
 			.IgnoreGameObjectHierarchy( GameObject ).IgnoreGameObjectHierarchy( pawn.GameObject ).Run();
 		return !path.Hit && !path.StartedSolid;
 	}
+
+	bool AtEntrance( CharacterMovement pawn, bool requireOpen ) =>
+		Entrance( pawn, out _, out _, out bool open ) && (!requireOpen || open);
 
 	internal static Vector3 Station( int place ) => place switch
 	{
@@ -136,13 +166,11 @@ public sealed partial class LaatSpace : Component
 
 	internal int Reserve( CharacterMovement pawn, int place )
 	{
-		if ( place < Pilot || place > Trooper || !Parked || !Near( pawn ) || Doors < .99f || !Opening || crew.Contains( pawn ) ) return 0;
-		if ( place == Trooper )
-			while ( place <= Capacity && !Free( place ) ) place++;
-		if ( place > Capacity || !Free( place ) ) return 0;
-		crew[place] = pawn;
-		Occupied |= 1 << place;
-		return place;
+		int target = ReserveTarget( pawn, place );
+		if ( target == 0 ) return 0;
+		crew[target] = pawn;
+		Occupied |= 1 << target;
+		return target;
 	}
 
 	internal void Release( int place )
@@ -151,11 +179,15 @@ public sealed partial class LaatSpace : Component
 		Occupied &= ~(1 << place);
 	}
 
-	static IEnumerable<(Vector3 Door, Vector3 Outside)> Exits( float side )
+	IEnumerable<(Vector3 Door, Vector3 Outside)> Exits( float side )
 	{
-		foreach ( float sign in new[] { side, -side } )
-		foreach ( float x in new[] { 16f, 58f, -26f, 98f, -68f } )
-			yield return (new( x, 55 * sign, 44 ), new( x, 114 * sign, 36 ));
+		if ( SideOpen )
+		{
+			foreach ( float sign in new[] { side, -side } )
+			foreach ( float x in new[] { 16f, 58f, -26f, 98f, -68f } )
+				yield return (new( x, 55 * sign, 44 ), new( x, 114 * sign, 36 ));
+		}
+		if ( !RearOpen ) yield break;
 		foreach ( float x in new[] { -295f, -338f } )
 		foreach ( float y in new[] { -39f, 0f, 39f } )
 			yield return (new( -238, y, 44 ), new( x, y, 36 ));
@@ -164,12 +196,12 @@ public sealed partial class LaatSpace : Component
 	internal bool ExitPoint( CharacterMovement pawn, out Vector3 position )
 	{
 		position = default;
-		if ( !Parked || !Opening || Doors < .99f ) return false;
+		if ( !Parked && (pawn.StationId < Trooper || !LowHover) ) return false;
 		float side = (pawn.WorldPosition - WorldPosition).Dot( WorldRotation.Left ) < 0 ? -1 : 1;
 		foreach ( var (door, outside) in Exits( side ) )
 		{
 			var start = Point( outside );
-			var floor = Scene.Trace.Ray( start, start + Vector3.Down * 64 ).IgnoreGameObjectHierarchy( GameObject ).Run();
+			var floor = Scene.Trace.Ray( start, start + Vector3.Down * (Parked ? 64 : 88) ).IgnoreGameObjectHierarchy( GameObject ).Run();
 			if ( !floor.Hit || floor.Normal.z < .8f ) continue;
 			var pos = floor.EndPosition + Vector3.Up * 2;
 			var path = Scene.Trace.Sphere( 12, Point( door ), pos + Vector3.Up * 44 )

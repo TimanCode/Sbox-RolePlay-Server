@@ -10,39 +10,47 @@
 		var ship = Pawn.Aircraft;
 		var role = Pawn.StationId == LaatSpace.Pilot ? "Пилот" : Pawn.StationId == LaatSpace.Copilot ? "Второй пилот" : $"Десант  {Pawn.StationId - 2:00}";
 		var doors = ship.Doors >= .99f ? "Открыты" : ship.Doors <= .01f ? "Закрыты" : ship.Opening ? "Открываются" : "Закрываются";
-		var phase = ship.Obstructed ? "Препятствие" : ship.Landed ? "На земле" : ship.Speed < 5 ? "Зависание" : "Полёт";
+		var ramp = ship.Ramp >= .99f ? "Открыта" : ship.Ramp <= .01f ? "Закрыта" : ship.RampOpening ? "Открывается" : "Закрывается";
+		var phase = ship.Obstructed ? "Препятствие" : ship.Landed ? "На земле" : ship.Speed < 12 ? "Зависание" : "Полёт";
 		var heading = (360 - (int)Math.Round( ship.WorldRotation.Angles().yaw )) % 360;
-		<div class="flight">
-			<div class="row">
-				<label class="flight-title">@($"LAAT/i   ·   {role}")</label>
-				<label class="@(ship.Obstructed ? "red" : "value")">@phase</label>
-			</div>
-			<div class="flight-data">
-				<div class="flight-item"><label>Скорость</label><label class="value">@($"{ship.Speed * .09144f:0} км/ч")</label></div>
-				<div class="flight-item"><label>Высота</label><label class="value">@(ship.Surface ? $"{ship.Clearance * .0254f:0} м" : "—")</label></div>
-				<div class="flight-item"><label>Курс</label><label class="value">@($"{heading:000}°")</label></div>
-			</div>
-			<div class="row">
-				<label>@($"Десант  {ship.TroopCount}/{LaatSpace.Capacity - 2}")</label>
-				<label>@($"Двери  ·  {doors}")</label>
-			</div>
-			@if ( Pawn.HasControls )
-			{
-				@if ( ship.Landed )
+		@if ( !InCockpit )
+		{
+			<div class="flight">
+				<div class="row">
+					<label class="flight-title">@($"LAAT/i   ·   {role}")</label>
+					<label class="@(ship.Obstructed ? "red" : "value")">@phase</label>
+				</div>
+				<div class="flight-data">
+					<div class="flight-item"><label>Скорость</label><label class="value">@($"{ship.Speed * .09144f:0} км/ч")</label></div>
+					<div class="flight-item"><label>Высота</label><label class="value">@(ship.Surface ? $"{ship.Clearance * .0254f:0} м" : "—")</label></div>
+					<div class="flight-item"><label>Курс</label><label class="value">@($"{heading:000}°")</label></div>
+				</div>
+				<div class="row">
+					<label>@($"Десант  {ship.TroopCount}/{LaatSpace.Capacity - 2}")</label>
+					<label>@($"Створки  {doors}   ·   Рампа  {ramp}")</label>
+				</div>
+				@if ( Pawn.StationId <= LaatSpace.Copilot )
 				{
-					<label>Удерживайте Space для взлёта</label>
+					<label>@($"L  Свет десанта   ·   {ship.CabinLabel}")</label>
 				}
-				else
+				@if ( Pawn.HasControls )
 				{
-					<label>WASD  Тяга   ·   Space / Ctrl  Высота   ·   Shift  Форсаж</label>
+					@if ( ship.Landed )
+					{
+						<label>Удерживайте Space для взлёта</label>
+					}
+					else
+					{
+						<label>Мышь  Курс и тангаж   ·   WASD  Тяга   ·   Space / Ctrl  Высота   ·   Shift  Форсаж</label>
+					}
 				}
-			}
-			@if ( ship.Gunner( Pawn.StationId ) )
-			{
-				<label>@(ship.OnTarget ? "ЛКМ  Пушки   ·   ПКМ  Прицел" : "Цель вне сектора носовых пушек")</label>
-			}
-			<label>C  Камера   ·   F  Двери   ·   E  Выход после посадки</label>
-		</div>
+				@if ( ship.Gunner( Pawn.StationId ) )
+				{
+					<label>@(ship.OnTarget ? "ЛКМ  Пушки   ·   ПКМ  Прицел" : "Цель вне сектора носовых пушек")</label>
+				}
+				<label>G  Меню   ·   C  Камера   ·   F  Створки   ·   H  Рампа   ·   E  @(Pawn.StationId >= LaatSpace.Trooper ? "Выход на земле или при низком зависании" : "Выход после посадки")</label>
+			</div>
+		}
 		@if ( ship.Gunner( Pawn.StationId ) && ship.OnTarget && Scene.Camera.IsValid() )
 		{
 			<div class="flight-sight" @ref="sight"><div class="reticle"></div></div>
@@ -52,8 +60,15 @@
 	{
 		<div class="flight">
 			<label class="flight-title">LAAT/i   ·   Посадка</label>
-			<label>@($"Shift + E  {(nearby.Free( LaatSpace.Pilot ) ? "Пилот" : "Занято")}   ·   Ctrl + E  {(nearby.Free( LaatSpace.Copilot ) ? "Второй пилот" : "Занято")}")</label>
-			<label>E  Десант   ·   F  Двери</label>
+			@if ( nearby.Parked )
+			{
+				<label>@($"Shift + E  {(nearby.Free( LaatSpace.Pilot ) ? "Пилот" : "Занято")}   ·   Ctrl + E  {(nearby.Free( LaatSpace.Copilot ) ? "Второй пилот" : "Занято")}")</label>
+				<label>E  Десант   ·   F  Створки   ·   H  Рампа   ·   G  Меню</label>
+			}
+			else
+			{
+				<label>@(nearby.Surface && nearby.Clearance <= 48 && nearby.Speed < 12 && !nearby.Obstructed ? "E  Десант через открытый вход  ·  G  Меню" : "Дождитесь низкого зависания")</label>
+			}
 		</div>
 	}
 	@if ( Pawn.IsValid() && Pawn.CanReadDatapad && !Pawn.DatapadOpen && Pawn.GetComponent<CharacterPresentation>() is { } gun && CloneWeaponCatalog.FindGun( gun.Weapon ) is { } spec )
@@ -140,6 +155,7 @@
 	bool HasValues => Array.TrueForAll( fields, id => Stats.TryGetOwnerValue( id, out _ ) );
 	int Read( StatId id ) => Stats.TryGetOwnerValue( id, out var v ) ? (int)Math.Round( v ) : -1;
 	int Energy => (int)Math.Clamp( Read( StatId.Stamina ) * 100 / Stats.Status.Capacity, 0, 100 );
+	internal bool InCockpit { get; set; }
 	internal bool Reticle { get; set; }
 	Panel sight;
 	internal void AimSight( CameraComponent camera )
@@ -150,5 +166,5 @@
 		sight.Style.Left = Length.Fraction( pos.x );
 		sight.Style.Top = Length.Fraction( pos.y );
 	}
-	protected override int BuildHash() => HashCode.Combine( Reticle, Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Pawn?.GetComponent<CharacterPresentation>()?.WeaponSafe, Stats?.Status, Pawn?.Life, HashCode.Combine( Pawn?.GetComponent<CharacterPresentation>()?.Weapon, Pawn?.Unconscious, (int)(Time.Now * 5) ) );
+	protected override int BuildHash() => HashCode.Combine( HashCode.Combine( InCockpit, Reticle ), Pawn?.Rounds, Pawn?.Cells, Pawn?.Reloading, Pawn?.GetComponent<CharacterPresentation>()?.WeaponSafe, Stats?.Status, Pawn?.Life, HashCode.Combine( Pawn?.GetComponent<CharacterPresentation>()?.Weapon, Pawn?.Unconscious, (int)(Time.Now * 5) ) );
 }

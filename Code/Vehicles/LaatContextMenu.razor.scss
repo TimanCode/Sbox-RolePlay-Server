@@ -1,0 +1,81 @@
+@import "/UI/Palette.scss";
+
+LaatContextMenu {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	font-family: $rp-font;
+	color: $rp-text;
+	align-items: center;
+	justify-content: center;
+
+	.veil {
+		position: absolute;
+		inset: 0;
+		background-color: rgba(6, 10, 14, .28);
+		pointer-events: none;
+	}
+	.radial {
+		position: relative;
+		width: 560px;
+		height: 560px;
+		flex-shrink: 0;
+	}
+	LaatWheel {
+		position: absolute;
+		inset: 0;
+	}
+	.hub {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 196px;
+		height: 196px;
+		transform: translate(-50%, -50%);
+		border-radius: 50%;
+		background-color: $rp-inset;
+		border: 2px solid $rp-edge;
+		backdrop-filter: blur(20px);
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		padding: 12px;
+	}
+	.eyebrow { color: $rp-muted; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+	.heading { font-size: 16px; font-weight: 700; text-transform: uppercase; }
+	.subtitle { color: $rp-muted; font-size: 12px; margin-bottom: 4px; }
+	.back, .close { font-size: 12px; color: $rp-muted; }
+	.back { color: $rp-text; }
+	.hub.selected { background-color: $rp-selected; border-color: $rp-accent; }
+	.hub.selected .back { color: $rp-accent; font-weight: 700; }
+	.slot {
+		position: absolute;
+		transform: translate(-50%, -50%);
+	}
+	.item {
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+	}
+	.item icon { font-family: Material Icons; font-size: 26px; text-transform: none; color: $rp-muted; }
+	.item.selected icon { color: $rp-accent; }
+	.ship-icon {
+		width: 88px;
+		height: 39px;
+		background-image: url("/ui/laat_closed.png");
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+	}
+	.doors .ship-icon { background-image: url("/ui/laat_doors_closed.png"); }
+	.doors .item.on .ship-icon { background-image: url("/ui/laat_doors_open.png"); }
+	.ramp .item.on .ship-icon { background-image: url("/ui/laat_open.png"); }
+	.white .item icon { color: $rp-text; }
+	.red .item icon { color: $rp-danger; }
+	.green .item icon { color: #87dcab; }
+	.item-label { width: 136px; text-align: center; font-size: 15px; font-weight: 600; }
+	.item-status { font-size: 13px; color: $rp-muted; white-space: nowrap; }
+	.item.selected .item-status { color: $rp-silver; }
+	.item.on .item-status { color: $rp-accent; }
+}

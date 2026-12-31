@@ -1,0 +1,43 @@
+@using System
+@using Sandbox
+@using Sandbox.UI
+@namespace Roleplay
+@inherits PanelComponent
+
+<root>
+	@if ( Ship.IsValid() )
+	{
+		var heading = (360 - (int)Math.Round( Ship.WorldRotation.Angles().yaw )) % 360;
+		var phase = Ship.Obstructed ? "ПРЕПЯТСТВИЕ" : Ship.Landed ? "НА ЗЕМЛЕ" : Ship.Speed < 12 ? "ЗАВИСАНИЕ" : "ПОЛЁТ";
+		<div class="deck">
+			<div class="strip">
+				<label>LAAT / i</label>
+				<label class="@(Ship.Obstructed ? "warning" : "status")">@phase</label>
+				<label>@($"ДЕСАНТ   {Ship.TroopCount:00} / {LaatSpace.Capacity - 2}")</label>
+			</div>
+			<div class="readings">
+				<div class="gauge"><label class="digits">@($"{Ship.Speed * .09144f:000}")</label><label>КМ/Ч</label></div>
+				<div class="bearing"><label>@($"КУРС   {heading:000}°")</label>
+					<div class="ticks">
+						@for ( int i = -8; i <= 8; i++ )
+						{
+							<div class="@(i == 0 ? "needle" : i % 4 == 0 ? "major" : "tick")"></div>
+						}
+					</div>
+				</div>
+				<div class="gauge"><label class="digits">@(Ship.Surface ? $"{Ship.Clearance * .0254f:0.0}" : "—")</label><label>М</label></div>
+			</div>
+			<div class="strip bottom">
+				<label class="@(Ship.Doors > 0 ? "amber" : "")">@($"СТВОРКИ   {Ship.Doors:0%}")</label>
+				<label>@($"L   СВЕТ   {Ship.CabinLabel}")</label>
+				<label class="@(Ship.Ramp > 0 ? "amber" : "")">@($"РАМПА   {Ship.Ramp:0%}")</label>
+			</div>
+		</div>
+	}
+</root>
+
+@code {
+	internal LaatSpace Ship { get; set; }
+	protected override int BuildHash() => Ship.IsValid() ? HashCode.Combine( Ship.Speed, Ship.Clearance, Ship.WorldRotation.Angles().yaw,
+		Ship.Doors, Ship.Ramp, Ship.TroopCount, Ship.Landed, HashCode.Combine( Ship.Obstructed, Ship.Surface, Ship.Cabin ) ) : 0;
+}

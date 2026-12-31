@@ -59,6 +59,7 @@ public sealed partial class CharacterMovement
 {
 	internal CharacterLab Armory;
 	Guid equipped;
+	int equippedIndex = -1;
 	long inventoryRevision;
 	float cooldown, spin, raised, loading;
 	bool combatReady;
@@ -86,7 +87,7 @@ public sealed partial class CharacterMovement
 		var bag = Armory.Loadout( CharacterId );
 		if ( slot == -1 )
 		{
-			if ( equipped != default && bag.List.Any( i => i.Id == equipped && i.QuickSlot().HasValue ) ) BeginReload( GetComponent<CharacterPresentation>() );
+			if ( equipped != default && EquippedGun( bag ) != null ) BeginReload( GetComponent<CharacterPresentation>() );
 			return;
 		}
 		var gun = bag.List.FirstOrDefault( i => i.QuickSlot() == slot );
@@ -152,12 +153,22 @@ public sealed partial class CharacterMovement
 		visual.GunAction( true );
 	}
 
+	Item EquippedGun( Bag inventory )
+	{
+		// Cache only the position. Always check the current item and slot after inventory changes.
+		var items = inventory.List;
+		if ( equippedIndex < 0 || equippedIndex >= items.Count || items[equippedIndex].Id != equipped )
+			equippedIndex = items.FindIndex( i => i.Id == equipped );
+		var gun = equippedIndex < 0 ? null : items[equippedIndex];
+		return gun != null && gun.QuickSlot().HasValue ? gun : null;
+	}
+
 	void UpdateGun( bool allowed, float dt )
 	{
 		cooldown = Math.Max( 0, cooldown - dt );
 		if ( equipped == default ) return;
 		var inventory = Armory.Loadout( CharacterId );
-		var gun = inventory.List.FirstOrDefault( i => i.Id == equipped && i.QuickSlot().HasValue );
+		var gun = EquippedGun( inventory );
 		if ( gun == null || !simulation.Body.Alive ) { SetGun( null ); return; }
 		var visual = GetComponent<CharacterPresentation>();
 		if ( inventory.Revision != inventoryRevision ) Cells = Reserve( gun );

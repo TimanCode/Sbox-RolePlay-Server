@@ -14,7 +14,7 @@ public sealed class StatsStream
 	readonly Projection kind;
 	readonly Func<bool> allowed;
 	readonly StatId[] fields;
-	Dictionary<StatId, double> last = new();
+	readonly Dictionary<StatId, double> last = new();
 	long revision;
 	bool closed;
 
@@ -27,7 +27,7 @@ public sealed class StatsStream
 		this.fields = kind == Projection.Public ? [] : fields.Distinct().ToArray();
 	}
 
-	public StatsFrame Build( StatsService service, bool full = false )
+	public StatsFrame Build( StatsService service, bool full = false, bool hudPrecision = false )
 	{
 		if ( closed || service.Character != character ) return null;
 		if ( !allowed() )
@@ -35,16 +35,28 @@ public sealed class StatsStream
 			closed = true;
 			return new( character, kind, stream, revision, ++revision, new(), last.Keys.ToArray(), true );
 		}
-		var current = new Dictionary<StatId, double>();
-		foreach ( var id in fields )
-			if ( service.Read( id, out var view ) == Outcome.Ok ) current.Add( id, view.Value );
-		var removed = last.Keys.Except( current.Keys ).ToArray();
 		full |= revision == 0;
-		var changed = current.Where( x => full || !last.TryGetValue( x.Key, out double v ) || v != x.Value )
-			.ToDictionary( x => x.Key, x => x.Value );
-		if ( !full && changed.Count == 0 && removed.Length == 0 ) return null;
-		last = current;
-		return new( character, kind, stream, full ? 0 : revision, ++revision, changed, removed );
+		Dictionary<StatId, double> changed = null;
+		List<StatId> removed = null;
+		foreach ( var id in fields )
+		{
+			if ( service.Read( id, out var view ) != Outcome.Ok )
+			{
+				if ( last.Remove( id ) ) (removed ??= new()).Add( id );
+				continue;
+			}
+			if ( !full && last.TryGetValue( id, out var previous ) )
+			{
+				if ( previous == view.Value ) continue;
+				// Only the remote HUD displays these slow meters as whole points.
+				if ( hudPrecision && id is (StatId.Hunger or StatId.Thirst or StatId.Fatigue)
+					&& Math.Round( previous ) == Math.Round( view.Value ) ) continue;
+			}
+			(changed ??= new()).Add( id, view.Value );
+			last[id] = view.Value;
+		}
+		if ( !full && changed == null && removed == null ) return null;
+		return new( character, kind, stream, full ? 0 : revision, ++revision, changed ?? new(), removed?.ToArray() ?? [] );
 	}
 }
 

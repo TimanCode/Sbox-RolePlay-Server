@@ -190,8 +190,9 @@ public sealed partial class CharacterMovement : Component
 		age += dt;
 		recovery = Math.Max( 0, recovery - dt );
 		jumpCooldown = Math.Max( 0, jumpCooldown - dt );
-		Invisible = AdminMode( "hide" ) && b.Alive && recovery == 0;
-		var jail = Administration.DedicatedAdministration.Restriction( peer, "jail" );
+		var admin = Administration.DedicatedAdministration.Movement( peer );
+		Invisible = admin.Hide && b.Alive && recovery == 0;
+		var jail = admin.Jail;
 		JailSeconds = jail == null ? 0 : Math.Max( 0, (int)Math.Ceiling( (jail.Until - DateTime.UtcNow).TotalSeconds ) );
 		if ( StationId != 0 && (!Aircraft.IsValid() || Seat != Occupancy.Seated || jail != null || locks.Count > 0 || recovery > 0) )
 			LeaveAircraft();
@@ -217,7 +218,7 @@ public sealed partial class CharacterMovement : Component
 		}
 		if ( Seat == Occupancy.Seated ) LeaveLoader();
 		if ( Carrying ) jump = false;
-		bool fly = !Carrying && jail == null && AdminMode( "fly" ) && b.Alive && Seat == Occupancy.OnFoot && locks.Count == 0 && recovery == 0;
+		bool fly = !Carrying && jail == null && admin.Fly && b.Alive && Seat == Occupancy.OnFoot && locks.Count == 0 && recovery == 0;
 		if ( fly != flying )
 		{
 			if ( fly ) origin = WorldPosition;

@@ -17,6 +17,15 @@ internal sealed partial class AdminService
 	internal bool Active( CommandContext actor, string mode ) =>
 		Operator( actor ) && sessions[actor.Account].Modes.Contains( mode );
 
+	internal void MovementModes( CommandContext actor, out bool hide, out bool fly )
+	{
+		hide = fly = false;
+		if ( !Operator( actor ) ) return;
+		var modes = sessions[actor.Account].Modes;
+		hide = modes.Contains( "hide" );
+		fly = modes.Contains( "fly" );
+	}
+
 	Projection Support( Session session, Intent q )
 	{
 		var actor = session.Actor;
