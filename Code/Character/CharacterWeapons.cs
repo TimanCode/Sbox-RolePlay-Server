@@ -83,7 +83,7 @@ public sealed partial class CharacterMovement
 	void HandleGun( Connection caller, int slot )
 	{
 		if ( !CharacterLab.Authority || caller == null || caller != peer || !Armory.IsValid() ||
-			!CanReadDatapad || DatapadOpen || !simulation.Body.CanFight || slot < -1 || slot >= Items.QuickSlots ) return;
+			!CanUseWeapon || DatapadOpen || !simulation.Body.CanFight || slot < -1 || slot >= Items.QuickSlots ) return;
 		var bag = Armory.Loadout( CharacterId );
 		if ( slot == -1 )
 		{
@@ -107,7 +107,7 @@ public sealed partial class CharacterMovement
 	void HandleWeaponSafe( Connection caller )
 	{
 		if ( !CharacterLab.Authority || caller == null || caller != peer ||
-			!CanReadDatapad || DatapadOpen || !simulation.Body.CanFight ) return;
+			!CanUseWeapon || DatapadOpen || !simulation.Body.CanFight ) return;
 		var visual = GetComponent<CharacterPresentation>();
 		if ( !visual.IsValid() || visual.Weapon == CloneWeapon.None ) return;
 		combatReady = !combatReady;
@@ -259,7 +259,7 @@ public sealed partial class CharacterMovement
 		}
 	}
 
-	Vector3 ShotOrigin => WorldPosition + Vector3.Up * (Duck ? 42 : 64);
+	Vector3 ShotOrigin => WorldPosition + (InBay ? Aircraft.WorldRotation.Up : Vector3.Up) * (Duck ? 42 : 64);
 	float BodyHeight => Life == Life.Incapacitated ? 34 : Duck ? 48 : 72;
 
 	Vector3 ShotEnd( Vector3 origin, Vector3 forward, out CharacterMovement victim, out bool contact, out Vector3 normal, float range = 12000 )

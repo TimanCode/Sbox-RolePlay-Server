@@ -26,12 +26,13 @@ public sealed class CharacterCamera : Component
 	int mode;
 	bool jump;
 	Occupancy previous;
+	bool wasInBay;
 	Rotation previousHeading;
 	public bool FirstPerson => mode == 2;
 	bool shoulderView;
 	float warehouseBlend, inventoryBlend;
 	Vector3 warehouseCenter;
-	public bool HideBody => pawn.Aircraft.IsValid() ? FirstPerson || pawn.StationId >= LaatSpace.Trooper && mode == 0 : offset.x < 22 && warehouseBlend < 0.18f && inventoryBlend < 0.18f;
+	public bool HideBody => pawn.Aircraft.IsValid() && !pawn.InBay ? FirstPerson : offset.x < 22 && warehouseBlend < 0.18f && inventoryBlend < 0.18f;
 
 	protected override void OnStart()
 	{
@@ -241,14 +242,13 @@ public sealed class CharacterCamera : Component
 		administration.Endpoint = endpoint;
 		administration.Toggle();
 	}
-	bool cursor;
-	MouseVisibility priorCursor;
+	MouseVisibility? priorCursor;
 	void UpdateCursor( bool show )
 	{
-		if ( cursor == show ) return;
-		cursor = show;
-		if ( show ) priorCursor = Mouse.Visibility;
-		Mouse.Visibility = show ? MouseVisibility.Visible : priorCursor;
+		// The character selector can leave a visible cursor on the first gameplay frame.
+		priorCursor ??= Mouse.Visibility;
+		var desired = show ? MouseVisibility.Visible : MouseVisibility.Hidden;
+		if ( Mouse.Visibility != desired ) Mouse.Visibility = desired;
 	}
 
 	bool InteractPressed() => Input.ActionNames.Contains( "Interact" )
@@ -414,7 +414,8 @@ public sealed class CharacterCamera : Component
 		CloseAircraftMenu();
 		if ( inventory.IsValid() ) inventory.GameObject.Destroy();
 		if ( staff.IsValid() ) staff.GameObject.Destroy();
-		UpdateCursor( false );
+		if ( priorCursor.HasValue ) Mouse.Visibility = priorCursor.Value;
+		priorCursor = null;
 		if ( instruments.IsValid() ) instruments.GameObject.Destroy();
 		if ( hud.IsValid() ) hud.GameObject.Destroy();
 		if ( administration.IsValid() ) administration.GameObject.Destroy();
@@ -462,18 +463,20 @@ public sealed class CharacterCamera : Component
 		UpdateCursor( pawn.Life != Life.Alive || menu );
 		if ( menu ) { jump = false; return; }
 		if ( pawn.Unconscious ) { jump = false; return; }
-		if ( previous != pawn.Seat )
+		if ( previous != pawn.Seat || wasInBay != pawn.InBay )
 		{
-			ResetView();
+			if ( !pawn.InBay && !wasInBay ) ResetView();
 			previous = pawn.Seat;
-			if ( pawn.Aircraft.IsValid() )
+			wasInBay = pawn.InBay;
+			if ( pawn.InBay ) previousHeading = pawn.Aircraft.WorldRotation;
+			else if ( pawn.Aircraft.IsValid() )
 			{
 				previousHeading = pawn.Aircraft.RiderRotation( pawn.StationId );
 				view = previousHeading.Angles().WithRoll( 0 );
 			}
 			jump = false;
 		}
-		if ( Watching == 0 && !pawn.DatapadOpen && !pawn.Carrying && pawn.Seat == Occupancy.OnFoot )
+		if ( Watching == 0 && !pawn.DatapadOpen && !pawn.Carrying && (pawn.Seat == Occupancy.OnFoot || pawn.FreeInBay) )
 		{
 			for ( int slot = 0; slot < Units.Items.QuickSlots; slot++ )
 				if ( Input.Pressed( $"Slot{slot + 1}" ) ) pawn.SelectGun( slot );
@@ -485,7 +488,7 @@ public sealed class CharacterCamera : Component
 		}
 		if ( pawn.Aircraft.IsValid() )
 		{
-			var heading = pawn.Aircraft.RiderRotation( pawn.StationId );
+			var heading = pawn.InBay ? pawn.Aircraft.WorldRotation : pawn.Aircraft.RiderRotation( pawn.StationId );
 			if ( !pawn.HasControls ) view = (heading * previousHeading.Inverse * view.ToRotation()).Angles();
 			previousHeading = heading;
 		}
@@ -514,9 +517,9 @@ public sealed class CharacterCamera : Component
 		if ( pawn.Life == Life.Alive && Input.Pressed( "View" ) ) Cycle();
 		bool aiming = pawn.Life == Life.Alive && Input.Down( "Attack2" );
 		var gun = GetComponent<CharacterPresentation>();
-		shoulderView = gun.Weapon != CloneWeapon.None && pawn.CanReadDatapad && !pawn.DatapadOpen &&
+		shoulderView = gun.Weapon != CloneWeapon.None && pawn.CanUseWeapon && !pawn.DatapadOpen &&
 			(aiming || gun.Shooting && !pawn.Reloading);
-		var next = pawn.Seat == Occupancy.Seated ? new Vector2( 240, 0 ) : FirstPerson ? Vector2.Zero : aiming ? new Vector2( AimDistance, shoulderView ? 36 : 20 ) :
+		var next = pawn.Seat == Occupancy.Seated && !pawn.InBay ? new Vector2( 240, 0 ) : FirstPerson ? Vector2.Zero : aiming ? new Vector2( AimDistance, shoulderView ? 36 : 20 ) :
 			new Vector2( mode == 0 ? NearDistance : FarDistance, shoulderView ? 38 : 10 );
 		if ( next != targetOffset )
 		{
@@ -583,7 +586,7 @@ public sealed class CharacterCamera : Component
 	protected override void OnPreRender()
 	{
 		if ( !pawn.Local || !Scene.Camera.IsValid() ) return;
-		if ( !pawn.Aircraft.IsValid() || Watching != 0 ) UpdateInstruments();
+		if ( !pawn.Aircraft.IsValid() || pawn.InBay || Watching != 0 ) UpdateInstruments();
 		if ( Watching != 0 )
 		{
 			GetComponent<CharacterPresentation>()?.PresentViewmodel( Scene.Camera, false );
@@ -600,7 +603,7 @@ public sealed class CharacterCamera : Component
 				return;
 			}
 		}
-		if ( pawn.Aircraft.IsValid() )
+		if ( pawn.Aircraft.IsValid() && !pawn.InBay )
 		{
 			var look = (view + orbitOffset).Normal;
 			look.pitch = Math.Clamp( look.pitch, -85, 85 );
@@ -611,11 +614,13 @@ public sealed class CharacterCamera : Component
 			return;
 		}
 		var rotation = view.ToRotation();
-		var eye = WorldPosition + Vector3.Up * (64 - 22 * GetComponent<CharacterPresentation>().Stance);
+		var feet = pawn.InBay ? pawn.Aircraft.Point( pawn.DeckPosition ) : WorldPosition;
+		var up = pawn.InBay ? pawn.Aircraft.WorldRotation.Up : Vector3.Up;
+		var eye = feet + up * (64 - 22 * GetComponent<CharacterPresentation>().Stance);
 		if ( pawn.Life != Life.Alive ) eye = WorldPosition + Vector3.Up * 22;
 		else if ( pawn.Duck )
 		{
-			var low = WorldPosition + Vector3.Up * 42;
+			var low = feet + up * 42;
 			eye = Scene.Trace.Sphere( 4, low, eye ).IgnoreGameObjectHierarchy( GameObject ).Run().EndPosition;
 		}
 		var target = eye - rotation.Forward * offset.x + rotation.Right * offset.y;

@@ -181,6 +181,7 @@ public sealed partial class CharacterMovement
 	{
 		Aircraft = ship;
 		StationId = id;
+		DeckOffset = default;
 		SetState( Life, Occupancy.Seated );
 		Gait = Gait.Idle;
 		Combat = Combat.Unarmed;
@@ -193,20 +194,52 @@ public sealed partial class CharacterMovement
 			motor.Enabled = false;
 		}
 		UpdateGun( false, 0 );
+		Aim = ship.RiderRotation( id ).Angles().WithRoll( 0 );
 		FollowAircraft();
-		Aim = WorldRotation.Angles().WithRoll( 0 );
+	}
+
+	// Match the interpolated ship transform when the camera follows a moving passenger.
+	[Sync( SyncFlags.FromHost | SyncFlags.Interpolate )] public Vector3 DeckOffset { get; private set; }
+	internal bool InBay => Aircraft.IsValid() && StationId >= LaatSpace.Trooper;
+	internal bool FreeInBay => InBay && Aircraft.Speed * .09144f <= 30f;
+	internal bool CanUseWeapon => CanReadDatapad || FreeInBay && !Carrying && Life == Life.Alive && !Unconscious && !Invisible;
+	internal Vector3 DeckPosition => LaatSpace.Station( StationId ) + DeckOffset;
+
+	void MoveInBay( float dt )
+	{
+		bool active = FreeInBay && CanUseWeapon;
+		if ( age > .25f ) ClearInput();
+		jump = false;
+		Duck = active && Held( Crouch );
+		Combat = active && Held( AimButton ) ? Combat.Aiming : Combat.Unarmed;
+		var local = Aircraft.WorldRotation.Inverse * Rotation.FromYaw( Aim.yaw );
+		var step = active ? (local * axes).WithZ( 0 ) * (Duck ? 48 : 92) * dt : Vector3.Zero;
+		var from = DeckPosition;
+		// Keep the capsule inside the deck even when both exits are open.
+		var to = new Vector3( Math.Clamp( from.x + step.x, -76, 96 ), Math.Clamp( from.y + step.y, -40, 40 ), 14 );
+		DeckOffset = to - LaatSpace.Station( StationId );
+		Velocity = Wish = Aircraft.WorldRotation * (to - from) / Math.Max( dt, .001f );
+		Gait = Velocity.IsNearlyZero() ? Gait.Idle : Duck ? Gait.Crouch : Gait.Walk;
+		FollowAircraft();
 	}
 
 	internal void FollowAircraft()
 	{
-		WorldPosition = Aircraft.Point( LaatSpace.Station( StationId ) );
-		WorldRotation = Aircraft.RiderRotation( StationId );
+		WorldPosition = Aircraft.Point( DeckPosition );
+		WorldRotation = InBay ? Rotation.FromYaw( Aim.yaw ) : Aircraft.RiderRotation( StationId );
 	}
 
 	void LeaveAircraft()
 	{
 		if ( StationId == 0 ) return;
 		if ( Aircraft.IsValid() ) Aircraft.Release( StationId );
+		if ( InBay )
+		{
+			Duck = false;
+			Velocity = Wish = Vector3.Zero;
+			Gait = Gait.Idle;
+		}
+		DeckOffset = default;
 		StationId = 0;
 		Aircraft = null;
 		WorldRotation = Rotation.FromYaw( Aim.yaw );

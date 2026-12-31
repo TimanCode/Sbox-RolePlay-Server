@@ -5,7 +5,7 @@
 @inherits PanelComponent
 
 <root>
-	@if ( Pawn.IsValid() && Pawn.Aircraft.IsValid() )
+	@if ( Pawn.IsValid() && Pawn.Aircraft.IsValid() && !Pawn.InBay )
 	{
 		var ship = Pawn.Aircraft;
 		var role = Pawn.StationId == LaatSpace.Pilot ? "Пилот" : Pawn.StationId == LaatSpace.Copilot ? "Второй пилот" : $"Десант  {Pawn.StationId - 2:00}";
@@ -71,7 +71,7 @@
 			}
 		</div>
 	}
-	@if ( Pawn.IsValid() && Pawn.CanReadDatapad && !Pawn.DatapadOpen && Pawn.GetComponent<CharacterPresentation>() is { } gun && CloneWeaponCatalog.FindGun( gun.Weapon ) is { } spec )
+	@if ( Pawn.IsValid() && Pawn.CanUseWeapon && !Pawn.DatapadOpen && Pawn.GetComponent<CharacterPresentation>() is { } gun && CloneWeaponCatalog.FindGun( gun.Weapon ) is { } spec )
 	{
 		@if ( Reticle )
 		{

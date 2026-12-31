@@ -198,11 +198,16 @@ public sealed partial class CharacterMovement : Component
 			LeaveAircraft();
 		if ( Aircraft.IsValid() )
 		{
+			if ( InBay )
+			{
+				MoveInBay( dt );
+				UpdateGun( CanUseWeapon && b.CanFight && !DatapadOpen, dt );
+			}
 			Ack = accepted;
 			elapsed += dt;
 			if ( elapsed >= .25f )
 			{
-				simulation.Tick( elapsed, StationId < LaatSpace.Trooper ? Activity.Sit : Activity.Idle );
+				simulation.Tick( elapsed, StationId < LaatSpace.Trooper ? Activity.Sit : Duck ? Activity.Crouch : Gait == Gait.Walk ? Activity.Walk : Activity.Idle );
 				elapsed = 0;
 			}
 			return;

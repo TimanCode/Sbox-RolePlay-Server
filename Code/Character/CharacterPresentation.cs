@@ -84,7 +84,7 @@ public sealed class CharacterPresentation : Component
 
 	internal void PresentViewmodel( CameraComponent target, bool firstPerson )
 	{
-		if ( !firstPerson || pawn.Seat != Occupancy.OnFoot || !pawn.CanReadDatapad || pawn.DatapadOpen || Weapon == CloneWeapon.None )
+		if ( !firstPerson || !pawn.CanUseWeapon || pawn.DatapadOpen || Weapon == CloneWeapon.None )
 		{
 			viewmodel?.Hide();
 			return;
@@ -186,7 +186,7 @@ public sealed class CharacterPresentation : Component
 			ragdollUniform = null;
 		}
 		uniform.SetVisible( !pawn.Invisible && pawn.Mode != Locomotion.Ragdoll && (!pawn.Local || !camera.HideBody) );
-		weapons.Equip( pawn.Aircraft.IsValid() ? CloneWeapon.None : Weapon );
+		weapons.Equip( pawn.Aircraft.IsValid() && !pawn.FreeInBay ? CloneWeapon.None : Weapon );
 		AnimateMovement();
 		fire = reload = false;
 		if ( pawn.DatapadOpen && !pad.IsValid() )
@@ -218,7 +218,7 @@ public sealed class CharacterPresentation : Component
 	protected override void OnPreRender()
 	{
 		if ( !body.IsValid() ) return;
-		if ( !pawn.CanReadDatapad || pawn.Seat != Occupancy.OnFoot ) weapons.Reset();
+		if ( !pawn.CanUseWeapon ) weapons.Reset();
 		else weapons.Update( Time.Delta, pawn.DatapadOpen );
 		if ( PendingShot is { } shot )
 		{
@@ -314,7 +314,7 @@ public sealed class CharacterPresentation : Component
 		impact *= MathF.Exp( -10 * dt );
 		crouch += Math.Clamp( (pawn.Duck ? 1 : 0) - crouch, -4 * dt, 5 * dt );
 		// Relax the neck when the camera moves behind the character.
-		var active = pawn.CanReadDatapad && pawn.Seat == Occupancy.OnFoot ? Weapon : CloneWeapon.None;
+		var active = pawn.CanUseWeapon ? Weapon : CloneWeapon.None;
 		bool sprintTucked = active == CloneWeapon.DC15S && !aiming && !Shooting && !fire
 			&& body.UseAnimGraph && body.Animation.IsValid
 			&& (body.Animation.IsTagActive( "carry_dc15s_sprint" ) || body.Animation.IsTagActive( "carry_dc15s_sprint_diag" ));
