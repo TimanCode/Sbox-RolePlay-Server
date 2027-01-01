@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/weapons/republic/dc15x_sniper/textures/mesh_metal_gunmetal_baseColor.png"
-	TextureNormal "models/weapons/republic/dc15x_sniper/textures/mesh_metal_gunmetal_normal.png"
+	TextureNormal "textures/shared/optics_normal_592a5667345a.png"
 	TextureRoughness "models/weapons/republic/dc15x_sniper/textures/mesh_metal_gunmetal_roughness.png"
 	TextureMetalness "models/weapons/republic/dc15x_sniper/textures/mesh_metal_gunmetal_metallic.png"
 	TextureAmbientOcclusion "models/weapons/republic/dc15x_sniper/textures/mesh_metal_gunmetal_ambientOcclusion.png"

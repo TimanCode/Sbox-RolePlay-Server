@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/items/quest/recon_beacon/textures/mesh_armor_dark_baseColor.png"
-	TextureNormal "models/items/quest/recon_beacon/textures/mesh_armor_dark_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/items/quest/recon_beacon/textures/mesh_armor_dark_roughness.png"
 	TextureMetalness "models/items/quest/recon_beacon/textures/mesh_armor_dark_metallic.png"
 	TextureAmbientOcclusion "models/items/quest/recon_beacon/textures/mesh_armor_dark_ambientOcclusion.png"

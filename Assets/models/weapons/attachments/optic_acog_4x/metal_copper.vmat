@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/weapons/attachments/optic_acog_4x/textures/mesh_metal_copper_baseColor.png"
-	TextureNormal "models/weapons/attachments/optic_acog_4x/textures/mesh_metal_copper_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/weapons/attachments/optic_acog_4x/textures/mesh_metal_copper_roughness.png"
 	TextureMetalness "models/weapons/attachments/optic_acog_4x/textures/mesh_metal_copper_metallic.png"
 	TextureAmbientOcclusion "models/weapons/attachments/optic_acog_4x/textures/mesh_metal_copper_ambientOcclusion.png"

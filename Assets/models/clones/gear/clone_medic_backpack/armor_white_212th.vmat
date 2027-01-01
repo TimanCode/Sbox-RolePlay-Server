@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/gear/clone_medic_backpack/textures/mesh_armor_white_212th_baseColor.png"
-	TextureNormal "models/clones/gear/clone_medic_backpack/textures/mesh_armor_white_normal.png"
+	TextureNormal "textures/shared/optics_normal_592a5667345a.png"
 	TextureRoughness "models/clones/gear/clone_medic_backpack/textures/mesh_armor_white_roughness.png"
 	TextureMetalness "models/clones/gear/clone_medic_backpack/textures/mesh_armor_white_metallic.png"
 	TextureAmbientOcclusion "models/clones/gear/clone_medic_backpack/textures/mesh_armor_white_ambientOcclusion.png"

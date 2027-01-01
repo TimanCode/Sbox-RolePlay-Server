@@ -6,6 +6,6 @@ Layer0
  TextureColor "models/clones/commanders/commander_bly/textures/bly_helmet_optics.png"
  TextureNormal "models/clones/commanders/commander_bly/textures/bly_helmet_optics_normal.png"
  TextureRoughness "models/clones/commanders/commander_bly/textures/bly_helmet_optics_roughness.png"
- TextureMetalness "models/clones/commanders/commander_bly/textures/bly_helmet_optics_metallic.png"
+ TextureMetalness "textures/shared/bly_helmet_optics_metallic_029363afabb1.png"
  g_flModelTintAmount "1"
 }

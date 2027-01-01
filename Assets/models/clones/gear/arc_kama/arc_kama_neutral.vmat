@@ -5,7 +5,7 @@ Layer0
     TextureColor "models/clones/gear/arc_kama/textures/arc_kama_neutral_basecolor.png"
     TextureNormal "models/clones/gear/arc_kama/textures/arc_kama_normal.png"
     TextureRoughness "models/clones/gear/arc_kama/textures/arc_kama_roughness.png"
-    TextureMetalness "models/clones/gear/arc_kama/textures/arc_kama_metallic.png"
+    TextureMetalness "textures/shared/arc_kama_metallic_d9ad17d6beea.png"
     TextureAmbientOcclusion "models/clones/gear/arc_kama/textures/arc_kama_ao.png"
     g_flAmbientOcclusionDirectDiffuse "0.35"
     g_flAmbientOcclusionDirectSpecular "0.55"

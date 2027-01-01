@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/gear/dc17_holster_rig/textures_overkama/mesh_metal_gunmetal_baseColor.png"
-	TextureNormal "models/clones/gear/dc17_holster_rig/textures_overkama/mesh_metal_gunmetal_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/clones/gear/dc17_holster_rig/textures_overkama/mesh_metal_gunmetal_roughness.png"
 	TextureMetalness "models/clones/gear/dc17_holster_rig/textures_overkama/mesh_metal_gunmetal_metallic.png"
 	TextureAmbientOcclusion "models/clones/gear/dc17_holster_rig/textures_overkama/mesh_metal_gunmetal_ambientOcclusion.png"

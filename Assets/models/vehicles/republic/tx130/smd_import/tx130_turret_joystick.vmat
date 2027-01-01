@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/vehicles/republic/tx130/smd_import/textures/tx130_turret_joystick_baseColor.png"
-	TextureNormal "models/vehicles/republic/tx130/smd_import/textures/tx130_turret_joystick_normal.png"
+	TextureNormal "models/vehicles/republic/tx130/smd_import/textures/tx130_turret_normal.png"
 	TextureRoughness "models/vehicles/republic/tx130/smd_import/textures/tx130_turret_joystick_roughness.png"
 	TextureMetalness "models/vehicles/republic/tx130/smd_import/textures/tx130_turret_joystick_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/tx130/smd_import/textures/tx130_turret_joystick_ao.png"

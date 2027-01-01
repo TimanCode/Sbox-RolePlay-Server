@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/gear/chest_ammo_rig/textures/mesh_accent_blue_baseColor.png"
-	TextureNormal "models/clones/gear/chest_ammo_rig/textures/mesh_accent_blue_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/clones/gear/chest_ammo_rig/textures/mesh_accent_blue_roughness.png"
 	TextureMetalness "models/clones/gear/chest_ammo_rig/textures/mesh_accent_blue_metallic.png"
 	TextureAmbientOcclusion "models/clones/gear/chest_ammo_rig/textures/mesh_accent_blue_ambientOcclusion.png"

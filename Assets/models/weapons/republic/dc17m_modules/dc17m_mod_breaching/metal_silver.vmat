@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/textures/mesh_metal_silver_baseColor.png"
-	TextureNormal "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/textures/mesh_metal_silver_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/textures/mesh_metal_silver_roughness.png"
 	TextureMetalness "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/textures/mesh_metal_silver_metallic.png"
 	TextureAmbientOcclusion "models/weapons/republic/dc17m_modules/dc17m_mod_breaching/textures/mesh_metal_silver_ambientOcclusion.png"

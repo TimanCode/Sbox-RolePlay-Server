@@ -4,7 +4,7 @@ Layer0
 	F_METALNESS_TEXTURE "1"
 	F_RENDER_BACKFACES "1"
 	TextureColor "models/vehicles/republic/tx130/smd_import/textures/tx130_front_imp_baseColor.png"
-	TextureNormal "models/vehicles/republic/tx130/smd_import/textures/tx130_front_imp_normal.png"
+	TextureNormal "models/vehicles/republic/tx130/smd_import/textures/tx130_front_normal.png"
 	TextureRoughness "models/vehicles/republic/tx130/smd_import/textures/tx130_front_imp_roughness.png"
 	TextureMetalness "models/vehicles/republic/tx130/smd_import/textures/tx130_front_imp_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/tx130/smd_import/textures/tx130_front_imp_ao.png"

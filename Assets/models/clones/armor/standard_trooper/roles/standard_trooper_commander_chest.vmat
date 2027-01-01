@@ -2,7 +2,7 @@ Layer0
 {
 	shader "shaders/complex.shader"
 	F_RENDER_BACKFACES 1
-	TextureColor "models/clones/armor/standard_trooper/roles/textures/standard_trooper_commander_chest.png"
+	TextureColor "models/clones/armor/standard_trooper/base/chest_color.png"
 	TextureNormal "models/clones/shared/upperbodyn.png"
 	g_flRoughness 0.35
 }

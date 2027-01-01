@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/commanders/commander_wolffe/textures/wolffe_helmet_unit_paint_baseColor.png"
-	TextureNormal "models/clones/commanders/commander_wolffe/textures/wolffe_helmet_unit_paint_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/clones/commanders/commander_wolffe/textures/wolffe_helmet_unit_paint_roughness.png"
 	TextureMetalness "models/clones/commanders/commander_wolffe/textures/wolffe_helmet_unit_paint_metallic.png"
 	TextureAmbientOcclusion "models/clones/commanders/commander_wolffe/textures/wolffe_helmet_unit_paint_ambientOcclusion.png"

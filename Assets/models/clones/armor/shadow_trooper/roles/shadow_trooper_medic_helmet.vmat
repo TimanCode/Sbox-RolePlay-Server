@@ -2,7 +2,7 @@ Layer0
 {
 	shader "shaders/complex.shader"
 	F_RENDER_BACKFACES 1
-	TextureColor "models/clones/armor/shadow_trooper/roles/textures/shadow_trooper_medic_helmet.png"
+	TextureColor "models/clones/armor/shadow_trooper/helmet_color.png"
 	TextureNormal "models/clones/shared/helmetn.png"
 	g_flRoughness 0.40
 }

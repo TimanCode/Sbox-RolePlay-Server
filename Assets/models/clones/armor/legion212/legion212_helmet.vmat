@@ -2,7 +2,7 @@ Layer0
 {
 	shader "shaders/complex.shader"
 	F_RENDER_BACKFACES 1
-	TextureColor "models/clones/armor/legion212/textures/legion212_helmet.png"
+	TextureColor "textures/shared/legion212_helmet_7d506717724a.png"
 	TextureNormal "models/clones/shared/helmetn.png"
 	g_flRoughness 0.36
 }

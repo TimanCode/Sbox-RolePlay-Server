@@ -7,7 +7,7 @@ Layer0
 	TextureRoughness "models/vehicles/republic/nu_class_shuttle/smd_import/textures/rhoclass_tech_roughness.png"
 	TextureMetalness "models/vehicles/republic/nu_class_shuttle/smd_import/textures/rhoclass_tech_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/nu_class_shuttle/smd_import/textures/rhoclass_tech_ao.png"
-	TextureSelfIllumMask "models/vehicles/republic/nu_class_shuttle/smd_import/textures/rhoclass_tech_emissive.png"
+	TextureSelfIllumMask "models/vehicles/republic/nu_class_shuttle/smd_import/textures/rhoclass_emissive.png"
 	F_SELF_ILLUM "1"
 	g_flSelfIllumScale "2.2"
 	g_vSelfIllumTint "[0.86 0.96 1.00 0.00]"

@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/weapons/republic/westar_m5/textures/mesh_scope_lens_baseColor.png"
-	TextureNormal "models/weapons/republic/westar_m5/textures/mesh_scope_lens_normal.png"
+	TextureNormal "textures/shared/optics_normal_592a5667345a.png"
 	TextureRoughness "models/weapons/republic/westar_m5/textures/mesh_scope_lens_roughness.png"
 	TextureMetalness "models/weapons/republic/westar_m5/textures/mesh_scope_lens_metallic.png"
 	TextureAmbientOcclusion "models/weapons/republic/westar_m5/textures/mesh_scope_lens_ambientOcclusion.png"

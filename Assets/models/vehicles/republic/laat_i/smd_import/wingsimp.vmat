@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/vehicles/republic/laat_i/smd_import/textures/wingsimp_baseColor.png"
-	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/wingsimp_normal.png"
+	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/wings_normal.png"
 	TextureRoughness "models/vehicles/republic/laat_i/smd_import/textures/wingsimp_roughness.png"
 	TextureMetalness "models/vehicles/republic/laat_i/smd_import/textures/wingsimp_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/laat_i/smd_import/textures/wingsimp_ao.png"

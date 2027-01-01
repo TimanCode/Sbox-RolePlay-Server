@@ -6,9 +6,9 @@ Layer0
 	TextureColor "models/vehicles/republic/v_wing/smd_import/textures/v_window_baseColor.png"
 	TextureNormal "models/vehicles/republic/v_wing/smd_import/textures/v_window_normal.png"
 	TextureRoughness "models/vehicles/republic/v_wing/smd_import/textures/v_window_roughness.png"
-	TextureMetalness "models/vehicles/republic/v_wing/smd_import/textures/v_window_metallic.png"
-	TextureAmbientOcclusion "models/vehicles/republic/v_wing/smd_import/textures/v_window_ao.png"
-	TextureTranslucency "models/vehicles/republic/v_wing/smd_import/textures/v_window_opacity.png"
+	TextureMetalness "textures/shared/v_glass_metallic_2a8968e59194.png"
+	TextureAmbientOcclusion "textures/shared/v_glass_ao_aade9e099e93.png"
+	TextureTranslucency "models/vehicles/republic/v_wing/smd_import/textures/v_glass_opacity.png"
 	g_flAmbientOcclusionDirectDiffuse "0.35"
 	g_flAmbientOcclusionDirectSpecular "0.55"
 }

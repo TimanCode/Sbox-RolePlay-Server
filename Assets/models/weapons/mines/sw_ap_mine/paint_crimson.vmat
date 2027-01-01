@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/weapons/mines/sw_ap_mine/textures/mesh_paint_crimson_baseColor.png"
-	TextureNormal "models/weapons/mines/sw_ap_mine/textures/mesh_paint_crimson_normal.png"
+	TextureNormal "textures/shared/optics_normal_592a5667345a.png"
 	TextureRoughness "models/weapons/mines/sw_ap_mine/textures/mesh_paint_crimson_roughness.png"
 	TextureMetalness "models/weapons/mines/sw_ap_mine/textures/mesh_paint_crimson_metallic.png"
 	TextureAmbientOcclusion "models/weapons/mines/sw_ap_mine/textures/mesh_paint_crimson_ambientOcclusion.png"

@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/vehicles/republic/laat_i/smd_import/textures/insidewhite_baseColor.png"
-	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/insidewhite_normal.png"
+	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/inside_normal.png"
 	TextureRoughness "models/vehicles/republic/laat_i/smd_import/textures/insidewhite_roughness.png"
 	TextureMetalness "models/vehicles/republic/laat_i/smd_import/textures/insidewhite_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/laat_i/smd_import/textures/insidewhite_ao.png"

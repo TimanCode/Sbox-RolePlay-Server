@@ -4,7 +4,7 @@ Layer0
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/gear/belt_pouches/textures/mesh_accent_white_baseColor.png"
     g_vColorTint "[0.32474070 0.33766534 0.34658700 0]"
-	TextureNormal "models/clones/gear/belt_pouches/textures/mesh_metal_gunmetal_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/clones/gear/belt_pouches/textures/mesh_accent_blue_roughness.png"
 	TextureMetalness "models/clones/gear/belt_pouches/textures/mesh_accent_blue_metallic.png"
 	TextureAmbientOcclusion "models/clones/gear/belt_pouches/textures/mesh_accent_blue_ambientOcclusion.png"

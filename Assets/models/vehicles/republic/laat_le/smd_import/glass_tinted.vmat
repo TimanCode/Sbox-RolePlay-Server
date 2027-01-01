@@ -3,7 +3,7 @@ Layer0
     shader "standard.vfx"
     F_METALNESS_TEXTURE "1"
     TextureColor "models/vehicles/republic/laat_le/smd_import/textures/optics_baseColor.png"
-    TextureNormal "models/vehicles/republic/laat_le/smd_import/textures/optics_normal.png"
+    TextureNormal "textures/shared/optics_normal_592a5667345a.png"
     TextureRoughness "models/vehicles/republic/laat_le/smd_import/textures/optics_roughness.png"
     TextureMetalness "models/vehicles/republic/laat_le/smd_import/textures/optics_metallic.png"
     TextureAmbientOcclusion "models/vehicles/republic/laat_le/smd_import/textures/optics_ambientOcclusion.png"

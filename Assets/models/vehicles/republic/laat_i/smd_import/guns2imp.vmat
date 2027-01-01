@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/vehicles/republic/laat_i/smd_import/textures/guns2imp_baseColor.png"
-	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/guns2imp_normal.png"
+	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/guns2_normal.png"
 	TextureRoughness "models/vehicles/republic/laat_i/smd_import/textures/guns2imp_roughness.png"
 	TextureMetalness "models/vehicles/republic/laat_i/smd_import/textures/guns2imp_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/laat_i/smd_import/textures/guns2imp_ao.png"

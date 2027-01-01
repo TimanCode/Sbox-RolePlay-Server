@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/vehicles/republic/tx130/smd_import/textures/tx130_back_b_baseColor.png"
-	TextureNormal "models/vehicles/republic/tx130/smd_import/textures/tx130_back_b_normal.png"
+	TextureNormal "models/vehicles/republic/tx130/smd_import/textures/tx130_back_normal.png"
 	TextureRoughness "models/vehicles/republic/tx130/smd_import/textures/tx130_back_b_roughness.png"
 	TextureMetalness "models/vehicles/republic/tx130/smd_import/textures/tx130_back_b_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/tx130/smd_import/textures/tx130_back_b_ao.png"

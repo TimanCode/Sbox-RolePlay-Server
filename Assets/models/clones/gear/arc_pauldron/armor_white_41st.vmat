@@ -4,7 +4,7 @@ Layer0
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/gear/arc_pauldron/textures/mesh_armor_white_baseColor.png"
     g_vColorTint "[0.23220327 0.34578602 0.24606478 0]"
-	TextureNormal "models/clones/gear/arc_pauldron/textures/mesh_armor_dark_normal.png"
+	TextureNormal "textures/shared/mesh_armor_dark_normal_e393ab3f1c5e.png"
 	TextureRoughness "models/clones/gear/arc_pauldron/textures/mesh_armor_white_roughness.png"
 	TextureMetalness "models/clones/gear/arc_pauldron/textures/mesh_armor_white_metallic.png"
 	TextureAmbientOcclusion "models/clones/gear/arc_pauldron/textures/mesh_armor_white_ambientOcclusion.png"

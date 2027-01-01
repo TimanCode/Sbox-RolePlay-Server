@@ -4,11 +4,11 @@ Layer0
 
 	F_METALNESS_TEXTURE 1
 
-	TextureAmbientOcclusion "models/weapons/cis/bx_vibrosword/textures/t_vibrosword_nam_ao.png"
+	TextureAmbientOcclusion "textures/shared/t_vibrosword_nam_ao_313b94f17189.png"
 	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
-	TextureColor "models/weapons/cis/bx_vibrosword/textures/bx_vibrosword_baseColor.png"
-	TextureMetalness "models/weapons/cis/bx_vibrosword/textures/t_vibrosword_nam_metallic.png"
-	TextureNormal "models/weapons/cis/bx_vibrosword/textures/t_vibrosword_nam_normal.png"
+	TextureColor "textures/shared/bx_vibrosword_basecolor_6064bffd8c0c.png"
+	TextureMetalness "textures/shared/t_vibrosword_nam_metallic_b690602ad0c0.png"
+	TextureNormal "textures/shared/t_vibrosword_nam_normal_0f24aca83bd0.png"
 	TextureRoughness "models/weapons/cis/bx_vibrosword/textures/bx_vibrosword_roughness.png"
 	g_flAmbientOcclusionDirectDiffuse "0.35"
 	g_flAmbientOcclusionDirectSpecular "0.55"

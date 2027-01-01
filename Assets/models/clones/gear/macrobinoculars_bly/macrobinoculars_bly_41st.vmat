@@ -6,6 +6,6 @@ Layer0
 	TextureColor "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_41st_baseColor.png"
 	TextureNormal "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_normal.png"
 	TextureRoughness "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_roughness.png"
-	TextureMetalness "models/clones/gear/macrobinoculars_bly/textures/macrobinoculars_bly_metallic.png"
+	TextureMetalness "textures/shared/bly_helmet_optics_metallic_029363afabb1.png"
 	g_flModelTintAmount "1"
 }

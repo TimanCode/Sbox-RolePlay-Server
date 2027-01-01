@@ -4,7 +4,7 @@ Layer0
 	F_METALNESS_TEXTURE "1"
 	F_RENDER_BACKFACES "1"
 	TextureColor "models/vehicles/republic/laat_i/smd_import/textures/sealwhite_baseColor.png"
-	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/sealwhite_normal.png"
+	TextureNormal "models/vehicles/republic/laat_i/smd_import/textures/seal_normal.png"
 	TextureRoughness "models/vehicles/republic/laat_i/smd_import/textures/sealwhite_roughness.png"
 	TextureMetalness "models/vehicles/republic/laat_i/smd_import/textures/sealwhite_metallic.png"
 	TextureAmbientOcclusion "models/vehicles/republic/laat_i/smd_import/textures/sealwhite_ao.png"

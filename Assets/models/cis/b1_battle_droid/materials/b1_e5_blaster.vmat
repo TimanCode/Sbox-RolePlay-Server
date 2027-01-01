@@ -4,10 +4,10 @@ Layer0
 
 	F_METALNESS_TEXTURE 1
 
-	TextureAmbientOcclusion "models/cis/b1_battle_droid/textures/t_e5_nam_ao.png"
+	TextureAmbientOcclusion "textures/shared/t_e5_nam_ao_b69e7c359179.png"
 	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
-	TextureColor "models/cis/b1_battle_droid/textures/b1_e5_blaster_baseColor.png"
-	TextureMetalness "models/cis/b1_battle_droid/textures/t_e5_nam_metallic.png"
+	TextureColor "textures/shared/e5_basecolor_30029462de07.png"
+	TextureMetalness "textures/shared/t_e5_nam_metallic_b9e501689294.png"
 	TextureNormal "models/cis/b1_battle_droid/textures/t_e5_nam_normal.png"
 	TextureRoughness "models/cis/b1_battle_droid/textures/b1_e5_blaster_roughness.png"
 	g_flAmbientOcclusionDirectDiffuse "0.35"

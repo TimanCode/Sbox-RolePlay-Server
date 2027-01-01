@@ -2,7 +2,7 @@ Layer0
 {
 	shader "shaders/complex.shader"
 	F_RENDER_BACKFACES 1
-	TextureColor "models/clones/armor/coruscant_guard/textures/coruscant_guard_helmet.png"
+	TextureColor "textures/shared/coruscant_guard_helmet_6344f2d2f7c7.png"
 	TextureNormal "models/clones/shared/helmetn.png"
 	g_flRoughness 0.35
 }

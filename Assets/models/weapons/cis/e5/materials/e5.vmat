@@ -4,10 +4,10 @@ Layer0
 
 	F_METALNESS_TEXTURE 1
 
-	TextureAmbientOcclusion "models/weapons/cis/e5/textures/t_e5_nam_ao.png"
+	TextureAmbientOcclusion "textures/shared/t_e5_nam_ao_b69e7c359179.png"
 	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
-	TextureColor "models/weapons/cis/e5/textures/e5_baseColor.png"
-	TextureMetalness "models/weapons/cis/e5/textures/t_e5_nam_metallic.png"
+	TextureColor "textures/shared/e5_basecolor_30029462de07.png"
+	TextureMetalness "textures/shared/t_e5_nam_metallic_b9e501689294.png"
 	TextureNormal "models/weapons/cis/e5/textures/t_e5_nam_normal.png"
 	TextureRoughness "models/weapons/cis/e5/textures/e5_roughness.png"
 	g_flAmbientOcclusionDirectDiffuse "0.35"

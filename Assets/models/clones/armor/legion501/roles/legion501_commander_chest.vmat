@@ -2,7 +2,7 @@ Layer0
 {
 	shader "shaders/complex.shader"
 	F_RENDER_BACKFACES 1
-	TextureColor "models/clones/armor/legion501/roles/textures/legion501_commander_chest.png"
+	TextureColor "textures/shared/rex_chest_63c77bd9bc74.png"
 	TextureNormal "models/clones/shared/upperbodyn.png"
 	g_flRoughness 0.36
 }

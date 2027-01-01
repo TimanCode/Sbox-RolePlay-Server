@@ -3,7 +3,7 @@ Layer0
 	shader "standard.vfx"
 	F_METALNESS_TEXTURE "1"
 	TextureColor "models/clones/gear/clone_pilot_helmet/textures/pilot_helmet_shadow_baseColor.png"
-	TextureNormal "models/clones/gear/clone_pilot_helmet/textures/pilot_helmet_normal.png"
+	TextureNormal "textures/shared/optics_normal_592a5667345a.png"
 	TextureRoughness "models/clones/gear/clone_pilot_helmet/textures/pilot_helmet_roughness.png"
 	TextureMetalness "models/clones/gear/clone_pilot_helmet/textures/pilot_helmet_metallic.png"
 	TextureAmbientOcclusion "models/clones/gear/clone_pilot_helmet/textures/pilot_helmet_ambientOcclusion.png"
