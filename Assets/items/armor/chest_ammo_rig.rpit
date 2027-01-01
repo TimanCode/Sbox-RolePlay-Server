@@ -1,0 +1,13 @@
+{
+  "Key": "chest_ammo_rig",
+  "Name": "Нагрудная разгрузка",
+  "Description": "Нагрудное крепление с подсумками для боеприпасов.",
+  "IconPath": "ui/gear/chest_ammo_rig.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 600,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Rig",
+  "Garment": "chest_ammo_rig"
+}

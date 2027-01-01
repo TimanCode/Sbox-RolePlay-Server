@@ -1,0 +1,13 @@
+{
+  "Key": "rangefinder_antenna",
+  "Name": "Дальномер",
+  "Description": "Боковой модуль шлема на поворотной штанге.",
+  "IconPath": "ui/gear/rangefinder_antenna.png",
+  "Width": 1,
+  "Height": 2,
+  "Grams": 180,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Rangefinder",
+  "Garment": "rangefinder_antenna"
+}

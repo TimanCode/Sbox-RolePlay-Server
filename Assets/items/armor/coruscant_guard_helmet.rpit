@@ -1,0 +1,13 @@
+{
+  "Key": "coruscant_guard_helmet",
+  "Name": "Шлем Корусантской гвардии",
+  "Description": "Шлем с красной разметкой вокруг визора.",
+  "IconPath": "ui/gear/coruscant_guard_helmet.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 1200,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Helmet",
+  "Garment": "coruscant_guard_helmet"
+}

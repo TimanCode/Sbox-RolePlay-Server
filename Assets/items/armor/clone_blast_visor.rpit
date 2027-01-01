@@ -1,0 +1,13 @@
+{
+  "Key": "clone_blast_visor",
+  "Name": "Защитный визор",
+  "Description": "Откидной щиток для шлема клона.",
+  "IconPath": "ui/gear/clone_blast_visor.png",
+  "Width": 2,
+  "Height": 1,
+  "Grams": 350,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Visor",
+  "Garment": "clone_blast_visor"
+}

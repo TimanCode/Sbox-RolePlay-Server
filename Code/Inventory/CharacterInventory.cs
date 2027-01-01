@@ -37,7 +37,7 @@ public sealed partial class CharacterLab
 			units.ChangeBag( id, 0, (_, bag) =>
 			{
 				foreach ( var item in Items.SampleArmor() )
-					if ( !item.Type.StartsWith( "l501_", StringComparison.Ordinal ) ) bag.Receive( item );
+					if ( item.Type is "standard_helmet" or "standard_chest" or "standard_legs" ) bag.Receive( item );
 				bag.Receive( new( Guid.NewGuid(), "pack", 1, new( Pocket.Grid ), new() ) );
 			} );
 		}

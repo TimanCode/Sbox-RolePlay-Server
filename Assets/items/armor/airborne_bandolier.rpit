@@ -1,0 +1,13 @@
+{
+  "Key": "airborne_bandolier",
+  "Name": "Патронташ десантника",
+  "Description": "Перевязь с подсумками через плечо.",
+  "IconPath": "ui/gear/airborne_bandolier.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 450,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Rig",
+  "Garment": "airborne_bandolier"
+}

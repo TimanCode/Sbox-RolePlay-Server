@@ -1,0 +1,13 @@
+{
+  "Key": "macrobinoculars",
+  "Name": "Макробинокль",
+  "Description": "Оптический блок на переднем креплении шлема.",
+  "IconPath": "ui/gear/macrobinoculars.png",
+  "Width": 2,
+  "Height": 1,
+  "Grams": 520,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Visor",
+  "Garment": "macrobinoculars"
+}

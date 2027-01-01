@@ -1,0 +1,13 @@
+{
+  "Key": "belt_pouches_neutral",
+  "Name": "Пояс с подсумками",
+  "Description": "Белый пояс с креплениями для снаряжения.",
+  "IconPath": "ui/gear/belt_pouches_neutral.png",
+  "Width": 2,
+  "Height": 1,
+  "Grams": 400,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Belt",
+  "Garment": "belt_pouches_neutral"
+}

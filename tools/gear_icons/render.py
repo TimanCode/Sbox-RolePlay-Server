@@ -17,7 +17,7 @@ OUTPUT = ROOT / "logs/gear_icons"
 GEAR = ASSETS / "ui/gear"
 
 
-def stylize(texture, accent, weapon_material):
+def stylize(texture, accent, weapon_material, red):
     material = bpy.data.materials.new("Gear")
     material.use_nodes = True
     nodes = material.node_tree.nodes
@@ -67,8 +67,8 @@ def stylize(texture, accent, weapon_material):
     link(tex.outputs[0], channels.inputs[0])
     diff = nodes.new("ShaderNodeMath")
     diff.operation = "SUBTRACT"
-    link(channels.outputs[2], diff.inputs[0])
-    link(channels.outputs[0], diff.inputs[1])
+    link(channels.outputs[0 if red else 2], diff.inputs[0])
+    link(channels.outputs[2 if red else 0], diff.inputs[1])
     paint = nodes.new("ShaderNodeMixRGB")
     link(ramp(diff.outputs[0], [(.038, (0, 0, 0)), (.088, (1, 1, 1))]), paint.inputs[0])
     link(base, paint.inputs[1])
@@ -105,7 +105,7 @@ def load_material(source, item):
     if not match:
         raise ValueError(f"{source}: missing TextureColor")
     weapon = item["model"].startswith("weapons/")
-    return stylize(ASSETS / match[1], item.get("accent", [.025, .205, .48]), source.stem if weapon else None)
+    return stylize(ASSETS / match[1], item.get("accent", [.025, .205, .48]), source.stem if weapon else None, item.get("red", False))
 
 
 def render(name, item):
@@ -122,8 +122,13 @@ def render(name, item):
     material = load_material(MODELS / item["material"], item) if "material" in item else None
     points = []
     for obj in meshes:
-        obj.data.materials.clear()
-        obj.data.materials.append(material or load_material(model.parent / f"{obj.name}.vmat", item))
+        if "materials" in item:
+            for slot in obj.material_slots:
+                key = slot.name.split(".")[0]
+                slot.material = load_material(model.parent / item["materials"].get(key, f"{key}.vmat"), item)
+        else:
+            obj.data.materials.clear()
+            obj.data.materials.append(material or load_material(model.parent / f"{obj.name}.vmat", item))
         points.extend(obj.matrix_world @ v.co for v in obj.data.vertices)
     if item.get("pair"):
         height = max(v.z for v in points) - min(v.z for v in points)

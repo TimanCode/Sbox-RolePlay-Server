@@ -1,0 +1,13 @@
+{
+  "Key": "coruscant_guard_legs",
+  "Name": "Поножи Корусантской гвардии",
+  "Description": "Бронепластины для бёдер, коленей и голеней.",
+  "IconPath": "ui/gear/coruscant_guard_legs.png",
+  "Width": 2,
+  "Height": 3,
+  "Grams": 3100,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Legs",
+  "Garment": "coruscant_guard_legs"
+}

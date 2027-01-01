@@ -1,0 +1,13 @@
+{
+  "Key": "rank_plaque",
+  "Name": "Знак различия",
+  "Description": "Нагрудная планка для белой брони клона.",
+  "IconPath": "ui/gear/rank_plaque.png",
+  "Width": 1,
+  "Height": 1,
+  "Grams": 50,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Accessory",
+  "Garment": "rank_plaque"
+}

@@ -1,0 +1,13 @@
+{
+  "Key": "commander_pauldron_neutral",
+  "Name": "Командирский наплечник",
+  "Description": "Широкий наплечник для белой брони клона.",
+  "IconPath": "ui/gear/commander_pauldron_neutral.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 650,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Pauldron",
+  "Garment": "commander_pauldron_neutral"
+}

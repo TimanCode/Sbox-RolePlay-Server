@@ -1,0 +1,13 @@
+{
+  "Key": "dc17_holster_rig",
+  "Name": "Кобуры DC-17",
+  "Description": "Парные набедренные кобуры для бластеров DC-17.",
+  "IconPath": "ui/gear/dc17_holster_rig.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 420,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Holster",
+  "Garment": "dc17_holster_rig"
+}

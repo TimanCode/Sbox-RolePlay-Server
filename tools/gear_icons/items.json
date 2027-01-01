@@ -13,5 +13,22 @@
   "standard_legs":   {"model": "clones/shared/l501_legs.fbx",   "material": "clones/armor/standard_trooper/base/legs.vmat"},
   "l501_helmet":     {"model": "clones/shared/l501_helmet.fbx", "material": "clones/armor/legion501/base/helmet.vmat"},
   "l501_chest":      {"model": "clones/shared/l501_chest.fbx",  "material": "clones/armor/legion501/base/chest.vmat"},
-  "l501_legs":       {"model": "clones/shared/l501_legs.fbx",   "material": "clones/armor/legion501/base/legs.vmat"}
+  "l501_legs":       {"model": "clones/shared/l501_legs.fbx",   "material": "clones/armor/legion501/base/legs.vmat"},
+  "coruscant_guard_helmet": {"model": "clones/shared/l501_helmet.fbx", "material": "clones/armor/coruscant_guard/coruscant_guard_helmet.vmat", "red": true, "accent": [0.56, 0.024, 0.021]},
+  "coruscant_guard_chest": {"model": "clones/shared/l501_chest.fbx", "material": "clones/armor/coruscant_guard/coruscant_guard_chest.vmat", "red": true, "accent": [0.56, 0.024, 0.021]},
+  "coruscant_guard_legs": {"model": "clones/shared/l501_legs.fbx", "material": "clones/armor/coruscant_guard/coruscant_guard_legs.vmat", "red": true, "accent": [0.56, 0.024, 0.021]},
+  "commander_visor_neutral": {"model": "clones/gear/commander_visor/commander_visor.fbx", "materials": {"accent_blue": "accent_dark_neutral.vmat"}},
+  "clone_blast_visor": {"model": "clones/gear/clone_blast_visor/clone_blast_visor.fbx", "material": "clones/gear/clone_blast_visor/armor_dark.vmat"},
+  "macrobinoculars": {"model": "clones/gear/macrobinoculars/macrobinoculars.fbx", "materials": {}},
+  "rangefinder_antenna": {"model": "clones/gear/rangefinder_antenna/rangefinder_antenna.fbx", "materials": {}},
+  "shoulder_antenna": {"model": "clones/gear/shoulder_antenna/shoulder_antenna.fbx", "materials": {}},
+  "officer_pauldron_neutral": {"model": "clones/gear/officer_pauldron/officer_pauldron.fbx", "material": "clones/gear/officer_pauldron/officer_pauldron_neutral.vmat"},
+  "commander_pauldron_neutral": {"model": "clones/gear/commander_pauldron/commander_pauldron.fbx", "material": "clones/gear/commander_pauldron/commander_pauldron_neutral_glb.vmat"},
+  "arc_pauldron": {"model": "clones/gear/arc_pauldron/arc_pauldron.fbx", "materials": {"arc_underside": "armor_dark.vmat"}},
+  "chest_ammo_rig": {"model": "clones/gear/chest_ammo_rig/chest_ammo_rig.fbx", "materials": {"accent_blue": "accent_white.vmat"}},
+  "airborne_bandolier": {"model": "clones/gear/airborne_bandolier/airborne_bandolier.fbx", "materials": {}},
+  "arc_kama_neutral": {"model": "clones/gear/arc_kama/arc_kama.fbx", "material": "clones/gear/arc_kama/arc_kama_neutral.vmat"},
+  "dc17_holster_rig": {"model": "clones/gear/dc17_holster_rig/dc17_holster_rig.fbx", "materials": {}},
+  "belt_pouches_neutral": {"model": "clones/gear/belt_pouches/belt_pouches.fbx", "materials": {"accent_blue": "accent_neutral.vmat"}},
+  "rank_plaque": {"model": "clones/gear/rank_plaque/rank_plaque.fbx", "materials": {"pip_1": "pip_blue.vmat", "pip_2": "pip_blue.vmat", "pip_3": "pip_red.vmat", "pip_4": "pip_gold.vmat"}}
 }

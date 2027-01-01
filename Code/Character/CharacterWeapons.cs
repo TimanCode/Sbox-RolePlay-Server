@@ -23,6 +23,18 @@ public sealed partial class CharacterLab
 			PlaceSample( gun.Key, 1, start + new Vector3( 58, y, 0 ) );
 			PlaceSample( Items.Types[gun.Key].AmmoKey, 4, start + new Vector3( 23, y, 0 ) );
 		}
+		string[] gear =
+		[
+			"coruscant_guard_helmet", "coruscant_guard_chest", "coruscant_guard_legs",
+			"belt_pouches_neutral", "arc_kama_neutral", "dc17_holster_rig",
+			"commander_visor_neutral", "clone_blast_visor", "macrobinoculars",
+			"rangefinder_antenna", "shoulder_antenna", "rank_plaque",
+			"officer_pauldron_neutral", "commander_pauldron_neutral", "arc_pauldron",
+			"chest_ammo_rig", "airborne_bandolier"
+		];
+		for ( int i = 0; i < gear.Length; i++ )
+			PlaceSample( gear[i], 1, start + new Vector3( 104 + i / 6 * 32, (i % 6 - 2.5f) * 28, 0 ) );
+
 		return new Units.Snapshot { Schema = 1, Data = new() { Inventory = Json.Serialize( data ) } };
 
 		void PlaceSample( string key, int count, Vector3 point )

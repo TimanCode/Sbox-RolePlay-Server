@@ -1,0 +1,13 @@
+{
+  "Key": "commander_visor_neutral",
+  "Name": "Командирский визор",
+  "Description": "Белый козырёк для стандартного шлема клона.",
+  "IconPath": "ui/gear/commander_visor_neutral.png",
+  "Width": 2,
+  "Height": 1,
+  "Grams": 240,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Visor",
+  "Garment": "commander_visor_neutral"
+}

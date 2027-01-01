@@ -1,0 +1,13 @@
+{
+  "Key": "shoulder_antenna",
+  "Name": "Плечевая антенна",
+  "Description": "Выносная антенна с креплением на плече.",
+  "IconPath": "ui/gear/shoulder_antenna.png",
+  "Width": 1,
+  "Height": 2,
+  "Grams": 160,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Antenna",
+  "Garment": "shoulder_antenna"
+}

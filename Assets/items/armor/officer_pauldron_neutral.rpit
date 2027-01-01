@@ -1,0 +1,13 @@
+{
+  "Key": "officer_pauldron_neutral",
+  "Name": "Офицерский наплечник",
+  "Description": "Наплечник для белой брони клона.",
+  "IconPath": "ui/gear/officer_pauldron_neutral.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 550,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Pauldron",
+  "Garment": "officer_pauldron_neutral"
+}

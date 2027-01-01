@@ -1,0 +1,13 @@
+{
+  "Key": "arc_pauldron",
+  "Name": "Наплечник ARC",
+  "Description": "Плечевая накладка бойца ARC.",
+  "IconPath": "ui/gear/arc_pauldron.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 700,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Pauldron",
+  "Garment": "arc_pauldron"
+}

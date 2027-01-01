@@ -1,0 +1,13 @@
+{
+  "Key": "arc_kama_neutral",
+  "Name": "Кама ARC",
+  "Description": "Поясная накидка бойца ARC без цветов подразделения.",
+  "IconPath": "ui/gear/arc_kama_neutral.png",
+  "Width": 2,
+  "Height": 2,
+  "Grams": 550,
+  "Limit": 1,
+  "Kind": "Armor",
+  "Equipment": "Kama",
+  "Garment": "arc_kama_neutral"
+}

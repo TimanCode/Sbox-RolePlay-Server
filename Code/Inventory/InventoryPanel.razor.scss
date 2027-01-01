@@ -44,6 +44,10 @@ InventoryPanel {
 	.heading, .section { text-transform: uppercase; justify-content: space-between; font-weight: 600; height: 36px; flex-shrink: 0; }
 	.heading { text-transform: uppercase; font-size: 19px; margin-bottom: 8px; }
 	.section { text-transform: uppercase; margin-top: 8px; }
+	.meter { flex-grow: 1; margin: 0 10px; padding: 2px; gap: 3px; border: 1px solid #586066; }
+	.segment { width: 0; flex-grow: 1; height: 12px; background-color: #363e44; }
+	.fill { background-color: #d3dce1; }
+	.meter.overweight .fill { background-color: $rp-danger; }
 	.hint { color: $rp-muted; font-size: 14px; font-weight: 400; }
 	.red { color: $rp-danger; }
 	button, .slot, .quick, .cell { cursor: pointer; flex-shrink: 0; }

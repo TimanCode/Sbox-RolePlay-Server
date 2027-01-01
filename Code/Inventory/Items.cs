@@ -159,17 +159,50 @@ internal sealed class Bag
 		list.Add( item with { At = p } );
 	}
 
+	// Preview and commit use the same layout, including the space freed by the incoming item.
+	public Bag Replacement( Item item, Place p, int amount )
+	{
+		if ( p.Area is not (Pocket.Wear or Pocket.Quick) || item.At.Area is not (Pocket.Grid or Pocket.Pack) )
+			return null;
+		var old = List.FirstOrDefault( i => i.Id != item.Id && i.Covers( p ) );
+		if ( old == null || old.At.Area == Pocket.Quick ) return null;
+		var next = new Bag { List = List.ToList() };
+		if ( Pack() is { } pack && pack.Id != old.Id )
+			next.List[List.IndexOf( pack )] = pack with { Contents = new( pack.Contents ) };
+		if ( p.Area == Pocket.Quick )
+			next.List[List.IndexOf( old )] = old with { Shortcut = null };
+		else
+			next.Remove( old );
+		try
+		{
+			next.Move( item.Id, p, amount );
+			if ( p.Area == Pocket.Quick )
+				next.List[List.IndexOf( old )] = old with { Shortcut = item.Shortcut };
+			else if ( next.Fits( old, item.At, false ) )
+				next.Insert( old, item.At );
+			else
+				next.Receive( old );
+			return next;
+		}
+		catch ( UnitError ) { return null; }
+	}
+
 	public void Move( Guid id, Place p, int amount )
 	{
 		var item = Find( id );
 		if ( amount < 1 || amount > item.Count ) throw new UnitError( "InvalidQuantity" );
+		var target = Visible().FirstOrDefault( i => i.Id != id && i.Covers( p ) );
+		if ( target != null && p.Area is Pocket.Wear or Pocket.Quick )
+		{
+			List = Replacement( item, p, amount )?.List ?? throw new UnitError( "NoSpace" );
+			return;
+		}
 		if ( p.Area == Pocket.Quick && item.At.Area == Pocket.Grid )
 		{
 			if ( !Fits( item, p, true ) ) throw new UnitError( "NoSpace" );
 			List[List.IndexOf( item )] = item with { Shortcut = item.Shortcut == p.X ? null : p.X };
 			return;
 		}
-		var target = Visible().FirstOrDefault( i => i.Id != id && i.Covers( p ) );
 		if ( target != null && target.Type == item.Type && target.Count < item.Info().Limit )
 		{
 			amount = Math.Min( amount, item.Info().Limit - target.Count );
