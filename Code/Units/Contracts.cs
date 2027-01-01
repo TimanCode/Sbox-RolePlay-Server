@@ -89,6 +89,7 @@ internal interface IAccess
 	bool Administrative( Actor actor, string permission, Command command );
 	bool Admit( Actor actor, Command command );
 	void Denied( Actor actor, Command command, string code );
+	bool Archived( Guid character ) => false;
 }
 internal record Cargo( Guid Item, string Definition, long Mass, long Quantity, Guid Source, Guid Destination,
 	Material Kind, long Amount );

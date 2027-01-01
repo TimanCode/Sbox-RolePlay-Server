@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Text.Json;
 using Roleplay.Persistence;
 using Sandbox.Utility;
@@ -10,6 +10,7 @@ internal readonly record struct MovementAdminState( bool Hide, bool Fly, Penalty
 public static class DedicatedAdministration
 {
 	static AdminService service;
+	internal static bool Ready => service?.Ready == true;
 	static readonly Dictionary<Connection, AdminEndpoint> clients = new();
 	static bool Dedicated => Application.IsDedicatedServer && Networking.IsHost;
 	public static IAdministrationAccess Access => Dedicated ? service : null;
@@ -62,8 +63,9 @@ public static class DedicatedAdministration
 			FileSystem.Data.CreateDirectory( "administration" );
 			if ( !FileSystem.Data.FileExists( PolicyPath ) && Read( "initialized" ) == null )
 				Write( "policy.json", Json.Serialize( Configuration.Initial() ) );
-			var store = new CommitStore<State>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<State>( x ),
+			var legacy = new CommitStore<State>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<State>( x ),
 				x => Json.Serialize( x ), x => Json.Deserialize<Envelope>( x ), x => Crc32.FromString( x ) );
+			var store = new PostgresStore<State>( "admin", legacy.Load );
 			var seed = Read( "bootstrap.txt" );
 			service = new( store, () => RealTime.NowDouble, Config(), seed == null ? 0 : long.Parse( seed.Trim() ) ) { ResolveNumber = resolve, CharacterLabel = label };
 			service.Refresh += Refresh;

@@ -3,9 +3,9 @@ using Sandbox.UI;
 
 namespace Roleplay;
 
-public class LaatWheel : Panel
+public class InteractionWheel : Panel
 {
-	public LaatMenuEntry[] Entries { get; set; }
+	public InteractionEntry[] Entries { get; set; }
 	public int Selected { get; set; } = -1;
 
 	public override void OnDraw( Painter painter )

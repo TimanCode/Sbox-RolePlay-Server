@@ -96,11 +96,15 @@ internal sealed class CharacterRegistry
 	public CharacterEntry Find( string number ) => entries.Values.FirstOrDefault( e => !e.Archived && e.Card.Number == number );
 	public CharacterEntry Active( Guid id ) => entries.TryGetValue( id, out var e ) && !e.Archived ? e : null;
 
-	string Apply( CharacterEntry entry, string actor )
+	string Apply( CharacterEntry entry, string actor, Action<ICommitStore<CharacterLedger>, CharacterLedger> persist = null )
 	{
 		if ( failed ) throw new InvalidOperationException();
 		var next = new CharacterLedger( 2, [.. ledger.Changes, new( entry, actor, DateTime.UtcNow )] );
-		try { store?.Commit( next ); }
+		try
+		{
+			if ( persist != null ) persist( store, next );
+			else store?.Commit( next );
+		}
 		catch { failed = true; throw; }
 		ledger = next;
 		entries[entry.Card.Id] = entry;
@@ -134,6 +138,6 @@ internal sealed class CharacterRegistry
 		return Apply( e with { Card = e.Card with { Number = number } }, actor );
 	}
 
-	public string Archive( Guid id, long actor ) => Active( id ) is { } e && actor > 0
-		? Apply( e with { Archived = true }, actor.ToString() ) : "Персонаж недоступен";
+	public string Archive( Guid id, long actor, Action<ICommitStore<CharacterLedger>, CharacterLedger> persist = null ) => Active( id ) is { } e && actor > 0
+		? Apply( e with { Archived = true }, actor.ToString(), persist ) : "Персонаж недоступен";
 }

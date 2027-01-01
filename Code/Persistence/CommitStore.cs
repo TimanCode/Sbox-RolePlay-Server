@@ -6,6 +6,7 @@ internal interface ICommitStore<T>
 {
 	T Load();
 	void Commit( T value );
+	void CommitInventory( T value ) => Commit( value );
 }
 
 internal record Envelope( long Sequence, uint Checksum, string Payload );

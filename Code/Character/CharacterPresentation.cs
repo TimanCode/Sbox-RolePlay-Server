@@ -347,7 +347,13 @@ public sealed class CharacterPresentation : Component
 			moveHold = moveSpeed >= 12 ? 0.45f : Math.Max( 0, moveHold - dt );
 			parameters.Set( "combat_intent_speed", grounded && moveHold > 0 ? pawn.Wish.WithZ( 0 ).Length : moveSpeed );
 		}
+		var gesture = pawn.HeadGesture();
 		HumanAnimation.Look( parameters, lookYaw, lookPitch, aimWeight, 0.8f );
+		if ( gesture != Vector2.Zero )
+		{
+			parameters.Set( "aim_head_yaw", lookYaw + gesture.x );
+			parameters.Set( "aim_head_pitch", lookPitch + gesture.y );
+		}
 		HumanAnimation.Weapon( parameters, active, aiming, fire, reload, pawn.DatapadOpen && pawn.CanReadDatapad, combatLook, WeaponSafe );
 		HumanAnimation.StrafeAim( body, pawn.Reloading ? CloneWeapon.None : active, dt, ref strafe );
 	}

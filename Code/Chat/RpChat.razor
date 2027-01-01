@@ -24,7 +24,7 @@
 			@if ( Open )
 			{
 				<div class="input inset">
-					<ChatEntry @ref="entry" MaxLength="@(ChatCommand.MaxLength)" placeholder="Сообщение или / для списка команд" onsubmit="@Send" oncancel="@Close" />
+					<ChatEntry @ref="entry" MaxLength="@(ChatCommand.MaxLength)" placeholder="@ChatPrompt" onsubmit="@Send" oncancel="@Close" />
 				</div>
 				@foreach ( var command in Suggestions() )
 				{
@@ -40,6 +40,12 @@
 
 @code {
 	internal CharacterLab Lab { get; set; }
+	string ChatPrompt => Lab?.SpeechMode switch
+	{
+		InteractionAction.Whisper => "Шёпот · 3 м",
+		InteractionAction.Shout => "Крик · 40 м",
+		_ => "Сообщение или / для списка команд"
+	};
 	internal bool Open { get; private set; }
 	record Line( Guid Actor, string Color, string Text, string OverheadText, double Time );
 	readonly List<Line> history = new();

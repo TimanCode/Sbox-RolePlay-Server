@@ -17,23 +17,6 @@ public enum AircraftAction
 	CabinOff
 }
 
-public enum LaatMenuAction
-{
-	Exit,
-	BoardPilot,
-	BoardCopilot,
-	BoardTrooper,
-	ToggleDoors,
-	ToggleRamp,
-	CabinMenu,
-	CabinWhite,
-	CabinRed,
-	CabinGreen,
-	CabinOff
-}
-
-public readonly record struct LaatMenuEntry( LaatMenuAction Action, string Label, string Status, string Tone, bool Active = false );
-
 public sealed partial class LaatSpace
 {
 	internal bool CanControlCabin( int station ) => station is Pilot or Copilot;
@@ -69,10 +52,10 @@ public sealed partial class CharacterMovement
 		return Seat == Occupancy.OnFoot && !flying && !Carrying && !DatapadOpen && !Invisible && target.IsValid() && target.Near( this );
 	}
 
-	internal void BuildAircraftMenu( List<LaatMenuEntry> entries, bool lightsSubmenu ) =>
+	internal void BuildAircraftMenu( List<InteractionEntry> entries, bool lightsSubmenu ) =>
 		BuildAircraftMenuFor( entries, lightsSubmenu, AimedAircraft( EyePosition, Aim.ToRotation().Forward ) );
 
-	internal void BuildAircraftMenuFor( List<LaatMenuEntry> entries, bool lightsSubmenu, LaatSpace target )
+	internal void BuildAircraftMenuFor( List<InteractionEntry> entries, bool lightsSubmenu, LaatSpace target )
 	{
 		entries.Clear();
 		if ( Aircraft.IsValid() )
@@ -81,20 +64,20 @@ public sealed partial class CharacterMovement
 			if ( lightsSubmenu )
 			{
 				if ( !ship.CanControlCabin( StationId ) ) return;
-				entries.Add( new( LaatMenuAction.CabinWhite, "Белый", ship.Cabin == LaatSpace.CabinMode.White ? "включён" : "", "white", ship.Cabin == LaatSpace.CabinMode.White ) );
-				entries.Add( new( LaatMenuAction.CabinRed, "Красный", ship.Cabin == LaatSpace.CabinMode.Red ? "включён" : "", "red", ship.Cabin == LaatSpace.CabinMode.Red ) );
-				entries.Add( new( LaatMenuAction.CabinGreen, "Зелёный", ship.Cabin == LaatSpace.CabinMode.Green ? "включён" : "", "green", ship.Cabin == LaatSpace.CabinMode.Green ) );
-				entries.Add( new( LaatMenuAction.CabinOff, "Выключить", ship.Cabin == LaatSpace.CabinMode.Off ? "выключен" : "", "off", ship.Cabin == LaatSpace.CabinMode.Off ) );
+				entries.Add( new( InteractionAction.CabinWhite, "Белый", ship.Cabin == LaatSpace.CabinMode.White ? "включён" : "", "white", ship.Cabin == LaatSpace.CabinMode.White ) );
+				entries.Add( new( InteractionAction.CabinRed, "Красный", ship.Cabin == LaatSpace.CabinMode.Red ? "включён" : "", "red", ship.Cabin == LaatSpace.CabinMode.Red ) );
+				entries.Add( new( InteractionAction.CabinGreen, "Зелёный", ship.Cabin == LaatSpace.CabinMode.Green ? "включён" : "", "green", ship.Cabin == LaatSpace.CabinMode.Green ) );
+				entries.Add( new( InteractionAction.CabinOff, "Выключить", ship.Cabin == LaatSpace.CabinMode.Off ? "выключен" : "", "off", ship.Cabin == LaatSpace.CabinMode.Off ) );
 				return;
 			}
 			if ( ship.CanToggleDoors( StationId ) )
-				entries.Add( new( LaatMenuAction.ToggleDoors, ship.Opening ? "Закрыть створки" : "Открыть створки", ship.Opening ? "открыты" : "закрыты", "doors", ship.Opening ) );
+				entries.Add( new( InteractionAction.ToggleDoors, ship.Opening ? "Закрыть створки" : "Открыть створки", ship.Opening ? "открыты" : "закрыты", "doors", ship.Opening ) );
 			if ( ship.CanToggleRamp( StationId ) )
-				entries.Add( new( LaatMenuAction.ToggleRamp, ship.RampOpening ? "Поднять рампу" : "Опустить рампу", ship.RampOpening ? "открыта" : "закрыта", "ramp", ship.RampOpening ) );
+				entries.Add( new( InteractionAction.ToggleRamp, ship.RampOpening ? "Поднять рампу" : "Опустить рампу", ship.RampOpening ? "открыта" : "закрыта", "ramp", ship.RampOpening ) );
 			if ( ship.CanControlCabin( StationId ) )
-				entries.Add( new( LaatMenuAction.CabinMenu, "Свет десанта", ship.CabinLabel, "lights" ) );
+				entries.Add( new( InteractionAction.CabinMenu, "Свет десанта", ship.CabinLabel, "lights" ) );
 			if ( ship.ExitPoint( this, out _ ) )
-				entries.Add( new( LaatMenuAction.Exit, "Выход", "покинуть борт", "exit" ) );
+				entries.Add( new( InteractionAction.Exit, "Выход", "покинуть борт", "exit" ) );
 			return;
 		}
 		if ( Seat != Occupancy.OnFoot || flying || Carrying || DatapadOpen || Invisible ) return;
@@ -102,29 +85,29 @@ public sealed partial class CharacterMovement
 		if ( !nearby.IsValid() || !nearby.Near( this ) ) return;
 		if ( nearby.Parked )
 		{
-			entries.Add( new( LaatMenuAction.ToggleDoors, nearby.Opening ? "Закрыть створки" : "Открыть створки", nearby.Opening ? "открыты" : "закрыты", "doors", nearby.Opening ) );
-			entries.Add( new( LaatMenuAction.ToggleRamp, nearby.RampOpening ? "Поднять рампу" : "Опустить рампу", nearby.RampOpening ? "открыта" : "закрыта", "ramp", nearby.RampOpening ) );
+			entries.Add( new( InteractionAction.ToggleDoors, nearby.Opening ? "Закрыть створки" : "Открыть створки", nearby.Opening ? "открыты" : "закрыты", "doors", nearby.Opening ) );
+			entries.Add( new( InteractionAction.ToggleRamp, nearby.RampOpening ? "Поднять рампу" : "Опустить рампу", nearby.RampOpening ? "открыта" : "закрыта", "ramp", nearby.RampOpening ) );
 			if ( nearby.ReserveTarget( this, LaatSpace.Pilot ) != 0 )
-				entries.Add( new( LaatMenuAction.BoardPilot, "Место пилота", "сесть за штурвал", "seat" ) );
+				entries.Add( new( InteractionAction.BoardPilot, "Место пилота", "сесть за штурвал", "seat" ) );
 			if ( nearby.ReserveTarget( this, LaatSpace.Copilot ) != 0 )
-				entries.Add( new( LaatMenuAction.BoardCopilot, "Место второго пилота", "сесть за штурвал", "seat" ) );
+				entries.Add( new( InteractionAction.BoardCopilot, "Место второго пилота", "сесть за штурвал", "seat" ) );
 		}
 		if ( nearby.ReserveTarget( this, LaatSpace.Trooper ) != 0 )
-			entries.Add( new( LaatMenuAction.BoardTrooper, nearby.Parked ? "Занять место десанта" : "Погрузка на зависании", nearby.Parked ? "десант" : "низкое зависание", "seat" ) );
+			entries.Add( new( InteractionAction.BoardTrooper, nearby.Parked ? "Занять место десанта" : "Погрузка на зависании", nearby.Parked ? "десант" : "низкое зависание", "seat" ) );
 	}
 
-	internal static AircraftAction? ToAircraftAction( LaatMenuAction action ) => action switch
+	internal static AircraftAction? ToAircraftAction( InteractionAction action ) => action switch
 	{
-		LaatMenuAction.Exit => AircraftAction.Exit,
-		LaatMenuAction.BoardPilot => AircraftAction.BoardPilot,
-		LaatMenuAction.BoardCopilot => AircraftAction.BoardCopilot,
-		LaatMenuAction.BoardTrooper => AircraftAction.BoardTrooper,
-		LaatMenuAction.ToggleDoors => AircraftAction.ToggleDoors,
-		LaatMenuAction.ToggleRamp => AircraftAction.ToggleRamp,
-		LaatMenuAction.CabinWhite => AircraftAction.CabinWhite,
-		LaatMenuAction.CabinRed => AircraftAction.CabinRed,
-		LaatMenuAction.CabinGreen => AircraftAction.CabinGreen,
-		LaatMenuAction.CabinOff => AircraftAction.CabinOff,
+		InteractionAction.Exit => AircraftAction.Exit,
+		InteractionAction.BoardPilot => AircraftAction.BoardPilot,
+		InteractionAction.BoardCopilot => AircraftAction.BoardCopilot,
+		InteractionAction.BoardTrooper => AircraftAction.BoardTrooper,
+		InteractionAction.ToggleDoors => AircraftAction.ToggleDoors,
+		InteractionAction.ToggleRamp => AircraftAction.ToggleRamp,
+		InteractionAction.CabinWhite => AircraftAction.CabinWhite,
+		InteractionAction.CabinRed => AircraftAction.CabinRed,
+		InteractionAction.CabinGreen => AircraftAction.CabinGreen,
+		InteractionAction.CabinOff => AircraftAction.CabinOff,
 		_ => null
 	};
 }

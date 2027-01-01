@@ -1,5 +1,6 @@
 using System;
 using Roleplay.Administration;
+using Roleplay.Persistence;
 
 namespace Roleplay;
 
@@ -45,6 +46,12 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 	protected override void OnFixedUpdate()
 	{
 		if ( !Authority ) return;
+		if ( Application.IsDedicatedServer && LocalDatabase.Failed )
+		{
+			foreach ( var peer in sessions.Keys.ToArray() )
+				if ( peer.IsActive ) peer.Kick( "Storage unavailable. Maintenance in progress." );
+			return;
+		}
 		updates.Tick( RealTime.NowDouble, 8 );
 		foreach ( var pair in sessions )
 		{
@@ -77,12 +84,26 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		}
 		if ( !Application.IsDedicatedServer ) OpenTerminal();
 		if ( !Authority ) return;
-		try { registry = LoadRegistry(); }
+		if ( Application.IsDedicatedServer )
+		{
+			LocalDatabase.Begin();
+			CharacterFiles.Reset();
+		}
+		try
+		{
+			if ( Application.IsDedicatedServer ) CharacterFiles.Import();
+			registry = LoadRegistry();
+		}
 		catch ( Exception error ) { Log.Error( error ); }
 		DedicatedAdministration.Start( number => registry?.Find( number )?.Account ?? 0,
 			account => sessions.Values.FirstOrDefault( s => s.Account == account && Current( s ) )?.Pawn.CharacterNumber
 				?? registry?.Cards( account ).OrderBy( c => c.Slot ).FirstOrDefault()?.Number );
 		InitializeUnits();
+		if ( Application.IsDedicatedServer )
+		{
+			if ( StorageReady ) Log.Info( "RP PostgreSQL ready" );
+			else Log.Error( "RP storage maintenance. Player login disabled." );
+		}
 		LaatSpace.Deploy( this );
 		foreach ( var peer in Connection.All )
 		{
@@ -144,6 +165,12 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 	void Activate( Connection peer )
 	{
 		if ( !Authority || !sessions.TryGetValue( peer, out var session ) || session.State != Phase.Connected ) return;
+		if ( Application.IsDedicatedServer && !StorageReady )
+		{
+			session.State = Phase.Disconnecting;
+			peer.Kick( "Server storage maintenance" );
+			return;
+		}
 		var duplicate = sessions.Values.Any( s => s != session && s.State != Phase.Connected && !s.Guest && s.Account == (long)peer.SteamId );
 		session.Guest = duplicate && Application.IsDedicatedServer && TestGuests;
 		if ( ((!peer.IsActive || peer.SteamId == 0) && !(Game.IsEditor && peer == Connection.Local)) ||
@@ -277,6 +304,8 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		}
 	}
 
+	bool StorageReady => registry != null && units != null && DedicatedAdministration.Ready && !LocalDatabase.Failed;
+
 	bool Save( Session session )
 	{
 		if ( session.Guest || !Current( session ) ) return false;
@@ -291,7 +320,12 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 					lastPositions.TryGetValue( session.Character, out var position ) ? position : null );
 			return true;
 		}
-		catch ( Exception error ) { Log.Error( error ); return false; }
+		catch ( Exception error )
+		{
+			session.NextSave = RealTime.NowDouble + 5;
+			Log.Error( $"Save failed for {session.Character}. Check PostgreSQL queue before restart. {error}" );
+			return false;
+		}
 	}
 
 	protected override void OnDestroy()
@@ -302,7 +336,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 			if ( parcel.IsValid() ) parcel.Destroy();
 		if ( !Application.IsDedicatedServer ) return;
 		foreach ( var session in sessions.Values )
-			if ( session.Pawn.IsValid() ) Save( session );
+			if ( session.Pawn.IsValid() && !session.Guest && Current( session ) && !Save( session ) ) Log.Error( "Shutdown with pending character save" );
 		foreach ( var session in sessions.Values )
 			if ( session.VoiceObject.IsValid() ) session.VoiceObject.Destroy();
 		StopUnits();
@@ -316,7 +350,7 @@ public sealed partial class CharacterLab : Component, Component.INetworkListener
 		units?.Refresh();
 		if ( session.VoiceObject.IsValid() ) session.VoiceObject.Destroy();
 		if ( !session.Pawn.IsValid() ) return;
-		Save( session );
+		if ( !session.Guest && Current( session ) && !Save( session ) ) Log.Error( "Disconnected with pending character save" );
 		session.State = Phase.Disconnecting;
 		session.Pawn.Unbind();
 		session.Pawn.GameObject.Destroy();

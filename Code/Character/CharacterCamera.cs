@@ -4,7 +4,7 @@ using static Roleplay.CharacterMovement;
 
 namespace Roleplay;
 
-public sealed class CharacterCamera : Component
+public sealed partial class CharacterCamera : Component
 {
 	[Property] public float NearDistance { get; set; } = 105;
 	[Property] public float FarDistance { get; set; } = 185;
@@ -16,11 +16,11 @@ public sealed class CharacterCamera : Component
 	Angles view, orbitOffset;
 	bool freeLook;
 	LaatInstruments instruments;
-	LaatContextMenu aircraftMenu;
-	LaatSpace aircraftTarget;
-	bool aircraftLightsSubmenu;
-	readonly List<LaatMenuEntry> menuEntries = new();
-	bool MenuOpen => aircraftMenu.IsValid();
+	InteractionMenu interactionMenu;
+	InteractionAction page = InteractionAction.Root;
+	Component focus;
+	readonly List<InteractionEntry> menuEntries = new();
+	bool MenuOpen => interactionMenu.IsValid();
 	internal bool InCockpit => pawn.Aircraft.IsValid() && pawn.StationId <= LaatSpace.Copilot &&
 		FirstPerson && !freeLook && Watching == 0 && !(pawn.Aircraft.Gunner( pawn.StationId ) && Input.Down( "Attack2" ) && !MenuOpen);
 	int mode;
@@ -257,7 +257,7 @@ public sealed class CharacterCamera : Component
 	bool InteractDown() => Input.ActionNames.Contains( "Interact" )
 		? Input.Down( "Interact" ) : Input.Keyboard.Down( "G" );
 
-	bool AircraftMenuBlocked() => Watching != 0 || debug.IsValid() || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen
+	bool InteractionBlocked() => Watching != 0 || debug.IsValid() || pawn.Life != Life.Alive || pawn.Unconscious || pawn.DatapadOpen
 		|| inventory.IsValid() || staff.IsValid() || (administration.IsValid() && administration.Open)
 		|| (chat.IsValid() && chat.Open);
 
@@ -277,98 +277,70 @@ public sealed class CharacterCamera : Component
 		return pawn.AircraftFromView( eye, rotation, offset );
 	}
 
-	void OpenAircraftMenu( LaatSpace target )
+	void OpenInteraction( Component target )
 	{
-		if ( aircraftMenu.IsValid() ) return;
-		aircraftLightsSubmenu = false;
-		aircraftTarget = target;
-		var ui = new GameObject( false, "LAAT context menu" );
+		if ( interactionMenu.IsValid() ) return;
+		page = InteractionAction.Root;
+		focus = target;
+		var ui = new GameObject( false, "Interaction menu" );
 		ui.NetworkMode = NetworkMode.Never;
 		ui.Components.Create<ScreenPanel>().ZIndex = 125;
-		aircraftMenu = ui.Components.Create<LaatContextMenu>();
+		interactionMenu = ui.Components.Create<InteractionMenu>();
 		UpdateCursor( false );
 		beforeWheel = Mouse.Visibility;
 		Mouse.Visibility = MouseVisibility.Hidden;
 		ui.Enabled = true;
 		jump = false;
-		RefreshAircraftMenu();
+		RefreshInteraction();
 	}
 
 	MouseVisibility beforeWheel;
 	bool consumeWheelClick;
 
-	void CloseAircraftMenu()
+	void CloseInteraction()
 	{
-		aircraftLightsSubmenu = false;
-		aircraftTarget = null;
-		if ( aircraftMenu.IsValid() )
+		page = InteractionAction.Root;
+		focus = null;
+		if ( interactionMenu.IsValid() )
 		{
 			Mouse.Visibility = beforeWheel;
-			aircraftMenu.GameObject.Destroy();
+			interactionMenu.GameObject.Destroy();
 		}
-		aircraftMenu = null;
+		interactionMenu = null;
 	}
 
-	void RefreshAircraftMenu()
+	void RefreshInteraction()
 	{
-		if ( !aircraftMenu.IsValid() ) return;
-		if ( AircraftMenuBlocked() || !pawn.HasAircraftMenuContextFor( aircraftTarget ) )
+		if ( !interactionMenu.IsValid() ) return;
+		if ( InteractionBlocked() || !focus.IsValid() || !BuildInteraction() )
 		{
-			CloseAircraftMenu();
+			CloseInteraction();
 			return;
 		}
-		menuEntries.Clear();
-		pawn.BuildAircraftMenuFor( menuEntries, aircraftLightsSubmenu, aircraftTarget );
-		if ( menuEntries.Count == 0 && aircraftLightsSubmenu )
-		{
-			aircraftLightsSubmenu = false;
-			pawn.BuildAircraftMenuFor( menuEntries, false, aircraftTarget );
-		}
-		if ( menuEntries.Count == 0 )
-		{
-			CloseAircraftMenu();
-			return;
-		}
-		var ship = pawn.Aircraft.IsValid() ? pawn.Aircraft : aircraftTarget;
-		if ( aircraftMenu.Submenu != aircraftLightsSubmenu || aircraftMenu.Entries.Length != menuEntries.Count )
-			aircraftMenu.ResetSelection();
-		aircraftMenu.Entries = menuEntries.ToArray();
-		aircraftMenu.Submenu = aircraftLightsSubmenu;
-		aircraftMenu.Title = "LAAT / i";
-		aircraftMenu.Subtitle = pawn.Aircraft.IsValid()
-			? pawn.StationId == LaatSpace.Pilot ? "Пилот" : pawn.StationId == LaatSpace.Copilot ? "Второй пилот" : $"Десант {Math.Max( 0, pawn.StationId - 2 ):00}"
-			: ship.IsValid() && ship.Parked ? "На земле" : "Низкое зависание";
+		bool submenu = page != InteractionAction.Root;
+		var previousEntries = interactionMenu.Entries;
+		if ( interactionMenu.Submenu != submenu || previousEntries.Length != menuEntries.Count )
+			interactionMenu.ResetSelection();
+		else
+			for ( int i = 0; i < menuEntries.Count; i++ )
+				if ( previousEntries[i].Action != menuEntries[i].Action ) interactionMenu.ResetSelection();
+		interactionMenu.Entries = menuEntries.ToArray();
+		interactionMenu.Submenu = submenu;
 	}
 
-	void ChooseAircraftMenu( LaatMenuAction action )
+	bool UpdateInteraction()
 	{
-		if ( !pawn.IsValid() || !aircraftMenu.IsValid() ) return;
-		if ( action == LaatMenuAction.CabinMenu )
-		{
-			aircraftLightsSubmenu = true;
-			RefreshAircraftMenu();
-			return;
-		}
-		if ( ToAircraftAction( action ) is { } requested )
-		{
-			pawn.UseAircraftAction( requested, aircraftTarget );
-			CloseAircraftMenu();
-		}
-	}
-
-	bool UpdateAircraftMenu()
-	{
-		if ( aircraftMenu.IsValid() )
+		if ( interactionMenu.IsValid() )
 		{
 			if ( !InteractDown() )
 			{
 				consumeWheelClick |= Input.Down( "Attack1" );
-				CloseAircraftMenu();
+				CloseInteraction();
 				UpdateCursor( false );
 				return true;
 			}
-			RefreshAircraftMenu();
-			if ( !aircraftMenu.IsValid() )
+			RefreshInteraction();
+			if ( !interactionMenu.IsValid() )
 			{
 				UpdateCursor( false );
 				return false;
@@ -376,33 +348,30 @@ public sealed class CharacterCamera : Component
 			if ( Input.EscapePressed || Input.Keyboard.Pressed( "ESCAPE" ) )
 			{
 				Input.EscapePressed = false;
-				if ( aircraftLightsSubmenu ) { aircraftLightsSubmenu = false; return true; }
-				CloseAircraftMenu();
+				if ( page != InteractionAction.Root ) { page = InteractionAction.Root; return true; }
+				CloseInteraction();
 				return false;
 			}
 			if ( Input.Pressed( "Attack2" ) )
 			{
-				if ( aircraftLightsSubmenu ) aircraftLightsSubmenu = false;
-				else CloseAircraftMenu();
+				if ( page != InteractionAction.Root ) page = InteractionAction.Root;
+				else CloseInteraction();
 				return true;
 			}
-			aircraftMenu.MoveSelection( Mouse.Delta );
+			interactionMenu.MoveSelection( Mouse.Delta );
 			if ( Input.Pressed( "Attack1" ) )
 			{
 				consumeWheelClick = true;
-				if ( aircraftMenu.Selected < 0 ) CloseAircraftMenu();
-				else ChooseAircraftMenu( menuEntries[aircraftMenu.Selected].Action );
+				if ( interactionMenu.Selected < 0 ) CloseInteraction();
+				else ChooseInteraction( menuEntries[interactionMenu.Selected] );
 			}
 			jump = false;
 			return true;
 		}
-		if ( !InteractPressed() || !InteractDown() || AircraftMenuBlocked() ) return false;
-		var target = TargetedAircraft();
-		if ( !pawn.HasAircraftMenuContextFor( target ) ) return false;
-		menuEntries.Clear();
-		pawn.BuildAircraftMenuFor( menuEntries, false, target );
-		if ( menuEntries.Count == 0 ) return false;
-		OpenAircraftMenu( target );
+		if ( !InteractPressed() || !InteractDown() || InteractionBlocked() ) return false;
+		var target = FindInteraction();
+		if ( !target.IsValid() ) return false;
+		OpenInteraction( target );
 		jump = false;
 		return true;
 	}
@@ -411,7 +380,7 @@ public sealed class CharacterCamera : Component
 	{
 		if ( chat.IsValid() ) chat.Close();
 		CloseStats();
-		CloseAircraftMenu();
+		CloseInteraction();
 		if ( inventory.IsValid() ) inventory.GameObject.Destroy();
 		if ( staff.IsValid() ) staff.GameObject.Destroy();
 		if ( priorCursor.HasValue ) Mouse.Visibility = priorCursor.Value;
@@ -426,19 +395,19 @@ public sealed class CharacterCamera : Component
 		if ( debug.IsValid() && (!pawn.Local || Networking.IsActive) ) CloseStats();
 		if ( !pawn.Local )
 		{
-			if ( aircraftMenu.IsValid() ) CloseAircraftMenu();
+			if ( interactionMenu.IsValid() ) CloseInteraction();
 			return;
 		}
 		shoulderView = false;
 		if ( !chat.IsValid() ) chat = CharacterLab.LocalChat();
-		if ( !aircraftMenu.IsValid() && chat.IsValid() && !debug.IsValid() && !inventory.IsValid() && !staff.IsValid()
+		if ( !interactionMenu.IsValid() && chat.IsValid() && !debug.IsValid() && !inventory.IsValid() && !staff.IsValid()
 			&& !(administration.IsValid() && administration.Open) && chat.HandleInput() )
 		{
 			UpdateCursor( true );
 			jump = false;
 			return;
 		}
-		if ( !inventory.IsValid() && !staff.IsValid() && !aircraftMenu.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
+		if ( !inventory.IsValid() && !staff.IsValid() && !interactionMenu.IsValid() && Game.IsEditor && Input.Keyboard.Pressed( "K" ) ) ToggleStats();
 		if ( debug.IsValid() ) return;
 		if ( !hud.IsValid() )
 		{
@@ -451,7 +420,7 @@ public sealed class CharacterCamera : Component
 			panel.Enabled = true;
 		}
 		if ( !Input.Down( "Attack1" ) ) consumeWheelClick = false;
-		if ( UpdateAircraftMenu() ) return;
+		if ( UpdateInteraction() ) return;
 		UpdateInventory();
 		hud.GameObject.Enabled = !PreviewStation.IsValid() && !(inventory.IsValid() && inventory is InventoryPanel);
 		if ( !inventory.IsValid() )
@@ -541,10 +510,10 @@ public sealed class CharacterCamera : Component
 	protected override void OnFixedUpdate()
 	{
 		if ( !pawn.Local ) return;
-		if ( chat.IsValid() && chat.Open || aircraftMenu.IsValid() || Watching != 0 || inventory.IsValid() || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
+		if ( chat.IsValid() && chat.Open || interactionMenu.IsValid() || Watching != 0 || inventory.IsValid() || staff.IsValid() || debug.IsValid() || (administration.IsValid() && administration.Open) )
 		{
 			// The host validates the selected vehicle from the same camera while G is held.
-			pawn.Send( Vector3.Zero, view, 0, aircraftMenu.IsValid() ? offset : default );
+			pawn.Send( Vector3.Zero, view, 0, interactionMenu.IsValid() ? offset : default );
 			return;
 		}
 		var move = Input.AnalogMove.WithZ( 0 );
@@ -607,7 +576,7 @@ public sealed class CharacterCamera : Component
 		{
 			var look = (view + orbitOffset).Normal;
 			look.pitch = Math.Clamp( look.pitch, -85, 85 );
-			pawn.Aircraft.ViewWithInput( Scene.Camera, pawn.StationId, look, freeLook && FirstPerson ? 0 : mode, freeLook, !aircraftMenu.IsValid() );
+			pawn.Aircraft.ViewWithInput( Scene.Camera, pawn.StationId, look, freeLook && FirstPerson ? 0 : mode, freeLook, !interactionMenu.IsValid() );
 			UpdateInstruments();
 			if ( hud.IsValid() ) hud.AimSight( Scene.Camera );
 			GetComponent<CharacterPresentation>()?.PresentViewmodel( Scene.Camera, false );

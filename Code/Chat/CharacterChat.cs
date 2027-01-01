@@ -20,14 +20,16 @@ public sealed partial class CharacterLab
 		return chat;
 	}
 
+	internal InteractionAction SpeechMode { get; set; } = InteractionAction.Speak;
+
 	internal void SubmitChat( string text )
 	{
-		if ( Authority ) HandleChat( Connection.Local, text );
-		else RequestChat( text );
+		if ( Authority ) HandleChat( Connection.Local, text, SpeechMode );
+		else RequestChat( text, SpeechMode );
 	}
 
 	[Rpc.Host( NetFlags.Reliable )]
-	void RequestChat( string text ) => HandleChat( Rpc.Caller, text );
+	void RequestChat( string text, InteractionAction mode ) => HandleChat( Rpc.Caller, text, mode );
 
 	internal static Vector3 ChatEye( CharacterMovement pawn ) =>
 		pawn.WorldPosition + Vector3.Up * (pawn.Duck ? 42 : 64);
@@ -37,7 +39,7 @@ public sealed partial class CharacterLab
 			.IgnoreGameObjectHierarchy( from.GameObject ).IgnoreGameObjectHierarchy( to.GameObject )
 			.WithoutTags( "rp-character", "trigger" ).Run().Hit;
 
-	void HandleChat( Connection peer, string raw )
+	void HandleChat( Connection peer, string raw, InteractionAction mode )
 	{
 		if ( !Authority || peer == null || !sessions.TryGetValue( peer, out var sender ) ||
 			!sender.Pawn.IsValid() || !sender.ChatLimit.Allow( RealTime.NowDouble ) || !Current( sender ) ) return;
@@ -49,6 +51,8 @@ public sealed partial class CharacterLab
 			return;
 		}
 		var command = ChatCommand.Parse( raw, out var body );
+		if ( command == ChatCommand.Speech && mode is InteractionAction.Whisper or InteractionAction.Shout )
+			command = Array.Find( ChatCommand.Commands, c => c.Name == (mode == InteractionAction.Whisper ? "/w" : "/y") );
 		if ( command == null )
 		{
 			Notice( "Проверьте команду и текст сообщения. Введите / для подсказки." );

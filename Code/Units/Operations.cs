@@ -33,6 +33,7 @@ internal sealed partial class UnitService
 		void Join()
 		{
 			Require( target != Guid.Empty && !s.Members.ContainsKey( target ), "AlreadyMember" );
+			Require( !access.Archived( target ), "NoActiveCharacter" );
 			var rank = personnel.EntryRank( s.Data, target, definitions[unit] );
 			Require( definitions[unit].Ranks.Contains( rank ), "InvalidRank" );
 			personnel.SetRank( s.Data, target, rank );
@@ -111,6 +112,7 @@ internal sealed partial class UnitService
 				break;
 			case Invite:
 				Check( "invite" );
+				Require( !access.Archived( target ), "NoActiveCharacter" );
 				var recipient = access.Online( target );
 				Require( recipient != null && recipient.Character == target && access.Current( recipient ) && other == null, "InvitationExpired" );
 				Require( !pending.Values.Any( i => i.From == actor && i.To == recipient ), "RequestConflict" );

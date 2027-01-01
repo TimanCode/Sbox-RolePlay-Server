@@ -22,8 +22,9 @@ public sealed partial class CharacterLab
 		FileSystem.Data.CreateDirectory( "character-registry" );
 		string Read( string path ) => FileSystem.Data.FileExists( folder + path ) ? FileSystem.Data.ReadAllText( folder + path ) : null;
 		void Write( string path, string value ) => FileSystem.Data.WriteAllText( folder + path, value );
-		return new( new CommitStore<CharacterLedger>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<CharacterLedger>( x ),
-			x => Json.Serialize( x ), x => Json.Deserialize<Envelope>( x ), x => Crc32.FromString( x ), journal: true ) );
+		var legacy = new CommitStore<CharacterLedger>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<CharacterLedger>( x ),
+			x => Json.Serialize( x ), x => Json.Deserialize<Envelope>( x ), x => Crc32.FromString( x ), journal: true );
+		return new( new PostgresStore<CharacterLedger>( "registry", legacy.Load ) );
 	}
 
 	bool Current( Session session ) => session.State == Phase.Playing &&
@@ -87,7 +88,7 @@ public sealed partial class CharacterLab
 			SendCards( peer, s, null );
 			return;
 		}
-		if ( s.State != Phase.CharacterSelection ) return;
+		if ( s.State != Phase.CharacterSelection || Application.IsDedicatedServer && !StorageReady ) return;
 		if ( action != "list" ) s.NextMutation = RealTime.NowDouble + 0.15;
 		else s.NextIntent = RealTime.NowDouble + 0.1;
 		try
@@ -166,7 +167,7 @@ public sealed partial class CharacterLab
 	static void ArchiveCommand( string current, string confirm = "" ) =>
 		LocalLab()?.ManageCharacter( current, "", true, confirm );
 
-	static CharacterLab LocalLab() => !Application.IsDedicatedServer && Game.ActiveScene.IsValid()
+	internal static CharacterLab LocalLab() => !Application.IsDedicatedServer && Game.ActiveScene.IsValid()
 		? Game.ActiveScene.GetAllComponents<CharacterLab>().FirstOrDefault() : null;
 
 	[Rpc.Host]
@@ -200,14 +201,19 @@ public sealed partial class CharacterLab
 	{
 		var online = sessions.FirstOrDefault( p => p.Value.Character == target.Card.Id );
 		if ( online.Value != null && !Save( online.Value ) ) return "Не удалось сохранить персонажа";
-		var error = registry.Archive( target.Card.Id, actor );
-		if ( error != null ) return error;
+		if ( !StorageReady ) return "Хранилище недоступно";
+		units.ArchiveCharacter( target.Card.Id, ( unitStore, snapshot ) =>
+		{
+			var error = registry.Archive( target.Card.Id, actor, ( characterStore, ledger ) =>
+				((PostgresStore<CharacterLedger>)characterStore).CommitArchive( ledger,
+					(PostgresStore<Units.Snapshot>)unitStore, snapshot ) );
+			if ( error != null ) throw new InvalidOperationException( error );
+		} );
 		if ( online.Value != null )
 		{
 			online.Value.State = Phase.Disconnecting;
 			online.Key.Kick( "Персонаж отправлен в архив" );
 		}
-		units?.Refresh();
 		RefreshCards( target.Account );
 		return null;
 	}

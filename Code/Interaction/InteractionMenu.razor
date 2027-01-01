@@ -7,10 +7,10 @@
 <root>
 	<div class="veil"></div>
 	<div class="radial">
-		<LaatWheel Entries="@Entries" Selected="@Selected" />
+		<InteractionWheel Entries="@Entries" Selected="@Selected" />
 		<div class="hub @(Selected < 0 ? "selected" : "")">
 			<label class="eyebrow">@Title</label>
-			<label class="heading">@(Submenu ? "Свет десанта" : "Взаимодействие")</label>
+			<label class="heading">@Heading</label>
 			<label class="subtitle">@Subtitle</label>
 			<label class="back">@(Selected < 0 ? "ЛКМ — закрыть" : "ЛКМ — выбрать")</label>
 			<label class="close">@(Submenu ? "ПКМ — назад" : "Отпусти G — закрыть")</label>
@@ -24,8 +24,8 @@
 				var x = (int)MathF.Round( 280 + MathF.Cos( angle ) * 185 );
 				var y = (int)MathF.Round( 280 + MathF.Sin( angle ) * 185 );
 				<div class="slot @entry.Tone" style="left: @(x)px; top: @(y)px;">
-					<div class="item @(entry.Active ? "on" : "") @(Selected == i ? "selected" : "")">
-						@if ( entry.Action is LaatMenuAction.ToggleRamp or LaatMenuAction.ToggleDoors )
+					<div class="item @(entry.Disabled ? "disabled" : "") @(entry.Active ? "on" : "") @(Selected == i ? "selected" : "")">
+						@if ( entry.Action is InteractionAction.ToggleRamp or InteractionAction.ToggleDoors )
 						{
 							<div class="ship-icon"></div>
 						}
@@ -46,17 +46,32 @@
 </root>
 
 @code {
-	static string ActionIcon( LaatMenuAction action ) => action switch
+	static string ActionIcon( InteractionAction action ) => action switch
 	{
-		LaatMenuAction.Exit => "exit_to_app",
-		LaatMenuAction.BoardPilot => "flight",
-		LaatMenuAction.BoardCopilot => "airline_seat_recline_normal",
-		LaatMenuAction.BoardTrooper => "group",
-		LaatMenuAction.CabinOff => "power_settings_new",
+		InteractionAction.Medicine => "local_hospital",
+		InteractionAction.Communication => "forum",
+		InteractionAction.Gestures => "face",
+		InteractionAction.ShowId => "badge",
+		InteractionAction.AskId => "contact_page",
+		InteractionAction.Inspect => "search",
+		InteractionAction.CallHelp => "medical_services",
+		InteractionAction.Whisper => "volume_down",
+		InteractionAction.Speak => "volume_up",
+		InteractionAction.Shout => "campaign",
+		InteractionAction.Nod => "check",
+		InteractionAction.Shake => "close",
+		InteractionAction.Take => "pan_tool",
+		InteractionAction.Knock => "meeting_room",
+		InteractionAction.Exit => "exit_to_app",
+		InteractionAction.BoardPilot => "flight",
+		InteractionAction.BoardCopilot => "airline_seat_recline_normal",
+		InteractionAction.BoardTrooper => "group",
+		InteractionAction.CabinOff => "power_settings_new",
 		_ => "lightbulb_outline"
 	};
 
-	internal LaatMenuEntry[] Entries { get; set; } = Array.Empty<LaatMenuEntry>();
+	internal InteractionEntry[] Entries { get; set; } = Array.Empty<InteractionEntry>();
+	internal string Heading { get; set; }
 	internal bool Submenu { get; set; }
 	internal string Title { get; set; } = "";
 	internal string Subtitle { get; set; } = "";
@@ -95,6 +110,7 @@
 	protected override int BuildHash()
 	{
 		var hash = new HashCode();
+		hash.Add( Heading );
 		hash.Add( Submenu );
 		hash.Add( Selected );
 		hash.Add( Title );
@@ -108,6 +124,7 @@
 				hash.Add( entry.Label );
 				hash.Add( entry.Status );
 				hash.Add( entry.Active );
+				hash.Add( entry.Disabled );
 			}
 		}
 		return hash.ToHashCode();

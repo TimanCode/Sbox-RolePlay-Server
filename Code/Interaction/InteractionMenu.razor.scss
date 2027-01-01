@@ -1,6 +1,6 @@
 @import "/UI/Palette.scss";
 
-LaatContextMenu {
+InteractionMenu {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
@@ -21,7 +21,7 @@ LaatContextMenu {
 		height: 560px;
 		flex-shrink: 0;
 	}
-	LaatWheel {
+	InteractionWheel {
 		position: absolute;
 		inset: 0;
 	}
@@ -58,6 +58,7 @@ LaatContextMenu {
 		align-items: center;
 		gap: 4px;
 	}
+	.item.disabled { opacity: 0.42; }
 	.item icon { font-family: Material Icons; font-size: 26px; text-transform: none; color: $rp-muted; }
 	.item.selected icon { color: $rp-accent; }
 	.ship-icon {

@@ -116,6 +116,7 @@ public sealed partial class CharacterLab
 				renderer.Model = Model.Cube;
 				renderer.Tint = new Color( 0.85f, 0.52f, 0.17f );
 			}
+			go.Components.Create<GroundParcel>().ItemId = id;
 			go.Enabled = true;
 			if ( Networking.IsActive ) go.NetworkSpawn();
 			parcels[id] = go;

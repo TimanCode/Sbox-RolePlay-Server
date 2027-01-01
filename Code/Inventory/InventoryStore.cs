@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Roleplay.Units;
@@ -24,7 +25,7 @@ internal sealed class InventoryData
 	public void DropItem( Bag bag, Item item, Spot point )
 	{
 		bag.Remove( item );
-		Ground.Add( item.Id, new( item with { At = new( Pocket.Ground ) }, point ) );
+		Ground.Add( item.Id, new( item with { At = new( Pocket.Ground ), Shortcut = null }, point ) );
 	}
 
 	public void Take( Bag bag, Guid id, Func<Spot, bool> near, Place destination = null )
@@ -45,7 +46,151 @@ internal sealed class InventoryStore( Func<Actor, string, bool> atDesk, Func<str
 		? new( id, unit, true, true, false ) : null;
 	public bool CanInteract( Actor actor, Guid id ) => warehouses.TryGetValue( id, out var unit ) && atDesk( actor, unit );
 	public void Reconcile( string raw ) => Current = Load( raw );
-	InventoryData Load( string raw ) => raw == null ? new() : decode( raw ) ?? throw new UnitError( "MigrationRequired" );
+	InventoryData Load( string raw )
+	{
+		if ( raw == null ) return new();
+		InventoryData data;
+		try { data = decode( raw ); }
+		catch ( UnitError ) { throw; }
+		catch { throw new UnitError( "MigrationRequired" ); }
+		if ( data == null ) throw new UnitError( "MigrationRequired" );
+		Validate( data );
+		return data;
+	}
+
+	[DoesNotReturn]
+	static void Invalid() => throw new UnitError( "MigrationRequired" );
+
+	static void Validate( InventoryData data )
+	{
+		if ( data.Freight == null || data.Bags == null || data.Ground == null ) Invalid();
+		var ids = new HashSet<Guid>();
+		foreach ( var (key, freight) in data.Freight )
+		{
+			if ( string.IsNullOrWhiteSpace( key ) || freight == null || freight.Goods == null || freight.Queue == null ) Invalid();
+			foreach ( var item in freight.Goods ) ValidateItem( item, ids );
+			foreach ( var order in freight.Queue )
+			{
+				if ( order == null || order.Id == Guid.Empty || order.Type == null || !Items.Types.ContainsKey( order.Type ) ||
+					order.Count < 1 || order.Paid == null || order.Paid.Length != Freight.Materials.Length ||
+					order.Paid.Any( paid => paid < 0 ) || order.Seconds < 1 ) Invalid();
+			}
+		}
+		foreach ( var (id, bag) in data.Bags )
+		{
+			if ( id == Guid.Empty || bag == null || bag.Revision < 0 || bag.List == null ) Invalid();
+			foreach ( var item in bag.List ) ValidateItem( item, ids );
+			if ( bag.Hand != null ) ValidateItem( bag.Hand, ids );
+			ValidateBagLayout( bag );
+		}
+		foreach ( var (id, drop) in data.Ground )
+		{
+			if ( id == Guid.Empty || drop?.Item == null || drop.Position == null || drop.Item.Id != id ||
+				drop.Item.At?.Area != Pocket.Ground || !float.IsFinite( drop.Position.X ) ||
+				!float.IsFinite( drop.Position.Y ) || !float.IsFinite( drop.Position.Z ) ) Invalid();
+			ValidateItem( drop.Item, ids );
+		}
+	}
+
+	static void ValidateItem( Item item, HashSet<Guid> ids )
+	{
+		if ( item == null || item.Id == Guid.Empty || !ids.Add( item.Id ) ) Invalid();
+		ItemDefinition info = null;
+		if ( string.IsNullOrWhiteSpace( item.Type ) || !Items.Types.TryGetValue( item.Type, out info ) ) throw new UnitError( "MigrationRequired" );
+		if ( item.Count < 1 || !item.Packed && item.Count > info.Limit ) Invalid();
+		if ( item.At == null || !Enum.IsDefined( item.At.Area ) ) Invalid();
+		if ( item.Shortcut is < 0 or >= Items.QuickSlots || item.Shortcut.HasValue && item.At.Area != Pocket.Grid ) Invalid();
+		ValidatePlace( item, info );
+		if ( item.Contents == null ) return;
+		if ( info.Kind != ItemKind.Backpack ) Invalid();
+		foreach ( var child in item.Contents ) ValidateItem( child, ids );
+		ValidatePackLayout( item, info );
+	}
+
+	static void ValidatePlace( Item item, ItemDefinition info )
+	{
+		var at = item.At;
+		int width = at.Turn ? info.Height : info.Width;
+		int height = at.Turn ? info.Width : info.Height;
+		switch ( at.Area )
+		{
+			case Pocket.Grid:
+				if ( at.X < 0 || at.Y < 0 || at.X + width > Items.Columns || at.Y + height > Items.Rows ) Invalid();
+				break;
+			case Pocket.Quick:
+				if ( at.Y != 0 || at.Turn || at.X < 0 || at.X >= Items.QuickSlots ||
+					info.Kind is ItemKind.Backpack or ItemKind.Clothing or ItemKind.Armor ) Invalid();
+				break;
+			case Pocket.Wear:
+				if ( at.Y != 0 || at.Turn || at.X < 0 || at.X >= Items.EquipmentSlots.Length || info.Slot != at.X ) Invalid();
+				break;
+			case Pocket.Pack:
+				if ( at.X < 0 || at.Y < 0 ) Invalid();
+				break;
+			case Pocket.Stock:
+			case Pocket.Ground:
+				break;
+			default: Invalid(); break;
+		}
+	}
+
+	static void Mark( bool[,] used, int x, int y, int width, int height )
+	{
+		for ( int dy = 0; dy < height; dy++ )
+		for ( int dx = 0; dx < width; dx++ )
+		{
+			if ( used[y + dy, x + dx] ) Invalid();
+			used[y + dy, x + dx] = true;
+		}
+	}
+
+	static void ValidatePackLayout( Item pack, ItemDefinition info )
+	{
+		var used = new bool[info.Rows, info.Columns];
+		foreach ( var child in pack.Contents )
+		{
+			if ( child.At.Area != Pocket.Pack ) Invalid();
+			var childInfo = child.Info();
+			if ( childInfo.Kind == ItemKind.Backpack ) Invalid();
+			int width = child.At.Turn ? childInfo.Height : childInfo.Width;
+			int height = child.At.Turn ? childInfo.Width : childInfo.Height;
+			if ( child.At.X + width > info.Columns || child.At.Y + height > info.Rows ) Invalid();
+			Mark( used, child.At.X, child.At.Y, width, height );
+		}
+	}
+
+	static void ValidateBagLayout( Bag bag )
+	{
+		var grid = new bool[Items.Rows, Items.Columns];
+		var wear = new bool[Items.EquipmentSlots.Length];
+		var quick = new bool[Items.QuickSlots];
+		foreach ( var item in bag.List )
+		{
+			var info = item.Info();
+			if ( item.At.Area == Pocket.Grid )
+			{
+				int width = item.At.Turn ? info.Height : info.Width;
+				int height = item.At.Turn ? info.Width : info.Height;
+				Mark( grid, item.At.X, item.At.Y, width, height );
+				if ( item.Shortcut is { } slot )
+				{
+					if ( quick[slot] ) Invalid();
+					quick[slot] = true;
+				}
+			}
+			else if ( item.At.Area == Pocket.Wear )
+			{
+				if ( wear[item.At.X] ) Invalid();
+				wear[item.At.X] = true;
+			}
+			else if ( item.At.Area == Pocket.Quick )
+			{
+				if ( quick[item.At.X] ) Invalid();
+				quick[item.At.X] = true;
+			}
+			else if ( item.At.Area == Pocket.Pack ) Invalid();
+		}
+	}
 
 	public void EnsureWarehouse( Participants data, string unit, Guid container )
 	{
@@ -169,6 +314,7 @@ internal sealed class InventoryStore( Func<Actor, string, bool> atDesk, Func<str
 	{
 		ledger = Load( raw );
 		change( ledger, ledger.Edit( character, revision ) );
+		Validate( ledger );
 		return encode( ledger );
 	}
 
@@ -255,7 +401,7 @@ internal sealed partial class UnitService
 	{
 		lock ( gate )
 		{
-			Require( !blocked && !busy && inventory is InventoryStore, "DependencyUnavailable" );
+			Require( !blocked && !busy && !projectionPending && inventory is InventoryStore, "DependencyUnavailable" );
 			busy = true;
 			try
 			{
@@ -263,7 +409,7 @@ internal sealed partial class UnitService
 				var raw = stock.Stage( state.Data.Inventory, character, revision, change, out var ledger );
 				var previous = state.Data.Inventory;
 				state.Data.Inventory = raw;
-				try { store.Commit( state ); }
+				try { store.CommitInventory( state ); }
 				catch
 				{
 					state.Data.Inventory = previous;

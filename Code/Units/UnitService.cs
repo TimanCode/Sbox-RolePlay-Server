@@ -48,6 +48,8 @@ internal sealed partial class UnitService
 		bool changed = false;
 		foreach ( var id in definitions.Keys )
 			changed |= state.Units.TryAdd( id, new( Guid.NewGuid() ) );
+		foreach ( var id in ArchivedCharacters( state ) )
+			changed |= CleanupArchived( state, id );
 		Validate( state );
 		if ( inventory != null )
 		{
@@ -56,8 +58,9 @@ internal sealed partial class UnitService
 				inventory.EnsureWarehouse( state.Data, id, unit.Container );
 			changed |= previous != state.Data.Inventory;
 		}
-		if ( changed ) store.Commit( state );
 		Reconcile();
+		Require( !projectionPending, "MigrationRequired" );
+		if ( changed ) store.Commit( state );
 	}
 
 	void Reconcile()
@@ -68,6 +71,92 @@ internal sealed partial class UnitService
 			projectionPending = false;
 		}
 		catch { projectionPending = true; }
+	}
+
+	IEnumerable<Guid> ArchivedCharacters( Snapshot s )
+	{
+		var candidates = new HashSet<Guid>( s.Members.Keys );
+		if ( s.Data.Grades != null ) candidates.UnionWith( s.Data.Grades.Keys );
+		foreach ( var p in s.Requests.Values.Where( p => p.Status == "Pending" ) )
+		{
+			candidates.Add( p.Character );
+			if ( p.From != Guid.Empty ) candidates.Add( p.From );
+			if ( p.To != Guid.Empty ) candidates.Add( p.To );
+		}
+		return candidates.Where( access.Archived );
+	}
+
+	bool CleanupArchived( Snapshot s, Guid id )
+	{
+		if ( id == Guid.Empty ) return false;
+		bool changed = s.Members.Remove( id );
+		if ( s.Data?.Grades?.Remove( id ) == true ) changed = true;
+		foreach ( var (key, petition) in s.Requests.ToArray() )
+		{
+			if ( petition.Status != "Pending" ) continue;
+			if ( petition.Character == id )
+			{
+				s.Requests[key] = petition with { Status = "Cancelled" };
+				changed = true;
+				continue;
+			}
+			bool from = petition.From == id, to = petition.To == id;
+			if ( !from && !to ) continue;
+			s.Requests[key] = petition with { From = from ? default : petition.From, To = to ? default : petition.To };
+			changed = true;
+		}
+		return changed;
+	}
+
+	Snapshot Copy( Snapshot s ) => new()
+	{
+		Schema = s.Schema, Revision = s.Revision, Units = new( s.Units ), Members = new( s.Members ),
+		Requests = new( s.Requests ), History = new( s.History ),
+		Data = new() { Inventory = s.Data.Inventory, Personnel = s.Data.Personnel,
+			Grades = s.Data.Grades == null ? new() : new( s.Data.Grades ) }
+	};
+
+	public void ArchiveCharacter( Guid id, Action<ICommitStore<Snapshot>, Snapshot> persist = null )
+	{
+		if ( id == Guid.Empty ) return;
+		lock ( gate )
+		{
+			Require( !blocked && !busy, "DependencyUnavailable" );
+			var next = Copy( state );
+			var archived = ArchivedCharacters( next ).Append( id ).ToHashSet();
+			void DropInvites()
+			{
+				foreach ( var invitation in invites.Values.Where( i => archived.Contains( i.From.Character ) || archived.Contains( i.To.Character ) ).ToArray() )
+					invites.Remove( invitation.Id );
+			}
+			bool changed = false;
+			foreach ( var other in archived )
+				changed |= CleanupArchived( next, other );
+			if ( !changed && persist == null )
+			{
+				DropInvites();
+				Refresh();
+				return;
+			}
+			// Unit revisions count unit commands. The archive is audited in the character ledger.
+			Validate( next );
+			try
+			{
+				if ( persist != null ) persist( store, next );
+				else store.Commit( next );
+			}
+			catch
+			{
+				blocked = true;
+				DropInvites();
+				Refresh();
+				if ( persist != null ) throw;
+				return;
+			}
+			state = next;
+			DropInvites();
+			Refresh();
+		}
 	}
 
 	void Validate( Snapshot s )
@@ -86,9 +175,14 @@ internal sealed partial class UnitService
 		foreach ( var (id, member) in s.Members )
 			Require( id != Guid.Empty && definitions.ContainsKey( member.Unit ) && Enum.IsDefined( member.Position )
 				&& definitions[member.Unit].Ranks.Contains( personnel.Rank( s.Data, id ) ), "InvalidRank" );
+		foreach ( var (id, member) in s.Members )
+			Require( !access.Archived( id ), "NoActiveCharacter" );
 		foreach ( var (id, p) in s.Requests )
 			Require( id == p.Id && definitions.ContainsKey( p.Source ) && (p.Destination == null || definitions.ContainsKey( p.Destination ))
 				&& (p.Status != "Pending" || s.Members.GetValueOrDefault( p.Character )?.Unit == p.Source), "RequestConflict" );
+		foreach ( var p in s.Requests.Values.Where( p => p.Status == "Pending" ) )
+			Require( !access.Archived( p.Character ) && (p.From == Guid.Empty || !access.Archived( p.From ))
+				&& (p.To == Guid.Empty || !access.Archived( p.To )), "NoActiveCharacter" );
 		Require( s.History.Count == s.Revision && !s.History.Where( (e,i) => e.Revision != i + 1 ).Any(), "InvalidHistory" );
 	}
 
@@ -110,8 +204,10 @@ internal sealed partial class UnitService
 			try
 			{
 				Require( actor?.Account != null && access.Current( actor ), "NotAuthenticated" );
+				Require( !access.Archived( actor.Character ), "NoActiveCharacter" );
 				Require( c != null && c.Request != Guid.Empty && Enum.IsDefined( c.Action ) && access.Admit( actor, c ) );
 				if ( projectionPending ) Reconcile();
+				Require( !projectionPending, "DependencyUnavailable" );
 				var prior = state.History.LastOrDefault( e => e.Command.Request == c.Request &&
 					e.Actor.Account.Account == actor.Account.Account && e.Actor.Character == actor.Character );
 				if ( prior != null )

@@ -59,8 +59,9 @@ public sealed partial class CharacterLab
 		FileSystem.Data.CreateDirectory( "units" );
 		string Read( string path ) => FileSystem.Data.FileExists( "units/" + path ) ? FileSystem.Data.ReadAllText( "units/" + path ) : null;
 		void Write( string path, string value ) => FileSystem.Data.WriteAllText( "units/" + path, value );
-		var store = new CommitStore<Units.Snapshot>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<Units.Snapshot>( x ),
+		var legacy = new CommitStore<Units.Snapshot>( Read, Write, x => Json.Serialize( x ), x => Json.Deserialize<Units.Snapshot>( x ),
 			x => Json.Serialize( x ), x => Json.Deserialize<Envelope>( x ), x => Crc32.FromString( x ), journal: true );
+		var store = new PostgresStore<Units.Snapshot>( "units", legacy.Load );
 		unitPolicy = policy;
 		units = new( registry, store, personnel, new ServerAccess( this ), inventory );
 		unitPolicy.Changed += units.Refresh;
@@ -91,6 +92,7 @@ public sealed partial class CharacterLab
 		}
 		public bool Admit( Actor actor, Units.Command command ) => lab.unitPolicy.Admit( actor, command );
 		public void Denied( Actor actor, Units.Command c, string code ) => lab.unitPolicy.Denied( actor, c, code );
+		public bool Archived( Guid character ) => lab.registry != null && lab.registry.Contains( character ) && lab.registry.Active( character ) == null;
 	}
 
 	internal void SendUnitIntent( UnitIntent intent ) => RequestUnits( Json.Serialize( intent ) );
